@@ -38,14 +38,14 @@ different first screen.]
 
 ## Surfaces and their jobs
 
-One page, four surfaces in editorial order. Mode per surface, not per site.
+One page, four surfaces in editorial order. Books are demoted to compact Letture marginalia in rail and footer (Leonardo, 12 Dec 2026) — no Off the clock section until he supplies the one true line per book. Mode per surface, not per site.
 
 | Surface | Job | Mode |
 |---|---|---|
 | Home (name, title, two lines) | Say who this is, immediately | Experience |
 | About | Path in a few lines: psychology, Moneyfarm, Plannix, books and travel | Read |
 | Work & notes | Flat index of nine entries, editorial order, no dates, type label per entry (Project / Note / Skill); entries link real artifacts where they exist | Read |
-| Off the clock | Book notes, reflections, diary pages; privacy filter: nothing he would not publish on Instagram | Read |
+| Stack | Twelve favourites highlighted, full CV inventory underneath | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
 there is no task to complete. If either appears later, it is a decision
@@ -78,9 +78,22 @@ Usable facts, qualitative form only:
   Technology at Milano-Bicocca, certificate in product management;
   Moneyfarm before Plannix. No grades, no years as claims.
 - Languages: Italian native, English fluent. Public copy is in English.
-- Books (Off the clock): DFW is the model for the Letture series;
-  Rampini's *Oriente Occidente*; *La rivoluzione della compassione*, read
-  on the e-reader in Prague. One line per book, never a review or rating.
+- Books (Letture marginalia, demoted 12 Dec 2026): DFW, Rampini's
+  *Oriente Occidente*, *La rivoluzione della compassione* — titles only,
+  linking to the Instagram profile. One line per book, never a review or
+  rating, remains Leonardo's placeholder; the section returns only with it.
+- Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
+  About, beside the path copy in a two-column grid; a Cinema Milano oggi
+  screenshot inside its entry. The hero stays typographic.
+- Living marginalia (12 Dec 2026): one live datum only — Milan time
+  in rail and footer — plus true computed counts (Letture [03],
+  favourites [12]). No other live data, no counters as proof.
+- Stack section (04, 12 Dec 2026): twelve preferred tools highlighted
+  with official marks shown monochrome and one dry line each, then the
+  complete CV inventory underneath in compact category rows — frontend,
+  backend patterns and services, payments/integrations, testing/CI,
+  cloud/observability, AI and side projects. No levels or years. No
+  hardware or apps categories: undocumented, would be invented.
 
 Not yet proof: the four in-session notes (Lambda→Hono, customer support,
 AI method, Track decisions) are listed with teasers but unlinked until
@@ -95,7 +108,7 @@ the one line per book — only Leonardo can supply these.]
 
 - Not looking for anything: no availability line, no openness to
   opportunities, no double CTA, no proof strip, no slogan.
-- No stack section, no beliefs section, no timeline; "AI method" is a
+- No beliefs section, no timeline; "AI method" is a
   note, not a section.
 - Voice: English, dry, proof-led, short. No hype, no emoji, no hashtags.
   A sentence earns its place or disappears.
@@ -111,7 +124,7 @@ the one line per book — only Leonardo can supply these.]
 - A hiring funnel: availability, CV download, contact form, metrics wall.
 - Numbers as proof, in any surface, including this file's descendants.
 - Content that needs the Product Engineer positioning to justify itself.
-- Anything in Off the clock that fails the Instagram privacy filter.
+- Anything personal that fails the Instagram privacy filter.
 
 ## Success signals
 

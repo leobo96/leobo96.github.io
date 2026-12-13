@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
+import tailwindcss from '@tailwindcss/vite';
 
 const repoRoot = import.meta.dirname;
 const staticFiles = new Set([
@@ -56,12 +57,6 @@ function copyStaticAssets(): Plugin {
           fs.cpSync(src, dest);
         }
       }
-      const stackSrc = path.join(repoRoot, 'stack');
-      const stackDest = path.join(distDir, 'stack');
-      if (fs.existsSync(stackSrc)) {
-        fs.rmSync(stackDest, { recursive: true, force: true });
-        fs.cpSync(stackSrc, stackDest, { recursive: true });
-      }
     },
   };
 }
@@ -69,7 +64,7 @@ function copyStaticAssets(): Plugin {
 export default defineConfig({
   root: path.join(repoRoot, 'src'),
   publicDir: false,
-  plugins: [react(), serveRootAssets(), copyStaticAssets()],
+  plugins: [react(), tailwindcss(), serveRootAssets(), copyStaticAssets()],
   build: {
     outDir: path.join(repoRoot, 'dist'),
     emptyOutDir: true,

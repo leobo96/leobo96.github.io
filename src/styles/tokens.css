@@ -7,7 +7,7 @@
   --color-text-primary: oklch(0.174 0.013 300.3); /* Nero notte #110F15 */
   --color-text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro #52463F */
   --color-text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida */
-  --color-text-muted: oklch(0.675 0.01 78.3); /* Grigio pietra #9A9690 */
+  --color-text-muted: oklch(0.27 0.01 78.3); /* Grigio pietra scuro #45403F, ~3.05:1 su Carta — solo testi >= 18px */
   --color-accent-primary: oklch(
     0.578 0.125 246.6
   ); /* Blu Mediterraneo #2F7FBF */
@@ -19,8 +19,8 @@
     0.507 0.106 245.7
   ); /* Blu scuro, Carta only */
   --color-warm-marker: oklch(0.634 0.089 50.1); /* Marrone-arancio #B67A58 */
-  --color-border-subtle: oklch(0.174 0.013 300.3 / 0.08);
-  --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.14);
+  --color-border-subtle: oklch(0.174 0.013 300.3 / 0.20);
+  --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.30);
   --color-toggle-track: oklch(0.554 0.018 67.4); /* #7A7168 */
   --color-toggle-knob: #ffffff;
 
@@ -89,15 +89,15 @@
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --color-text-secondary: oklch(0.76 0.008 80);
   --color-text-on-dark: oklch(0.854 0.017 79.3);
-  --color-text-muted: oklch(0.675 0.01 78.3);
+  --color-text-muted: oklch(0.76 0.008 80); /* remap di text-secondary per il dark */
   --color-accent-primary: oklch(0.675 0.102 208.5); /* Turchese Vivo */
   --color-accent-on-dark: oklch(0.675 0.102 208.5);
   --color-vivid-once: oklch(0.68 0.131 351);
   --color-accent-fill: oklch(0.507 0.106 245.7);
   --color-accent-fill-hover: color-mix(in oklch, #276a9e 88%, black);
   --color-accent-text-small: oklch(0.675 0.102 208.5);
-  --color-border-subtle: oklch(0.854 0.017 79.3 / 0.14);
-  --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.14);
+  --color-border-subtle: oklch(0.854 0.017 79.3 / 0.30);
+  --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.30);
   --color-toggle-track: oklch(0.675 0.01 78.3);
 }
 

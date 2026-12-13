@@ -124,7 +124,7 @@
   font-size: 13px;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   width: 32px;
   text-align: right;
 }
@@ -203,7 +203,7 @@
 .rail-time {
   font-family: var(--font-mono);
   font-size: 13px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   margin-top: auto;
 }
 
@@ -661,7 +661,6 @@ main {
   padding: 20px;
   border: 1px solid var(--color-border-subtle);
   border-radius: var(--radius-card);
-  background: var(--color-surface-card);
 }
 
 .letture-area-title {
@@ -699,11 +698,11 @@ main {
 }
 
 .letture-separator {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
 }
 
 .letture-note {
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-size: 14px;
 }
 
@@ -756,7 +755,7 @@ main {
 .footer-colophon {
   font-family: var(--font-serif);
   font-size: 15px;
-  color: var(--color-text-muted);
+  color: var(--color-text-secondary);
   font-style: italic;
 }
 
@@ -865,12 +864,4 @@ main {
   }
 }
 
-/* Focus visible */
-.focus-visible:focus-visible {
-  outline: 2px solid var(--color-accent-primary);
-  outline-offset: 2px;
-}
-
-[data-theme="dark"] .focus-visible:focus-visible {
-  outline-color: var(--color-accent-on-dark);
-}
+/* Focus visible — defined in tokens.css */

@@ -38,14 +38,16 @@ different first screen.]
 
 ## Surfaces and their jobs
 
-One page, four surfaces in editorial order. Books are demoted to compact Letture marginalia in rail and footer (Leonardo, 12 Dec 2026) — no Off the clock section until he supplies the one true line per book. Mode per surface, not per site.
+One page, six surfaces in editorial order.
 
 | Surface | Job | Mode |
 |---|---|---|
 | Home (name, title, two lines) | Say who this is, immediately | Experience |
-| About | Path in a few lines: psychology, Moneyfarm, Plannix, books and travel | Read |
-| Work & notes | Flat index of nine entries, editorial order, no dates, type label per entry (Project / Note / Skill); entries link real artifacts where they exist | Read |
-| Stack | Twelve favourites highlighted, full CV inventory underneath | Read |
+| About | Path in a few lines: product engineering + psychology background, personal interests | Read |
+| Projects | Product projects (Cinema Milano oggi) and AI projects (leo-agent-plugins with plugin overview) | Read |
+| Notes | Unpublished notes in progress (Lambda→Hono, customer support, AI method, Track decisions) | Read |
+| Stack | Preferred tools by area: Build & Core, Architecture & DevEx, Testing & Tools, Observability & Product, Working with AI; full inventory underneath | Read |
+| Letture | Books he likes or recommends, divided by area: Narrativa, Saggistica & Psicologia, Tech & Architettura | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
 there is no task to complete. If either appears later, it is a decision
@@ -73,27 +75,27 @@ Usable facts, qualitative form only:
   about the product; a help centre built from real questions.
 - leo-agent-plugins: his working method written down — role agents, the
   skills they load, guard hooks and lint rules. He decides structure and
-  trade-offs; agents implement; tests and checks verify.
+  trade-offs; agents implement; tests and checks verify. Wiki deployed
+  on GitHub Pages at leobo96.github.io/leo-agent-plugins/.
 - Path: BSc in Psychological Science, MSc in Communication Theory and
   Technology at Milano-Bicocca, certificate in product management;
   Moneyfarm before Plannix. No grades, no years as claims.
 - Languages: Italian native, English fluent. Public copy is in English.
-- Books (Letture marginalia, demoted 12 Dec 2026): DFW, Rampini's
-  *Oriente Occidente*, *La rivoluzione della compassione* — titles only,
-  linking to the Instagram profile. One line per book, never a review or
-  rating, remains Leonardo's placeholder; the section returns only with it.
+- Books (Letture, section 06): DFW, Rampini's *Oriente Occidente*,
+  *La rivoluzione della compassione*, *Domain-Driven Design* by Eric
+  Evans — titles only, divided by area, with placeholder notes where
+  his line is missing.
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
-  About, beside the path copy in a two-column grid; a Cinema Milano oggi
-  screenshot inside its entry. The hero stays typographic.
+  About, editorial style without card or caption, beside the path copy;
+  a Cinema Milano oggi screenshot inside its entry. The hero stays
+  typographic.
 - Living marginalia (12 Dec 2026): one live datum only — Milan time
   in rail and footer — plus true computed counts (Letture [03],
   favourites [12]). No other live data, no counters as proof.
-- Stack section (04, 12 Dec 2026): twelve preferred tools highlighted
-  with official marks shown monochrome and one dry line each, then the
-  complete CV inventory underneath in compact category rows — frontend,
-  backend patterns and services, payments/integrations, testing/CI,
-  cloud/observability, AI and side projects. No levels or years. No
-  hardware or apps categories: undocumented, would be invented.
+- Stack section (05, 12 Dec 2026): preferred tools grouped by area with
+  focus on Architecture & DevEx (modular monolith, DDD, CQRS,
+  event-driven), Testing & Tools (Vitest, Playwright, Storybook, Bruno,
+  Biome, Turborepo), Observability & Product (Sentry, PostHog, Intercom).
 
 Not yet proof: the four in-session notes (Lambda→Hono, customer support,
 AI method, Track decisions) are listed with teasers but unlinked until
@@ -115,8 +117,9 @@ the one line per book — only Leonardo can supply these.]
 - Entries link real artifacts (public repos, skills in the repo) so the
   index never promises notes that do not exist. Private repos excluded.
 - Skill entries stay flat in the index, not grouped under leo-agent-plugins.
-- Interest is the inclusion criterion, not brand fit: dev-ex weight in
-  the index is not a defect.
+- External links carry an external-link icon (↗).
+- Letture is a section (06), not a sidebar or footer block — no external
+  links, just titles/authors/notes divided by area.
 
 ## Anti-goals
 

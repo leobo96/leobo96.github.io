@@ -124,7 +124,7 @@ components:
     rule: "{colors.light.vivid-once}"  # 28x3px rail/footer, 40x4px hero
     note: "notes, late"         # serif italic beside/under the mark
   portrait:
-    source: public/leonardo.jpg  # LinkedIn photo, full 3:4 frame at 480x640; About plate, 216px desktop
+    source: public/leonardo.jpg  # LinkedIn photo, full 3:4 frame at 480x640; About editorial image, no card/frame, 216px desktop
   proof-figure:
     source: public/cinema-milano.webp  # real UI screenshot, 960x600, lazy, mono caption
   footer:
@@ -263,23 +263,7 @@ measure below 13px on desktop. Numbers are annotation, never hierarchy —
 mono, small, secondary in the rail and accent-coloured in headings, `aria-hidden` where the heading or label
 already names the thing.
 
-**The Real-Material Rule.** Two anchors, both real: Leonardo's LinkedIn
-portrait in About, left of the path copy in a two-column grid (one column
-on mobile), and one Cinema Milano oggi UI screenshot inside its entry as
-proof (lazy, hairline, mono caption, no mockup chrome). The hero stays
-typographic. The portrait keeps the original full 3:4 frame — resized,
-never cropped — with the whole right column (section heading + copy +
-links, as one block) centred vertically on the photo frame, caption
-excluded from the centring (out of flow on desktop/tablet, in flow on
-mobile). About is the one section whose heading sits inside the content
-column rather than above it, because the portrait defines the section's
-measure; the heading keeps the same marginal mono form and numbering as
-every other section, and mobile stacks heading, copy, portrait, links. It is a soft rectangle
-(uniform 16px radius; the earlier arch was rejected 2026-12-12) with
-hairline border, warmed toward Carta/Sabbia with reduced saturation so
-it settles into the page in both themes; mono caption left-aligned under
-the frame on desktop, centred with the centred portrait on mobile. No stock, no decorative imagery;
-a third image needs a fact behind it.
+**The Real-Material Rule.** Two anchors, both real: Leonardo's LinkedIn portrait in About, left of the path copy in a two-column grid (one column on mobile), and one Cinema Milano oggi UI screenshot inside its entry as proof (lazy, hairline, mono caption, no mockup chrome). The hero stays typographic. The portrait keeps the original full 3:4 frame — resized, never cropped — with the whole right column (section heading + copy + links, as one block) centred vertically on the photo frame. About is the one section whose heading sits inside the content column rather than above it, because the portrait defines the section's measure; the heading keeps the same marginal mono form and numbering as every other section, and mobile stacks heading, copy, portrait, links. The portrait is a clean editorial image — no card, no border, no shadow, no caption — the photo itself is the material; no decorative framing. No stock, no decorative imagery; a third image needs a fact behind it.
 
 **The Monochrome Marks Rule.** Third-party tool logos come from the
 official sites, are shown at 28px in grayscale (inverted in dark), and
@@ -313,7 +297,7 @@ single named exception, never a precedent for cards or controls.
 
 ## Shapes
 
-Radius scale: About portrait soft rectangle (16px uniform), 12px card (token defined, no card component uses it yet),
+Radius scale: About portrait editorial image (no radius, no card — clean photographic rectangle), 12px card (token defined, no card component uses it yet),
 8px skip link, 999px pill for the toggle track, 2px on the
 signature rule, 4px on the focus outline. Inner radius = outer radius −
 padding when nesting.

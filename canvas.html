@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charSet="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Canvas — Design Review Leonardo Bonaventura</title>
+  <link rel="stylesheet" href="/assets/styles-CZGZ-N7D.css" />
+  <style>
+    .canvas {
+      max-width: 1200px;
+      margin: 40px auto;
+      font-family: ui-sans-serif, system-ui, sans-serif;
+      color: #111;
+    }
+    .canvas h1 {
+      font-size: 32px;
+      margin-bottom: 8px;
+    }
+    .canvas .sub {
+      color: #666;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+    .surface {
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 24px;
+      margin-bottom: 32px;
+      background: #fff;
+    }
+    .surface h2 {
+      font-size: 18px;
+      margin: 0 0 8px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-family: ui-monospace, SF Mono, monospace;
+      color: #276a9e;
+    }
+    .surface label {
+      display: block;
+      font-size: 12px;
+      color: #999;
+      margin-bottom: 12px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 11px;
+      padding: 2px 8px;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <h1>Design Canvas — Tutte le superfici</h1>
+    <p class="sub">Leonardo Bonaventura — personal site · Review di visual design</p>
+
+    <div class="surface">
+      <h2>01 Home (Hero)</h2>
+      <label>Esperienza — dire chi è immediatamente</label>
+      <section class="section hero" style="max-width:760px;">
+        <p class="signature hero-signature" aria-hidden="true">
+          <span class="signature-mark">LB</span>
+          <span class="signature-rule"></span>
+          <span class="signature-note">notes, late</span>
+        </p>
+        <h1>Leonardo Bonaventura</h1>
+        <p class="hero-title-line">Product Engineer, AI-first · TypeScript, React, AWS</p>
+        <p class="hero-line">Product engineer appassionato di architettura del software.</p>
+        <p class="hero-line">Outside work: Cinema Milano oggi, e strumenti per lavorare con agenti AI.</p>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>02 About</h2>
+      <label>Read — percorso 50% professione / 50% vita personale</label>
+      <section class="section" style="max-width:760px;">
+        <h2 class="section-heading"><span class="section-num" aria-hidden="true">02</span> — About</h2>
+        <div class="about-copy" style="display:flex; gap:32px;">
+          <div class="about-half" style="flex:1;">
+            <p class="about-story">Product engineer appassionato di architettura del software. Costruisco prodotti full-stack con TypeScript, React e AWS, con un interesse spiccato per il modular monolith, DDD, CQRS e architettura event-driven.</p>
+            <p class="about-story">Dopo una laurea triennale in Scienze Psicologiche e una magistrale in Communication Theory and Technology a Milano-Bicocca, porto in product un background di psicologia applicata al comportamento dell'utente.</p>
+          </div>
+          <div class="about-half" style="flex:1;">
+            <p class="about-story">Viaggio, leggo, prendo note tardi.</p>
+            <p class="about-story">Fuori dal lavoro: Cinema Milano oggi e gli strumenti con cui lavoro con gli agenti AI.</p>
+          </div>
+        </div>
+        <p class="about-links">
+          <span><a href="#" class="external-link">LinkedIn<span class="external-icon" aria-hidden="true"> ↗</span></a></span>
+          <span> · </span><a href="#" class="external-link">GitHub<span class="external-icon" aria-hidden="true"> ↗</span></a>
+          <span> · </span><a href="#" class="external-link">Instagram @leobo96<span class="external-icon" aria-hidden="true"> ↗</span></a>
+        </p>
+        <figure class="about-portrait" style="margin-top:24px;">
+          <img src="/leonardo.jpg" alt="Leonardo Bonaventura" width="240" height="320" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid #ddd;"/>
+        </figure>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>03 Projects — Product Projects</h2>
+      <label>Read — progetti prodotto</label>
+      <section class="section" style="max-width:760px;">
+        <h2 class="section-heading"><span class="section-num" aria-hidden="true">03</span> — Projects</h2>
+        <h3 class="project-category">Product Projects</h3>
+        <ol class="entries">
+          <li class="entry entry-linked">
+            <span class="entry-num" aria-hidden="true">3.1</span>
+            <div class="entry-body">
+              <p class="entry-label">Project<span class="entry-signal"><span aria-hidden="true"> ↗</span></span></p>
+              <h3 class="entry-title"><a href="#">Cinema Milano oggi</a></h3>
+              <p class="entry-teaser">Today's showtimes for Milan's independent cinemas, readable by film or by cinema. No ticketing. <a class="entry-inline-link" href="#">Code</a>.</p>
+              <figure class="entry-figure">
+                <a href="#"><img src="/cinema-milano.webp" alt="Cinema Milano oggi" width="480" height="234" loading="lazy" style="width:100%;max-width:480px;height:auto;display:block;border:1px solid #ddd;border-radius:8px;"/></a>
+                <figcaption>Today, by film.</figcaption>
+              </figure>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>03 Projects — AI Projects</h2>
+      <label>Read — progetti AI (leo-agent-plugins)</label>
+      <section class="section" style="max-width:760px;">
+        <h3 class="project-category">AI Projects</h3>
+        <ol class="entries">
+          <li class="entry entry-linked">
+            <span class="entry-num" aria-hidden="true">3.2</span>
+            <div class="entry-body">
+              <p class="entry-label">Project<span class="entry-signal"><span aria-hidden="true"> ↗</span></span></p>
+              <h3 class="entry-title"><a href="#">leo-agent-plugins</a></h3>
+              <p class="entry-teaser">My working method written down — role agents and their skills, guard hooks, lint rules.</p>
+              <p class="entry-wiki"><span>Structured plugin overview on the </span><a href="#" class="external-link">project wiki<span class="external-icon" aria-hidden="true"> ↗</span></a><span> — 15 plugin grouped by role area.</span></p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>04 Notes</h2>
+      <label>Read — note non pubblicate</label>
+      <section class="section" style="max-width:760px;">
+        <h2 class="section-heading"><span class="section-num" aria-hidden="true">04</span> — Notes</h2>
+        <ol class="entries">
+          <li class="entry entry-unpublished">
+            <span class="entry-num" aria-hidden="true">4.1</span>
+            <div class="entry-body">
+              <p class="entry-label">Note<span class="entry-signal entry-signal-unpublished"> — not published yet</span></p>
+              <h3 class="entry-title">Consolidating Lambda into Hono at Plannix</h3>
+              <p class="entry-teaser">My proposal; we moved many Lambda functions into a few well-organised Hono apps, domain by domain.</p>
+            </div>
+          </li>
+          <li class="entry entry-unpublished">
+            <span class="entry-num" aria-hidden="true">4.2</span>
+            <div class="entry-body">
+              <p class="entry-label">Note<span class="entry-signal entry-signal-unpublished"> — not published yet</span></p>
+              <h3 class="entry-title">Track decisions, not clicks</h3>
+              <p class="entry-teaser">A proposal, not built: name analytics events after the decision a person makes, not the click.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>05 Stack</h2>
+      <label>Read — tool preferiti per area + inventory</label>
+      <section class="section" style="max-width:760px;">
+        <h2 class="section-heading"><span class="section-num" aria-hidden="true">05</span> — Stack</h2>
+        <div class="stack-group">
+          <h3 class="stack-category">Build &amp; Core</h3>
+          <ul class="stack-grid stack-grid-count-3">
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/typescript.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">TypeScript<span aria-hidden="true"> ↗</span></span><span class="stack-line">The language everything here is written in.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/react.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">React<span aria-hidden="true"> ↗</span></span><span class="stack-line">Components for product interfaces.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/tanstack.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">TanStack Start<span aria-hidden="true"> ↗</span></span><span class="stack-line">My default for my own projects.</span></span></a></li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3 class="stack-category">Architecture &amp; DevEx</h3>
+          <ul class="stack-grid stack-grid-count-3">
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/hono.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Hono<span aria-hidden="true"> ↗</span></span><span class="stack-line">A few well-organised apps instead of many Lambdas.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/aws.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">AWS<span aria-hidden="true"> ↗</span></span><span class="stack-line">Where the backend runs: Lambda, event-driven.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/upstash.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Upstash Redis<span aria-hidden="true"> ↗</span></span><span class="stack-line">Redis for caching and state.</span></span></a></li>
+          </ul>
+          <p class="stack-architecture-note"><strong>Architectural stance:</strong> modular monolith, DDD, CQRS and event-driven architecture.</p>
+        </div>
+        <div class="stack-group">
+          <h3 class="stack-category">Testing &amp; Tools</h3>
+          <ul class="stack-grid stack-grid-count-3">
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/vitest.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Vitest<span aria-hidden="true"> ↗</span></span><span class="stack-line">Fast tests close to the code.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/playwright.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Playwright<span aria-hidden="true"> ↗</span></span><span class="stack-line">Browser tests for the flows that matter.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/biome.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Biome<span aria-hidden="true"> ↗</span></span><span class="stack-line">Lint, format and type-check.</span></span></a></li>
+          </ul>
+        </div>
+        <div class="stack-group">
+          <h3 class="stack-category">Observability &amp; Product</h3>
+          <ul class="stack-grid stack-grid-count-2">
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/sentry.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Sentry<span aria-hidden="true"> ↗</span></span><span class="stack-line">Error tracking.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/posthog.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">PostHog<span aria-hidden="true"> ↗</span></span><span class="stack-line">Product analytics.</span></span></a></li>
+            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/intercom.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Intercom<span aria-hidden="true"> ↗</span></span><span class="stack-line">Customer messaging.</span></span></a></li>
+          </ul>
+        </div>
+        <h3 class="stack-inventory-heading">The rest of the inventory</h3>
+        <div class="stack-inventory">
+          <div class="stack-inventory-row">
+            <h4 class="stack-inventory-category">AWS</h4>
+            <ul class="stack-inventory-tools">
+              <li class="stack-inventory-tool"><span>AWS Lambda</span></li>
+              <li class="stack-inventory-tool"><span>AWS EventBridge</span></li>
+              <li class="stack-inventory-tool"><span>AWS SQS</span></li>
+              <li class="stack-inventory-tool"><span>AWS DynamoDB</span></li>
+              <li class="stack-inventory-tool"><span>AWS CDK</span></li>
+              <li class="stack-inventory-tool"><span>AWS S3</span></li>
+              <li class="stack-inventory-tool"><span>AWS SSM</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>06 Letture</h2>
+      <label>Read — libri per area, no link esterni</label>
+      <section class="section" style="max-width:760px;">
+        <h2 class="section-heading"><span class="section-num" aria-hidden="true">06</span> — Letture</h2>
+        <p class="letture-intro">Libri che mi piacciono o che consiglio, divisi per area.</p>
+        <div class="letture-areas">
+          <div class="letture-area">
+            <h3 class="letture-area-title">Narrativa</h3>
+            <ul class="letture-list">
+              <li class="letture-item"><span class="letture-title">Infinite Jest</span> <span class="letture-separator">—</span> <span class="letture-author">David Foster Wallace</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
+            </ul>
+          </div>
+          <div class="letture-area">
+            <h3 class="letture-area-title">Saggistica &amp; Psicologia</h3>
+            <ul class="letture-list">
+              <li class="letture-item"><span class="letture-title">Oriente Occidente</span> <span class="letture-separator">—</span> <span class="letture-author">Mario Rampini</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
+              <li class="letture-item"><span class="letture-title">La rivoluzione della compassione</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
+            </ul>
+          </div>
+          <div class="letture-area">
+            <h3 class="letture-area-title">Tech &amp; Architettura</h3>
+            <ul class="letture-list">
+              <li class="letture-item"><span class="letture-title">Domain-Driven Design</span> <span class="letture-separator">—</span> <span class="letture-author">Eric Evans</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <div class="surface">
+      <h2>Footer</h2>
+      <label>Colophon + contact route</label>
+      <footer class="site-footer" style="padding:36px 28px;background:#2d292e;color:#d5cec3;">
+        <p class="signature footer-signature" aria-hidden="true">
+          <span class="signature-mark">LB</span>
+          <span class="signature-rule"></span>
+        </p>
+        <nav class="footer-links" aria-label="Elsewhere" style="display:flex;gap:16px;margin-bottom:24px;">
+          <a href="#" class="footer-link external-link">LinkedIn<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
+          <a href="#" class="footer-link external-link">GitHub<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
+          <a href="#" class="footer-link external-link">Instagram @leobo96<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
+        </nav>
+        <p class="footer-colophon" style="font-style:italic;color:#9a9690;">notes, late. Set in Newsreader.</p>
+      </footer>
+    </div>
+
+  </div>
+</body>
+</html>

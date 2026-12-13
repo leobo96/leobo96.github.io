@@ -1,4 +1,4 @@
-import { ExternalLink } from "./ExternalLink";
+import { useState } from "react";
 
 type StackItem = {
   name: string;
@@ -209,9 +209,13 @@ const INVENTORY: { category: string; tools: InventoryTool[] }[] = [
     ],
   },
   {
-    category: "Cloud & observability",
+    category: "Observability",
     tools: [
-      { mark: "/assets/stack/opentelemetry.png", alt: "", label: "OpenTelemetry" },
+      {
+        mark: "/assets/stack/opentelemetry.png",
+        alt: "",
+        label: "OpenTelemetry",
+      },
       { mark: "/assets/stack/sentry.png", alt: "", label: "Sentry" },
       { mark: "/assets/stack/posthog.svg", alt: "", label: "PostHog" },
       { mark: "/assets/stack/intercom.svg", alt: "", label: "Intercom" },
@@ -219,14 +223,20 @@ const INVENTORY: { category: string; tools: InventoryTool[] }[] = [
   },
   {
     category: "AI",
-    tools: [{ mark: "/assets/stack/anthropic.png", alt: "", label: "Anthropic SDK" }],
+    tools: [
+      { mark: "/assets/stack/anthropic.png", alt: "", label: "Anthropic SDK" },
+    ],
   },
   {
     category: "Side projects",
     tools: [
       { mark: "/assets/stack/nestjs.png", alt: "", label: "NestJS" },
       { mark: "/assets/stack/typeorm.png", alt: "", label: "TypeORM" },
-      { mark: "/assets/stack/supabase.png", alt: "", label: "Supabase / Postgres" },
+      {
+        mark: "/assets/stack/supabase.png",
+        alt: "",
+        label: "Supabase / Postgres",
+      },
       { mark: "/assets/stack/trpc.png", alt: "", label: "tRPC" },
       { mark: "/assets/stack/remotion.png", alt: "", label: "Remotion" },
       { mark: "/assets/stack/vercel.png", alt: "", label: "Vercel" },
@@ -237,7 +247,7 @@ const INVENTORY: { category: string; tools: InventoryTool[] }[] = [
 function StackGrid({ items }: { items: StackItem[] }) {
   const count = items.length;
   return (
-    <ul className={`stack-grid stack-grid-count-${count > 3 ? 3 : count}`}>
+    <ul className={`stack-grid stack-grid-count-${Math.min(count, 3)}`}>
       {items.map((item) => (
         <li key={item.name} className="stack-item">
           <a className="stack-link" href={item.href}>
@@ -265,6 +275,12 @@ function StackGrid({ items }: { items: StackItem[] }) {
 }
 
 export function Stack() {
+  const [hiddenInventory, setHiddenInventory] = useState(false);
+
+  const toggleInventory = () => {
+    setHiddenInventory((prev) => !prev);
+  };
+
   return (
     <section id="stack" className="section" aria-labelledby="stack-heading">
       <h2 id="stack-heading" className="section-heading">
@@ -274,39 +290,31 @@ export function Stack() {
         {" — "}Stack
       </h2>
       <p className="entries-intro">
-        What I reach for first, by job — then the full inventory underneath.{" "}
-        <span className="marginal-count">[12]</span>
+        What I reach for first, by job. The full inventory is folded underneath.
       </p>
 
       <div className="stack-group">
-        <h3 className="stack-category">Build & Core</h3>
+        <h3 className="stack-category">Build</h3>
         <StackGrid items={BUILD_CORE} />
       </div>
 
       <div className="stack-group">
-        <h3 className="stack-category">Architecture & DevEx</h3>
+        <h3 className="stack-category">Architecture</h3>
         <StackGrid items={ARCHITECTURE_DEVEX} />
-        <p className="stack-architecture-note">
-          Architectural stance: <strong>modular monolith</strong>,{" "}
-          <strong>DDD</strong>, <strong>CQRS</strong> and{" "}
-          <strong>event-driven architecture</strong>. Prefer a well-boundaried
-          monolith over premature microservices; model domains explicitly;
-          decouple via events.
-        </p>
       </div>
 
       <div className="stack-group">
-        <h3 className="stack-category">Testing & Tools</h3>
+        <h3 className="stack-category">Backend &amp; Infra</h3>
+        <StackGrid items={ARCHITECTURE_DEVEX} />
+      </div>
+
+      <div className="stack-group">
+        <h3 className="stack-category">Testing &amp; Tools</h3>
         <StackGrid items={TESTING_TOOLS} />
-        <p className="stack-dev-ex-note">
-          Dev-ex focus: <strong>test diamond</strong> — unit at the base,
-          integration in the middle, E2E at the tip; Biome for lint/format,
-          Turborepo for monorepo builds, Bruno for API contract checks.
-        </p>
       </div>
 
       <div className="stack-group">
-        <h3 className="stack-category">Observability & Product</h3>
+        <h3 className="stack-category">Product &amp; Observe</h3>
         <StackGrid items={OBSERVABILITY_PRODUCT} />
       </div>
 
@@ -315,14 +323,18 @@ export function Stack() {
         <StackGrid items={WORKING_WITH_AI} />
       </div>
 
-      <h3 className="stack-inventory-heading">The rest of the inventory</h3>
-      <div className="stack-inventory">
+      <div className="stack-inventory-heading-row">
+        <h3 className="stack-inventory-heading">The rest of the inventory</h3>
+        <button className="stack-inventory-hide" onClick={toggleInventory}>HIDE</button>
+      </div>
+      <div className={["stack-inventory", hiddenInventory && "hidden"].join(" ")}>
         {INVENTORY.map((row) => (
           <div key={row.category} className="stack-inventory-row">
             <h4 className="stack-inventory-category">{row.category}</h4>
             <ul className="stack-inventory-tools">
-              {row.tools.map((tool) => (
+              {row.tools.map((tool, i) => (
                 <li key={tool.label} className="stack-inventory-tool">
+                  {i > 0 && <span className="stack-inventory-sep">, </span>}
                   {tool.mark ? (
                     <img
                       src={tool.mark}

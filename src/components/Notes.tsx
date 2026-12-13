@@ -30,6 +30,9 @@ export function Notes() {
         </span>
         {" — "}Notes
       </h2>
+      <p className="notes-intro">
+        Working notes, in draft — titles and teasers for now.
+      </p>
       <ol className="entries">
         {NOTES.map((n, i) => (
           <li key={n.title} className="entry entry-unpublished">

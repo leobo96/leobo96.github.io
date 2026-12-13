@@ -14,6 +14,15 @@ export function About() {
   return (
     <section id="about" className="section" aria-labelledby="about-heading">
       <div className="about-grid">
+        <figure className="about-portrait">
+          <img
+            src="/leonardo.jpg"
+            alt="Leonardo Bonaventura"
+            width={480}
+            height={640}
+            loading="lazy"
+          />
+        </figure>
         <div className="about-text">
           <h2 id="about-heading" className="section-heading">
             <span className="section-num" aria-hidden="true">
@@ -47,15 +56,6 @@ export function About() {
             </ExternalLink>
           </p>
         </div>
-        <figure className="about-portrait">
-          <img
-            src="/leonardo.jpg"
-            alt="Leonardo Bonaventura"
-            width={480}
-            height={640}
-            loading="lazy"
-          />
-        </figure>
       </div>
     </section>
   );

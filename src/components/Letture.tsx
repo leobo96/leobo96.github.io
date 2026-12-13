@@ -48,8 +48,7 @@ export function Letture() {
         {" — "}Letture
       </h2>
       <p className="letture-intro">
-        Libri che mi piacciono o che consiglio, divisi per area. Nessun link
-        esterno: solo titoli, autori e una riga ciascuno.
+        Books I like, or would hand to someone. No reviews, no ratings, nothing to click.
       </p>
       <div className="letture-areas">
         {BOOKS_BY_AREA.map((area) => (

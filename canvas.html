@@ -1,281 +1,288 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-  <meta charSet="utf-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <title>Canvas — Design Review Leonardo Bonaventura</title>
-  <link rel="stylesheet" href="/assets/styles-CZGZ-N7D.css" />
+  <meta charSet="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Design Canvas — Nuova versione, Leonardo Bonaventura</title>
   <style>
-    .canvas {
-      max-width: 1200px;
-      margin: 40px auto;
-      font-family: ui-sans-serif, system-ui, sans-serif;
-      color: #111;
+    /* Token della nuova versione (da src/styles/tokens.css, DESIGN.md) */
+    :root {
+      --surface-page: oklch(0.927 0.018 81.3); /* Carta */
+      --surface-card: oklch(0.854 0.017 79.3); /* Sabbia pallida */
+      --surface-dark: oklch(0.287 0.011 319.5); /* Carbone */
+      --text-primary: oklch(0.174 0.013 300.3); /* Nero notte */
+      --text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro */
+      --text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida */
+      --text-muted: oklch(0.27 0.01 78.3); /* Grigio pietra scuro */
+      --accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo */
+      --accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo */
+      --vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro */
+      --accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro */
+      --border-subtle: oklch(0.174 0.013 300.3 / 0.20);
+      --toggle-track: oklch(0.554 0.018 67.4);
+      --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+      --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     }
-    .canvas h1 {
-      font-size: 32px;
-      margin-bottom: 8px;
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--surface-page);
+      color: var(--text-primary);
+      font-family: var(--font-serif);
+      font-size: clamp(18px, 4vw, 19px);
+      line-height: 1.65;
+      padding: 40px 20px;
     }
-    .canvas .sub {
-      color: #666;
-      margin-bottom: 40px;
-      font-size: 16px;
-    }
-    .surface {
-      border: 1px solid #ddd;
-      border-radius: 8px;
-      padding: 24px;
-      margin-bottom: 32px;
-      background: #fff;
-    }
-    .surface h2 {
-      font-size: 18px;
-      margin: 0 0 8px 0;
-      text-transform: uppercase;
-      letter-spacing: 0.14em;
-      font-family: ui-monospace, SF Mono, monospace;
-      color: #276a9e;
-    }
-    .surface label {
-      display: block;
-      font-size: 12px;
-      color: #999;
-      margin-bottom: 12px;
-    }
-    .grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 24px;
-    }
-    .tag {
-      display: inline-block;
-      font-size: 11px;
-      padding: 2px 8px;
-      border: 1px solid #ddd;
-      border-radius: 4px;
-      margin-right: 6px;
-      margin-bottom: 6px;
-    }
+    .canvas { max-width: 1200px; margin: 0 auto; }
+    h1 { font-size: clamp(44px, 6vw, 64px); font-weight: 600; line-height: 1.05; letter-spacing: -0.015em; margin-bottom: 8px; }
+    .sub { color: var(--text-secondary); font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 48px; }
+    .surface { border: 1px solid var(--border-subtle); border-radius: 12px; padding: 32px; margin-bottom: 40px; background: var(--surface-page); }
+    .surface h2 { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); margin: 0 0 8px 0; }
+    .surface h2 .num { color: var(--accent-primary); }
+    .label { display: block; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 16px; }
+
+    /* Rail preview */
+    .rail-preview { display: grid; grid-template-columns: 180px 1fr; gap: 64px; margin-bottom: 40px; align-items: start; }
+    .rail { position: sticky; top: 0; height: fit-content; display: flex; flex-direction: column; gap: 32px; padding-top: 24px; }
+    .rail-head { display: flex; align-items: center; gap: 12px; padding-bottom: 24px; border-bottom: 1px dotted var(--border-subtle); }
+    .mark { font-family: var(--font-serif); font-weight: 600; font-size: 24px; color: var(--text-primary); text-decoration: none; display: inline-flex; gap: 6px; align-items: center; }
+    .rule { width: 28px; height: 3px; background: var(--vivid-once); border-radius: 2px; }
+    .note { font-family: var(--font-serif); font-style: italic; font-size: 14px; color: var(--text-secondary); }
+    .nav { display: flex; flex-direction: column; gap: 12px; }
+    .nav a { display: inline-flex; align-items: center; gap: 10px; color: var(--text-secondary); text-decoration: none; font-family: var(--font-serif); font-size: 17px; line-height: 1.4; }
+    .nav .num { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); width: 32px; text-align: right; }
+    .block { display: flex; flex-direction: column; gap: 10px; }
+    .block .lbl { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); }
+    .block a { font-family: var(--font-serif); font-size: 16px; color: var(--text-primary); text-decoration: none; }
+    .ext { color: var(--accent-primary); }
+    .time { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); margin-top: auto; }
+    .toggle { display: inline-flex; align-items: center; gap: 8px; background: none; border: none; cursor: pointer; padding: 8px 6px; width: 48px; min-height: 44px; }
+    .track { width: 48px; height: 28px; background: var(--toggle-track); border-radius: 999px; position: relative; display: inline-block; }
+    .knob { width: 22px; height: 22px; background: #ffffff; border-radius: 50%; position: absolute; top: 3px; left: 3px; }
+
+    /* Mobile bar preview */
+    .mobile-bar { border-bottom: 1px solid var(--border-subtle); padding: 10px 20px; display: flex; align-items: center; gap: 16px; margin-bottom: 40px; }
+    .mobile-nav a { font-family: var(--font-serif); font-size: 16px; color: var(--text-primary); text-decoration: none; }
+
+    /* Sections */
+    .section-num { color: var(--accent-primary); }
+    h3.cat { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-fill); margin: 0 0 14px 0; }
+    .entries { list-style: none; }
+    .entry { padding-top: 24px; border-top: 1px dotted var(--border-subtle); display: flex; gap: 24px; margin-bottom: 8px; }
+    .entry-num { font-family: var(--font-mono); font-size: 15px; color: var(--text-muted); flex-shrink: 0; width: 40px; text-align: right; }
+    .entry-body { flex: 1; min-width: 0; }
+    .entry-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-secondary); margin-bottom: 6px; }
+    .entry-title { font-family: var(--font-serif); font-size: clamp(24px, 4vw, 27px); font-weight: 600; line-height: 1.25; color: var(--text-primary); margin-bottom: 8px; }
+    .entry-teaser { font-family: var(--font-serif); font-size: clamp(18px, 4vw, 19px); line-height: 1.65; color: var(--text-primary); margin-bottom: 10px; }
+    .entry-link { color: var(--accent-primary); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    .entry-unpub .signal { color: var(--text-muted); }
+    .figure { margin-top: 16px; }
+    .figure img { width: 100%; max-width: 480px; height: auto; border: 1px solid var(--border-subtle); border-radius: 8px; display: block; }
+    .figure figcaption { font-family: var(--font-mono); font-size: 13px; color: var(--text-secondary); margin-top: 6px; }
+
+    /* Stack */
+    .stack-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 0; }
+    .stack-link { display: flex; gap: 12px; align-items: flex-start; color: var(--text-primary); text-decoration: none; padding: 14px; border: 1px solid var(--border-subtle); border-radius: 12px; }
+    .stack-link:hover { border-color: var(--accent-primary); }
+    .stack-mark { flex-shrink: 0; width: 28px; height: 28px; }
+    .stack-name { font-family: var(--font-serif); font-weight: 600; font-size: 17px; line-height: 1.3; color: var(--text-primary); }
+    .stack-line { font-family: var(--font-serif); font-size: 15px; line-height: 1.5; color: var(--text-secondary); }
+    .stack-note { font-family: var(--font-serif); font-size: 15px; line-height: 1.6; color: var(--text-secondary); margin-top: 12px; padding-left: 40px; border-left: 2px solid var(--accent-primary); }
+
+    /* Letture */
+    .areas { display: flex; flex-direction: column; gap: 24px; }
+    .area { padding: 20px; border: 1px solid var(--border-subtle); border-radius: 12px; }
+    .area-title { font-family: var(--font-mono); font-size: 14px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent-fill); margin-bottom: 12px; }
+    .list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
+    .item { font-family: var(--font-serif); font-size: 16px; line-height: 1.5; color: var(--text-primary); }
+    .item-title { font-weight: 600; }
+    .item-author { font-style: italic; color: var(--text-secondary); }
+    .item-note { color: var(--text-secondary); font-size: 14px; }
+    .sep { color: var(--text-secondary); }
+
+    /* Footer */
+    .footer { background: var(--surface-dark); color: var(--text-on-dark); padding: 36px 20px; margin-top: 40px; }
+    .footer .mark { color: var(--text-on-dark); }
+    .footer .nav a { color: var(--text-on-dark); }
+    .footer .ext { color: var(--accent-on-dark); }
+    .colophon { font-family: var(--font-serif); font-size: 15px; color: var(--text-secondary); font-style: italic; margin-top: 24px; }
   </style>
 </head>
 <body>
   <div class="canvas">
-    <h1>Design Canvas — Tutte le superfici</h1>
-    <p class="sub">Leonardo Bonaventura — personal site · Review di visual design</p>
+    <h1>Design Canvas — Nuova versione</h1>
+    <p class="sub">Leonardo Bonaventura · personal site · tutte le superfici, tema luce (anteprima)</p>
 
-    <div class="surface">
-      <h2>01 Home (Hero)</h2>
-      <label>Esperienza — dire chi è immediatamente</label>
-      <section class="section hero" style="max-width:760px;">
-        <p class="signature hero-signature" aria-hidden="true">
-          <span class="signature-mark">LB</span>
-          <span class="signature-rule"></span>
-          <span class="signature-note">notes, late</span>
-        </p>
-        <h1>Leonardo Bonaventura</h1>
-        <p class="hero-title-line">Product Engineer, AI-first · TypeScript, React, AWS</p>
-        <p class="hero-line">Product engineer appassionato di architettura del software.</p>
-        <p class="hero-line">Outside work: Cinema Milano oggi, e strumenti per lavorare con agenti AI.</p>
-      </section>
-    </div>
-
-    <div class="surface">
-      <h2>02 About</h2>
-      <label>Read — percorso 50% professione / 50% vita personale</label>
-      <section class="section" style="max-width:760px;">
-        <h2 class="section-heading"><span class="section-num" aria-hidden="true">02</span> — About</h2>
-        <div class="about-copy" style="display:flex; gap:32px;">
-          <div class="about-half" style="flex:1;">
-            <p class="about-story">Product engineer appassionato di architettura del software. Costruisco prodotti full-stack con TypeScript, React e AWS, con un interesse spiccato per il modular monolith, DDD, CQRS e architettura event-driven.</p>
-            <p class="about-story">Dopo una laurea triennale in Scienze Psicologiche e una magistrale in Communication Theory and Technology a Milano-Bicocca, porto in product un background di psicologia applicata al comportamento dell'utente.</p>
-          </div>
-          <div class="about-half" style="flex:1;">
-            <p class="about-story">Viaggio, leggo, prendo note tardi.</p>
-            <p class="about-story">Fuori dal lavoro: Cinema Milano oggi e gli strumenti con cui lavoro con gli agenti AI.</p>
-          </div>
+    <!-- Rail -->
+    <div class="surface rail-preview">
+      <div class="rail">
+        <div class="rail-head">
+          <a class="mark" href="#home">LB<span class="rule"></span><span class="note">notes, late</span></a>
+          <button class="toggle" aria-label="Dark mode"><span class="track"><span class="knob"></span></span></button>
         </div>
-        <p class="about-links">
-          <span><a href="#" class="external-link">LinkedIn<span class="external-icon" aria-hidden="true"> ↗</span></a></span>
-          <span> · </span><a href="#" class="external-link">GitHub<span class="external-icon" aria-hidden="true"> ↗</span></a>
-          <span> · </span><a href="#" class="external-link">Instagram @leobo96<span class="external-icon" aria-hidden="true"> ↗</span></a>
-        </p>
-        <figure class="about-portrait" style="margin-top:24px;">
-          <img src="/leonardo.jpg" alt="Leonardo Bonaventura" width="240" height="320" loading="lazy" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid #ddd;"/>
-        </figure>
-      </section>
+        <div class="block nav" aria-label="Sections">
+          <a href="#home"><span class="num">01</span>Home</a>
+          <a href="#about"><span class="num">02</span>About</a>
+          <a href="#projects"><span class="num">03</span>Projects</a>
+          <a href="#notes"><span class="num">04</span>Notes</a>
+          <a href="#stack"><span class="num">05</span>Stack</a>
+          <a href="#letture"><span class="num">06</span>Letture</a>
+        </div>
+        <div class="block">
+          <p class="lbl">Elsewhere</p>
+          <a class="ext" href="#">LinkedIn ↗</a>
+          <a class="ext" href="#">GitHub ↗</a>
+          <a class="ext" href="#">Instagram @leobo96 ↗</a>
+        </div>
+        <button class="toggle" aria-label="Dark mode"><span class="track"><span class="knob"></span></span></button>
+        <span class="time">Milan 14:30</span>
+      </div>
+      <div style="padding-top: 24px;">
+        <p class="label">Rail desktop — collassabile a 56px; mobile bar sticky con nav e toggle</button></p>
+      </div>
     </div>
 
-    <div class="surface">
-      <h2>03 Projects — Product Projects</h2>
-      <label>Read — progetti prodotto</label>
-      <section class="section" style="max-width:760px;">
-        <h2 class="section-heading"><span class="section-num" aria-hidden="true">03</span> — Projects</h2>
-        <h3 class="project-category">Product Projects</h3>
-        <ol class="entries">
-          <li class="entry entry-linked">
-            <span class="entry-num" aria-hidden="true">3.1</span>
-            <div class="entry-body">
-              <p class="entry-label">Project<span class="entry-signal"><span aria-hidden="true"> ↗</span></span></p>
-              <h3 class="entry-title"><a href="#">Cinema Milano oggi</a></h3>
-              <p class="entry-teaser">Today's showtimes for Milan's independent cinemas, readable by film or by cinema. No ticketing. <a class="entry-inline-link" href="#">Code</a>.</p>
-              <figure class="entry-figure">
-                <a href="#"><img src="/cinema-milano.webp" alt="Cinema Milano oggi" width="480" height="234" loading="lazy" style="width:100%;max-width:480px;height:auto;display:block;border:1px solid #ddd;border-radius:8px;"/></a>
-                <figcaption>Today, by film.</figcaption>
-              </figure>
-            </div>
-          </li>
-        </ol>
-      </section>
+    <!-- 01 Home -->
+    <div class="surface" id="canvas-home">
+      <h2><span class="num">01</span> — Home</h2>
+      <p class="label">Esperienza — dire chi è immediatamente (hero tipografico, nessuna immagine)</p>
+      <p class="signature" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <span style="font-family:var(--font-serif);font-weight:600;font-size:32px;">LB</span>
+        <span class="rule" style="width:40px;height:4px;"></span>
+        <span style="font-family:var(--font-serif);font-style:italic;font-size:16px;color:var(--text-secondary);">notes, late</span>
+      </p>
+      <h1 style="font-size:clamp(44px,6vw,64px);font-weight:600;line-height:1.05;letter-spacing:-0.015em;margin-bottom:8px;">Leonardo Bonaventura</h1>
+      <p style="font-family:var(--font-serif);font-size:21px;font-weight:600;line-height:1.4;color:var(--accent-fill);margin-bottom:12px;">Product Engineer, AI-first · TypeScript, React, AWS</p>
+      <p style="font-family:var(--font-serif);font-size:clamp(24px,4vw,28px);font-style:italic;line-height:1.3;color:var(--text-secondary);margin-bottom:6px;">Product engineer appassionato di architettura del software. Psychology background, applicato al product work fintech presso Plannix.</p>
+      <p style="font-family:var(--font-serif);font-size:clamp(24px,4vw,28px);font-style:italic;line-height:1.3;color:var(--text-secondary);margin-bottom:6px;">Outside work: Cinema Milano oggi, e strumenti per lavorare con agenti AI.</p>
     </div>
 
-    <div class="surface">
-      <h2>03 Projects — AI Projects</h2>
-      <label>Read — progetti AI (leo-agent-plugins)</label>
-      <section class="section" style="max-width:760px;">
-        <h3 class="project-category">AI Projects</h3>
-        <ol class="entries">
-          <li class="entry entry-linked">
-            <span class="entry-num" aria-hidden="true">3.2</span>
-            <div class="entry-body">
-              <p class="entry-label">Project<span class="entry-signal"><span aria-hidden="true"> ↗</span></span></p>
-              <h3 class="entry-title"><a href="#">leo-agent-plugins</a></h3>
-              <p class="entry-teaser">My working method written down — role agents and their skills, guard hooks, lint rules.</p>
-              <p class="entry-wiki"><span>Structured plugin overview on the </span><a href="#" class="external-link">project wiki<span class="external-icon" aria-hidden="true"> ↗</span></a><span> — 15 plugin grouped by role area.</span></p>
-            </div>
-          </li>
-        </ol>
-      </section>
+    <!-- 02 About -->
+    <div class="surface" id="canvas-about">
+      <h2><span class="num">02</span> — About</h2>
+      <p class="label">Lettura — percorso professione / vita personale, ritratto reale</p>
+      <div style="display:flex;gap:64px;">
+        <div style="flex:1;">
+          <p style="font-family:var(--font-serif);font-size:clamp(18px,4vw,19px);line-height:1.65;color:var(--text-primary);margin-bottom:14px;">Product engineer appassionato di architettura del software. Costruisco prodotti full-stack con TypeScript, React e AWS, con un interesse spiccato per il modular monolith, DDD, CQRS e architettura event-driven.</p>
+          <p style="font-family:var(--font-serif);font-size:clamp(18px,4vw,19px);line-height:1.65;color:var(--text-primary);margin-bottom:14px;">Dopo una laurea triennale in Scienze Psicologiche e una magistrale in Communication Theory and Technology a Milano-Bicocca, porto in product un background di psicologia applicata al comportamento dell'utente.</p>
+          <p style="font-family:var(--font-serif);font-size:clamp(18px,4vw,19px);line-height:1.65;color:var(--text-secondary);display:flex;align-items:center;gap:8px;flex-wrap:wrap;"><a class="ext" href="#">LinkedIn ↗</a> <span style="color:var(--text-muted);">·</span> <a class="ext" href="#">GitHub ↗</a> <span style="color:var(--text-muted);">·</span> <a class="ext" href="#">Instagram @leobo96 ↗</a></p>
+        </div>
+        <figure style="margin:0;"><img src="/leonardo.jpg" alt="Leonardo Bonaventura" width="480" height="640" style="width:100%;height:auto;display:block;border-radius:8px;border:1px solid var(--border-subtle);" /></figure>
+      </div>
     </div>
 
-    <div class="surface">
-      <h2>04 Notes</h2>
-      <label>Read — note non pubblicate</label>
-      <section class="section" style="max-width:760px;">
-        <h2 class="section-heading"><span class="section-num" aria-hidden="true">04</span> — Notes</h2>
-        <ol class="entries">
-          <li class="entry entry-unpublished">
-            <span class="entry-num" aria-hidden="true">4.1</span>
-            <div class="entry-body">
-              <p class="entry-label">Note<span class="entry-signal entry-signal-unpublished"> — not published yet</span></p>
-              <h3 class="entry-title">Consolidating Lambda into Hono at Plannix</h3>
-              <p class="entry-teaser">My proposal; we moved many Lambda functions into a few well-organised Hono apps, domain by domain.</p>
-            </div>
-          </li>
-          <li class="entry entry-unpublished">
-            <span class="entry-num" aria-hidden="true">4.2</span>
-            <div class="entry-body">
-              <p class="entry-label">Note<span class="entry-signal entry-signal-unpublished"> — not published yet</span></p>
-              <h3 class="entry-title">Track decisions, not clicks</h3>
-              <p class="entry-teaser">A proposal, not built: name analytics events after the decision a person makes, not the click.</p>
-            </div>
-          </li>
-        </ol>
-      </section>
+    <!-- 03 Projects -->
+    <div class="surface" id="canvas-projects">
+      <h2><span class="num">03</span> — Projects</h2>
+      <p class="label">Lettura — prodotto + AI, entry numerate con bordo punteggiato</p>
+      <h3 class="cat">Product Projects</h3>
+      <ol class="entries">
+        <li class="entry">
+          <span class="entry-num">3.1</span>
+          <div class="entry-body">
+            <p class="entry-label">Project <span style="color:var(--accent-primary);">↗</span></p>
+            <h3 class="entry-title"><a href="#" style="color:inherit;text-decoration:none;">Cinema Milano oggi</a></h3>
+            <p class="entry-teaser">Today's showtimes for Milan's independent cinemas, readable by film or by cinema. No ticketing. <a class="entry-link" href="#">Code</a>.</p>
+            <div class="figure"><img src="/cinema-milano.webp" alt="Cinema Milano oggi" width="480" height="234" /><figcaption>Today, by film.</figcaption></div>
+          </div>
+        </li>
+      </ol>
+      <h3 class="cat" style="margin-top:32px;">AI Projects</h3>
+      <ol class="entries">
+        <li class="entry">
+          <span class="entry-num">3.2</span>
+          <div class="entry-body">
+            <p class="entry-label">Project <span style="color:var(--accent-primary);">↗</span></p>
+            <h3 class="entry-title"><a href="#" style="color:inherit;text-decoration:none;">leo-agent-plugins</a></h3>
+            <p class="entry-teaser">My working method written down — role agents and their skills, guard hooks, lint rules.</p>
+          </div>
+        </li>
+      </ol>
     </div>
 
-    <div class="surface">
-      <h2>05 Stack</h2>
-      <label>Read — tool preferiti per area + inventory</label>
-      <section class="section" style="max-width:760px;">
-        <h2 class="section-heading"><span class="section-num" aria-hidden="true">05</span> — Stack</h2>
-        <div class="stack-group">
-          <h3 class="stack-category">Build &amp; Core</h3>
-          <ul class="stack-grid stack-grid-count-3">
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/typescript.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">TypeScript<span aria-hidden="true"> ↗</span></span><span class="stack-line">The language everything here is written in.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/react.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">React<span aria-hidden="true"> ↗</span></span><span class="stack-line">Components for product interfaces.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/tanstack.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">TanStack Start<span aria-hidden="true"> ↗</span></span><span class="stack-line">My default for my own projects.</span></span></a></li>
+    <!-- 04 Notes -->
+    <div class="surface" id="canvas-notes">
+      <h2><span class="num">04</span> — Notes</h2>
+      <p class="label">Lettura — entry non pubblicate segnalate, nessun link al corpo</p>
+      <ol class="entries">
+        <li class="entry entry-unpub">
+          <span class="entry-num">4.1</span>
+          <div class="entry-body">
+            <p class="entry-label">Note <span class="signal">— not published yet</span></p>
+            <h3 class="entry-title">Consolidating Lambda into Hono at Plannix</h3>
+            <p class="entry-teaser">My proposal; we moved many Lambda functions into a few well-organised Hono apps, domain by domain.</p>
+          </div>
+        </li>
+        <li class="entry entry-unpub">
+          <span class="entry-num">4.2</span>
+          <div class="entry-body">
+            <p class="entry-label">Note <span class="signal">— not published yet</span></p>
+            <h3 class="entry-title">Track decisions, not clicks</h3>
+            <p class="entry-teaser">A proposal, not built: name analytics events after the decision a person makes, not the click.</p>
+          </div>
+        </li>
+      </ol>
+    </div>
+
+    <!-- 05 Stack -->
+    <div class="surface" id="canvas-stack">
+      <h2><span class="num">05</span> — Stack</h2>
+      <p class="label">Lettura — carte bordate per area, hover sull'accento, inventory sotto</p>
+      <h3 class="cat">Build &amp; Core</h3>
+      <ul class="stack-grid">
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/typescript.png" alt="" width="28" height="28" /></span><span class="stack-name">TypeScript <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">The language everything here is written in.</span></a></li>
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/react.svg" alt="" width="28" height="28" /></span><span class="stack-name">React <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">Components for product interfaces.</span></a></li>
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/tanstack.svg" alt="" width="28" height="28" /></span><span class="stack-name">TanStack Start <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">My default for my own projects.</span></a></li>
+      </ul>
+      <h3 class="cat" style="margin-top:32px;">Architecture &amp; DevEx</h3>
+      <ul class="stack-grid">
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/hono.svg" alt="" width="28" height="28" /></span><span class="stack-name">Hono <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">A few well-organised apps instead of many Lambdas.</span></a></li>
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/aws.png" alt="" width="28" height="28" /></span><span class="stack-name">AWS <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">Where the backend runs: Lambda, event-driven.</span></a></li>
+        <li><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/upstash.png" alt="" width="28" height="28" /></span><span class="stack-name">Upstash Redis <span style="color:var(--accent-primary);">↗</span></span><br /><span class="stack-line">Redis for caching and state.</span></a></li>
+      </ul>
+      <p class="stack-note"><strong>Architectural stance:</strong> modular monolith, DDD, CQRS and event-driven architecture.</p>
+    </div>
+
+    <!-- 06 Letture -->
+    <div class="surface" id="canvas-letture">
+      <h2><span class="num">06</span> — Letture</h2>
+      <p class="label">Lettura — libri per area, nessun link esterno</p>
+      <div class="areas">
+        <div class="area">
+          <h3 class="area-title">Narrativa</h3>
+          <ul class="list">
+            <li class="item"><span class="item-title">Infinite Jest</span> <span class="sep">·</span> <span class="item-author">David Foster Wallace</span> <span class="sep">·</span> <span class="item-note">Segnaposto: aggiungi la tua riga.</span></li>
           </ul>
         </div>
-        <div class="stack-group">
-          <h3 class="stack-category">Architecture &amp; DevEx</h3>
-          <ul class="stack-grid stack-grid-count-3">
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/hono.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Hono<span aria-hidden="true"> ↗</span></span><span class="stack-line">A few well-organised apps instead of many Lambdas.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/aws.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">AWS<span aria-hidden="true"> ↗</span></span><span class="stack-line">Where the backend runs: Lambda, event-driven.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/upstash.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Upstash Redis<span aria-hidden="true"> ↗</span></span><span class="stack-line">Redis for caching and state.</span></span></a></li>
-          </ul>
-          <p class="stack-architecture-note"><strong>Architectural stance:</strong> modular monolith, DDD, CQRS and event-driven architecture.</p>
-        </div>
-        <div class="stack-group">
-          <h3 class="stack-category">Testing &amp; Tools</h3>
-          <ul class="stack-grid stack-grid-count-3">
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/vitest.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Vitest<span aria-hidden="true"> ↗</span></span><span class="stack-line">Fast tests close to the code.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/playwright.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Playwright<span aria-hidden="true"> ↗</span></span><span class="stack-line">Browser tests for the flows that matter.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/biome.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Biome<span aria-hidden="true"> ↗</span></span><span class="stack-line">Lint, format and type-check.</span></span></a></li>
+        <div class="area">
+          <h3 class="area-title">Saggistica &amp; Psicologia</h3>
+          <ul class="list">
+            <li class="item"><span class="item-title">Oriente Occidente</span> <span class="sep">·</span> <span class="item-author">Mario Rampini</span> <span class="sep">·</span> <span class="item-note">Segnaposto: aggiungi la tua riga.</span></li>
+            <li class="item"><span class="item-title">La rivoluzione della compassione</span> <span class="sep">·</span> <span class="item-note">Segnaposto: aggiungi la tua riga.</span></li>
           </ul>
         </div>
-        <div class="stack-group">
-          <h3 class="stack-category">Observability &amp; Product</h3>
-          <ul class="stack-grid stack-grid-count-2">
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/sentry.png" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Sentry<span aria-hidden="true"> ↗</span></span><span class="stack-line">Error tracking.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/posthog.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">PostHog<span aria-hidden="true"> ↗</span></span><span class="stack-line">Product analytics.</span></span></a></li>
-            <li class="stack-item"><a class="stack-link" href="#"><span class="stack-mark"><img src="/assets/stack/intercom.svg" alt="" width="28" height="28"/></span><span class="stack-body"><span class="stack-name">Intercom<span aria-hidden="true"> ↗</span></span><span class="stack-line">Customer messaging.</span></span></a></li>
+        <div class="area">
+          <h3 class="area-title">Tech &amp; Architettura</h3>
+          <ul class="list">
+            <li class="item"><span class="item-title">Domain-Driven Design</span> <span class="sep">·</span> <span class="item-author">Eric Evans</span> <span class="sep">·</span> <span class="item-note">Segnaposto: aggiungi la tua riga.</span></li>
           </ul>
         </div>
-        <h3 class="stack-inventory-heading">The rest of the inventory</h3>
-        <div class="stack-inventory">
-          <div class="stack-inventory-row">
-            <h4 class="stack-inventory-category">AWS</h4>
-            <ul class="stack-inventory-tools">
-              <li class="stack-inventory-tool"><span>AWS Lambda</span></li>
-              <li class="stack-inventory-tool"><span>AWS EventBridge</span></li>
-              <li class="stack-inventory-tool"><span>AWS SQS</span></li>
-              <li class="stack-inventory-tool"><span>AWS DynamoDB</span></li>
-              <li class="stack-inventory-tool"><span>AWS CDK</span></li>
-              <li class="stack-inventory-tool"><span>AWS S3</span></li>
-              <li class="stack-inventory-tool"><span>AWS SSM</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
+      </div>
     </div>
 
-    <div class="surface">
-      <h2>06 Letture</h2>
-      <label>Read — libri per area, no link esterni</label>
-      <section class="section" style="max-width:760px;">
-        <h2 class="section-heading"><span class="section-num" aria-hidden="true">06</span> — Letture</h2>
-        <p class="letture-intro">Libri che mi piacciono o che consiglio, divisi per area.</p>
-        <div class="letture-areas">
-          <div class="letture-area">
-            <h3 class="letture-area-title">Narrativa</h3>
-            <ul class="letture-list">
-              <li class="letture-item"><span class="letture-title">Infinite Jest</span> <span class="letture-separator">—</span> <span class="letture-author">David Foster Wallace</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
-            </ul>
-          </div>
-          <div class="letture-area">
-            <h3 class="letture-area-title">Saggistica &amp; Psicologia</h3>
-            <ul class="letture-list">
-              <li class="letture-item"><span class="letture-title">Oriente Occidente</span> <span class="letture-separator">—</span> <span class="letture-author">Mario Rampini</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
-              <li class="letture-item"><span class="letture-title">La rivoluzione della compassione</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
-            </ul>
-          </div>
-          <div class="letture-area">
-            <h3 class="letture-area-title">Tech &amp; Architettura</h3>
-            <ul class="letture-list">
-              <li class="letture-item"><span class="letture-title">Domain-Driven Design</span> <span class="letture-separator">—</span> <span class="letture-author">Eric Evans</span> <span class="letture-separator">·</span> <span class="letture-note">Segnaposto: aggiungi la tua riga.</span></li>
-            </ul>
-          </div>
-        </div>
-      </section>
+    <!-- Footer -->
+    <div class="surface footer">
+      <p class="signature" style="display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;">
+        <span class="mark" style="font-family:var(--font-serif);font-weight:600;font-size:24px;color:var(--text-on-dark);">LB</span>
+        <span class="rule"></span>
+      </p>
+      <div class="nav" style="display:flex;gap:16px;margin-bottom:24px;" aria-label="Elsewhere">
+        <a class="ext" href="#">LinkedIn ↗</a>
+        <a class="ext" href="#">GitHub ↗</a>
+        <a class="ext" href="#">Instagram @leobo96 ↗</a>
+      </div>
+      <p class="colophon">notes, late. Set in Newsreader.</p>
+      <span style="font-family:var(--font-mono);font-size:13px;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-secondary);display:block;margin-top:24px;">Milan 14:30</span>
     </div>
-
-    <div class="surface">
-      <h2>Footer</h2>
-      <label>Colophon + contact route</label>
-      <footer class="site-footer" style="padding:36px 28px;background:#2d292e;color:#d5cec3;">
-        <p class="signature footer-signature" aria-hidden="true">
-          <span class="signature-mark">LB</span>
-          <span class="signature-rule"></span>
-        </p>
-        <nav class="footer-links" aria-label="Elsewhere" style="display:flex;gap:16px;margin-bottom:24px;">
-          <a href="#" class="footer-link external-link">LinkedIn<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
-          <a href="#" class="footer-link external-link">GitHub<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
-          <a href="#" class="footer-link external-link">Instagram @leobo96<span class="external-icon" aria-hidden="true" style="color:#35a8b8;"> ↗</span></a>
-        </nav>
-        <p class="footer-colophon" style="font-style:italic;color:#9a9690;">notes, late. Set in Newsreader.</p>
-      </footer>
-    </div>
-
   </div>
 </body>
 </html>

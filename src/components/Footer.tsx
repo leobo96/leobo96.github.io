@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { ExternalLink } from "./ExternalLink";
 
 const EXTERNAL_LINKS = [
@@ -10,6 +11,24 @@ const EXTERNAL_LINKS = [
 ];
 
 export function Footer() {
+  const [time, setTime] = useState<string>("--:--");
+
+  useEffect(() => {
+    const update = () => {
+      setTime(
+        new Date().toLocaleTimeString("it-IT", {
+          timeZone: "Europe/Rome",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }),
+      );
+    };
+    update();
+    const timer = setInterval(update, 60000);
+    return () => clearInterval(timer);
+  }, []);
+
   return (
     <footer className="site-footer">
       <p className="signature footer-signature" aria-hidden="true">
@@ -24,6 +43,9 @@ export function Footer() {
         ))}
       </nav>
       <p className="footer-colophon">notes, late. Set in Newsreader.</p>
+      <span className="footer-time" aria-live="polite">
+        Milan {time}
+      </span>
     </footer>
   );
 }

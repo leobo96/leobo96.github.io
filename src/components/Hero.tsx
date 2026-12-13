@@ -1,4 +1,4 @@
-export function Hero() {
+export function Hero({ theme }: { theme: string }) {
   return (
     <section id="home" className="section hero" aria-labelledby="home-heading">
       <p className="signature hero-signature" aria-hidden="true">
@@ -11,12 +11,7 @@ export function Hero() {
         Product Engineer, AI-first · TypeScript, React, AWS
       </p>
       <p className="hero-line">
-        Product engineer appassionato di architettura del software. Psychology
-        background, applicato al product work fintech presso Plannix.
-      </p>
-      <p className="hero-line">
-        Outside work: Cinema Milano oggi, e strumenti per lavorare con agenti
-        AI.
+        Full-stack product work in fintech at Plannix.
       </p>
     </section>
   );

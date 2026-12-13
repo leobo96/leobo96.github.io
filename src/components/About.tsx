@@ -1,13 +1,13 @@
 import { ExternalLink } from "./ExternalLink";
 
 const PROFESSION_LINES = [
-  "Product engineer appassionato di architettura del software. Costruisco prodotti full-stack con TypeScript, React e AWS, con un interesse spiccato per il modular monolith, DDD, CQRS e architettura event-driven.",
-  "Dopo una laurea triennale in Scienze Psicologiche e una magistrale in Communication Theory and Technology a Milano-Bicocca, porto in product un background di psicologia applicata al comportamento dell&#8217;utente.",
+  "I'm a Product Engineer with a particular passion for software architecture and developer experience.",
+  "A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, and a certificate in product management. Moneyfarm before Plannix, where I work on fintech product now. The Plannix work itself is below.",
 ];
 
 const PERSONAL_LINES = [
-  "Viaggio, leggo, prendo note tardi.",
-  "Fuori dal lavoro: Cinema Milano oggi e gli strumenti con cui lavoro con gli agenti AI.",
+  "Travel, read, take notes late.",
+  "",
 ];
 
 export function About() {
@@ -16,7 +16,7 @@ export function About() {
       <div className="about-grid">
         <figure className="about-portrait">
           <img
-            src="/leonardo.jpg"
+            src="/assets/leonardo.jpg"
             alt="Leonardo Bonaventura"
             width={480}
             height={640}

@@ -16,7 +16,7 @@ const SIDE_PROJECTS = [
     href: "https://cinema-milano-six.vercel.app",
     codeHref: "https://github.com/leobo96/cinema-milano",
     label: "SIDE PROJECT · LIVE",
-    image: "/cinema-milano.webp",
+    image: "/assets/cinema-milano.webp",
     imageAlt: "Cinema Milano oggi: today's films with showtimes and cinemas",
     imageCaption: "Today, by film.",
     description:

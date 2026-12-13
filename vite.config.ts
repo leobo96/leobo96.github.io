@@ -5,12 +5,12 @@ import { defineConfig, type Plugin } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
 
 const repoRoot = import.meta.dirname;
-const staticFiles = new Set([
-  '/leonardo.jpg',
-  '/cinema-milano.webp',
-  '/favicon.svg',
-  '/apple-touch-icon.png',
-  '/og.png',
+const staticAssets = new Set([
+  '/assets/leonardo.jpg',
+  '/assets/cinema-milano.webp',
+  '/assets/favicon.svg',
+  '/assets/apple-touch-icon.png',
+  '/assets/og.png',
 ]);
 
 function serveRootAssets(): Plugin {
@@ -19,10 +19,11 @@ function serveRootAssets(): Plugin {
     configureServer(server) {
       server.middlewares.use((req, res, next) => {
         const urlPath = (req.url ?? '').split('?')[0];
-        if (!urlPath.startsWith('/assets/stack/') && !staticFiles.has(urlPath)) {
+        if (!staticAssets.has(urlPath)) {
           return next();
         }
-        const target = path.join(repoRoot, urlPath.slice(1));
+        const diskPath = 'src/' + urlPath.slice(1);
+        const target = path.join(repoRoot, diskPath);
         if (!target.startsWith(repoRoot) || !fs.existsSync(target) || !fs.statSync(target).isFile()) {
           return next();
         }
@@ -51,8 +52,8 @@ function copyStaticAssets(): Plugin {
       const distDir = path.join(repoRoot, 'dist');
       const assets = ['leonardo.jpg', 'cinema-milano.webp', 'favicon.svg', 'apple-touch-icon.png', 'og.png'];
       for (const asset of assets) {
-        const src = path.join(repoRoot, asset);
-        const dest = path.join(distDir, asset);
+        const src = path.join(repoRoot, 'src', 'assets', asset);
+        const dest = path.join(distDir, 'assets', asset);
         if (fs.existsSync(src)) {
           fs.cpSync(src, dest);
         }

@@ -16,7 +16,8 @@ const PRODUCT_PROJECTS = [
 const AI_PROJECTS = [
   {
     title: "leo-agent-plugins",
-    href: "https://github.com/leobo96/leo-agent-plugins",
+    href: "https://leobo96.github.io/leo-agent-plugins/",
+    githubHref: "https://github.com/leobo96/leo-agent-plugins",
     wikiHref: "https://leobo96.github.io/leo-agent-plugins/",
     teaser:
       "My working method written down — role agents and their skills, guard hooks, lint rules. I decide structure and trade-offs; agents implement; tests and CI verify.",
@@ -95,6 +96,10 @@ export function Projects() {
                   <span>Structured plugin overview on the </span>
                   <ExternalLink href={p.wikiHref}>project wiki</ExternalLink>
                   <span> — {p.caption}</span>
+                </p>
+                <p className="entry-github">
+                  <span>Source code on </span>
+                  <ExternalLink href={p.githubHref}>GitHub</ExternalLink>
                 </p>
               </div>
             </li>

@@ -453,6 +453,17 @@ main {
   color: var(--color-text-secondary);
 }
 
+.entry-github {
+  font-family: var(--font-serif);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lineheight);
+  color: var(--color-text-primary);
+}
+
+.entry-github span {
+  color: var(--color-text-secondary);
+}
+
 .entry-figure {
   margin-top: 16px;
 }

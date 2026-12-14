@@ -10,9 +10,7 @@ description: >-
 
 # DESIGN.md — Leonardo Bonaventura, personal site
 
-Questo documento contiene le **decisioni di design** del sito: superfici,
-gerarchia visiva, tipografia, colori, layout, componenti e regole buie.
-L'implementazione vive in `src/styles/` (`tokens.css` per i token, `fonts.css` per i font self-hostati) e in `src/components/`. Questo file registra i token e le scelte; documenta l'implementazione, non la duplica punto per punto.
+Questo documento contiene le **decisioni di design** del sito: superfici, gerarchia visiva, tipografia, colori, layout, componenti e regole buie. Registra i token e le scelte; documenta l'intento di design, non l'implementazione.
 
 PRODUCT.md è l'input: chi è il sito, a chi parla, cosa deve comunicare in
 30 secondi, le sei superfici in ordine editoriale, i vincoli e gli
@@ -58,7 +56,7 @@ La voce del sito è inglese, asciutta, proof-led, breve. Una frase si guadagna i
 
 ## 3. Colori
 
-Light è la base. Tutto in `oklch`, proprietà CSS custom in `src/styles/tokens.css`.
+Light è la base. Tutto in `oklch`, proprietà CSS custom.
 Dark è un **full token remap**, mai default.
 
 ### Light
@@ -86,7 +84,7 @@ Dark è un **full token remap**, mai default.
 
 ### Dark
 
-Remap fedele di ogni ruolo: Carbone pagina, footer più scuro (`surface-dark`), testo Sabbia. Accento Turchese Vivo (5.07:1 su Carbone); ogni ruolo di testo blu remappa a turchese perché Blu scuro come testo piccolo fallisce sul dark. `accent-fill` è l'unico accento che non remappa. Valori in `src/styles/tokens.css` nel blocco `[data-theme="dark"]`.
+Remap fedele di ogni ruolo: Carbone pagina, footer più scuro (`surface-dark`), testo Sabbia. Accento Turchese Vivo (5.07:1 su Carbone); ogni ruolo di testo blu remappa a turchese perché Blu scuro come testo piccolo fallisce sul dark. `accent-fill` è l'unico accento che non remappa. Valori nel blocco `[data-theme="dark"]`.
 
 ### Regole del buio (chiuse)
 
@@ -111,13 +109,12 @@ re le firme hero e rail nello stesso screen. Il valore scurato è una decisione 
 - Do tenere light come base recensita; verificare dark come remap della stessa pagina, accenti desaturati, turchese che porta ogni ruolo di accento.
 - Do tenere il magenta alla sola regola firma LB; mai firmare hero e rail nello stesso screen.
 - Don't usare Turchese Vivo come testo su light, né Blu scuro come testo piccolo su dark.
-- Stile implementato con classi utility Tailwind CSS in ogni componente; i token di design (colori, tipografia, radii, spacing, motion) vivono come proprietà CSS custom in `src/styles/tokens.css`. Nessun file CSS di componenti separato (`components.css` rimosso).
 
 ## 4. Tipografia
 
 Una sola famiglia serif (self-hostata) + mono di sistema. Nessuna terza famiglia, nessun CDN font.
 
-- Serif: `"Newsreader"`, Georgia, `"Times New Roman"`, serif — font self-hostato in `src/styles/fonts.css`. Corpo, titoli, entry title, hero.
+- Serif: `Newsreader`, Georgia, `Times New Roman`, serif — font self-hostato. Corpo, titoli, entry title, hero.
 - Mono: `ui-monospace`, `"SF Mono"`, Menlo, Consolas, monospace — numeri di sezione, etichette, nav, rail.
 
 | Elemento | Dimensione | Peso | Line-height | Altre |
@@ -193,6 +190,5 @@ Un unico dato live: l'orario di Milano, in rail e in footer. Conteggi veri e cal
 
 ## 10. Implementazione
 
-- Token in `src/styles/tokens.css`; stili di componente in classi utility Tailwind applicati direttamente sui componenti React; font self-hostati in `src/styles/fonts.css`; componenti React in `src/components/`.
-- Proprietà CSS custom in `oklch`, niente Tailwind, nessun webfont CDN, una sola famiglia serif più mono di sistema.
+- Token in `oklch` come proprietà CSS custom, niente webfont CDN, una sola famiglia serif più mono di sistema.
 - Tema gestito con `data-theme` + toggle (luce di default, dark mai derivato da `prefers-color-scheme`).

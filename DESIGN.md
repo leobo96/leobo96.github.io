@@ -135,7 +135,7 @@ Minimo tipografico: 13px desktop, 12px mobile; mai sotto. `text-muted` solo test
 **Desktop (>900px)**
 
 - `.page`: grid a due colonne — contenuto 1fr + rail 180px a destra, gap 64px, `max-width 1100px`, padding verticale `clamp(52px, 8vw, 72px)` e orizzontale `clamp(20px, 4vw, 28px)`.
-- Rail: `sticky` in alto, altezza fill-available; stato collapsed a 56px (solo mark + chevron, corpo nascosto, ora nascosta).
+- Rail: `sticky` in alto, altezza fill-available; stato collapsed a 56px (solo mark + chevron, corpo nascosto).
 - `main`: `max-width 760px` (misura di lettura).
 - Sezioni distanziate da `--space-section-y`; heading di sezione mono 14px maiuscolo con numero colorato.
 

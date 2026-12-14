@@ -62,10 +62,9 @@ export default function App() {
         Skip to content
       </a>
 
-      {/* Desktop: sidebar rail on left */}
+      {/* Desktop: sidebar rail on right */}
       {!narrow && (
-        <div className="grid grid-cols-[var(--space-rail-width)_1fr] gap-0">
-          <Rail collapsed={collapsed} onCollapseToggle={toggleRail} theme={theme} onThemeToggle={toggleTheme} />
+        <div className="grid grid-cols-[1fr_var(--space-rail-width)] gap-0">
           <main id="main" className="max-w-[var(--space-content-max)]">
             <Hero />
             <About />
@@ -74,6 +73,7 @@ export default function App() {
             <Stack />
             <Letture />
           </main>
+          <Rail collapsed={collapsed} onCollapseToggle={toggleRail} theme={theme} onThemeToggle={toggleTheme} />
         </div>
       )}
 

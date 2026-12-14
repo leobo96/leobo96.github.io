@@ -12,10 +12,7 @@ description: >-
 
 Questo documento contiene le **decisioni di design** del sito: superfici,
 gerarchia visiva, tipografia, colori, layout, componenti e regole buie.
-L'implementazione vive in `src/styles/` (`tokens.css` per i token,
-`components.css` per i componenti, `fonts.css` per i font self-hostati)
-e in `src/components/`. Questo file registra i token e le scelte;
-documenta l'implementazione, non la duplica punto per punto.
+L'implementazione vive in `src/styles/` (`tokens.css` per i token, `fonts.css` per i font self-hostati) e in `src/components/`. Questo file registra i token e le scelte; documenta l'implementazione, non la duplica punto per punto.
 
 PRODUCT.md è l'input: chi è il sito, a chi parla, cosa deve comunicare in
 30 secondi, le sei superfici in ordine editoriale, i vincoli e gli
@@ -196,6 +193,6 @@ Un unico dato live: l'orario di Milano, in rail e in footer. Conteggi veri e cal
 
 ## 10. Implementazione
 
-- Token in `src/styles/tokens.css`; stili di componente in `src/styles/components.css`; font self-hostati in `src/styles/fonts.css`; componenti React in `src/components/`.
+- Token in `src/styles/tokens.css`; stili di componente in classi utility Tailwind applicati direttamente sui componenti React; font self-hostati in `src/styles/fonts.css`; componenti React in `src/components/`.
 - Proprietà CSS custom in `oklch`, niente Tailwind, nessun webfont CDN, una sola famiglia serif più mono di sistema.
 - Tema gestito con `data-theme` + toggle (luce di default, dark mai derivato da `prefers-color-scheme`).

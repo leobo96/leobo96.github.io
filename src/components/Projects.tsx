@@ -95,8 +95,11 @@ export function Projects() {
         AI Projects
       </h3>
       <ul className="grid grid-cols-2 gap-[24px] list-none p-0 m-0">
-        {AI_PROJECTS.map((p) => (
+        {AI_PROJECTS.map((p, i) => (
           <li key={p.name} className="flex flex-col gap-[4px]">
+            <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-accent-primary" aria-hidden="true">
+              03.{i + 1}
+            </span>
             <span className="font-serif text-[17px] font-bold text-text-primary">{p.name} →</span>
             <span className="font-serif text-[15px] leading-[1.6] text-text-secondary m-0">{p.description}</span>
           </li>

@@ -34,11 +34,11 @@ export function Notes() {
               4.{i + 1}
             </span>
             <div className="flex-1 min-w-0">
-              <p className="font-mono text-[13px] tracking-[0.12em] uppercase text-text-secondary mb-[6px] inline-flex items-center gap-[6px]">
-                Note
-                <span className="text-text-muted"> · </span>
-                <span className="text-text-muted">— not published yet</span>
-              </p>
+              <span className="font-mono text-[13px] tracking-[0.12em] uppercase text-text-secondary mb-[6px] inline-flex items-center gap-[6px]">
+                  Note
+                  <span className="text-text-secondary"> · </span>
+                  <span className="text-text-secondary">— not published yet</span>
+                </span>
               <h3 className="font-serif text-[clamp(24px,4vw,27px)] font-bold leading-[1.25] text-text-primary mb-[8px]">{n.title}</h3>
               <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[10px]">{n.teaser}</p>
             </div>

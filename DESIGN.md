@@ -114,7 +114,7 @@ re le firme hero e rail nello stesso screen. Il valore scurato è una decisione 
 - Do tenere light come base recensita; verificare dark come remap della stessa pagina, accenti desaturati, turchese che porta ogni ruolo di accento.
 - Do tenere il magenta alla sola regola firma LB; mai firmare hero e rail nello stesso screen.
 - Don't usare Turchese Vivo come testo su light, né Blu scuro come testo piccolo su dark.
-- Don't introdurre Tailwind, webfont CDN, un sans, o una terza famiglia tipografica.
+- Stile implementato con classi utility Tailwind CSS in ogni componente; i token di design (colori, tipografia, radii, spacing, motion) vivono come proprietà CSS custom in `src/styles/tokens.css`. Nessun file CSS di componenti separato (`components.css` rimosso).
 
 ## 4. Tipografia
 

@@ -12,48 +12,41 @@ const PERSONAL_LINES = [
 
 export function About() {
   return (
-    <section id="about" className="section" aria-labelledby="about-heading">
-      <div className="about-grid">
-        <figure className="about-portrait">
+    <section id="about" className="scroll-mt-[72px]" aria-labelledby="about-heading">
+      <h2 id="about-heading" className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]">
+        <span className="section-num" aria-hidden="true">02</span>
+        {" — "}About
+      </h2>
+      <div className="grid grid-cols-[420px_1fr] gap-[64px] items-start">
+        <figure className="m-0">
           <img
             src="/assets/leonardo.jpg"
             alt="Leonardo Bonaventura"
             width={480}
             height={640}
             loading="lazy"
+            className="w-full h-auto block rounded-card"
           />
         </figure>
         <div className="about-text">
-          <h2 id="about-heading" className="section-heading">
-            <span className="section-num" aria-hidden="true">
-              02
-            </span>
-            {" — "}About
-          </h2>
-          <div className="about-copy">
-            <div className="about-half">
-              <p className="about-story">{PROFESSION_LINES[0]}</p>
-              <p className="about-story">{PROFESSION_LINES[1]}</p>
+          <div className="flex gap-[32px] mb-[24px]">
+            <div className="flex-1">
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PROFESSION_LINES[0]}</p>
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PROFESSION_LINES[1]}</p>
             </div>
-            <div className="about-half">
-              <p className="about-story">{PERSONAL_LINES[0]}</p>
-              <p className="about-story">{PERSONAL_LINES[1]}</p>
+            <div className="flex-1">
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PERSONAL_LINES[0]}</p>
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PERSONAL_LINES[1]}</p>
             </div>
           </div>
-          <p className="about-links">
+          <p className="font-serif text-[clamp(18px,4vw,19px)] text-text-secondary flex items-center gap-[8px] flex-wrap">
             <span>
-              <ExternalLink href="https://www.linkedin.com/in/leonardobonaventura/">
-                LinkedIn
-              </ExternalLink>
+              <ExternalLink href="https://www.linkedin.com/in/leonardobonaventura/">LinkedIn</ExternalLink>
             </span>
-            <span> · </span>
-            <ExternalLink href="https://github.com/leobo96">
-              GitHub
-            </ExternalLink>
-            <span> · </span>
-            <ExternalLink href="https://www.instagram.com/leobo96/">
-              Instagram @leobo96
-            </ExternalLink>
+            <span className="text-text-muted text-[clamp(18px,4vw,19px)]"> · </span>
+            <ExternalLink href="https://github.com/leobo96">GitHub</ExternalLink>
+            <span className="text-text-muted text-[clamp(18px,4vw,19px)]"> · </span>
+            <ExternalLink href="https://www.instagram.com/leobo96/">Instagram @leobo96</ExternalLink>
           </p>
         </div>
       </div>

@@ -1,5 +1,7 @@
 /* Design tokens — extracted from DESIGN.md, source of truth for the site */
-:root {
+@import "tailwindcss";
+
+@theme {
   /* --- Colors (light = base) --- */
   --color-surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
   --color-surface-card: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
@@ -7,19 +9,13 @@
   --color-text-primary: oklch(0.174 0.013 300.3); /* Nero notte #110F15 */
   --color-text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro #52463F */
   --color-text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida */
-  --color-text-muted: oklch(
-    0.27 0.01 78.3
-  ); /* Grigio pietra scuro #45403F, ~3.05:1 su Carta — solo testi >= 18px */
-  --color-accent-primary: oklch(
-    0.578 0.125 246.6
-  ); /* Blu Mediterraneo #2F7FBF */
+  --color-text-muted: oklch(0.27 0.01 78.3); /* Grigio pietra scuro #45403F, ~3.05:1 su Carta — solo testi >= 18px */
+  --color-accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
   --color-accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
   --color-vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro #B03A78 */
   --color-accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro #276A9E */
   --color-accent-fill-hover: color-mix(in oklch, #276a9e 88%, black);
-  --color-accent-text-small: oklch(
-    0.507 0.106 245.7
-  ); /* Blu scuro, Carta only */
+  --color-accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta only */
   --color-warm-marker: oklch(0.634 0.089 50.1); /* Marrone-arancio #B67A58 */
   --color-border-subtle: oklch(0.174 0.013 300.3 / 0.2);
   --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.3);
@@ -91,9 +87,7 @@
   --color-text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --color-text-secondary: oklch(0.76 0.008 80);
   --color-text-on-dark: oklch(0.854 0.017 79.3);
-  --color-text-muted: oklch(
-    0.76 0.008 80
-  ); /* remap di text-secondary per il dark */
+  --color-text-muted: oklch(0.76 0.008 80); /* remap di text-secondary per il dark */
   --color-accent-primary: oklch(0.675 0.102 208.5); /* Turchese Vivo */
   --color-accent-on-dark: oklch(0.675 0.102 208.5);
   --color-vivid-once: oklch(0.68 0.131 351);
@@ -118,7 +112,7 @@ html {
 }
 
 body {
-  background: var(--color-surface-page);
+  background-color: var(--color-surface-page);
   color: var(--color-text-primary);
   font-family: var(--font-serif);
   font-size: var(--text-body-size);
@@ -129,61 +123,6 @@ body {
 a {
   color: inherit;
   text-decoration: none;
-}
-
-.skip-link {
-  position: absolute;
-  left: -9999px;
-  top: auto;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-}
-
-.section {
-  scroll-margin-top: 72px;
-}
-
-.section-heading {
-  font-family: var(--font-mono);
-  font-size: var(--text-section-size);
-  letter-spacing: var(--text-section-letterspacing);
-  text-transform: var(--text-section-transform);
-  color: var(--color-text-secondary);
-  margin-bottom: 8px;
-}
-
-.entry-title {
-  font-family: var(--font-serif);
-  font-size: var(--text-entry-title-size);
-  font-weight: var(--text-entry-title-weight);
-  line-height: var(--text-entry-title-lineheight);
-  color: var(--color-text-primary);
-}
-
-.body-text {
-  font-family: var(--font-serif);
-  font-size: var(--text-body-size);
-  line-height: var(--text-body-lineheight);
-  color: var(--color-text-primary);
-  text-wrap: pretty;
-}
-
-.label-text {
-  font-family: var(--font-mono);
-  font-size: var(--text-label-size);
-  letter-spacing: var(--text-label-letterspacing);
-  text-transform: var(--text-label-transform);
-  color: var(--color-text-secondary);
-}
-
-.rail-label {
-  font-family: var(--font-mono);
-  font-size: var(--text-rail-size);
-  line-height: var(--text-rail-lineheight);
-  color: var(--color-text-secondary);
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
 }
 
 a:focus-visible,

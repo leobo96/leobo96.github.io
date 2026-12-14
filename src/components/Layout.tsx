@@ -2,125 +2,19 @@ import { useEffect, useState } from "react";
 import { ExternalLink } from "./ExternalLink";
 
 const NAV_LINKS = [
-  { href: "#home", label: "Home", num: "01", icon: "home" },
-  { href: "#about", label: "About", num: "02", icon: "about" },
-  { href: "#projects", label: "Projects", num: "03", icon: "projects" },
-  { href: "#notes", label: "Notes", num: "04", icon: "notes" },
-  { href: "#stack", label: "Stack", num: "05", icon: "stack" },
-  { href: "#letture", label: "Letture", num: "06", icon: "letture" },
+  { href: "#home", label: "Home", num: "01" },
+  { href: "#about", label: "About", num: "02" },
+  { href: "#projects", label: "Projects", num: "03" },
+  { href: "#notes", label: "Notes", num: "04" },
+  { href: "#stack", label: "Stack", num: "05" },
+  { href: "#letture", label: "Letture", num: "06" },
 ];
 
 const EXTERNAL_LINKS = [
-  {
-    href: "https://www.linkedin.com/in/leonardobonaventura/",
-    label: "LinkedIn",
-  },
+  { href: "https://www.linkedin.com/in/leonardobonaventura/", label: "LinkedIn" },
   { href: "https://github.com/leobo96", label: "GitHub" },
   { href: "https://www.instagram.com/leobo96/", label: "Instagram @leobo96" },
 ];
-
-const navIcons: Record<string, React.ReactElement> = {
-  home: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <path d="M4 20V10a8 8 0 0 1 16 0v10M2.5 20h19" />
-    </svg>
-  ),
-  about: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <circle cx="12" cy="8" r="3.5" />
-      <path d="M5 20c1.4-3.2 4-4.8 7-4.8s5.6 1.6 7 4.8" />
-    </svg>
-  ),
-  projects: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <path d="M6 3.5h9L19 7v13.5H6z" />
-      <path d="M14.5 3.5V7.5H19M9 12h6M9 15.5h6" />
-    </svg>
-  ),
-  notes: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <polyline points="14 2 14 8 20 8" />
-    </svg>
-  ),
-  stack: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <path d="m12 3.5 8.5 4.5L12 12.5 3.5 8z" />
-      <path d="m4.5 12.5 7.5 4 7.5-4M4.5 16.5l7.5 4 7.5-4" />
-    </svg>
-  ),
-  letture: (
-    <svg
-      viewBox="0 0 24 24"
-      width="16"
-      height="16"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      focusable={false}
-    >
-      <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
-    </svg>
-  ),
-};
 
 export function Rail({
   collapsed,
@@ -152,34 +46,27 @@ export function Rail({
   }, []);
 
   return (
-    <aside className="rail" data-collapsed={collapsed}>
-      <div className="rail-head">
-        <a className="rail-mark" href="#home">
+    <aside className="sticky top-0 h-[-webkit-fill-available] flex flex-col" data-collapsed={collapsed}>
+      <div className="flex items-center gap-[12px] pb-[24px] border-b border-border-subtle border-dotted">
+        <a className="inline-flex items-center gap-[6px] text-text-primary font-serif font-bold text-[24px] text-decoration-none" href="#home">
           LB
-          <span
-            className="signature-rule rail-signature-rule"
-            aria-hidden="true"
-          ></span>
-          <span className="rail-mark-note">notes, late</span>
+          <span className="inline-block w-[28px] h-[3px] bg-vivid-once rounded-[2px]" aria-hidden="true"></span>
+          <span className="font-serif italic text-[14px] text-text-secondary">notes, late</span>
         </a>
         <button
           type="button"
-          className="rail-toggle"
+          className="ml-auto inline-flex items-center gap-[6px] bg-none border-none cursor-pointer text-text-secondary font-mono text-[13px] tracking-[0.12em] uppercase p-0 leading-1"
           aria-expanded={!collapsed}
           aria-controls="rail-body"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           onClick={onCollapseToggle}
         >
-          <span className="rail-toggle-label" aria-hidden="true">
-            {collapsed ? "Open rail" : "Fold rail"}
-          </span>
-          <span className="rail-toggle-chevron" aria-hidden="true">
-            {collapsed ? "→" : "←"}
-          </span>
+          <span aria-hidden="true">{collapsed ? "Open rail" : "Fold rail"}</span>
+          <span className="rail-toggle-chevron" aria-hidden="true">{collapsed ? "→" : "←"}</span>
         </button>
       </div>
-      <div className="rail-body" id="rail-body">
-        <nav className="site-nav" aria-label="Sections">
+      <div className={[`flex-1 pt-[24px] flex flex-col gap-[32px]`, collapsed ? "hidden" : ""].filter(Boolean).join(" ")} id="rail-body">
+        <nav className="flex flex-col gap-[12px]" aria-label="Sections">
           {NAV_LINKS.map((link) => {
             const isActive =
               typeof window !== "undefined" && window.location.hash === link.href;
@@ -188,13 +75,13 @@ export function Rail({
                 key={link.href}
                 href={link.href}
                 className={[
-                  "nav-link",
-                  isActive ? "nav-link-active" : "",
+                  "inline-flex items-center gap-[8px] text-text-secondary text-decoration-none font-serif text-[17px] leading-[1.4] border-b border-transparent pb-[2px]",
+                  isActive ? "text-text-primary border-b-accent-primary" : "",
                 ]
                   .filter(Boolean)
                   .join(" ")}
               >
-                <span className="nav-num" aria-hidden="true">
+                <span className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary w-[32px] text-right" aria-hidden="true">
                   {link.num}
                 </span>
                 {link.label}
@@ -202,65 +89,32 @@ export function Rail({
             );
           })}
         </nav>
-        <div className="rail-block elsewhere-block">
-          <p className="rail-label elsewhere-label">Elsewhere</p>
+        <div className="flex flex-col gap-[10px]">
+          <p className="font-mono text-[13px] tracking-[0.12em] uppercase text-text-secondary">Elsewhere</p>
           {EXTERNAL_LINKS.map((l) => (
-            <ExternalLink key={l.href} href={l.href} className="elsewhere-link">
+            <ExternalLink key={l.href} href={l.href} className="font-serif text-[16px] text-text-primary">
               {l.label}
             </ExternalLink>
           ))}
         </div>
         <button
           type="button"
-          className="theme-toggle"
+          className="inline-flex items-center gap-[8px] bg-none border-none cursor-pointer p-[8px_6px] w-[48px] min-h-[44px]"
           role="switch"
           aria-checked={theme === "dark"}
           aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
           onClick={onThemeToggle}
         >
-          <span className="theme-toggle-track" aria-hidden="true">
-            <span className="theme-toggle-knob" aria-hidden="true"></span>
+          <span className="w-[48px] h-[28px] bg-toggle-track rounded-pill relative inline-block" aria-hidden="true">
+            <span className="w-[22px] h-[22px] bg-toggle-knob rounded-full absolute top-[3px] left-[3px]" aria-hidden="true"></span>
           </span>
-          <span className="theme-toggle-label" aria-hidden="true">
-            Light
-          </span>
+          <span className="font-serif text-[15px] text-text-primary" aria-hidden="true">Light</span>
         </button>
-        <span className="rail-time" aria-live="polite">
+        <span className={[`font-mono text-[13px] text-text-secondary mt-auto`, collapsed ? "hidden" : ""].filter(Boolean).join(" ")} aria-live="polite">
           Milan {time}
         </span>
       </div>
     </aside>
-  );
-}
-
-export function DesktopTopBar({
-  theme,
-  onThemeToggle,
-}: {
-  theme: string;
-  onThemeToggle: () => void;
-}) {
-  return (
-    <header className="desktop-top-bar">
-      <nav className="desktop-nav" aria-label="Sections">
-        {NAV_LINKS.slice(1).map((link) => (
-          <a key={link.href} href={link.href} className="desktop-nav-link">
-            {link.label}
-          </a>
-        ))}
-      </nav>
-      <button
-        type="button"
-        className="desktop-theme-toggle"
-        role="switch"
-        aria-checked={theme === "dark"}
-        aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
-        onClick={onThemeToggle}
-      >
-        <span className="desktop-theme-toggle-mark" aria-hidden="true"></span>
-        <span className="desktop-theme-toggle-label">Light</span>
-      </button>
-    </header>
   );
 }
 
@@ -272,29 +126,26 @@ export function MobileBar({
   onThemeToggle: () => void;
 }) {
   return (
-    <header className="mobile-bar">
-      <nav className="mobile-nav" aria-label="Sections">
+    <header className="sticky top-0 bg-surface-page border-b border-border-subtle z-10">
+      <nav className="flex gap-[16px] p-[10px_var(--space-container-padding)] font-serif text-[16px] text-text-primary" aria-label="Sections">
         {NAV_LINKS.map((link) => (
           <a key={link.href} href={link.href} className="nav-link">
-            {navIcons[link.icon]}
             {link.label}
           </a>
         ))}
       </nav>
       <button
         type="button"
-        className="theme-toggle"
+        className="inline-flex items-center gap-[8px] bg-none border-none cursor-pointer p-[8px_6px] w-[48px] min-h-[44px]"
         role="switch"
         aria-checked={theme === "dark"}
         aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
         onClick={onThemeToggle}
       >
-        <span className="theme-toggle-track" aria-hidden="true">
-          <span className="theme-toggle-knob" aria-hidden="true"></span>
+        <span className="w-[48px] h-[28px] bg-toggle-track rounded-pill relative inline-block" aria-hidden="true">
+          <span className="w-[22px] h-[22px] bg-toggle-knob rounded-full absolute top-[3px] left-[3px]" aria-hidden="true"></span>
         </span>
-        <span className="theme-toggle-label" aria-hidden="true">
-          Light
-        </span>
+        <span className="font-serif text-[15px] text-text-primary" aria-hidden="true">Light</span>
       </button>
     </header>
   );

@@ -62,7 +62,7 @@ export function Rail({
           onClick={onCollapseToggle}
         >
           <span aria-hidden="true">{collapsed ? "Open rail" : "Fold rail"}</span>
-          <span className="rail-toggle-chevron" aria-hidden="true">{collapsed ? "→" : "←"}</span>
+          <span className="text-[12px] text-text-secondary" aria-hidden="true">{collapsed ? "→" : "←"}</span>
         </button>
       </div>
       <div className={[`flex-1 pt-[24px] flex flex-col gap-[32px]`, collapsed ? "hidden" : ""].filter(Boolean).join(" ")} id="rail-body">
@@ -129,7 +129,7 @@ export function MobileBar({
     <header className="sticky top-0 bg-surface-page border-b border-border-subtle z-10">
       <nav className="flex gap-[16px] p-[10px_var(--space-container-padding)] font-serif text-[16px] text-text-primary" aria-label="Sections">
         {NAV_LINKS.map((link) => (
-          <a key={link.href} href={link.href} className="nav-link">
+          <a key={link.href} href={link.href} className="text-text-primary text-decoration-none hover:text-text-secondary">
             {link.label}
           </a>
         ))}

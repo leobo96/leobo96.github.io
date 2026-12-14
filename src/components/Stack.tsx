@@ -56,6 +56,13 @@ const ARCHITECTURE_DEVEX: StackItem[] = [
   { name: "Upstash Redis", href: "https://upstash.com", mark: markUpstash, alt: "", line: "Redis for caching and state — fast, serverless, reliable." },
 ];
 
+const BACKEND_INFRA: StackItem[] = [
+  { name: "Node.js", href: "https://nodejs.org", mark: markNodejs, alt: "", line: "Runtime for backend services." },
+  { name: "Next.js", href: "https://nextjs.org", mark: markNextjs, alt: "", line: "Full-stack React framework." },
+  { name: "TypeORM", href: "https://typeorm.io", mark: markTypeorm, alt: "", line: "Data mapper ORM for TypeScript." },
+  { name: "tRPC", href: "https://trpc.io", mark: markTrpc, alt: "", line: "End-to-end typesafe APIs." },
+];
+
 const TESTING_TOOLS: StackItem[] = [
   { name: "Vitest", href: "https://vitest.dev", mark: markVitest, alt: "", line: "Fast tests close to the code." },
   { name: "Playwright", href: "https://playwright.dev", mark: markPlaywright, alt: "", line: "Browser tests for the flows that matter." },
@@ -95,7 +102,7 @@ function StackGrid({ items }: { items: StackItem[] }) {
     <ul className="grid gap-[16px] list-none p-0 m-0" style={{ gridTemplateColumns: `repeat(${Math.min(count, 3)}, 1fr)` }}>
       {items.map((item) => (
         <li key={item.name}>
-          <a className="flex gap-[12px] items-flex-start text-text-primary text-decoration-none p-[14px] border border-border-subtle rounded-card transition-[border-color] duration-[var(--motion-duration-hover)] ease-[var(--motion-ease-out)] hover:border-accent-primary" href={item.href}>
+          <a className="flex gap-[12px] items-start text-text-primary text-decoration-none p-[14px] border border-border-subtle rounded-card transition-[border-color] duration-[var(--motion-duration-hover)] ease-[var(--motion-ease-out)] hover:border-accent-primary" href={item.href}>
             <span className="shrink-0 w-[28px] h-[28px]" aria-hidden="true">
               <img src={item.mark} alt={item.alt} width={28} height={28} loading="lazy" className="w-full h-full object-contain block" />
             </span>
@@ -117,7 +124,7 @@ export function Stack() {
   return (
     <section id="stack" className="scroll-mt-[72px]" aria-labelledby="stack-heading">
       <h2 id="stack-heading" className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]">
-        <span className="section-num" aria-hidden="true">05</span>
+        <span className="section-num text-accent-primary" aria-hidden="true">05</span>
         {" — "}Stack
       </h2>
       <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-secondary mb-[32px]">
@@ -132,8 +139,8 @@ export function Stack() {
         <StackGrid items={ARCHITECTURE_DEVEX} />
       </div>
       <div className="mb-[32px]">
-        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">Backend & Infra</h3>
-        <StackGrid items={ARCHITECTURE_DEVEX} />
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">Backend &amp; Infra</h3>
+        <StackGrid items={BACKEND_INFRA} />
       </div>
       <div className="mb-[32px]">
         <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">Testing & Tools</h3>

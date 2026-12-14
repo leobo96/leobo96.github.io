@@ -40,7 +40,7 @@ export function Projects() {
   return (
     <section id="projects" className="scroll-mt-[72px]" aria-labelledby="projects-heading">
       <h2 id="projects-heading" className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]">
-        <span className="section-num" aria-hidden="true">03</span>
+        <span className="section-num text-accent-primary" aria-hidden="true">03</span>
         {" — "}Projects
       </h2>
 

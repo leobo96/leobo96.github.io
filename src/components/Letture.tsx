@@ -20,7 +20,7 @@ export function Letture() {
   return (
     <section id="letture" className="scroll-mt-[72px]" aria-labelledby="letture-heading">
       <h2 id="letture-heading" className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]">
-        <span className="section-num" aria-hidden="true">06</span>
+        <span className="section-num text-accent-primary" aria-hidden="true">06</span>
         {" — "}Letture
       </h2>
       <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[24px]">

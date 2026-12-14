@@ -7,14 +7,13 @@ const PROFESSION_LINES = [
 
 const PERSONAL_LINES = [
   "Travel, read, take notes late.",
-  "",
 ];
 
 export function About() {
   return (
     <section id="about" className="scroll-mt-[72px]" aria-labelledby="about-heading">
       <h2 id="about-heading" className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]">
-        <span className="section-num" aria-hidden="true">02</span>
+        <span className="section-num text-accent-primary" aria-hidden="true">02</span>
         {" — "}About
       </h2>
       <div className="grid grid-cols-[420px_1fr] gap-[64px] items-start">

@@ -12,7 +12,7 @@ export function Hero() {
       <p className="font-serif font-bold text-[21px] leading-[1.4] text-accent-fill mb-[12px]">
         Product Engineer, AI-first · TypeScript, React, AWS
       </p>
-      <p className="font-serif italic text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-secondary mb-[6px]">
+      <p className="font-serif italic text-[clamp(24px,4vw,28px)] leading-[1.3] text-text-secondary mb-[6px]">
         Full-stack product work in fintech at Plannix.
       </p>
     </section>

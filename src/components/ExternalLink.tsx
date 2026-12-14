@@ -13,10 +13,10 @@ export function ExternalLink({
       {...props}
       rel="noopener noreferrer"
       target="_blank"
-      className={["external-link", className].filter(Boolean).join(" ")}
+      className={[className].filter(Boolean).join(" ")}
     >
       {children}
-      <span className="external-icon" aria-hidden="true">
+      <span className="text-[12px] text-text-secondary" aria-hidden="true">
         ↗
       </span>
     </a>

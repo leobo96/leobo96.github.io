@@ -29,7 +29,9 @@ for hiring managers; it does not sell, it must be true and linkable.
 After 30 seconds, three things must remain:
 
 1. The title above.
-2. A psychology background applied to product work.
+2. A Product Engineer with a particular passion for software
+   architecture and developer experience; the site/blog is not only technical (psychology,
+   reading, travel beside the work).
 3. Two concrete things: Cinema Milano oggi and the work at Plannix.
 
 [DA COMPILARE: any audience beyond the LinkedIn/GitHub/Instagram arrivals —
@@ -38,23 +40,26 @@ different first screen.]
 
 ## Surfaces and their jobs
 
-One page, six surfaces in editorial order.
+One page, six surfaces in editorial order (restructured by Leonardo,
+12 Dec 2026): projects separated from notes, Letture a section again.
+Mode per surface, not per site.
 
 | Surface | Job | Mode |
 |---|---|---|
-| Home (name, title, two lines) | Say who this is, immediately | Experience |
-| About | Path in a few lines: product engineering + psychology background, personal interests | Read |
-| Projects | Product projects (Cinema Milano oggi) and AI projects (leo-agent-plugins with plugin overview) | Read |
-| Notes | Unpublished notes in progress (Lambda→Hono, customer support, AI method, Track decisions) | Read |
-| Stack | Preferred tools by area: Build & Core, Architecture & DevEx, Testing & Tools, Observability & Product, Working with AI; full inventory underneath | Read |
-| Letture | Books he likes or recommends, divided by area: Narrativa, Saggistica & Psicologia, Tech & Architettura | Read |
+| Home (name, job-title subtitle, one line) | Say who this is, immediately | Experience |
+| About | Original short copy restored, opened by one line: Product Engineer with a particular passion for software architecture and developer experience | Read |
+| Projects | Two declared groups: product projects, AI projects — the main agent plugins one entry each, compact; real artifacts only, no per-entry labels/numbers | Read |
+| Notes | Four unpublished notes, compact, draft state declared once in the intro | Read |
+| Stack | Nineteen favourites highlighted (architecture interest included), rest of the inventory folded in a closed native disclosure | Read |
+| Letture | Books he likes or recommends, compact title—author rows inside the site, outside the sidebar; one true line each still his to write (placeholder in the intro only) | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
 there is no task to complete. If either appears later, it is a decision
 to record here first.
 
 Contact is a route, not a call to action: LinkedIn, GitHub and Instagram
-@leobo96, linked from About. No public email, no phone, no public CV link.
+@leobo96, linked from the rail (Elsewhere) and the footer — not repeated
+in About. No public email, no phone, no public CV link.
 
 ## Proof ledger
 
@@ -73,33 +78,61 @@ Usable facts, qualitative form only:
   and safer as a consequence, without figures.
 - Customer support at Plannix: direct work with users, what it taught him
   about the product; a help centre built from real questions.
-- leo-agent-plugins: his working method written down — role agents, the
-  skills they load, guard hooks and lint rules. He decides structure and
-  trade-offs; agents implement; tests and checks verify. Wiki deployed
-  on GitHub Pages at leobo96.github.io/leo-agent-plugins/.
+- leo-agent-plugins: his working method written down as sixteen plugins
+  in one marketplace; the site lists the main ones one entry each
+  (leo-ctpo orchestrator, leo-product, leo-visual, leo-dev-ex, leo-qa,
+  leo-guardians, leo-librarian, leo-copywriter), teasers from their own
+  manifests, each linking its plugin folder. He decides structure and
+  trade-offs; agents implement; tests and checks verify.
 - Path: BSc in Psychological Science, MSc in Communication Theory and
   Technology at Milano-Bicocca, certificate in product management;
   Moneyfarm before Plannix. No grades, no years as claims.
 - Languages: Italian native, English fluent. Public copy is in English.
-- Books (Letture, section 06): DFW, Rampini's *Oriente Occidente*,
-  *La rivoluzione della compassione*, *Domain-Driven Design* by Eric
-  Evans — titles only, divided by area, with placeholder notes where
-  his line is missing.
+- Books (Letture section, restored 12 Dec 2026): DFW, Rampini's
+  *Oriente Occidente*, *La rivoluzione della compassione* — listed in
+  the site as books he likes or recommends, not as external links. One
+  true line per book, never a review or rating, remains Leonardo's
+  placeholder; the section intro says so once, rows stay clean
+  title—author lines.
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
-  About, editorial style without card or caption, beside the path copy;
-  a Cinema Milano oggi screenshot inside its entry. The hero stays
-  typographic.
-- Living marginalia (12 Dec 2026): one live datum only — Milan time
-  in rail and footer — plus true computed counts (Letture [03],
-  favourites [12]). No other live data, no counters as proof.
-- Stack section (05, 12 Dec 2026): preferred tools grouped by area with
-  focus on Architecture & DevEx (modular monolith, DDD, CQRS,
-  event-driven), Testing & Tools (Vitest, Playwright, Storybook, Bruno,
-  Biome, Turborepo), Observability & Product (Sentry, PostHog, Intercom).
+  About, beside the path copy in a two-column grid; a Cinema Milano oggi
+  screenshot inside its entry. The hero stays typographic.
+- Living marginalia (12 Dec 2026): one live datum only — Milan time,
+  one per screen (rail on desktop, footer where the rail is absent).
+  No bracket counts, no nav icons/numbers, no per-entry labels
+  (adversarial review, 12 Dec 2026). Letture is an internal section
+  outside the sidebar: no rail entry, no footer book list; the mobile
+  bar keeps its label (Leonardo, 12 Dec 2026). No other live data, no
+  counters as proof.
+- Stack section (restructured 12 Dec 2026): nineteen favourites
+  highlighted with official marks shown monochrome and one dry line
+  each — Build, Architecture (modular monolith, DDD, CQRS, event-driven:
+  a declared strong interest, monochrome glyph instead of a brand mark),
+  Backend & infra (AWS rich entry, Redis), Testing & tools (Storybook,
+  Bruno, Biome, Turborepo; developer experience beside architecture,
+  as in the About opening line, and the test diamond), Product &
+  observe (Sentry, PostHog, Intercom), Working with AI. React Hook Form
+  is inventory only. Underneath, the rest of the inventory folded into
+  a closed native `<details>` (complete stack accessible, no-JS
+  included; adversarial review: open, it was a third of the page) in
+  compact rows with a dedicated AWS row
+  (Lambda, EventBridge, SQS, DynamoDB, CDK); Jest, Cypress and
+  responsive/mobile-first removed as retired or obvious. No duplicates
+  between favourites and inventory. No levels or years. No hardware or
+  apps categories: undocumented, would be invented.
+- About copy (12 Dec 2026) is the original short form restored verbatim,
+  opened by one added line: a Product Engineer with a particular passion
+  for software architecture and developer experience. No CV summary, no
+  half/half construction. The portrait carries no caption and no
+  treatment (variant A clean: full frame, 4px radius, hairline only).
+  About repeats no contact links. The hero subtitle is the job title
+  (nowrap segments, middot never orphaned) with one line under it; the
+  former psychology lead is removed.
 
 Not yet proof: the four in-session notes (Lambda→Hono, customer support,
-AI method, Track decisions) are listed with teasers but unlinked until
-their bodies are published; "Track decisions, not clicks" is a proposal,
+AI method, Track decisions) are listed compactly with teasers but
+unlinked until their bodies are published, the draft state declared
+once in the section intro; "Track decisions, not clicks" is a proposal,
 not built, and says so. Unsupported proof becomes a marked placeholder,
 never an invented detail.
 
@@ -116,10 +149,12 @@ the one line per book — only Leonardo can supply these.]
   A sentence earns its place or disappears.
 - Entries link real artifacts (public repos, skills in the repo) so the
   index never promises notes that do not exist. Private repos excluded.
-- Skill entries stay flat in the index, not grouped under leo-agent-plugins.
-- External links carry an external-link icon (↗).
-- Letture is a section (06), not a sidebar or footer block — no external
-  links, just titles/authors/notes divided by area.
+- Plugin entries sit in the AI projects group, one per main plugin,
+  compact rows; single-skill entries are absorbed by their plugin
+  (test-suite audit in leo-qa, analytics audit in leo-dev-ex), and the
+  whole marketplace is linked once in the group intro.
+- Interest is the inclusion criterion, not brand fit: dev-ex weight in
+  the index is not a defect.
 
 ## Anti-goals
 

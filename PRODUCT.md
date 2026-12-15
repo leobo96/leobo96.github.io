@@ -50,7 +50,7 @@ Mode per surface, not per site.
 | About | Original short copy restored, opened by one line: Product Engineer with a particular passion for software architecture and developer experience | Read |
 | Projects | Two declared groups: product projects, AI projects — the main agent plugins one entry each, compact; real artifacts only, no per-entry labels/numbers | Read |
 | Notes | Four unpublished notes, compact, draft state declared once in the intro | Read |
-| Stack | Nineteen favourites highlighted (architecture interest included), rest of the inventory folded in a closed native disclosure | Read |
+| Stack | Nineteen favourites highlighted (architecture interest included), rest of the inventory open in a native disclosure | Read |
 | Letture | Books he likes or recommends, compact title—author rows inside the site, outside the sidebar; one true line each still his to write (placeholder in the intro only) | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
@@ -112,12 +112,12 @@ Usable facts, qualitative form only:
   each — Build, Architecture (modular monolith, DDD, CQRS, event-driven:
   a declared strong interest, monochrome glyph instead of a brand mark),
   Backend & infra (AWS rich entry, Redis), Testing & tools (Storybook,
-  Bruno, Biome, Turborepo; developer experience beside architecture,
+  Bruno, Oxlint + Oxfmt (migrated from Biome, 15 Dec 2026), Turborepo; developer experience beside architecture,
   as in the About opening line, and the test diamond), Product &
   observe (Sentry, PostHog, Intercom), Working with AI. React Hook Form
-  is inventory only. Underneath, the rest of the inventory folded into
-  a closed native `<details>` (complete stack accessible, no-JS
-  included; adversarial review: open, it was a third of the page) in
+  is inventory only. Underneath, the rest of the inventory in a
+  native `<details>` open by default (Leonardo, 15 Dec 2026: not
+  collapsed, toggle stays, no-JS visible) in
   compact rows with a dedicated AWS row
   (Lambda, EventBridge, SQS, DynamoDB, CDK); Jest, Cypress and
   responsive/mobile-first removed as retired or obvious. No duplicates

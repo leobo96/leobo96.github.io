@@ -143,7 +143,7 @@ typography:
     fontFamily: "{typography.mono.fontFamily}"
     fontSize: 13px
     lineHeight: 1.35
-  inventory-summary:        # native <details> summary, closed by default
+  inventory-summary:        # native <details> summary, open by default
     fontFamily: "{typography.serif.fontFamily}"
     fontStyle: italic
     fontSize: 20px
@@ -225,7 +225,7 @@ components:
     unpublished: "draft state declared once in the section intro, no per-entry DRAFT marker; true italic 400 secondary titles (review79, no faux bold; font-synthesis none page-wide), no link, no hover affordance"
   stack:
     favouriteRowPaddingBlock: 11px
-    inventory: "native <details>, closed by default, summary >=44px, no-JS accessible, one signal only — Show all/Hide word, no chevron (review86 V06); complete stack one activation away; tools joined by aria-hidden middot separators in secondary ink (review91 V04), dropped <=819px where rows wrap so none dangles at a line start"
+    inventory: "native <details>, open by default (Leonardo 15 Dec 2026), summary >=44px, no-JS visible, one signal only — Show all/Hide word, no chevron (review86 V06); complete stack visible, toggle stays; tools joined by aria-hidden middot separators in secondary ink (review91 V04), dropped <=819px where rows wrap so none dangles at a line start"
     inventoryRowPaddingBlock: "11px desktop, 14px ≤640px"
     favouriteMark: "optical classes 26-29px by area/shape (review90); mobile scale 22/26; group rule full column under the category label, no per-item rules (review85 V03)"
     inventoryMark: none     # inventory is text-only throughout
@@ -245,7 +245,7 @@ components:
     width: "{spacing.about-portrait}"
     borderRadius: "{rounded.portrait}"
     border: "{borders.portrait}"
-    treatment: "variant A clean — no shadow, no overlay, no Ken Burns; light unfiltered, dark sober brightness(0.7) saturate(0.44) contrast(0.97) with a stronger frame hairline (review91 V03); mobile min(240px,66vw) flush left (review79)"
+    treatment: "variant A clean — no shadow, no overlay, no Ken Burns; light unfiltered, dark saturated brightness(0.94) saturate(1.04) contrast(1.01) with a stronger frame hairline (Leonardo 15 Dec 2026: keep photo saturated with bright dark accents); mobile min(240px,66vw) flush left (review79)"
   proof-figure:
     source: public/cinema-milano.webp  # one listing poster (not a UI screenshot, no showtime), 184x276 source displayed 104px desktop / 92px mobile (review85: smaller plate so it stops outweighing Plannix), never upscaled; poster left, entry text right, tops AND bottoms aligned — title+meta, teaser and Code distributed over the poster height, no centre void (review94; meta Side project · live); square corners, hairline, lazy, mono caption "A poster.", light saturate(0.55) sepia(0.16) contrast(0.97), dark saturate(0.28) sepia(0.02) brightness(0.78); duplicate figure link tabindex=-1 aria-hidden
   footer:
@@ -275,7 +275,7 @@ The site as an annotated book (direction A "Marginalia", chosen
 B): a measured reading column, a sticky marginalia rail carrying the
 section nav and contact routes, entries as plain
 rows. Adversarial cuts applied 12 Dec 2026 (68/100 review): hierarchy
-restored, decoration removed, promise/inventory folded. Warm paper surface, near-black text, one blue accent. Light is
+restored, decoration removed, promise reduced, inventory open. Warm paper surface, near-black text, one blue accent. Light is
 the base version and the best one; dark is an optional full token remap
 behind the toggle, persisted per visitor, never taken from
 `prefers-color-scheme`, and absent entirely without JS (the page stays
@@ -439,7 +439,7 @@ prefers-reduced-motion removes. Sections separated by hairlines with
 serif protagonist headings, and composed differently on purpose
 (adversarial review: one monotone ledger for 6197px): About is the
 photo plate, Projects the full ledger, Notes a compact two-column
-grid, Stack the mark grid with folded inventory, Letture full-column
+grid, Stack the mark grid with open inventory, Letture full-column
 primary/secondary rows; quieter sections breathe less. At ≤1024px the rail becomes a one-row
 sticky top bar on the reading-column grid — on tablet the five
 labels group at the left on one 28px gap and the theme toggle is
@@ -483,8 +483,9 @@ above it, because the portrait defines the section's measure; mobile
 stacks heading, copy, portrait. Variant A clean (adversarial review):
 4px radius, hairline border, no shadow, no overlay, no Ken Burns
 (fetchpriority high, not lazy: it sits just below the hero); light
-unfiltered, dark settles sober at brightness(0.7) saturate(0.44) (review91 V03)
-saturate(0.64) (review79).
+unfiltered, dark keeps the photo saturated at brightness(0.94)
+saturate(1.04) contrast(1.01) (Leonardo 15 Dec 2026, superseding the
+sober desaturation of review91 V03).
 Mobile plate is min(240px, 66vw) flush left (review79: the 208px
 plate left a 142px void at 390px), balanced against the copy
 measure.
@@ -534,9 +535,9 @@ brand mark, no external link, full-width row. Developer experience
 stands beside architecture in the About opening line and in the
 Testing & tools favourites. Favourite rows are
 compact (`{components.stack.favouriteRowPaddingBlock}` block padding). Underneath, the rest of the inventory is
-folded into a native `<details>`, closed by default (adversarial
-review: open, it was a third of the page) — keyboard/AT accessible,
-usable without JS, complete stack one activation away; inside,
+in a native `<details>`, open by default (Leonardo, 15 Dec 2026:
+not collapsed; toggle stays) — keyboard/AT accessible,
+visible without JS; inside,
 compact ledger rows by category (secondary 400 categories, ink tools — review86 hierarchy), TEXT-ONLY throughout — half the
 rows had no clean mark, so marks read as missing; the favourites
 above carry the marks, the inventory is a plain list, AWS services
@@ -642,7 +643,7 @@ large/graphic only, never small text.
 - Do keep the reading column at `{spacing.content-max}` and let whitespace do the grouping.
 - Don't add shadows, cards, gradients, icon tiles or a second vivid.
 - Don't re-add decorative numbering, nav icons, bracket counts or
-  per-entry labels; don't unfold the inventory by default.
+  per-entry labels; keep the inventory open by default (Leonardo, 15 Dec 2026).
 - Don't use Turchese Vivo as text on light, or Blu scuro as small text
   on dark.
 - Don't introduce Tailwind, webfont CDNs, a sans, or a third type family.

@@ -266,9 +266,10 @@ components:
 
 Extracted from the built site (`src/styles/marginalia.css` is the source of truth for
 colour, type and spacing; this file records it, it does not fork it).
-Source of truth is the React app on `main` (`src/`, plain React + Vite,
-no TanStack router, no Tailwind); shipping is from `main` only — build
-output is copied to the repo root for GitHub Pages (15 Dec 2026).
+Source of truth is the TanStack Start app on `main` (`src/`, file routes
+`__root` + `index`, static prerender with crawlLinks, no Tailwind);
+shipping is from `main` only — prerendered output is copied to the repo
+root for GitHub Pages (15 Dec 2026).
 Context — audience, proof, anti-goals — lives in `PRODUCT.md`.
 
 ## Overview

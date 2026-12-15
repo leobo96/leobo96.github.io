@@ -259,7 +259,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
     tools: [
       { name: 'TypeScript', logo: '/stack/typescript.png', href: 'https://www.typescriptlang.org', line: 'The language everything here is written in.' },
       { name: 'React', logo: '/stack/react.svg', href: 'https://react.dev', line: 'Components for product interfaces.' },
-      { name: 'TanStack Start', logo: '/stack/tanstack.svg', href: 'https://tanstack.com/start', line: 'My default for my own projects.' },
+      { name: 'TanStack Start', logo: '/stack/tanstack.svg', href: 'https://tanstack.com/start', line: 'My default for my own projects — this site included.' },
     ],
   },
   {

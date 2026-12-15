@@ -1,10 +1,4 @@
-import React from "react";
-import ReactDOM from "react-dom/client";
-import App from "./App";
-import "./styles/tokens.css";
-
-ReactDOM.createRoot(document.getElementById("root")!).render(
-  <React.StrictMode>
-    <App />
-  </React.StrictMode>,
-);
+// TanStack Start entry is generated from src/router.tsx + src/routes/.
+// This file is kept only because the snapshot deploy cannot delete remote
+// files; nothing imports it.
+export {}

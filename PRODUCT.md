@@ -180,6 +180,6 @@ index current as notes get published.]
 
 ## Source and shipping
 
-- Source of truth: the React app on `main` in this repo (`src/`).
+- Source of truth: the TanStack Start app on `main` in this repo (`src/`, static prerender).
 - Shipping branch: `main` only. Build output (`index.html`, `assets/`,
   `stack/`, root images) is copied to the repo root, which GitHub Pages serves.

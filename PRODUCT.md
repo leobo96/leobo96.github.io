@@ -97,6 +97,9 @@ Usable facts, qualitative form only:
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
   About, beside the path copy in a two-column grid; a Cinema Milano oggi
   screenshot inside its entry. The hero stays typographic.
+- External links open in a new tab (`target="_blank"`,
+  `rel="noopener noreferrer"`, ↗ signal); internal anchors stay
+  same-tab (Leonardo, 15 Dec 2026).
 - Living marginalia (12 Dec 2026): one live datum only — Milan time,
   one per screen (rail on desktop, footer where the rail is absent).
   No bracket counts, no nav icons/numbers, no per-entry labels

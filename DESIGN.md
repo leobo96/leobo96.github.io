@@ -199,7 +199,7 @@ borders:
   focus: "2px solid focus-ring, 2px offset, 4px radius"
 iconography:
   nav: "none — text labels only, no icons, no numbers (adversarial review)"
-  external: "↗ mono, one fixed 15px size on all external links, margin gap (no underlined space), rel noopener noreferrer"
+  external: "↗ mono, one fixed 15px size on all external links, margin gap (no underlined space), target _blank, rel noopener noreferrer; internal anchor links stay same-tab"
   stack-marks: "optical classes by area/shape (review-90), extremes compressed (review86 V02): range 26-29px, light opacity: solid boxes 0.58-0.62, glyph/wide 0.70-0.78; dark boxes 0.58-0.64, glyph/wide 0.70-0.80 (review91 V03: solid field carries weight by area) — solid boxes 26px, glyphs 27-28px, wide 29px, AWS 27px, Architecture glyph 29px; mobile scales 22/26; official, grayscale, tone normalised per brand via data-mark, screenshot-verified light and dark; dark sobered: strong inversion at reduced opacity, legible without glaring; inventory text-only, no marks"
 components:
   rail:

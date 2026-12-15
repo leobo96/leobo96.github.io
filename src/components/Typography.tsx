@@ -115,7 +115,6 @@ export type TypographyProps = {
   id?: string;
   /** Link target for anchor elements. */
   href?: string;
-  className?: string;
   children: ReactNode;
 };
 
@@ -127,7 +126,6 @@ export function Typography({
   as: asProp,
   id,
   href,
-  className,
   children,
 }: TypographyProps) {
   const [resolvedSize, resolvedWeight, resolvedColor]: [
@@ -148,7 +146,6 @@ export function Typography({
     SIZE_CLASSES[finalSize],
     WEIGHT_CLASSES[finalWeight],
     COLOR_SCHEME_CLASSES[finalColor],
-    className,
   ]
     .filter(Boolean)
     .join(" ");

@@ -1,3 +1,4 @@
+import { copy } from "../copy";
 import { Typography } from "./Typography";
 
 export function Hero() {
@@ -12,7 +13,7 @@ export function Hero() {
         aria-hidden="true"
       >
         <Typography preset="mark" weight="bold" as="span">
-          LB
+          {copy.hero.mark}
         </Typography>
         <span className="w-[40px] h-[4px] bg-vivid-once"></span>
         <Typography
@@ -20,26 +21,26 @@ export function Hero() {
           weight="regular"
           colorScheme="secondary"
           as="span"
-          className="italic"
         >
-          notes, late
+          {copy.hero.markLate}
         </Typography>
       </p>
-      <Typography preset="hero" id="home-heading" className="mb-[8px]">
-        Leonardo Bonaventura
-      </Typography>
-      <Typography
-        preset="title"
-        weight="bold"
-        colorScheme="accent-fill"
-        as="p"
-        className="mb-[12px]"
-      >
-        Product Engineer, AI-first · TypeScript, React, AWS
-      </Typography>
-      <Typography preset="lead" as="p" className="mb-[6px]">
-        Full-stack product work in fintech at Plannix.
-      </Typography>
+      <div className="flex flex-col gap-[6px]">
+        <Typography preset="hero" id="home-heading">
+          {copy.hero.name}
+        </Typography>
+        <Typography
+          preset="title"
+          weight="bold"
+          colorScheme="accent-fill"
+          as="p"
+        >
+          {copy.hero.title}
+        </Typography>
+        <Typography preset="lead" as="p">
+          {copy.hero.lead}
+        </Typography>
+      </div>
     </section>
   );
 }

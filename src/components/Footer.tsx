@@ -32,12 +32,7 @@ export function Footer() {
 
   return (
     <footer className="bg-surface-dark text-text-on-dark p-[36px_var(--space-container-padding)] mt-[var(--space-section-y)]">
-      <Typography
-        preset="markSm"
-        weight="bold"
-        as="span"
-        className="text-text-on-dark"
-      >
+      <Typography preset="markSm" weight="bold" as="span">
         LB
       </Typography>
       <span className="w-[28px] h-[3px] bg-vivid-once rounded-[2px]"></span>
@@ -64,19 +59,19 @@ export function Footer() {
         weight="regular"
         colorScheme="secondary"
         as="p"
-        className="italic"
       >
         notes, late. Set in Newsreader.
       </Typography>
-      <Typography
-        preset="label"
-        colorScheme="secondary"
-        as="span"
-        className="block mt-[24px]"
-        aria-live="polite"
-      >
-        Milan {time}
-      </Typography>
+      <div className="flex flex-col gap-[16px]">
+        <Typography
+          preset="label"
+          colorScheme="secondary"
+          as="span"
+          aria-live="polite"
+        >
+          Milan {time}
+        </Typography>
+      </div>
     </footer>
   );
 }

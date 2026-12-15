@@ -1,12 +1,6 @@
+import { copy } from "../copy";
 import { ExternalLink } from "./ExternalLink";
 import { Typography } from "./Typography";
-
-const PROFESSION_LINES = [
-  "I'm a Product Engineer with a particular passion for software architecture and developer experience.",
-  "A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, and a certificate in product management. Moneyfarm before Plannix, where I work on fintech product now. The Plannix work itself is below.",
-];
-
-const PERSONAL_LINES = ["Travel, read, take notes late."];
 
 export function About() {
   return (
@@ -20,12 +14,12 @@ export function About() {
         colorScheme="secondary"
         as="h2"
         id="about-heading"
-        className="mb-[8px]"
       >
         <span className="section-num text-accent-primary" aria-hidden="true">
-          02
+          {copy.about.sectionNum}
         </span>
-        {" — "}About
+        {" — "}
+        {copy.about.sectionTitle}
       </Typography>
       <div className="grid grid-cols-[420px_1fr] gap-[64px] items-start">
         <figure className="m-0">
@@ -40,43 +34,29 @@ export function About() {
         </figure>
         <div className="about-text">
           <div className="flex gap-[32px] mb-[24px]">
-            <div className="flex-1">
-              <Typography preset="body" as="p" className="mb-[14px]">
-                {PROFESSION_LINES[0]}
-              </Typography>
-              <Typography preset="body" as="p" className="mb-[14px]">
-                {PROFESSION_LINES[1]}
-              </Typography>
+            <div className="flex-1 flex flex-col gap-[14px]">
+              {copy.about.professionLines.map((line) => (
+                <Typography preset="body" as="p" key={line}>
+                  {line}
+                </Typography>
+              ))}
             </div>
-            <div className="flex-1">
-              <Typography preset="body" as="p" className="mb-[14px]">
-                {PERSONAL_LINES[0]}
-              </Typography>
-              <Typography preset="body" as="p" className="mb-[14px]">
-                {PERSONAL_LINES[1]}
-              </Typography>
+            <div className="flex-1 flex flex-col gap-[14px]">
+              {copy.about.personalLines.map((line) => (
+                <Typography preset="body" as="p" key={line}>
+                  {line}
+                </Typography>
+              ))}
             </div>
           </div>
-          <Typography
-            preset="body"
-            colorScheme="secondary"
-            as="p"
-            className="flex items-center gap-[8px] flex-wrap"
-          >
-            <span>
-              <ExternalLink href="https://www.linkedin.com/in/leonardobonaventura/">
-                LinkedIn
-              </ExternalLink>
-            </span>
-            <span className="text-text-muted"> · </span>
-            <ExternalLink href="https://github.com/leobo96">
-              GitHub
-            </ExternalLink>
-            <span className="text-text-muted"> · </span>
-            <ExternalLink href="https://www.instagram.com/leobo96/">
-              Instagram @leobo96
-            </ExternalLink>
-          </Typography>
+          <div className="flex items-center gap-[8px] flex-wrap">
+            {copy.about.external.map((l) => (
+              <span key={l.href}>
+                <ExternalLink href={l.href}>{l.label}</ExternalLink>
+                <span className="text-text-muted"> · </span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </section>

@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { copy } from "../copy";
 import { ExternalLink } from "./ExternalLink";
 import { Typography } from "./Typography";
 
@@ -71,9 +72,8 @@ export function Rail({
             weight="regular"
             colorScheme="secondary"
             as="span"
-            className="italic"
           >
-            notes, late
+            <span className="italic">{copy.hero.markLate}</span>
           </Typography>
         </a>
         <button
@@ -132,10 +132,9 @@ export function Rail({
                   weight="bold"
                   colorScheme="accent"
                   as="span"
-                  className="w-[32px] text-right"
                   aria-hidden="true"
                 >
-                  {link.num}
+                  <span className="w-[32px] text-right">{link.num}</span>
                 </Typography>
                 <Typography
                   size="navLink"
@@ -297,10 +296,9 @@ export function Rail({
           preset="label"
           colorScheme="secondary"
           as="span"
-          className="mt-auto"
           aria-live="polite"
         >
-          Milan {time}
+          <span className="mt-auto">Milan {time}</span>
         </Typography>
       </div>
     </aside>
@@ -321,17 +319,17 @@ export function MobileBar({
         aria-label="Sections"
       >
         {NAV_LINKS.map((link) => (
-          <Typography
-            size="navLink"
-            weight="regular"
-            colorScheme="primary"
-            as="a"
-            key={link.href}
-            href={link.href}
-            className="text-decoration-none"
-          >
-            {link.label}
-          </Typography>
+          <span key={link.href} className="text-decoration-none">
+            <Typography
+              size="navLink"
+              weight="regular"
+              colorScheme="primary"
+              as="a"
+              href={link.href}
+            >
+              {link.label}
+            </Typography>
+          </span>
         ))}
       </nav>
       <button

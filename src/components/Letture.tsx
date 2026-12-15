@@ -47,28 +47,23 @@ export function Letture() {
       className="scroll-mt-[72px]"
       aria-labelledby="letture-heading"
     >
-      <Typography
-        preset="section"
-        colorScheme="secondary"
-        as="h2"
-        id="letture-heading"
-        className="mb-[8px]"
-      >
-        <span className="section-num text-accent-primary" aria-hidden="true">
-          06
-        </span>
-        {" — "}Letture
-      </Typography>
-      <Typography
-        preset="body"
-        weight="regular"
-        colorScheme="primary"
-        as="p"
-        className="mb-[24px]"
-      >
-        Books I like, or would hand to someone. No reviews, no ratings, nothing
-        to click.
-      </Typography>
+      <div className="flex flex-col gap-[4px]">
+        <Typography
+          preset="section"
+          colorScheme="secondary"
+          as="h2"
+          id="letture-heading"
+        >
+          <span className="section-num text-accent-primary" aria-hidden="true">
+            06
+          </span>
+          {" — "}Letture
+        </Typography>
+        <Typography preset="body" weight="regular" colorScheme="primary" as="p">
+          Books I like, or would hand to someone. No reviews, no ratings,
+          nothing to click.
+        </Typography>
+      </div>
       <div className="flex flex-col gap-[24px]">
         {BOOKS_BY_AREA.map((area) => (
           <div
@@ -80,7 +75,6 @@ export function Letture() {
               weight="bold"
               colorScheme="accent-fill"
               as="h3"
-              className="mb-[12px]"
             >
               {area.area}
             </Typography>
@@ -114,7 +108,6 @@ export function Letture() {
                         weight="regular"
                         colorScheme="secondary"
                         as="span"
-                        className="text-[14px]"
                       >
                         {book.note}
                       </Typography>

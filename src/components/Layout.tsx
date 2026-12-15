@@ -1,55 +1,18 @@
-import { useEffect, useState } from "react";
 import { copy } from "../copy";
+import { useExternalLinks, useNavLinks } from "../hooks/useLinks";
+import { useMilanTime } from "../hooks/useMilanTime";
+import { useRail } from "../hooks/useRail";
+import { useTheme } from "../hooks/useTheme";
 import { ExternalLink } from "./ExternalLink";
 import { Icon } from "./Icon";
 import { Typography } from "./Typography";
 
-const NAV_LINKS = [
-  { href: "#home", label: "Home", num: "01" },
-  { href: "#about", label: "About", num: "02" },
-  { href: "#projects", label: "Projects", num: "03" },
-  { href: "#notes", label: "Notes", num: "04" },
-  { href: "#stack", label: "Stack", num: "05" },
-  { href: "#letture", label: "Letture", num: "06" },
-];
-
-const EXTERNAL_LINKS = [
-  {
-    href: "https://www.linkedin.com/in/leonardobonaventura/",
-    label: "LinkedIn",
-  },
-  { href: "https://github.com/leobo96", label: "GitHub" },
-  { href: "https://www.instagram.com/leobo96/", label: "Instagram @leobo96" },
-];
-
-export function Rail({
-  collapsed,
-  onCollapseToggle,
-  theme,
-  onThemeToggle,
-}: {
-  collapsed: boolean;
-  onCollapseToggle: () => void;
-  theme: string;
-  onThemeToggle: () => void;
-}) {
-  const [time, setTime] = useState<string>("--:--");
-
-  useEffect(() => {
-    const update = () => {
-      setTime(
-        new Date().toLocaleTimeString("it-IT", {
-          timeZone: "Europe/Rome",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
-        }),
-      );
-    };
-    update();
-    const timer = setInterval(update, 60000);
-    return () => clearInterval(timer);
-  }, []);
+export function Rail() {
+  const { collapsed, toggleRail } = useRail();
+  const { theme, toggleTheme } = useTheme();
+  const { time } = useMilanTime();
+  const navLinks = useNavLinks();
+  const externalLinks = useExternalLinks();
 
   return (
     <aside
@@ -83,7 +46,7 @@ export function Rail({
           aria-expanded={!collapsed}
           aria-controls="rail-body"
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-          onClick={onCollapseToggle}
+          onClick={toggleRail}
         >
           <Typography
             preset="tiny"
@@ -113,7 +76,7 @@ export function Rail({
         id="rail-body"
       >
         <nav className="flex flex-col gap-[12px]" aria-label="Sections">
-          {NAV_LINKS.map((link) => {
+          {navLinks.map((link) => {
             const isActive =
               typeof window !== "undefined" &&
               window.location.hash === link.href;
@@ -161,7 +124,7 @@ export function Rail({
           <Typography preset="label" colorScheme="secondary" as="span">
             Elsewhere
           </Typography>
-          {EXTERNAL_LINKS.map((l) => (
+          {externalLinks.map((l) => (
             <ExternalLink
               key={l.href}
               href={l.href}
@@ -184,7 +147,7 @@ export function Rail({
           role="switch"
           aria-checked={theme === "dark"}
           aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
-          onClick={onThemeToggle}
+          onClick={toggleTheme}
         >
           <span
             className="w-[48px] h-[28px] bg-toggle-track rounded-pill relative inline-block"
@@ -218,20 +181,17 @@ export function Rail({
   );
 }
 
-export function MobileBar({
-  theme,
-  onThemeToggle,
-}: {
-  theme: string;
-  onThemeToggle: () => void;
-}) {
+export function MobileBar() {
+  const { theme, toggleTheme } = useTheme();
+  const navLinks = useNavLinks();
+
   return (
     <header className="sticky top-0 bg-surface-page border-b border-border-subtle z-10">
       <nav
         className="flex gap-[16px] p-[10px_var(--space-container-padding)] font-serif text-[16px] text-text-primary"
         aria-label="Sections"
       >
-        {NAV_LINKS.map((link) => (
+        {navLinks.map((link) => (
           <span key={link.href} className="text-decoration-none">
             <Typography
               size="navLink"
@@ -251,7 +211,7 @@ export function MobileBar({
         role="switch"
         aria-checked={theme === "dark"}
         aria-label={theme === "dark" ? "Light mode" : "Dark mode"}
-        onClick={onThemeToggle}
+        onClick={toggleTheme}
       >
         <span
           className="w-[48px] h-[28px] bg-toggle-track rounded-pill relative inline-block"

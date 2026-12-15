@@ -177,3 +177,9 @@ linked artifact or a note that exists.
 [DA COMPILARE: whether success is measured at all (analytics, referrer
 checks) or judged qualitatively, and the review cadence for keeping the
 index current as notes get published.]
+
+## Source and shipping
+
+- Source of truth: the React app on `main` in this repo (`src/`).
+- Shipping branch: `main` only. Build output (`index.html`, `assets/`,
+  `stack/`, root images) is copied to the repo root, which GitHub Pages serves.

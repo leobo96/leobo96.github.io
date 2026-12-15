@@ -264,8 +264,11 @@ components:
 
 # DESIGN.md — Leonardo Bonaventura, personal site
 
-Extracted from the built site (`src/styles.css` is the source of truth for
+Extracted from the built site (`src/styles/marginalia.css` is the source of truth for
 colour, type and spacing; this file records it, it does not fork it).
+Source of truth is the React app on `main` (`src/`, plain React + Vite,
+no TanStack router, no Tailwind); shipping is from `main` only — build
+output is copied to the repo root for GitHub Pages (15 Dec 2026).
 Context — audience, proof, anti-goals — lives in `PRODUCT.md`.
 
 ## Overview

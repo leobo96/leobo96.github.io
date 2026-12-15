@@ -1,98 +1,355 @@
-import { useState, useEffect, useCallback } from "react";
-import { About } from "./components/About";
-import { Footer } from "./components/Footer";
-import { Hero } from "./components/Hero";
-import { MobileBar, Rail } from "./components/Layout";
-import { Letture } from "./components/Letture";
-import { Notes } from "./components/Notes";
-import { Projects } from "./components/Projects";
-import { Stack } from "./components/Stack";
+import { useCallback, useEffect, useRef, useState } from 'react'
 
-export default function App() {
-  const [theme, setTheme] = useState<"light" | "dark">("light");
-  const [collapsed, setCollapsed] = useState(false);
-  const [narrow, setNarrow] = useState(false);
+import { ABOUT, FOOTER, NAV_ITEMS, NOTES, NOTES_INTRO, PROJECT_GROUPS, SIGNATURE, type NavId } from './content'
+import { useTheme } from './theme'
+import { useRail } from './rail'
+import { SiteHeader } from './components/SiteHeader'
+import { MilanTime } from './components/MilanTime'
+import { Hero } from './sections/Hero'
+import { About } from './sections/About'
+import { EntrySection } from './sections/Entries'
+import { Stack } from './sections/Stack'
+import { Letture } from './sections/Letture'
+
+export default Home
+
+/**
+ * Page container: owns the theme, the scroll-spy active section and the
+ * section order. Presentational sections receive no props (static content).
+ */
+function Home() {
+  const { theme, toggleTheme } = useTheme()
+  const { railExpanded, toggleRail } = useRail()
+  const [activeId, setActiveId] = useState<NavId>('home')
+  // Top-bar layout (<=1024px) vs rail layout: aria-current belongs
+  // only to the visible nav (round-3 review).
+  const [topbar, setTopbar] = useState(false)
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 1024px)')
+    const sync = () => setTopbar(mq.matches)
+    sync()
+    mq.addEventListener('change', sync)
+    return () => mq.removeEventListener('change', sync)
+  }, [])
+  // Nav-click lock (V-001): holds the clicked item only while the
+  // anchor scroll is travelling to it. It must never outlive that
+  // travel — the previous boolean lock survived a jump to the page
+  // foot (scrollbar drag, End, programmatic scroll: no wheel /
+  // touchmove / keydown), leaving Stack marked stale over Letture.
+  const lockRef = useRef<{
+    id: NavId
+    targetY: number
+    lastY: number
+    direction: number
+  } | null>(null)
+  const lockTimerRef = useRef<number | undefined>(undefined)
+
+  // Scroll-spy, heading-based band (round-3 review): a section
+  // becomes current only when its own heading crosses a shallow band
+  // under the top edge (128px rail layout, 96px under the top bar) —
+  // never anticipated at mid-viewport, where the previous 45% line
+  // marked a section whose heading was still far below the fold
+  // line. Anchor landings put the heading inside the band in every
+  // layout (review87: ~80px desktop, ~88px tablet, ~84px phone via
+  // per-section scroll-margin), so a fragment load, a nav click and
+  // the first manual gesture all agree on the current item — the
+  // mobile fragment previously landed at 121-125px, outside the
+  // 96px band, and marked the previous section. Home's heading is the h1; at the very top Home is current,
+  // and at the page foot Letture is current once its heading is in
+  // view (its short section may never reach the band). In the rail
+  // layout Letture is deliberately unmarked (outside the sidebar by
+  // decision; SiteHeader applies aria-current only to the visible
+  // nav, so no orphan current state remains). A click stays on the
+  // clicked item only while the anchor scroll travels to it; the
+  // lock gates both the observer and scroll paths and releases on
+  // the first manual gesture (wheel / touch / pointer / key), on a
+  // jump or overshoot past the target, at the page foot/top away
+  // from the target, and once the scroll settles (V-001).
+  const computeActive = useCallback(() => {
+    if (lockRef.current) return
+    if (window.scrollY < 40) {
+      setActiveId('home')
+      return
+    }
+    const lettureHeading = document.getElementById('letture-heading')
+    // Letture takes over once its heading is in the upper part of
+    // the viewport (review-90): the short last section may never
+    // reach the band, and until then Stack stayed marked while
+    // Letture filled the screen. Desktop then shows no current
+    // item (Letture is outside the rail by decision); the top bar
+    // marks Letture. The page-foot case is subsumed.
+    if (
+      lettureHeading &&
+      (lettureHeading.getBoundingClientRect().top <=
+        Math.min(320, window.innerHeight * 0.4) ||
+        window.scrollY + window.innerHeight >=
+          document.documentElement.scrollHeight - 2)
+    ) {
+      setActiveId('letture')
+      return
+    }
+    const band = window.matchMedia('(max-width: 1024px)').matches ? 96 : 128
+    let current: NavId = 'home'
+    for (const { id } of NAV_ITEMS) {
+      const heading = document.getElementById(
+        id === 'home' ? 'home-heading' : `${id}-heading`,
+      )
+      if (heading && heading.getBoundingClientRect().top <= band) current = id
+    }
+    setActiveId(current)
+  }, [])
+
+  // Release + recompute from the real position: after a manual
+  // takeover, a jump, or the anchor scroll settling, the marked
+  // item is whatever is actually on screen (V-001).
+  const releaseLock = useCallback(() => {
+    if (!lockRef.current) return
+    lockRef.current = null
+    window.clearTimeout(lockTimerRef.current)
+    computeActive()
+  }, [computeActive])
+
+  // Settle failsafe: re-armed by every scroll frame of the anchor
+  // travel, so it fires only once movement stops (or never starts,
+  // when the clicked section is already in place). The lock can
+  // therefore never go stale at rest.
+  const armLockSettle = useCallback(
+    (delay: number) => {
+      window.clearTimeout(lockTimerRef.current)
+      lockTimerRef.current = window.setTimeout(releaseLock, delay)
+    },
+    [releaseLock],
+  )
 
   useEffect(() => {
-    try {
-      const t = localStorage.getItem("leo-theme");
-      if (t === "dark" || t === "light") setTheme(t);
-      const r = localStorage.getItem("leo-rail");
-      if (r === "collapsed" || r === "expanded") setCollapsed(r === "collapsed");
-    } catch {}
-  }, []);
+    const ids = NAV_ITEMS.map((item) => item.id)
+    const elements = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null)
+    if (elements.length === 0) return
 
-  const toggleTheme = useCallback(() => {
-    setTheme((prev) => {
-      const next = prev === "light" ? "dark" : "light";
-      try { localStorage.setItem("leo-theme", next); } catch {}
-      return next;
-    });
-  }, []);
+    // Manual takeover: wheel, touch (grabbing the page stops the
+    // anchor travel), pointer (scrollbar drag, mouse grab), key.
+    // A nav click's own pointer/touch start fires before the click
+    // sets the lock, so it cannot release the lock it creates.
+    const onGesture = () => {
+      if (!lockRef.current) return
+      lockRef.current = null
+      window.clearTimeout(lockTimerRef.current)
+    }
+    window.addEventListener('wheel', onGesture, { passive: true })
+    window.addEventListener('touchstart', onGesture, { passive: true })
+    window.addEventListener('touchmove', onGesture, { passive: true })
+    window.addEventListener('pointerdown', onGesture, { passive: true })
+    window.addEventListener('keydown', onGesture)
 
-  const toggleRail = useCallback(() => {
-    setCollapsed((prev) => {
-      const next = !prev;
-      try { localStorage.setItem("leo-rail", next ? "collapsed" : "expanded"); } catch {}
-      return next;
-    });
-  }, []);
+    let raf = 0
+    const onScroll = () => {
+      const lock = lockRef.current
+      if (lock) {
+        const y = window.scrollY
+        const delta = y - lock.lastY
+        lock.lastY = y
+        const maxY =
+          document.documentElement.scrollHeight - window.innerHeight
+        // Jump: more than a viewport in one frame cannot be the
+        // smooth anchor travel. Overshoot: travelled materially
+        // past the target (scrollbar drag in small steps). Foot /
+        // top: reached an end the click was not aiming at. Any of
+        // these means the position is no longer the click's.
+        const jumped = Math.abs(delta) > window.innerHeight
+        const overshot =
+          lock.direction > 0
+            ? y > lock.targetY + 48
+            : lock.direction < 0
+              ? y < lock.targetY - 48
+              : Math.abs(y - lock.targetY) > 48
+        const atFootAway = y >= maxY - 2 && lock.targetY < maxY - 48
+        const atTopAway = y < 40 && lock.targetY > 48
+        if (jumped || overshot || atFootAway || atTopAway) {
+          releaseLock()
+        } else {
+          armLockSettle(200)
+        }
+      }
+      cancelAnimationFrame(raf)
+      raf = requestAnimationFrame(computeActive)
+    }
+    window.addEventListener('scroll', onScroll, { passive: true })
+    window.addEventListener('scrollend', releaseLock)
+    computeActive()
+    // Fragment load (review87): recompute once fonts/load settle
+    // (a desktop #letture load otherwise stayed marked Stack),
+    // then restore smooth scrolling for nav clicks. The click
+    // lock still gates hashchange from a nav click.
+    const settle = () => computeActive()
+    window.addEventListener('load', settle)
+    // A hashchange to the locked section is the nav click itself;
+    // any other hash (back/forward, edited fragment) is a jump
+    // away from the click and releases the lock (V-001).
+    const onHashChange = () => {
+      if (lockRef.current && window.location.hash !== `#${lockRef.current.id}`) {
+        releaseLock()
+      } else {
+        computeActive()
+      }
+    }
+    window.addEventListener('hashchange', onHashChange)
+    document.fonts?.ready.then(settle).catch(() => {})
+    const restoreSmooth = window.setTimeout(
+      () => document.documentElement.classList.remove('anchor-load'),
+      1200,
+    )
 
+    const observer = new IntersectionObserver(() => computeActive(), {
+      rootMargin: '-96px 0px -85% 0px',
+      threshold: 0,
+    })
+    for (const el of elements) observer.observe(el)
+
+    return () => {
+      observer.disconnect()
+      cancelAnimationFrame(raf)
+      window.clearTimeout(lockTimerRef.current)
+      window.removeEventListener('scroll', onScroll)
+      window.removeEventListener('scrollend', releaseLock)
+      window.removeEventListener('load', settle)
+      window.clearTimeout(restoreSmooth)
+      window.removeEventListener('hashchange', onHashChange)
+      window.removeEventListener('wheel', onGesture)
+      window.removeEventListener('touchstart', onGesture)
+      window.removeEventListener('touchmove', onGesture)
+      window.removeEventListener('pointerdown', onGesture)
+      window.removeEventListener('keydown', onGesture)
+    }
+  }, [computeActive, releaseLock, armLockSettle])
+
+  // Hairline scroll reveal, once only — visible by default
+  // (adversarial review 12 Dec 2026: at rest in dark, below-fold rows
+  // sat invisible). JS hides only rows strictly below the viewport;
+  // rows in or above it are never touched. Fallbacks: an anchor in
+  // the URL (load or hashchange) reveals everything immediately, and
+  // a timeout reveals whatever is left, so no row can stay hidden if
+  // the observer never fires. Without JS or under reduced motion,
+  // every row is simply present.
   useEffect(() => {
-    document.documentElement.setAttribute("data-theme", theme);
-    const m = document.querySelector('meta[name="color-scheme"]');
-    if (m) m.setAttribute("content", theme);
-  }, [theme]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    if (window.location.hash) return
+    const rows = [...document.querySelectorAll('.entry, .stack-item, .book-row')]
+    const below = rows.filter((el) => el.getBoundingClientRect().top > window.innerHeight)
+    if (below.length === 0) return
+    below.forEach((el) => el.classList.add('reveal'))
+    const revealAll = () => {
+      below.forEach((el) => el.classList.add('revealed'))
+      observer.disconnect()
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('revealed')
+            observer.unobserve(entry.target)
+          }
+        }
+      },
+      // Reveals just before entering, at any visible fraction —
+      // the dimmed state is a settle, never a wait (review-90).
+      { threshold: 0, rootMargin: '0px 0px 12% 0px' },
+    )
+    below.forEach((el) => observer.observe(el))
+    const fallback = window.setTimeout(revealAll, 2000)
+    window.addEventListener('hashchange', revealAll)
+    return () => {
+      observer.disconnect()
+      window.clearTimeout(fallback)
+      window.removeEventListener('hashchange', revealAll)
+    }
+  }, [])
 
-  useEffect(() => {
-    document.documentElement.setAttribute("data-rail", collapsed ? "collapsed" : "expanded");
-  }, [collapsed]);
-
-  useEffect(() => {
-    const mq = window.matchMedia("(max-width: 1024px)");
-    const onChange = () => setNarrow(mq.matches);
-    mq.addEventListener("change", onChange);
-    setNarrow(mq.matches);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const handleNavigate = useCallback(
+    (id: NavId) => {
+      document.documentElement.classList.remove('anchor-load')
+      // Landing position of the anchor travel (section top less
+      // its scroll-margin, clamped to the scrollable range): the
+      // reference the lock releases against on jump/overshoot/foot.
+      const section = document.getElementById(id)
+      const maxY = document.documentElement.scrollHeight - window.innerHeight
+      const margin = section
+        ? parseFloat(getComputedStyle(section).scrollMarginTop) || 0
+        : 0
+      const targetY = section
+        ? Math.min(
+            Math.max(window.scrollY + section.getBoundingClientRect().top - margin, 0),
+            Math.max(maxY, 0),
+          )
+        : window.scrollY
+      lockRef.current = {
+        id,
+        targetY,
+        lastY: window.scrollY,
+        direction: Math.sign(targetY - window.scrollY),
+      }
+      // If the travel never starts (already there), the lock still
+      // expires and recomputes instead of going stale (V-001).
+      armLockSettle(1200)
+      setActiveId(id)
+    },
+    [armLockSettle],
+  )
 
   return (
-    <div className="max-w-[var(--space-page-max)] mx-auto p-[var(--space-section-y)_var(--space-container-padding)]">
-      <a className="absolute left-[-9999px] top-auto w-[1px] h-[1px] overflow-hidden" href="#main">
-        Skip to content
+    <>
+      <a className="skip-link" href="#main">
+        Skip to main content
       </a>
-
-      {/* Desktop: sidebar rail on right */}
-      {!narrow && (
-        <div className="grid grid-cols-[1fr_var(--space-rail-width)] gap-0">
-          <main id="main" className="max-w-[var(--space-content-max)]">
-            <Hero />
-            <About />
-            <Projects />
-            <Notes />
-            <Stack />
-            <Letture />
-          </main>
-          <Rail collapsed={collapsed} onCollapseToggle={toggleRail} theme={theme} onThemeToggle={toggleTheme} />
+      <div className="page">
+        <SiteHeader
+          activeId={activeId}
+          topbar={topbar}
+          theme={theme}
+          railExpanded={railExpanded}
+          onToggleTheme={toggleTheme}
+          onToggleRail={toggleRail}
+          onNavigate={handleNavigate}
+        />
+        {/* tabIndex -1 (review94): the skip link actually moves
+            focus here, not just the scroll position. */}
+        <main id="main" tabIndex={-1}>
+        <Hero />
+        <About />
+        <EntrySection id="projects" heading="Projects" groups={PROJECT_GROUPS} />
+        <EntrySection id="notes" heading="Notes" intro={NOTES_INTRO} entries={NOTES} compact />
+        <Stack />
+        <Letture />
+        </main>
+      </div>
+      <footer className="site-footer">
+        {/* Aligned to the reading column, not centred. Desktop
+            (review-90): hairline + colophon on the page surface —
+            no slab, no signature fragment, contacts stay in the
+            rail's Elsewhere. At <=1024px the slab returns with the
+            full LB signature (same stacked form as everywhere)
+            above the contacts. */}
+        <div className="footer-inner">
+          <div className="footer-body">
+            <p className="signature footer-signature" aria-hidden="true">
+              <span className="signature-mark">{SIGNATURE.mark}</span>
+              <span className="signature-rule" />
+              <span className="signature-note">{SIGNATURE.note}</span>
+            </p>
+            <nav className="footer-links" aria-label="Elsewhere">
+              {ABOUT.links.map((link) => (
+                <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
+                  {link.label}<span className="ext-icon" aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </nav>
+            <p className="footer-colophon">
+              {FOOTER.colophon} <MilanTime className="footer-time" />
+            </p>
+          </div>
         </div>
-      )}
-
-      {/* Mobile: top nav bar + full-width main */}
-      {narrow && (
-        <>
-          <MobileBar theme={theme} onThemeToggle={toggleTheme} />
-          <main id="main" className="max-w-[var(--space-content-max)]">
-            <Hero />
-            <About />
-            <Projects />
-            <Notes />
-            <Stack />
-            <Letture />
-          </main>
-        </>
-      )}
-
-      <Footer />
-    </div>
-  );
+      </footer>
+    </>
+  )
 }

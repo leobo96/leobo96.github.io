@@ -1,0 +1,2864 @@
+/* ==========================================================================
+   Sito personale — Leonardo Bonaventura
+   Direction A "Marginalia" (decided 12 Dec 2026): the site as an annotated
+   book. Palette tokens unchanged from DESIGN.md (hard constraint); dark is
+   a full token remap behind the toggle, never the default. Plain CSS
+   custom properties in oklch, no framework.
+   ========================================================================== */
+
+/* Fonts: Newsreader base64 in styles/fonts.css (main) */
+
+/* --- Tokens: light (base) ------------------------------------------------- */
+:root {
+  color-scheme: light;
+
+  /* Surfaces */
+  --surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
+  --surface-card: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
+  --surface-dark: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
+
+  /* Text */
+  --text-primary: oklch(0.174 0.013 300.3); /* Nero notte #110F15 */
+  --text-secondary: oklch(0.404 0.02 52.1); /* Bruno scuro #52463F */
+  --text-on-dark: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
+
+  /* Accents */
+  --accent-primary: oklch(0.578 0.125 246.6); /* Blu Mediterraneo #2F7FBF */
+  --accent-on-dark: oklch(0.675 0.102 208.5); /* Turchese Vivo #35A8B8 */
+  --vivid-once: oklch(0.536 0.165 351.7); /* Magenta scuro #B03A78 */
+  --accent-fill: oklch(0.507 0.106 245.7); /* Blu scuro #276A9E */
+  --accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta-only */
+
+  /* Borders & focus */
+  --border-subtle: oklch(0.174 0.013 300.3 / 0.16); /* review87: hairlines must read */
+  --border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
+  --focus-ring: var(--accent-primary);
+  --focus-ring-on-dark: var(--accent-on-dark);
+
+  /* Theme toggle (review-90, state review85 V07): a marginalia
+     plate, not an iOS pill — hairline rectangle, square knob, the
+     state word always beside it. The knob itself now says the
+     state: hollow paper square in light (an ink-filled square
+     read as "dark"), Turchese Vivo filled in dark; the plate
+     itself never fills with accent. */
+  --toggle-track: oklch(0.554 0.018 67.4); /* #7A7168 hairline */
+  --toggle-track-on: oklch(0.43 0.014 67);
+  --toggle-knob: var(--surface-page);
+  --toggle-knob-edge: var(--text-primary);
+  --toggle-knob-on: var(--accent-on-dark); /* Turchese Vivo #35A8B8 */
+
+  /* Type: Newsreader serif carries the page, mono carries the marginalia */
+  --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* Spacing & layout */
+  --space-section-y: 72px;
+  --content-max: 760px;
+  --rail-width: 180px;
+  --rail-width-collapsed: 64px;
+  --page-gap: 64px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --duration-hover: 150ms;
+  --duration-rail: 280ms;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* --- Tokens: dark (full remap, accents desaturated ~20%) ------------------ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
+  --surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
+  --surface-dark: oklch(0.255 0.011 319.5); /* review86 V08: slab raised toward Carbone, no near-black band in dark */
+
+  --text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
+  --text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
+  --text-on-dark: oklch(0.854 0.017 79.3);
+
+  /* On dark the accent is turquoise (5.07:1 on Carbone); blue #276A9E as
+     small text on dark fails, so every blue-text role remaps to turquoise. */
+  --accent-primary: oklch(0.675 0.102 208.5);
+  --accent-text-small: oklch(0.675 0.102 208.5);
+  /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
+  --vivid-once: oklch(0.68 0.131 351);
+  --accent-fill: oklch(0.507 0.106 245.7); /* unchanged: white on it is 5.77:1 */
+
+  --border-subtle: oklch(0.854 0.017 79.3 / 0.24); /* review87 */
+  --focus-ring: var(--accent-on-dark);
+
+  /* Toggle plate hairline lightens so its edge survives on Carbone;
+     the turquoise knob is inherited from light. */
+  --toggle-track: oklch(0.52 0.012 72);
+  --toggle-track-on: oklch(0.52 0.012 72);
+}
+
+/* --- Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fragment load (review87): the native anchor jump must be
+   instant — smooth-scrolling it while fonts/layout settle
+   overshoots the heading line and the scroll-spy disagrees with
+   the fragment. The boot script adds .anchor-load when the URL
+   carries a hash; the app removes it once settled (nav clicks
+   remove it first, so they keep their smooth scroll). */
+html.anchor-load {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
+     synthesis off means no faux bold italic can ever be manufactured. */
+  font-synthesis: none;
+}
+
+/* One link dialect (review79): every content/external link shares the
+   same underline geometry — 1px, 3px offset, accent rule. Text colour
+   follows context (ink titles/names, accent inline prose, secondary
+   Elsewhere, turquoise on the dark footer slab); internal nav is the
+   one declared exception (no rule at rest, 2px current-state rule). */
+a {
+  color: var(--accent-text-small);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--accent-fill);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--focus-ring-on-dark);
+}
+
+@media (max-width: 1024px) {
+  .site-footer :focus-visible {
+    outline-color: var(--focus-ring-on-dark);
+  }
+}
+
+/* Skip link (review86 V03, box review85 V02): Marginalia form, not
+   a filled pill. Visually hidden until focus, then an in-flow
+   marginal strip whose BOX is the reading column itself — same
+   left edge, same 760px measure, outline and dotted hairline
+   closing on the column instead of running edge to edge across
+   the viewport. Mono annotation, accent underline, no fill. In
+   flow it pushes the page instead of overlaying it, so it can
+   never cover the LB signature in the rail (desktop) or the
+   hero (<=1024px). */
+.skip-link {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.skip-link:focus {
+  position: relative;
+  width: auto;
+  height: auto;
+  /* Outline never clipped (review90): the hidden state's
+     overflow/clip are fully reset, the strip sits 6px below the
+     viewport edge, and the ring takes the standard 2px offset
+     outside the box instead of hugging its top edge at y=0. */
+  overflow: visible;
+  clip-path: none;
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  /* The box IS the reading column (review85 V02): its left edge
+     and width match main exactly, in both rail states (the
+     formula follows --rail-width), so the focus outline frames
+     the column the link skips to — never the whole viewport. */
+  width: var(--content-max);
+  margin-left: calc((100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) / 2);
+  padding-inline: 8px;
+  background: var(--surface-page);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  border-bottom: 1px dotted var(--border-subtle);
+  border-radius: 0;
+  outline-offset: 2px;
+}
+
+@media (max-width: 1024px) {
+  .skip-link:focus {
+    /* Same centred column as main under the top bar. */
+    width: min(var(--content-max), calc(100% - 56px));
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 640px) {
+  .skip-link:focus {
+    width: calc(100% - 40px);
+  }
+}
+
+/* Skip target (review94): main takes focus from the skip link;
+   no outline around the whole column — the visible skip link
+   was the indicator. */
+#main:focus {
+  outline: none;
+}
+
+/* --- LB signature (DESIGN.md, The LB Signature Rule) ------------------------
+   ONE form everywhere (review-90): LB over the 28x3 magenta rule over
+   "notes, late", left-aligned — rail head (desktop), hero frontispiece
+   (≤1024px, where the rail is absent), footer (≤1024px + print),
+   favicon, og:image. Only the mark size changes with context; the
+   geometry never does. One per screen, never hero and rail co-visible.
+   The magenta exists only as this short rule — never a background,
+   never text, never another vivid beside it. */
+.signature {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.signature-mark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.signature-rule {
+  display: block;
+  flex: none;
+  width: 28px;
+  height: 3px;
+  background: var(--vivid-once);
+  border-radius: 2px;
+}
+
+.signature-note {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.hero-signature {
+  margin-bottom: 24px;
+}
+
+.hero-signature .signature-mark {
+  font-size: 20px;
+}
+
+.hero-signature .signature-rule {
+  margin-top: 6px;
+}
+
+/* One signature per screen (review-cento N-01): above 1024px the sticky
+   rail already carries the LB signature (the clickable running head),
+   so the hero frontispiece copy steps aside instead of duplicating it
+   co-visibly. At ≤1024px the rail is gone and the hero copy returns.
+   Milan time follows the same rule (adversarial review): rail on
+   desktop, footer only where the rail is absent. */
+@media (min-width: 1025px) {
+  .hero-signature {
+    display: none;
+  }
+
+  .footer-time {
+    display: none;
+  }
+
+  /* One signature per screen also at the page foot (review 2026-12-12
+     P3): the sticky rail signature is still on screen when the footer
+     arrives on tall viewports, so the footer colophon copy steps
+     aside on desktop and returns where the rail is absent. */
+  .footer-signature {
+    display: none;
+  }
+}
+
+.rail-signature-rule {
+  margin-top: 6px;
+}
+
+.footer-signature {
+  margin-bottom: 12px;
+}
+
+.footer-signature .signature-mark {
+  font-size: 24px;
+  color: var(--text-on-dark);
+}
+
+.footer-signature .signature-rule {
+  margin-top: 6px;
+}
+
+.footer-signature .signature-note {
+  color: color-mix(in oklch, var(--text-on-dark) 78%, transparent);
+}
+
+/* --- Page grid: marginalia rail + reading column --------------------------- */
+.page {
+  display: grid;
+  grid-template-columns: minmax(0, var(--content-max)) var(--rail-width);
+  gap: var(--page-gap);
+  justify-content: center;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 28px;
+  transition: grid-template-columns var(--duration-rail) var(--ease-out);
+}
+
+/* Collapsed rail: thin strip remains, reading column recentres; the
+   footer column follows the same variable. */
+html[data-rail="collapsed"] {
+  --rail-width: var(--rail-width-collapsed);
+}
+
+main {
+  /* Column 1 explicitly: reading column left, marginalia rail
+     right (Leonardo, 15 Dec 2026); the fixed rail is out of flow. */
+  grid-column: 1;
+  min-width: 0;
+  /* Page foot (review86 V05): no end-mark; the trimmed trailing
+     space alone closes the page before the footer hairline. */
+  padding-bottom: 16px;
+}
+
+.section {
+  padding-block: var(--space-section-y);
+  border-top: 1px solid var(--border-subtle);
+  /* Anchor landing (review87): the heading, not the section edge,
+     lands on one line (~80px desktop) whatever the section's own
+     padding — scroll-margin compensates the padding difference,
+     so fragment, click and scroll-spy band all agree. */
+  scroll-margin-top: 8px;
+}
+
+.section:first-child {
+  border-top: 0;
+}
+
+/* Section headings are the protagonists of their sections: serif
+   ~30px (adversarial review 12 Dec 2026 — the hierarchy was inverted:
+   14px mono section over 27px entries). Group/category labels inside
+   stay mono and secondary; entry titles sit below at 24px. */
+.section-heading {
+  font-family: var(--font-serif);
+  font-size: 30px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 28px;
+}
+
+/* Sober composition variation between sections (adversarial review:
+   one monotone ledger for 6197px). About is the photo plate, Projects
+   the full ledger, Notes a compact two-column grid, Stack the mark
+   grid with an open inventory, Letture narrow title—author rows.
+   The quieter sections also breathe less. */
+#about {
+  padding-block: 64px;
+  scroll-margin-top: 16px; /* heading lands with the others */
+}
+
+#notes {
+  padding-block: 56px;
+  scroll-margin-top: 24px;
+}
+
+#letture {
+  /* Extra foot breathing (review79): the last section's anchor is
+     clamped by the page foot; this lands its heading as high as
+     possible without inventing a void to reach the spy band.
+     Bottom trimmed (review86 V05): no end-mark, no trailing void;
+     the desktop fragment lands at max scroll, footer in view. */
+  padding-block: 56px 28px;
+  scroll-margin-top: 24px;
+}
+
+/* --- Rail ------------------------------------------------------------------ */
+.rail {
+  /* Fixed, not sticky (round-4 review): as a sticky grid item the
+     rail was pushed up by the footer height at the page foot and
+     the LB signature was cut off the top of the screen. Fixed to
+     the page column's right edge, it stays whole, and its height
+     reserves the footer slab. The grid still reserves its column. */
+  position: fixed;
+  top: 0;
+  left: calc((100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) / 2 + var(--content-max) + var(--page-gap));
+  width: var(--rail-width);
+  z-index: 40;
+  transition: width var(--duration-rail) var(--ease-out), left var(--duration-rail) var(--ease-out);
+  /* Height reserves the desktop hairline footer (63px): at the page
+     foot the toggle and Milan time sit whole above it instead of
+     being half-covered (round-4 review, review-90 footer). */
+  height: calc(100vh - 63px);
+  height: calc(100dvh - 63px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  overscroll-behavior: contain;
+  padding: 52px 0 32px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.5;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  /* Void distributed (review86 V04): at tall viewports the spare
+     height splits between head/body and body/foot instead of
+     pooling in one empty stretch above the foot. */
+  justify-content: space-between;
+}
+
+.rail > *,
+.rail-body > * {
+  flex-shrink: 0; /* low viewport: rail scrolls, nothing compresses/clips */
+}
+
+.rail-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.rail-body {
+  display: flex;
+  flex-direction: column;
+  /* Internal air grows a little with viewport height (review86
+     V04), absorbing part of the tall-rail void in the rhythm. */
+  gap: clamp(32px, 5vh, 56px);
+  /* Elsewhere sits directly under the nav (round-4 review): the
+     round-3 bottom anchoring left a ~315px void in the rail's
+     middle. The remaining space falls between Elsewhere and the
+     theme toggle pinned at the rail foot. */
+}
+
+/* Collapse toggle: a JS control, hidden without JS (rail stays expanded). */
+.rail-toggle {
+  display: none;
+}
+
+html.js .rail-toggle {
+  display: inline-flex;
+}
+
+/* Marginal fold mark, plain (round-2 review: the dotted rule under
+   an uppercase FOLD read as a dashboard control). A quiet mono word
+   and a serif chevron, no rule, no box; the 44px target stays. */
+.rail-toggle {
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  height: 44px;
+  gap: 4px;
+  padding: 0 2px;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px; /* adversarial review: FOLD was 11px, below the mono floor */
+  letter-spacing: 0.02em;
+  line-height: 1;
+  color: var(--text-secondary);
+  transition: color 180ms var(--ease-out);
+  /* Fold/Open never wraps inside the 64px folded rail (round-3). */
+  white-space: nowrap;
+}
+
+.rail-toggle-chevron {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  line-height: 0.7;
+  transform: translateY(-1px);
+}
+
+html[data-rail="collapsed"] .rail-toggle {
+  /* One row in both states (round-4 review): "Open ›" on a single
+     line inside the 64px strip, never stacked. */
+  min-width: 56px;
+  white-space: nowrap;
+  flex-direction: row;
+  gap: 4px;
+}
+
+html[data-rail="collapsed"] .rail-toggle-label {
+  font-size: 13px;
+}
+
+html[data-rail="collapsed"] .rail-toggle-chevron {
+  font-size: 20px;
+}
+
+.rail-toggle:hover {
+  color: var(--accent-text-small);
+}
+
+/* Fold separated from the signature by the marginal dotted rule
+   (review86 V04/V07): the head's empty middle gets one quiet
+   divider, the control reads as its own annotation. */
+html.js .rail-toggle {
+  border-left: 1px dotted var(--border-subtle);
+  padding-left: 12px;
+}
+
+/* Collapsed (review86): same left axis and same elements as the
+   expanded rail, folded — full LB signature (note wraps), Open
+   under it, plate over its state word, Milan time value at the
+   foot. Only the nav/Elsewhere body goes. */
+html[data-rail="collapsed"] .rail {
+  align-items: flex-start;
+  /* Declared void, mitigated (review91 V06): the folded strip has
+     no body to distribute, so the spare height is ONE declared
+     middle margin between the signature/Open head and the foot
+     anchored at the rail foot (margin-top:auto below) — the same
+     distribution logic as the expanded rail, instead of ~640px
+     pooling under the Milan time at tall viewports (review86
+     grouped everything at the top). No invented content fills it:
+     the margin IS the folded state, hairline-anchored both ends. */
+  justify-content: flex-start;
+}
+
+html[data-rail="collapsed"] .rail-head {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+html[data-rail="collapsed"] .rail-mark {
+  font-size: 24px;
+  white-space: nowrap;
+}
+
+html[data-rail="collapsed"] .rail-mark-note {
+  width: 52px;
+  white-space: normal;
+  font-size: 15px;
+}
+
+html[data-rail="collapsed"] .rail-body {
+  display: none;
+}
+
+html[data-rail="collapsed"] .rail-toggle {
+  justify-content: flex-start;
+  padding: 0;
+  border-left: 0;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+html[data-rail="collapsed"] .rail .theme-toggle {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+  padding: 0;
+}
+
+html[data-rail="collapsed"] .rail .theme-toggle-label {
+  min-width: 0;
+}
+
+.rail-mark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--text-primary);
+  text-decoration: none;
+}
+
+.rail-mark-note {
+  display: block;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+  margin-top: 4px;
+}
+
+.rail-label {
+  /* Elsewhere: mono and secondary, like every group/category label —
+     the rail carries one signal at a time (adversarial review). */
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-top: 1px dotted var(--border-subtle);
+  padding-top: 16px;
+  margin-bottom: 8px;
+  /* Rule spans the Elsewhere block exactly — its right edge aligns
+     with the widest contact link, not mid-link (review-90). */
+  justify-self: stretch;
+}
+
+.site-nav,
+.rail-block {
+  display: grid;
+  justify-items: start;
+}
+
+.rail-block {
+  /* Shrink to the widest contact link so the Elsewhere rule
+     above it ends exactly there (review-90). */
+  width: fit-content;
+}
+
+.site-nav a {
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding-block: 11px;
+  min-height: 48px;
+  /* Target width >=44px too (review91 V01): Home was 34px wide,
+     About/Notes/Stack 42px — height alone cleared 44. The hit
+     box grows 12px right by padding, compensated by -12px
+     margin, so label positions and rail rhythm do not move;
+     the extra width falls in the rail's own margin. */
+  min-width: 44px;
+  padding-right: 12px;
+  margin-right: -12px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.rail-block a {
+  /* External contacts carry the shared dialect at rest (review79),
+     like the footer contacts — not a hover-only rule. */
+  color: var(--text-secondary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  padding-block: 11px;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.site-nav a:hover,
+.rail-block a:hover {
+  color: var(--accent-text-small);
+}
+
+.site-nav a:hover .nav-label,
+.rail-block a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.site-nav a[aria-current="true"] {
+  color: var(--text-primary);
+}
+
+.site-nav a[aria-current="true"] .nav-label {
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 5px;
+}
+
+.rail-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  /* Hairline anchors the foot (review79): the breathing space above
+     it reads as margin, not as a missing block. */
+  border-top: 1px dotted var(--border-subtle);
+  padding-top: 16px;
+}
+
+html[data-rail="collapsed"] .rail-foot {
+  align-items: flex-start;
+  /* Anchored to the rail foot (review91 V06); at low heights the
+     auto margin collapses to the flex gap and the sticky row
+     form takes over — the foot never leaves the screen. */
+  margin-top: auto;
+}
+
+/* LB target >=44px in both rail states (round-4 review): expanded
+   the mark+rule+note stack already clears it; collapsed, the note
+   goes and the bare mark was ~35px tall. */
+.rail-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+}
+
+html[data-rail="collapsed"] .rail-mark {
+  align-items: flex-start;
+}
+
+/* --- Mobile bar (hidden on desktop) ---------------------------------------- */
+.mobile-bar {
+  display: none;
+}
+
+/* --- Theme toggle ---------------------------------------------------------- */
+/* Hidden without JS: the page is light and complete. */
+.theme-toggle {
+  display: none;
+}
+
+html.js .theme-toggle {
+  display: inline-flex;
+}
+
+.theme-toggle {
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 4px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+}
+
+/* Marginalia plate: a hairline rectangle with a square knob — the
+   ledger's own geometry (dotted rules, square poster corners), not
+   a pill. The word beside it names the current state in both
+   layouts; aria-checked carries it for AT. */
+.theme-toggle-track {
+  flex: none;
+  position: relative;
+  width: 36px;
+  height: 18px;
+  border: 1px solid var(--toggle-track);
+  border-radius: 2px;
+  background: transparent;
+  transition: border-color var(--duration-hover) var(--ease-out);
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 12px;
+  border-radius: 1px;
+  /* Hollow in light (review85 V07): paper fill, ink edge — the
+     state reads before the word does. Filled turquoise in dark. */
+  background: var(--toggle-knob);
+  box-shadow: inset 0 0 0 1.5px var(--toggle-knob-edge);
+  transition:
+    transform var(--duration-hover) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-out);
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-track {
+  border-color: var(--toggle-track-on);
+}
+
+.theme-toggle[aria-checked="true"] .theme-toggle-knob {
+  transform: translateX(16px);
+  background: var(--toggle-knob-on);
+  box-shadow: none;
+}
+
+.theme-toggle-label {
+  min-width: 5ch;
+  text-align: left;
+}
+
+/* --- Real-material anchors: portrait + proof screenshot --------------------
+   The LinkedIn portrait lives in About as a marginal plate, not in the
+   typographic hero. Variant A clean (adversarial review 12 Dec 2026):
+   full frame uncropped, 4px radius, hairline border, and nothing else —
+   no filter, no shadow, no overlay, no Ken Burns. The proof screenshot
+   is cropped in CSS (the white right field and the cut-off poster
+   row go), warmed toward Carta and desaturated so its orange UI
+   stops shouting over the palette. It is proof, not a link, so it
+   is a declared-width plate recropped at the source (round-3). */
+.about-portrait {
+  grid-area: portrait;
+  position: relative;
+  width: min(216px, 100%);
+  justify-self: start;
+  margin: 0;
+}
+.about-portrait-frame {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 3 / 4;
+  border: 1px solid color-mix(in oklch, var(--text-secondary) 24%, transparent);
+  border-radius: 4px;
+}
+.about-portrait img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 4;
+  object-fit: contain;
+}
+
+/* Dark only (Leonardo, 15 Dec 2026): keep the portrait saturated,
+   coherent with the bright dark accents — the earlier sober
+   desaturation (brightness(0.7) saturate(0.44)) washed it out.
+   Only a slight brightness settle so the pale wall/shirt do not
+   glare on Carbone; shape A untouched, light stays unfiltered. */
+[data-theme="dark"] .about-portrait img {
+  filter: brightness(0.94) saturate(1.04) contrast(1.01);
+}
+
+[data-theme="dark"] .about-portrait-frame {
+  border-color: color-mix(in oklch, var(--text-secondary) 36%, transparent);
+}
+.entry-figure figcaption {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  margin-top: 8px;
+}
+.entry-figure {
+  /* Declared plate width (review-90, hierarchy review85): the
+     184x276 poster source is displayed at 104px desktop / 92px
+     mobile, never upscaled, tops aligned with the entry text
+     (see .entry-with-figure). Smaller plate, same left axis and
+     same entry order — the poster stops outweighing the Plannix
+     entry above it without reopening the poster-left decision. */
+  margin: 0;
+  width: min(104px, 100%);
+}
+
+/* Poster left, text right, tops aligned (review87, restoring the
+   review-90 declaration review86 centred away): title and poster
+   share the top edge. */
+.entry-with-figure {
+  display: grid;
+  grid-template-columns: 104px minmax(0, 1fr);
+  column-gap: 32px;
+  /* Stretch (review79): text column takes the poster's height and
+     its Code line anchors the bottom — no void under the teaser. */
+  align-items: stretch;
+}
+
+.entry-with-figure .entry-figure {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.entry-with-figure .entry-body {
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  /* Distributed, not top-loaded (review94): title+meta, teaser
+     and Code share the poster's height evenly — the 75px void
+     that sat between teaser and Code becomes two even gaps and
+     the teaser centres on the poster. Tops and bottoms still
+     align with figure and caption. */
+  justify-content: space-between;
+}
+
+.entry-figure-code {
+  /* 6px (review85): with the smaller 104px plate the distributed
+     gaps stay even and clear of the teaser instead of the Code
+     line crowding it. */
+  padding-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.entry-figure-code .entry-inline-link {
+  padding-block: 13px;
+  margin-block: -13px;
+}
+.entry-figure-link {
+  display: block;
+  text-decoration: none;
+}
+.entry-figure-frame {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 184 / 276;
+  border: 1px solid var(--border-subtle);
+  /* Square corners (round-4 review): a poster is a printed sheet,
+     not a rounded card; DESIGN.md already declared radius 0. */
+  border-radius: 0;
+}
+.entry-figure img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* The source poster's own corners are rounded; a slight scale
+     crops them so the plate reads truly square (round-4 review). */
+  transform: scale(1.04);
+  filter: saturate(0.55) sepia(0.16) contrast(0.97) brightness(0.995);
+}
+/* On Carbone the bright poster plate is dimmed so it stops glaring
+   (round-3 review: dark brightness). */
+[data-theme="dark"] .entry-figure img {
+  /* Sobered further (review79): no glare, no pink cast on Carbone. */
+  filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
+}
+/* --- Hero frontispiece ----------------------------------------------------- */
+.hero {
+  /* Tighter than the old 96px top: the typographic hero carried a
+     tall void above and below (round-3 review). */
+  padding-block: 72px 56px;
+}
+
+.hero h1 {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+
+/* The job title is the subtitle, protagonist under the name
+   (Leonardo, 12 Dec 2026: the psychology lead is gone). */
+.hero-title-line {
+  font-weight: 600;
+  /* One step below the 30px section H2 (27px mobile): the subtitle
+     no longer ties the section headings (round-3 review). */
+  font-size: clamp(21px, 2.6vw, 26px);
+  line-height: 1.3;
+  /* Ink, not link blue (review-90): the exact title is a statement,
+     not a route — accent colour here was a false affordance. */
+  color: var(--text-primary);
+  margin-top: 16px;
+}
+
+/* Two nowrap segments: the break, when it comes, falls before the
+   middot segment — the middot is never orphaned at a line start. */
+.hero-title-segment {
+  white-space: nowrap;
+}
+
+/* Middot is its own span (review87, mirroring the Architecture
+   segments): when the title stacks on a phone the separator goes
+   with the break — no middot dangling at a line end. The stack
+   breakpoint is where the joined title stops fitting one line
+   (review90: at 481-522px it wrapped with the middot dangling
+   at the first line's end). */
+@media (max-width: 522px) {
+  .hero-title-segment {
+    display: block;
+  }
+
+  .hero-title-sep {
+    display: none;
+  }
+}
+
+.hero-line {
+  font-size: 20px;
+  line-height: 1.55;
+  /* Balanced wrap (review79): no orphan "at Plannix." on mobile. */
+  text-wrap: balance;
+  color: var(--text-secondary);
+  margin-top: 14px;
+  max-width: 34em;
+}
+
+/* --- About ----------------------------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 216px minmax(0, 1fr);
+  grid-template-areas: "portrait copy";
+  column-gap: 44px;
+  /* Whole right column (heading + copy) centred vertically on
+     the photo frame. About is the one section whose heading sits in
+     the content column, because the portrait defines its measure. */
+  align-items: center;
+}
+
+.about-text {
+  grid-area: copy;
+}
+
+.about-text .section-heading {
+  margin-bottom: 28px;
+}
+
+.about-story {
+  max-width: 36em;
+  margin-bottom: 16px;
+}
+
+.about-story:last-child {
+  margin-bottom: 0;
+}
+
+/* --- Entries: Projects ledger, Notes compact grid --------------------------
+   No entry numbers, no per-entry labels (adversarial review): the
+   section heading and the mono group heading say what an entry is. */
+/* Intros state facts plainly — no italic apology (round-2 review). */
+.entries-intro {
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+  max-width: 36em;
+}
+
+.entry-group {
+  margin-top: 28px;
+}
+
+.entry-group:first-of-type {
+  margin-top: 8px;
+}
+
+.entry-group-heading {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 2px;
+}
+
+.entry-group-intro {
+  color: var(--text-secondary);
+  margin-bottom: 8px;
+  max-width: 36em;
+}
+
+.entry {
+  padding-block: 18px;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+.entries .entry:first-child {
+  border-top: 0;
+}
+
+.entry-title {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+  margin-bottom: 6px;
+}
+
+/* Non-link titles carry less weight (review85 V05): 600 is the
+   linked title's voice (with its underline and ↗); an unlinked
+   title — Plannix, the Notes drafts — sits at true 400 in the
+   same size and ink, so weight alone never promises a route.
+   Notes keep their italic secondary form on top of this. */
+.entry-unpublished .entry-title {
+  font-weight: 400;
+}
+
+/* Role line for the unlinked current-job entry: mono, secondary,
+   declares the entry without a link affordance. */
+.entry-meta {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.03em; /* review87: role line fits 390px on one line */
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+/* Role-line segments stay whole (review87): the wrap, when it
+   comes at 320px, falls between segments — never after a comma. */
+.entry-meta-segment {
+  white-space: nowrap;
+}
+
+/* Compact rows: Notes drafts (declared once in the intro, no link
+   affordance to fake) and the eight AI plugins (linked, ↗ signal).
+   Two-column grid, smaller titles — density without the full ledger
+   uniform (adversarial review). */
+.entries-compact {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 44px;
+}
+
+.entry-compact {
+  padding-block: 14px;
+}
+
+.entries-compact .entry:nth-child(2) {
+  border-top: 0;
+}
+
+.entry-compact .entry-title {
+  font-size: 20px;
+  color: var(--text-primary);
+}
+
+/* Draft titles read as drafts: italic, secondary ink — never like
+   the upright linked plugin titles. The draft state itself is
+   declared once in the section intro; no per-entry marker repeats
+   it (round-4 review). */
+#notes .entry-title {
+  /* True italic 400 (review79): the inherited 600 had no italic face
+     and the browser manufactured a faux bold italic. */
+  font-style: italic;
+  font-weight: 400;
+  color: var(--text-secondary);
+}
+
+.entry-compact .entry-teaser {
+  font-size: 17px;
+  line-height: 1.55;
+}
+
+/* Compact linked titles (AI plugins) keep the >=44px target. */
+.entry-compact .entry-title a {
+  padding-block: 10px;
+  margin-block: -10px;
+}
+
+/* Letture: primary/secondary rows across the full reading column —
+   the divider runs the whole measure, the secondary sits in the
+   right margin (round-2 review: the 560px cap cut dividers short). */
+.book-rows {
+  max-width: none;
+}
+
+.book-row {
+  display: grid;
+  /* Title, dotted leader, secondary (review86): the leader carries
+     the eye across instead of a void between title and margin. */
+  grid-template-columns: auto minmax(24px, 1fr) auto;
+  /* Wider insets (review94): the leader never touches the title,
+     so it cannot read as the title's underline. */
+  column-gap: 18px;
+  align-items: baseline;
+  padding-block: 12px;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+.book-row:first-child {
+  border-top: 0;
+  padding-top: 4px;
+}
+
+.book-title {
+  font-family: var(--font-serif);
+  /* Weight semantics (review91 V02): 600 is the protagonist
+     weight — section headings, linked entry titles, the LB mark.
+     Book rows are unlinked ledger entries ("nothing to click"),
+     so their titles sit at text weight 400; the h3 semantics
+     stay, size and leader carry the row. Same logic as the
+     italic-400 draft note titles. */
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+}
+
+.book-leader {
+  /* Paler than the row rules (review94): a guide for the eye,
+     not a link affordance — the rows are not clickable and the
+     intro says so. */
+  border-bottom: 1px dotted color-mix(in oklch, var(--text-secondary) 30%, transparent);
+  transform: translateY(-5px);
+}
+
+.book-secondary {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.book-line {
+  color: var(--text-secondary);
+  margin-top: 2px;
+}
+
+.entry-title a {
+  color: var(--text-primary);
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  /* Declared >=44px target (review 2026-12-12 P2): padding grows the
+     hit box into the surrounding whitespace, negative margin keeps
+     the ledger rhythm exactly where it was. */
+  display: inline-block;
+  padding-block: 7px;
+  margin-block: -7px;
+}
+
+.entry-title a {
+  transition: color 180ms var(--ease-out);
+}
+
+.entry-title a:hover,
+.entry:focus-within .entry-title a {
+  color: var(--accent-text-small);
+}
+
+/* Inline prose links meet the same declared 44px floor without moving
+   the sentence: padding grows the hit box, negative margin gives the
+   space back to the line (residual review 2026-12-12, "Code"). */
+.entry-inline-link {
+  display: inline-block;
+  padding: 10px 5px;
+  margin: -10px -5px;
+  transition: color 180ms var(--ease-out);
+}
+
+.entry-teaser {
+  color: var(--text-secondary);
+  max-width: 36em;
+}
+
+/* --- Stack: monochrome official marks, marginal rhythm --------------------- */
+.stack-group {
+  margin-top: 26px;
+}
+
+/* Group rule at full column measure (review85 V03): one dotted
+   rule under the category label runs the whole 760px column,
+   instead of per-item rule segments broken by the column gaps.
+   Items carry no border of their own — the group rule and the
+   row rhythm do the separating, like the inventory rows below. */
+.stack-category {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  border-bottom: 1px dotted var(--border-subtle);
+  padding-bottom: 8px;
+  margin-bottom: 2px;
+}
+
+.stack-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 40px;
+  list-style: none;
+}
+
+/* Three-tool groups take one three-column row instead of leaving a
+   hole in the second row (residual review 2026-12-12). */
+.stack-grid-count-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 28px;
+}
+
+/* One mark column for every group (round-4 review): the
+   three-tool groups no longer squeeze the mark box. */
+
+.stack-grid-count-1 {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.stack-glyph {
+  /* Monochrome like every other mark (adversarial review: the blue
+     glyph was the one coloured logo on the page). Same optical box
+     as the 28px logos, flush left with them. */
+  color: var(--text-secondary);
+}
+
+.stack-glyph {
+  opacity: 0.82; /* inside the marks tone range (review85 V04) */
+}
+
+.stack-glyph svg {
+  /* Glyph class, like the other line marks (review-90). */
+  width: calc(29px * var(--mark-scale, 1));
+  height: calc(29px * var(--mark-scale, 1));
+}
+
+.stack-static .stack-name {
+  text-decoration: none;
+}
+
+/* Architecture interests: segment pairs stay whole; on mobile the
+   pairs stack as two clean lines and the inter-pair middot is
+   dropped — nothing dangles at a line end (review86). */
+.stack-name-segment {
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .stack-name-segment {
+    display: block;
+  }
+
+  .stack-name-sep {
+    display: none;
+  }
+}
+
+.stack-item {
+  padding-block: 11px;
+  /* No per-item rule (review85 V03): the category rule above
+     runs the full column; segmented item rules only broke it. */
+}
+
+.stack-link {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  min-height: 44px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.stack-body {
+  display: grid;
+}
+
+.stack-mark {
+  display: inline-flex;
+  align-items: center;
+  /* Flush with the category heading: centred marks read as indented,
+     the Architecture glyph most of all (round-2 review). */
+  justify-content: flex-start;
+  width: 36px;
+  height: 36px;
+}
+
+/* Mark normalisation (review-90, screenshot-verified light+dark):
+   optical classes by area and shape, not one box for every brand.
+   Solid boxes shrink so they stop reading as slabs; wide marks get
+   width so their glyph survives; small/pale glyphs enlarge so they
+   stay legible. Tone (opacity/filter) is normalised per brand on
+   top of the class size. Classes, desktop measure:
+     box    23-24px  typescript, storybook, turborepo, sentry,
+                     posthog, intercom (solid field, white glyph)
+     glyph  27-34px  react, tanstack, hono, upstash, bruno, oxc,
+                     claude, github, architecture (line/small ink)
+     wide   33-34px  sst, vitest, playwright (landscape glyph)
+     aws    28px     solid box, but its wordmark needs the size
+   Mobile scales every class by --mark-scale (22/26).
+   Extremes compressed again (review90, after review86 V02 /
+   review85 V04): range is now 26-29px — the 25px boxes and the 30px
+   wide marks step in, the 0.68 whispers (aws/posthog/intercom/
+   github) and the 0.80/0.84 shouts (sst/upstash/vitest/bruno)
+   step in with them; classes and per-brand ordering survive.
+   Bruno keeps the wide end of the range: its glyph sits small
+   inside its source padding (review94).
+   Solid boxes (review91 V03): a solid field carries weight by
+   AREA, so at glyph opacity (0.70-0.78) the boxes still read as
+   slabs beside line marks. Box opacity steps down a class —
+   0.58-0.62 light, 0.58-0.64 dark — while glyph/wide marks keep
+   0.70-0.78; per-brand ordering inside the class survives, hover
+   still wakes +0.18. In dark they invert strongly (0.84-0.88) at
+   that reduced opacity, legible without glaring as a pale tile
+   on Carbone. */
+.stack-mark img {
+  width: calc(var(--mark-w, 26px) * var(--mark-scale, 1));
+  height: calc(var(--mark-h, 26px) * var(--mark-scale, 1));
+  object-fit: contain;
+  filter: grayscale(1) contrast(1.08) brightness(var(--mark-bright, 0.85));
+  opacity: var(--mark-opacity, 0.72);
+}
+
+.stack-mark img[data-mark="typescript"] { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.9; --mark-opacity-dark: 0.64; --mark-invert: 0.88; --mark-bright-dark: 1.02; }
+.stack-mark img[data-mark="react"]      { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.7; --mark-bright: 0.82; --mark-opacity-dark: 0.7; --mark-invert: 0.82; --mark-bright-dark: 1; }
+.stack-mark img[data-mark="tanstack"]   { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.88; --mark-opacity-dark: 0.62; --mark-invert: 0.78; --mark-bright-dark: 0.98; } /* solid tile: box class; source vector is 180px intrinsic, displayed 26px, never upscaled (review86) */
+.stack-mark img[data-mark="hono"]       { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.72; --mark-bright: 0.88; --mark-opacity-dark: 0.74; --mark-invert: 0.68; --mark-bright-dark: 1.05; }
+.stack-mark img[data-mark="sst"]        { --mark-w: 29px; --mark-h: 22px; --mark-opacity: 0.78; --mark-bright: 0.7; --mark-opacity-dark: 0.72; --mark-invert: 0.18; --mark-bright-dark: 0.85; }
+.stack-mark img[data-mark="aws"]        { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.60; --mark-bright: 1; --mark-opacity-dark: 0.60; --mark-invert: 0.86; --mark-bright-dark: 1; }
+.stack-mark img[data-mark="upstash"]    { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.5; --mark-opacity-dark: 0.72; --mark-invert: 0.05; --mark-bright-dark: 0.8; }
+.stack-mark img[data-mark="vitest"]     { --mark-w: 29px; --mark-h: 19px; --mark-opacity: 0.78; --mark-bright: 0.58; --mark-opacity-dark: 0.78; --mark-invert: 0.12; --mark-bright-dark: 0.88; }
+.stack-mark img[data-mark="playwright"] { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.8; --mark-opacity-dark: 0.76; --mark-invert: 0.72; --mark-bright-dark: 1.05; }
+.stack-mark img[data-mark="storybook"]  { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.95; --mark-opacity-dark: 0.62; --mark-invert: 0.86; --mark-bright-dark: 1; }
+.stack-mark img[data-mark="bruno"]      { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.68; --mark-opacity-dark: 0.8; --mark-invert: 0.18; --mark-bright-dark: 1; } /* glyph sits small inside its source padding (review94) */
+.stack-mark img[data-mark="oxc"]        { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.74; --mark-bright: 0.9; --mark-opacity-dark: 0.76; --mark-invert: 0.85; --mark-bright-dark: 1.05; } /* typographic Ox mark, monochrome */
+.stack-mark img[data-mark="turborepo"]  { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.8; --mark-opacity-dark: 0.60; --mark-invert: 0.72; --mark-bright-dark: 0.95; }
+.stack-mark img[data-mark="sentry"]     { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.60; --mark-bright: 1; --mark-opacity-dark: 0.60; --mark-invert: 0.86; --mark-bright-dark: 1; }
+.stack-mark img[data-mark="posthog"]    { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.58; --mark-bright: 1.05; --mark-opacity-dark: 0.58; --mark-invert: 0.86; --mark-bright-dark: 0.98; }
+.stack-mark img[data-mark="intercom"]   { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.58; --mark-bright: 1.05; --mark-opacity-dark: 0.58; --mark-invert: 0.86; --mark-bright-dark: 0.98; }
+.stack-mark img[data-mark="claude"]     { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.72; --mark-bright: 0.85; --mark-opacity-dark: 0.76; --mark-invert: 0.68; --mark-bright-dark: 1.08; }
+.stack-mark img[data-mark="github"]     { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.7; --mark-bright: 0.9; --mark-opacity-dark: 0.7; --mark-invert: 0.76; --mark-bright-dark: 0.95; }
+
+[data-theme="dark"] .stack-mark img {
+  filter: grayscale(1) invert(var(--mark-invert, 0.8)) brightness(var(--mark-bright-dark, 0.95));
+  opacity: var(--mark-opacity-dark, 0.72);
+}
+
+.stack-name {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.04em;
+  margin-bottom: 1px;
+  padding-top: 2px;
+  color: var(--text-primary);
+  text-decoration: underline;
+  text-decoration-color: var(--accent-primary);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+span.stack-name-static {
+  text-decoration: none; /* no href (Oxlint + Oxfmt): no false link affordance */
+}
+
+a.stack-name {
+  display: inline-block;
+  justify-self: start;
+  /* Short names (SST, AWS) keep the 44px target even with the
+     quieter ↗ (review86). */
+  min-width: 44px;
+  padding: 13px 6px 13px 0;
+  margin: -11px 0 -12px;
+}
+
+.stack-item:hover a.stack-name,
+a.stack-name:hover {
+  color: var(--accent-text-small);
+}
+
+.stack-line {
+  color: var(--text-secondary);
+  font-size: 16px;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Full inventory: native <details>, open by default (Leonardo,
+   15 Dec 2026: not collapsed; toggle stays).
+   Native disclosure keeps it keyboard/AT accessible and usable
+   without JS; the summary is a >=44px target with a visible hint. */
+.stack-inventory-details {
+  margin-top: 36px;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+.stack-inventory-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding-block: 10px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.stack-inventory-summary::-webkit-details-marker {
+  display: none;
+}
+
+.stack-inventory-summary-label {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 20px;
+  color: var(--text-secondary);
+}
+
+.stack-inventory-summary-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-text-small);
+  white-space: nowrap;
+}
+
+/* One signal only (review86 V06): the Show all / Hide word is
+   the disclosure affordance — no chevron beside it, no underline
+   under it. The label stays the quiet italic annotation. */
+
+.stack-inventory-summary:hover .stack-inventory-summary-label {
+  color: var(--text-primary);
+}
+
+.stack-inventory-hint-open {
+  display: none;
+}
+
+.stack-inventory-details[open] .stack-inventory-hint-open {
+  display: inline;
+}
+
+.stack-inventory-details[open] .stack-inventory-hint-closed {
+  display: none;
+}
+
+.stack-inventory-row {
+  display: grid;
+  /* Category column tightened (round-3): the old 212px + 24px gap
+     pushed Side projects' last tool (Vercel) onto an orphan line;
+   text-only tools now fit one line beside the full category. */
+  grid-template-columns: 212px minmax(0, 1fr);
+  gap: 20px;
+  padding-block: 11px;
+  border-top: 1px dotted var(--border-subtle);
+}
+
+.stack-inventory-category {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  /* Categories are secondary labels, like every group label on the
+     page; the tools themselves carry the ink (review86). */
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  margin: 3px 0 0;
+  /* One line, always: "Payments & integrations" wrapped at 168px. */
+  white-space: nowrap;
+}
+
+.stack-inventory-tools {
+  display: flex;
+  flex-wrap: wrap;
+  /* Middot separators carry the grouping (review91 V04), so the
+     column gap tightens to 8px: sep + gaps read as one ledger
+     line and the longest rows (Frontend, Side projects) still
+     hold one line at the full measure (measured; 10px wrapped
+     them with a dangling middot). */
+  gap: 7px 8px;
+  align-items: center;
+}
+
+.stack-inventory-tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-primary);
+  white-space: nowrap;
+}
+
+/* Separator in secondary ink (review91 V04): punctuation, not a
+   tool — it never competes with the names it joins. */
+.stack-inventory-sep {
+  color: var(--text-secondary);
+}
+
+/* Where the tools column narrows and rows wrap (<=819px), the
+   middot drops and gap rhythm alone separates — a separator
+   travelling with its tool would dangle at a line start, the
+   same rule as the Architecture middots (review86). From
+   820px every inventory row holds one line (measured). */
+@media (max-width: 819px) {
+  .stack-inventory-sep {
+    display: none;
+  }
+}
+
+/* Three-tool groups keep one row while the column is wide; the
+   mobile two-column compact grid takes over at 640px. */
+
+@media (max-width: 640px) {
+  .stack-inventory-row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 10px;
+    padding-block: 14px;
+  }
+}
+
+/* --- Footer ----------------------------------------------------------------
+   Aligned to the reading column on the same grid as .page, never
+   centred. Desktop (review-90): no slab — a hairline on the page
+   surface and the colophon, coherent with the ledger rules above;
+   the rail already carries signature and Elsewhere, so the footer
+   repeats neither. At <=1024px, where the rail is absent, the dark
+   slab returns with the full LB signature and the contact links.
+   Declared void (review91 V06): the desktop band is exactly the
+   63px the rail reserves, hairline across the full column,
+   colophon on the left axis; the empty right of the measure is
+   margin, not a missing block — signature, contacts and Milan
+   time are already on screen in the rail and are not repeated
+   to fill it. */
+.site-footer {
+  /* Positioned above the fixed rail, whose height reserves this
+     footer: at the page foot nothing in the rail is pushed off
+     the top or half-covered (round-4 review). */
+  position: relative;
+  z-index: 60;
+  background: var(--surface-page);
+  color: var(--text-secondary);
+  border-top: 1px solid var(--border-subtle);
+  padding-block: 16px 18px;
+  text-align: left;
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: minmax(0, var(--content-max)) var(--rail-width);
+  gap: var(--page-gap);
+  justify-content: center;
+  max-width: 1100px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+
+.footer-body {
+  grid-column: 1;
+  min-width: 0;
+}
+
+.footer-links {
+  display: none;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+}
+
+@media (max-width: 1024px) {
+  .footer-inner {
+    display: block;
+    /* Same centred 760px measure as the top-bar page column. */
+    max-width: calc(var(--content-max) + 56px);
+    padding-inline: 28px;
+  }
+
+  .footer-links {
+    display: flex;
+  }
+
+  .site-footer {
+    background: var(--surface-dark);
+    color: var(--text-on-dark);
+    border-top-color: var(--border-on-dark);
+    padding-block: 26px 30px;
+  }
+}
+
+@media (max-width: 640px) {
+  .footer-inner {
+    max-width: calc(var(--content-max) + 40px);
+    padding-inline: 20px;
+  }
+
+  /* Contact links (review79): 13px mono, 15px arrows like every
+     external link — one row at 390px, wrapping whole to a second
+     row at 320px instead of shrinking type and arrows to fit. */
+  .footer-links {
+    gap: 4px 18px;
+    font-size: 13px;
+  }
+
+  .footer-links a {
+    white-space: nowrap;
+  }
+}
+
+.footer-links a {
+  color: var(--accent-on-dark);
+  text-decoration-color: var(--accent-on-dark);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+.footer-links a:hover {
+  color: var(--text-on-dark);
+}
+
+.footer-colophon {
+  font-style: italic;
+  font-size: 17px;
+  color: var(--text-secondary);
+}
+
+/* Desktop balance (review87): the colophon sits on the reading
+   column's left axis, with every heading and entry above it —
+   review86's right-aligned lone line read stranded. No invented
+   element, no repeated signature/contacts/time. */
+@media (min-width: 1025px) {
+  .footer-colophon {
+    text-align: left;
+  }
+
+  /* Dark desktop footer closure (review86 V08, review85 V07):
+     still no signature/contacts repeat and the same 63px height
+     the rail reserves, but the band itself now closes the page —
+     the darker surface-dark step under a stronger hairline, the
+     colophon stepped up toward ink. On Carbone the page-surface
+     band read as the page simply stopping. */
+  [data-theme="dark"] .site-footer {
+    background: var(--surface-dark);
+    border-top-color: color-mix(in oklch, var(--text-on-dark) 36%, transparent);
+  }
+
+  [data-theme="dark"] .footer-colophon {
+    color: color-mix(in oklch, var(--text-primary) 90%, var(--text-secondary));
+  }
+}
+
+@media (max-width: 1024px) {
+  .footer-colophon {
+    color: var(--text-on-dark);
+    margin-top: 8px;
+  }
+}
+
+@media print {
+  .site-footer {
+    background: none;
+    color: var(--text-secondary);
+  }
+
+  .footer-colophon {
+    color: var(--text-secondary);
+  }
+
+  .footer-signature .signature-mark {
+    color: var(--text-primary);
+  }
+
+  .footer-signature .signature-note {
+    color: var(--text-secondary);
+  }
+}
+
+/* --- Responsive: rail becomes a top bar with visible nav ------------------- */
+@media (max-width: 1024px) {
+  .page {
+    display: block;
+    /* Reading column centred at its full 760px measure under the
+       top bar (round-3 review), narrowing only with the viewport. */
+    max-width: calc(var(--content-max) + 56px);
+    margin-inline: auto;
+    padding-inline: 28px;
+  }
+
+  main {
+    max-width: var(--content-max);
+    margin-inline: auto;
+  }
+
+  .rail {
+    display: none;
+  }
+
+  .mobile-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-inline: -28px;
+    /* On the reading-column grid (review87): nav starts where the
+       column starts, toggle ends where it ends, at 1024px too. */
+    padding: 6px 28px;
+    background: var(--surface-page);
+    border-bottom: 1px solid var(--border-subtle);
+  }
+
+  .mobile-nav {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 2px 16px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    white-space: nowrap;
+  }
+
+  .mobile-nav a {
+    gap: 4px;
+    color: var(--text-secondary);
+    text-decoration: none;
+    padding-block: 10px;
+    min-height: 44px;
+    /* Target width >=44px too (review91 V01): About/Notes/Stack
+       were 39px at tablet, 32px at 320px. +12px padding right,
+       compensated by -12px margin: labels, gaps and the one-row
+       bar at 320px do not move (outer width stays the text
+       width); the hit box extends into the following gap —
+       centres are <44px apart at 320px, so neighbouring boxes
+       share the gap strip and the label centre always resolves
+       to its own item. Letture's box ends exactly at the toggle
+       separator at 320px, never over the switch. */
+    min-width: 44px;
+    padding-right: 12px;
+    margin-right: -12px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .mobile-bar .theme-toggle {
+    padding: 0;
+  }
+
+  .mobile-nav a[aria-current="true"] {
+    color: var(--text-primary);
+  }
+
+  /* Underline on the label only (review91 V01): never across
+     the compensated hit padding. */
+  .mobile-nav a[aria-current="true"] .nav-label {
+    text-decoration: underline;
+    text-decoration-color: var(--accent-primary);
+    text-decoration-thickness: 2px;
+    text-underline-offset: 5px;
+  }
+
+  /* Heading lands ~88px (bar 57 + 31), inside the 96px scroll-spy
+     band (review87): fragment/click landing and current item
+     agree; the section hairline passes under the bar. */
+  .section {
+    scroll-margin-top: 16px;
+  }
+
+  #about {
+    scroll-margin-top: 24px;
+  }
+
+  #notes,
+  #letture {
+    scroll-margin-top: 32px;
+  }
+
+  .hero {
+    padding-block: 48px 44px;
+  }
+}
+
+/* Tablet top bar (review79): the five labels group at the left on
+   one consistent gap; the theme toggle is separated at the right
+   edge by space and a dotted marginal rule — it no longer reads
+   as a sixth nav item (the spread layout left 102px nav gaps
+   against a 32px toggle gap). */
+@media (min-width: 641px) and (max-width: 1024px) {
+  .mobile-bar {
+    gap: 24px;
+  }
+
+  .mobile-nav {
+    flex: none;
+    justify-content: flex-start;
+    gap: 2px 28px;
+    padding-right: 0;
+  }
+
+  .mobile-bar .theme-toggle {
+    margin-left: auto;
+    border-left: 1px dotted var(--border-subtle);
+    padding-left: 20px;
+  }
+}
+
+@media (max-width: 640px) {
+  .page {
+    max-width: calc(var(--content-max) + 40px);
+    padding-inline: 20px;
+  }
+
+  .mobile-bar {
+    margin-inline: -20px;
+    padding-inline: 20px; /* nav/toggle on the content edges */
+  }
+
+  /* Phone anchor: heading lands ~84px, inside the 96px band. */
+  .section {
+    scroll-margin-top: 36px;
+  }
+
+  #about {
+    scroll-margin-top: 36px;
+  }
+
+  #notes,
+  #letture {
+    scroll-margin-top: 40px;
+  }
+}
+
+/* 1025-1100px is the compressed zone: the rail narrows and the gap
+   tightens so the reading column keeps its 760px measure. Below
+   1025px the rail gives way to the top bar and the column centres
+   at max 760px (round-3 review: the old 901/900 cliff squeezed the
+   column to ~600px beside a full rail). */
+@media (max-width: 1100px) and (min-width: 1025px) {
+  :root {
+    /* Full 180px rail even at 1025px (review-90): the gap absorbs
+       the compression, so Fold and Elsewhere keep their desktop
+       breathing room and the column stays 760px. */
+    --rail-width: 180px;
+    --page-gap: 28px;
+  }
+
+  /* Rail labels stay on one line in the narrow rail (the Instagram
+     handle wrapped, orphaning its ↗). */
+  .rail {
+    font-size: 13px;
+  }
+
+  .site-nav a,
+  .rail-block a {
+    white-space: nowrap;
+  }
+
+  html[data-rail="collapsed"] {
+    --rail-width: var(--rail-width-collapsed);
+  }
+
+  .page,
+  .footer-inner {
+    padding-inline: 24px;
+  }
+
+
+  .about-grid {
+    grid-template-columns: 184px minmax(0, 1fr);
+    column-gap: 32px;
+  }
+
+  .entries-compact {
+    column-gap: 32px;
+  }
+
+  .stack-grid {
+    column-gap: 32px;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --space-section-y: 48px;
+  }
+
+  /* Five section labels on one row (no Home): text only. */
+  .mobile-nav {
+    gap: 2px 14px;
+  }
+
+  /* Phone toggle form (review-90): the state word plus a square
+     marker — the plate would crowd the one-row bar, the word
+     never goes. Same switch, same >=44px target. The dotted
+     separator the tablet bar already had (review94): the toggle
+     is not a sixth nav item at phone widths either. */
+  .mobile-bar .theme-toggle {
+    border-left: 1px dotted var(--border-subtle);
+    padding-left: 14px;
+  }
+
+  .mobile-bar .theme-toggle-track {
+    display: none;
+  }
+
+  .mobile-bar .theme-toggle-label::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 6px;
+    border-radius: 1px;
+    /* Same hollow/filled state language as the plate knob. */
+    background: var(--toggle-knob);
+    box-shadow: inset 0 0 0 1.5px var(--toggle-knob-edge);
+    vertical-align: -1px;
+  }
+
+  .mobile-bar .theme-toggle[aria-checked="true"] .theme-toggle-label::before {
+    background: var(--toggle-knob-on);
+    box-shadow: none;
+  }
+
+  .section-heading {
+    font-size: 27px;
+  }
+
+  .hero {
+    padding-block: 40px 36px;
+  }
+
+  .hero-signature {
+    margin-bottom: 18px;
+  }
+
+  /* Hero balance (review90): at 20px the balanced line broke
+     into a narrow 191/166px column inside the 350px measure at
+     390px, void to its right. At 19px it takes the full measure
+     on one line at 390px and still balances into two even lines
+     below that — never the pretty-wrap orphan "at Plannix." */
+  .hero-line {
+    font-size: 19px;
+    letter-spacing: -0.005em;
+  }
+
+  #about {
+    padding-block: 48px;
+  }
+
+  #notes {
+    padding-block: 44px;
+  }
+
+  #letture {
+    padding-block: 44px 28px;
+  }
+
+  .stack-item {
+    padding-block: 9px;
+  }
+
+  .entries-compact {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .entries-compact .entry:nth-child(2) {
+    border-top: 1px dotted var(--border-subtle);
+  }
+
+  .entry-compact {
+    padding-block: 10px;
+  }
+
+  .entry-compact .entry-title {
+    margin-bottom: 4px;
+  }
+
+  .about-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "heading"
+      "copy"
+      "portrait";
+    row-gap: 20px;
+    align-items: start;
+    padding-bottom: 0;
+  }
+
+  /* Mobile: heading, copy, portrait stack in that order. */
+  .about-text {
+    display: contents;
+  }
+
+  .about-text .section-heading {
+    grid-area: heading;
+    margin-bottom: 0;
+  }
+
+  .about-copy {
+    grid-area: copy;
+    padding-top: 0;
+  }
+
+  .about-portrait {
+    /* Flush left on the copy axis, widened (review79):
+       min(240px, 66vw) — the 208px plate left a 142px void at
+       390px. Shape A unchanged. */
+    width: min(240px, 66vw);
+    justify-self: start;
+  }
+
+
+  body {
+    font-size: 18px;
+  }
+
+
+  .entry-title a {
+    padding-block: 8px;
+    margin-block: -8px;
+  }
+
+  /* Poster keeps the side-by-side layout on mobile at 92px
+     (review85 hierarchy, source still never upscaled); the text
+     column narrows and wraps beside it instead of stacking
+     over a void. */
+  .entry-with-figure {
+    grid-template-columns: 92px minmax(0, 1fr);
+    column-gap: 18px;
+    align-items: start;
+  }
+
+  .entry-figure {
+    width: min(92px, 100%);
+  }
+
+  /* Letture mobile: meta under the title, full width, divider
+     across the whole column (round-3 review). */
+  .book-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2px;
+    padding-block: 14px;
+  }
+
+  .book-leader {
+    display: none;
+  }
+
+  .book-secondary {
+    text-align: left;
+    white-space: normal;
+  }
+
+  /* Stack mobile: two compact columns per category (round-3);
+     Architecture (single entry) keeps the full measure. */
+  .stack-grid,
+  .stack-grid-count-3 {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 20px;
+  }
+
+  .stack-grid-count-1 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* No grid hole (round-4 review): in a three-tool group the third
+     item spans both mobile columns instead of leaving an empty
+     cell beside it; its line takes the full measure. */
+  .stack-grid-count-3 .stack-item:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .stack-link {
+    /* 30px mark column: the wide/glyph classes (<=28.8px scaled)
+       fit without clipping (review-90). Description spans the
+       whole item under mark+name (review79): at 127px the lines
+       ran to five narrow rows (AWS); spanning gives 165px. */
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-areas:
+      "mark name"
+      "line line";
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+
+  .stack-body {
+    display: contents;
+  }
+
+  .stack-mark {
+    grid-area: mark;
+  }
+
+  .stack-name {
+    grid-area: name;
+    align-self: center;
+  }
+
+  .stack-line {
+    grid-area: line;
+  }
+
+  /* Spanning third item (review90): same mark/name axis as its
+     siblings, and its description takes the FULL item width
+     under mark+name — not the half measure on the second
+     column's axis, which left it running to four narrow rows
+     beside a void. One layout at every phone width. */
+  .stack-grid-count-3 .stack-item:last-child .stack-link {
+    grid-template-columns: 30px minmax(0, 1fr);
+    grid-template-areas:
+      "mark name"
+      "line line";
+    column-gap: 8px;
+    row-gap: 2px;
+  }
+
+  .stack-mark {
+    width: 30px;
+    height: 30px;
+  }
+
+  /* Optical classes scale together on mobile (22/26), tone vars
+     unchanged from desktop. */
+  .stack-mark {
+    --mark-scale: 0.846;
+  }
+
+  .stack-name {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+
+  a.stack-name {
+    white-space: nowrap;
+  }
+
+  .stack-line {
+    font-size: 15px;
+    line-height: 1.4;
+  }
+
+  .stack-group {
+    margin-top: 16px;
+  }
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  .hero-signature,
+  .footer-signature {
+    display: flex;
+  }
+
+  .footer-links {
+    display: flex;
+  }
+
+  .footer-inner {
+    display: block;
+  }
+
+  /* The inventory prints in full where the engine allows forcing
+     closed <details> content visible. */
+  .stack-inventory-details:not([open]) > .stack-inventory {
+    display: block;
+  }
+
+  .stack-inventory-summary-hint {
+    display: none;
+  }
+
+  .rail,
+  .mobile-bar,
+  .theme-toggle,
+  .rail-toggle,
+  .skip-link {
+    display: none !important;
+  }
+
+  .page {
+    display: block;
+  }
+
+  a[href^="http"]:not(.entry-figure-link)::after {
+    content: " (" attr(href) ")";
+    font-size: 13px;
+  }
+
+  .section {
+    padding-block: 32px;
+  }
+}
+
+/* Narrow phones: the one-row bar fits 320px at the full 13px
+   (round-3 review: Home left the bar, so type never shrinks below
+   13px; only gaps and the switch track tighten). */
+@media (max-width: 430px) {
+  .mobile-bar {
+    padding-inline: 12px;
+  }
+
+  /* Track flush right in the 44px button, so its visual right margin
+     equals the bar's left padding (review-correzione micro-observation). */
+  .mobile-bar .theme-toggle {
+    justify-content: flex-end;
+  }
+
+  .mobile-nav {
+    font-size: 13px;
+    /* Tracking pays for the toggle separator (review94): at
+       360px the squeezed toggle label overflowed the bar. */
+    letter-spacing: -0.05em;
+    gap: 2px 10px;
+  }
+
+  .mobile-nav a {
+    gap: 3px;
+  }
+
+  .mobile-bar .theme-toggle {
+    flex: none;
+    gap: 7px;
+    padding-left: 10px;
+  }
+
+  .mobile-bar .theme-toggle-label {
+    min-width: 0;
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 340px) {
+  .mobile-bar {
+    /* 320px spacing (review87): edges open to 14px (content sits
+       at 20px), paid for by tracking — not by squeezing the
+       toggle against Letture. Type stays 13px. The toggle
+       separator (review94) is paid for the same way: tighter
+       tracking and nav gaps, never smaller type. */
+    padding-inline: 14px;
+    gap: 8px;
+  }
+
+  .mobile-nav {
+    font-size: 13px;
+    letter-spacing: -0.11em;
+    gap: 2px 6px;
+  }
+
+  .mobile-bar .theme-toggle {
+    padding-left: 8px;
+  }
+
+  .mobile-nav a {
+    gap: 2px;
+  }
+
+  .mobile-bar .theme-toggle {
+    gap: 4px;
+  }
+
+  .mobile-bar .theme-toggle-label::before {
+    margin-right: 4px;
+  }
+}
+
+/* --- Living marginalia + micro-interactions (Leonardo, 12 Dec 2026) -------
+   Archive-ledger hover, one live datum (Milan time, one per screen:
+   rail on desktop, footer where the rail is absent — no bracket
+   counts, adversarial review), and a sober typographic entrance.
+   The portrait Ken Burns is gone (variant A clean). All of it stops
+   under prefers-reduced-motion; content is complete without JS and
+   visible by default (JS hides only rows below the viewport). */
+
+/* Milan time, one per screen */
+.rail-time {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  color: var(--text-secondary);
+  /* Separator under the theme toggle's state word (review86
+     V07): toggle and live datum are two annotations, divided by
+     the same dotted marginal rule as everywhere else. The bar
+     form keeps its dotted border-left before the toggle. */
+  border-top: 1px dotted var(--border-subtle);
+  padding-top: 8px;
+  align-self: flex-start;
+}
+
+/* Collapsed rail (review87): signature note stacks in two lines
+   in the 64px strip (declared, same form), and Milan time stacks
+   label over value on the same left axis — the fact keeps its
+   name instead of leaving an orphan number. */
+html[data-rail="collapsed"] .rail-time {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.35;
+}
+
+html[data-rail="collapsed"] .rail-time .milan-label {
+  display: block;
+}
+
+.footer-time {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 13px;
+  color: var(--text-on-dark);
+}
+
+/* Ledger micro-interactions, linked entries only: the title steps
+   3px into the page, the hairline darkens. Unpublished notes and
+   book rows stay still — no fake affordance. */
+.entry {
+  transition: border-top-color 180ms var(--ease-out);
+}
+
+.entry-title {
+  transition: transform 180ms var(--ease-out);
+}
+
+.entry-linked:hover,
+.entry-linked:focus-within {
+  border-top-color: color-mix(in oklch, var(--text-secondary) 42%, transparent);
+}
+
+.entry-linked:hover .entry-title,
+.entry-linked:focus-within .entry-title {
+  transform: translateX(3px);
+}
+
+/* Stack, reduced: name steps, mark wakes (the group rule is
+   static — review85 V03 removed the per-item hairlines). */
+
+.stack-name {
+  display: inline-block;
+  transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+}
+
+.stack-mark img {
+  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+}
+
+.stack-item:hover .stack-name,
+.stack-item:focus-within .stack-name {
+  transform: translateX(2px);
+}
+
+.stack-item:hover .stack-mark img,
+.stack-item:focus-within .stack-mark img {
+  /* Wakes from its normalised tone, never to a full slab. */
+  opacity: min(1, calc(var(--mark-opacity, 0.72) + 0.18));
+  transform: scale(1.05);
+}
+
+[data-theme="dark"] .stack-item:hover .stack-mark img,
+[data-theme="dark"] .stack-item:focus-within .stack-mark img {
+  opacity: min(1, calc(var(--mark-opacity-dark, 0.72) + 0.18));
+}
+
+/* Typographic entrance: hero lines rise in order, the magenta
+   signature rule is drawn. CSS only, ends at rest, print-safe. */
+@keyframes hero-rise {
+  /* Opacity floor 0.4 (round-4 review): the entrance is a settle,
+     never a fade from invisible. */
+  from {
+    opacity: 0.4;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero > * {
+  animation: hero-rise 500ms var(--ease-out) both;
+}
+
+/* Reduced stagger (round-4 review): 40ms steps, done by ~620ms. */
+.hero > *:nth-child(2) { animation-delay: 40ms; }
+.hero > *:nth-child(3) { animation-delay: 80ms; }
+.hero > *:nth-child(4) { animation-delay: 120ms; }
+.hero > *:nth-child(5) { animation-delay: 160ms; }
+
+@keyframes rule-draw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.signature-rule {
+  transform-origin: left center;
+  animation: rule-draw 500ms var(--ease-out) 120ms both;
+}
+
+/* Hairline scroll reveal, once. Visible by default: JS adds .reveal
+   only to rows strictly below the viewport, with anchor and timeout
+   fallbacks that reveal everything (see routes/index.tsx). */
+.reveal {
+  /* Low-risk floor (review-90): a row below the viewport is barely
+     dimmed, never invisible — if the observer never fires, the
+     page still reads complete. */
+  opacity: 0.6;
+  transform: translateY(4px);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out),
+    border-top-color 450ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero > *,
+  .signature-rule {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .entry-linked:hover .entry-title,
+  .entry:focus-within .entry-title,
+  .stack-item:hover .stack-name,
+  .stack-item:focus-within .stack-name,
+  .stack-item:hover .stack-mark img,
+  .stack-item:focus-within .stack-mark img {
+    transform: none;
+  }
+}
+
+@media print {
+  .hero > *,
+  .signature-rule {
+    animation: none;
+  }
+
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Low desktop viewport (review79, extended review94): Elsewhere
+   stays visible, no scrolling to discover contacts. The full
+   rail needs 786px of content, so it already overflowed at
+   800/768px tall and the Milan time left the screen at 720px —
+   compression now starts at 850px. Three tiers, targets stay
+   >=44px and the signature keeps its form throughout:
+   - <=850px tall: air compresses (padding, gaps, 44px rows),
+     foot stays stacked; fits whole at 768px and 800px.
+   - <=760px tall: air compresses further and the foot (toggle +
+     Milan time) becomes one row, so the single-column rail fits
+     whole at 720px and down to ~641px; the foot pins sticky
+     with its hairline.
+   - <=640px tall: nav and Elsewhere pair into two columns
+     (Home/About, Projects/Notes, Stack; LinkedIn/GitHub,
+     Instagram spanning), fitting whole at 480px. Below that the
+     rail scrolls with a fade cue over the pinned foot. */
+@media (min-width: 1025px) and (max-height: 850px) {
+  .rail {
+    padding: 32px 0 20px;
+    gap: 28px;
+  }
+
+  .rail-body {
+    gap: 24px;
+  }
+
+  .site-nav a,
+  .rail-block a {
+    min-height: 44px;
+  }
+
+  .rail-label {
+    padding-top: 12px;
+    margin-bottom: 4px;
+  }
+
+  .rail-foot {
+    gap: 12px;
+    padding-top: 12px;
+  }
+}
+
+@media (min-width: 1025px) and (max-height: 760px) {
+  .rail {
+    padding: 18px 0 12px;
+    gap: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in oklch, var(--text-secondary) 45%, transparent) transparent;
+    scroll-padding-block-end: 64px;
+  }
+
+  .rail-body {
+    gap: 14px;
+  }
+
+  .site-nav a,
+  .rail-block a {
+    min-height: 44px;
+  }
+
+  .rail-label {
+    padding-top: 10px;
+    margin-bottom: 2px;
+  }
+
+  .rail-foot {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+    padding-block: 8px 2px;
+    background: var(--surface-page);
+  }
+
+  .rail .theme-toggle {
+    padding: 0;
+    gap: 6px;
+  }
+
+  .rail-foot .rail-time {
+    white-space: nowrap;
+    /* Row form (review86 V07): the separator turns with the foot.
+       Baseline shared with the toggle word (review85 V07): the
+       time centres on the 44px toggle row instead of hugging its
+       top edge (align-self:flex-start from the stacked form),
+       and one line-height puts both mono words on one baseline. */
+    align-self: center;
+    line-height: 1;
+    border-top: 0;
+    border-left: 1px dotted var(--border-subtle);
+    padding-top: 0;
+    padding-left: 8px;
+  }
+
+  .rail-foot .theme-toggle-label {
+    line-height: 1;
+  }
+
+  html[data-rail="collapsed"] .rail-head {
+    gap: 8px;
+  }
+
+  html[data-rail="collapsed"] .rail-foot {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+@media (min-width: 1025px) and (max-height: 640px) {
+  .rail {
+    padding: 12px 0 8px;
+    gap: 10px;
+  }
+
+  .rail-body {
+    gap: 10px;
+  }
+
+  .site-nav {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+
+  .site-nav a {
+    white-space: nowrap;
+  }
+
+  .rail-block {
+    width: auto;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 12px;
+  }
+
+  .rail-label {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    margin-bottom: 0;
+  }
+
+  .rail-block a {
+    white-space: nowrap;
+  }
+
+  .rail-block a:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .rail-foot {
+    padding-block: 6px 0;
+  }
+}
+
+/* Below 480px tall (review85 V01): the two-column rail compresses
+   once more — signature one size down (same stacked form), air
+   out of the gaps, targets still >=44px — so the whole rail,
+   Instagram included, fits whole down to 439px instead of the
+   pinned foot covering the Instagram row and the fade cue
+   half-erasing it. Below that the rail scrolls (measured:
+   overflow starts at 438px tall; at 400px only an 11px slice of
+   the Instagram row clears the pinned foot, and the fade alone
+   erased it without saying anything — V-FINAL-01). The
+   <=438px tier below therefore adds a real "More ↓" button
+   over the foot (review90 V01/V02); scroll-padding lands the
+   focused Instagram whole above the foot. */
+@media (min-width: 1025px) and (max-height: 479px) {
+  .rail {
+    padding: 6px 0 4px;
+    gap: 6px;
+  }
+
+  .rail-body {
+    gap: 6px;
+  }
+
+  .rail-mark {
+    font-size: 24px;
+  }
+
+  .rail-signature-rule {
+    margin-top: 4px;
+  }
+
+  .rail-mark-note {
+    font-size: 15px;
+    margin-top: 2px;
+  }
+
+  .rail-label {
+    padding-top: 4px;
+  }
+
+  .rail-foot {
+    padding-block: 4px 0;
+  }
+
+  /* No cue in this tier: at 439-479px the rail fits whole.
+     The More button lives in the overflowing tier below,
+     where there is a cut to mark. */
+}
+
+/* Rail actually overflowing (review90 V01/V02, measured
+   threshold: whole at 439px tall, 1px overflow at 438px): the
+   cue is a REAL button in secondary ink — not an accent-ink
+   pseudo-element tag that read as a link, and no fade over the
+   Instagram link beneath it. It sits right-aligned above the
+   pinned foot on a page-surface plate with the marginal dotted
+   rule, >=44px target; activating it scrolls the rail to its
+   end and lands focus on the revealed link (SiteHeader), then
+   it steps aside. It never shows where the rail fits whole
+   (>=439px), folded, or without JS. */
+.rail-more-cue {
+  display: none;
+}
+
+@media (min-width: 1025px) and (max-height: 438px) {
+  html.js .rail-more-cue {
+    position: absolute;
+    right: 0;
+    bottom: calc(100% + 2px);
+    z-index: 3;
+    display: inline-flex;
+    /* 44px target, but only its bottom strip is plated: the
+       transparent upper half never covers the GitHub row above
+       the cut (review90 V02, fade/plate fuori link). */
+    align-items: flex-end;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0 0 3px 12px;
+    background: linear-gradient(
+      to top,
+      var(--surface-page) 0,
+      var(--surface-page) 26px,
+      transparent 26px
+    );
+    border: 0;
+    border-radius: 0;
+    color: var(--text-secondary);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: 0.14em;
+    line-height: 1;
+    text-transform: uppercase;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: color 180ms var(--ease-out);
+  }
+
+  html.js .rail-more-cue:hover {
+    color: var(--accent-text-small);
+  }
+
+  .rail-more-cue-label {
+    border-top: 1px dotted var(--border-subtle);
+    padding-top: 4px;
+  }
+
+  /* Folded rail has no hidden body; at the rail's end the cue
+     has done its job. Either way it leaves the tab order. */
+  html[data-rail="collapsed"] .rail-more-cue,
+  html.js .rail-more-cue-done {
+    display: none;
+  }
+}
+
+/* External-link icon, uniform everywhere (Leonardo, 12 Dec 2026):
+   one ↗ in the mono voice, never doubled where a signal already
+   was. One fixed size in rail, titles, stack and footer alike
+   (round-2 review: the rail copy read small); the gap is a margin
+   on an inline-block, so no empty underline runs before the glyph. */
+.ext-icon {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: 0;
+  margin-left: 0.32em;
+  text-decoration: none;
+  vertical-align: 0.06em;
+}
+
+.entry-linked:hover .ext-icon,
+.entry-linked:focus-within .ext-icon {
+  color: var(--accent-text-small);
+}
+
+/* Stack too (review87): the ↗ is one signal at one size — 15px,
+   opacity 1, inheriting the name's ink (AA contrast in both
+   themes; hover/focus accent via the name). Review86's 11px at
+   0.55 opacity failed the floor. */
+.stack-name .ext-icon {
+  font-size: 15px;
+  opacity: 1;
+}

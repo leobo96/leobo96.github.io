@@ -1,0 +1,534 @@
+/* Component layer — DESIGN.md design tokens, no utility framework */
+
+/* --- Display --- */
+.flex {
+  display: flex;
+}
+.inline-flex {
+  display: inline-flex;
+}
+.block {
+  display: block;
+}
+.inline-block {
+  display: inline-block;
+}
+.inline {
+  display: inline;
+}
+.hidden {
+  display: none;
+}
+.flex-1 {
+  flex: 1;
+}
+.shrink-0 {
+  flex-shrink: 0;
+}
+.min-w-0 {
+  min-width: 0;
+}
+.flex-col {
+  flex-direction: column;
+}
+.flex-wrap {
+  flex-wrap: wrap;
+}
+.items-center {
+  align-items: center;
+}
+.items-start {
+  align-items: flex-start;
+}
+.items-baseline {
+  align-items: baseline;
+}
+.justify-between {
+  justify-content: space-between;
+}
+.gap-6 {
+  gap: 6px;
+}
+.gap-8 {
+  gap: 8px;
+}
+.gap-10 {
+  gap: 10px;
+}
+.gap-12 {
+  gap: 12px;
+}
+.gap-16 {
+  gap: 16px;
+}
+.gap-20 {
+  gap: 20px;
+}
+.gap-24 {
+  gap: 24px;
+}
+.gap-32 {
+  gap: 32px;
+}
+.gap-64 {
+  gap: 64px;
+}
+.ml-4 {
+  margin-left: 4px;
+}
+
+/* --- Grid --- */
+.grid {
+  display: grid;
+}
+.grid-2col {
+  grid-template-columns: 1fr var(--space-rail-width);
+  gap: 0;
+}
+.grid-420 {
+  grid-template-columns: 420px 1fr;
+  gap: 64px;
+}
+.grid-340 {
+  grid-template-columns: 340px 1fr;
+  gap: 48px;
+}
+.grid-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+.list-none {
+  list-style: none;
+}
+
+/* --- Position & overflow --- */
+.sticky {
+  position: sticky;
+}
+.relative {
+  position: relative;
+}
+.absolute {
+  position: absolute;
+}
+.top-0 {
+  top: 0;
+}
+.top-3 {
+  top: 3px;
+}
+.left-3 {
+  left: 3px;
+}
+.overflow-hidden {
+  overflow: hidden;
+}
+.z-10 {
+  z-index: 10;
+}
+
+/* --- Sizing --- */
+.w-full {
+  width: 100%;
+}
+.h-full {
+  height: 100%;
+}
+.h-auto {
+  height: auto;
+}
+.h-fill {
+  height: -webkit-fill-available;
+}
+.min-h-44 {
+  min-height: 44px;
+}
+.w-22 {
+  width: 22px;
+}
+.h-22 {
+  height: 22px;
+}
+.w-16 {
+  width: 16px;
+}
+.h-16 {
+  height: 16px;
+}
+.w-28 {
+  width: 28px;
+}
+.h-28 {
+  height: 28px;
+}
+.w-40 {
+  width: 40px;
+}
+.h-4 {
+  height: 4px;
+}
+.w-48 {
+  width: 48px;
+}
+.w-32 {
+  width: 32px;
+}
+.object-contain {
+  object-fit: contain;
+}
+
+/* --- Spacing --- */
+.m-0 {
+  margin: 0;
+}
+.p-0 {
+  padding: 0;
+}
+.p-20 {
+  padding: 20px;
+}
+.mx-auto {
+  margin-left: auto;
+  margin-right: auto;
+}
+.ml-auto {
+  margin-left: auto;
+}
+.pl-2 {
+  padding-left: 2px;
+}
+.pb-2 {
+  padding-bottom: 2px;
+}
+.pt-16 {
+  padding-top: 16px;
+}
+.pt-24 {
+  padding-top: 24px;
+}
+.pb-24 {
+  padding-bottom: 24px;
+}
+.px-6 {
+  padding-left: 6px;
+  padding-right: 6px;
+}
+.py-8 {
+  padding-top: 8px;
+  padding-bottom: 8px;
+}
+.py-10 {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+.px-container {
+  padding-left: var(--space-container-padding);
+  padding-right: var(--space-container-padding);
+}
+.p-14 {
+  padding: 14px;
+}
+.mb-2 {
+  margin-bottom: 2px;
+}
+.mb-4 {
+  margin-bottom: 4px;
+}
+.mb-6 {
+  margin-bottom: 6px;
+}
+.mb-8 {
+  margin-bottom: 8px;
+}
+.mb-12 {
+  margin-bottom: 12px;
+}
+.mb-14 {
+  margin-bottom: 14px;
+}
+.mb-16 {
+  margin-bottom: 16px;
+}
+.mb-24 {
+  margin-bottom: 24px;
+}
+.mb-32 {
+  margin-bottom: 32px;
+}
+.mt-16 {
+  margin-top: 16px;
+}
+.mt-24 {
+  margin-top: 24px;
+}
+.mt-32 {
+  margin-top: 32px;
+}
+
+/* --- Page shell --- */
+.page {
+  max-width: var(--space-page-max);
+  margin: 0 auto;
+  padding: var(--space-section-y) var(--space-container-padding);
+}
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+.skip-link:focus-visible {
+  position: static;
+  width: auto;
+  height: auto;
+  outline: 2px solid var(--color-accent-primary);
+  outline-offset: 2px;
+}
+[data-theme="dark"] .skip-link:focus-visible {
+  outline-color: var(--color-accent-on-dark);
+}
+.main {
+  max-width: var(--space-content-max);
+}
+.scroll-mt-72 {
+  scroll-margin-top: 72px;
+}
+@media (max-width: 1024px) {
+  .main {
+    max-width: none;
+  }
+}
+
+/* --- Borders & radius --- */
+.border {
+  border-width: 1px;
+  border-style: solid;
+}
+.border-b {
+  border-bottom-width: 1px;
+  border-style: solid;
+}
+.border-transparent {
+  border-color: transparent;
+}
+.border-dotted {
+  border-style: dotted;
+}
+.border-subtle {
+  border-color: var(--color-border-subtle);
+}
+[data-theme="dark"] .border-subtle {
+  border-color: var(--color-border-on-dark);
+}
+.border-accent-primary {
+  border-color: var(--color-accent-primary);
+}
+.border-b-accent-primary {
+  border-bottom-color: var(--color-accent-primary);
+}
+.rounded-2 {
+  border-radius: 2px;
+}
+.rounded-card {
+  border-radius: var(--radius-card);
+}
+.rounded-pill {
+  border-radius: 9999px;
+}
+
+/* --- Backgrounds --- */
+.bg-none {
+  background: none;
+}
+.bg-surface-page {
+  background-color: var(--color-surface-page);
+}
+.bg-surface-dark {
+  background-color: var(--color-surface-dark);
+}
+.bg-toggle-track {
+  background-color: var(--color-toggle-track);
+}
+.bg-toggle-knob {
+  background-color: var(--color-toggle-knob);
+}
+.bg-vivid-once {
+  background-color: var(--color-vivid-once);
+}
+
+/* --- Typography --- */
+.font-serif {
+  font-family: var(--font-serif);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+.font-bold {
+  font-weight: 600;
+}
+.leading-12 {
+  line-height: 1.2;
+}
+.leading-125 {
+  line-height: 1.25;
+}
+.italic {
+  font-style: italic;
+}
+.uppercase {
+  text-transform: uppercase;
+}
+.tracking-012 {
+  letter-spacing: 0.12em;
+}
+.tracking-014 {
+  letter-spacing: 0.14em;
+}
+.tracking-tight {
+  letter-spacing: -0.015em;
+}
+.leading-1 {
+  line-height: 1;
+}
+.leading-13 {
+  line-height: 1.3;
+}
+.leading-14 {
+  line-height: 1.4;
+}
+.leading-15 {
+  line-height: 1.5;
+}
+.leading-16 {
+  line-height: 1.6;
+}
+.leading-165 {
+  line-height: 1.65;
+}
+.text-left {
+  text-align: left;
+}
+.text-right {
+  text-align: right;
+}
+.text-decoration-none {
+  text-decoration: none;
+}
+.underline {
+  text-decoration: underline;
+}
+.text-decoration-underline-1px {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.text-underline-offset-2px {
+  text-underline-offset: 2px;
+}
+.cursor-pointer {
+  cursor: pointer;
+}
+.text-12 {
+  font-size: 12px;
+}
+.text-13 {
+  font-size: 13px;
+}
+.text-14 {
+  font-size: 14px;
+}
+.text-15 {
+  font-size: 15px;
+}
+.text-16 {
+  font-size: 16px;
+}
+.text-17 {
+  font-size: 17px;
+}
+.text-21 {
+  font-size: 21px;
+}
+.text-24 {
+  font-size: 24px;
+}
+.text-32 {
+  font-size: 32px;
+}
+.text-hero {
+  font-size: var(--text-hero-size);
+  font-weight: var(--text-hero-weight);
+  line-height: var(--text-hero-lineheight);
+  letter-spacing: var(--text-hero-letterspacing);
+}
+.text-title {
+  font-size: var(--text-title-size);
+  font-weight: var(--text-title-weight);
+  line-height: var(--text-title-lineheight);
+}
+.text-lead {
+  font-size: var(--text-lead-size);
+  font-style: var(--text-lead-style);
+  line-height: var(--text-lead-lineheight);
+}
+.text-body {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-lineheight);
+}
+.text-section {
+  font-size: var(--text-section-size);
+  letter-spacing: var(--text-section-letterspacing);
+  text-transform: var(--text-section-transform);
+}
+.text-entry-title {
+  font-size: var(--text-entry-title-size);
+  font-weight: var(--text-entry-title-weight);
+  line-height: var(--text-entry-title-lineheight);
+}
+.text-label {
+  font-size: var(--text-label-size);
+  letter-spacing: var(--text-label-letterspacing);
+  text-transform: var(--text-label-transform);
+}
+.text-rail {
+  font-size: var(--text-rail-size);
+  line-height: var(--text-rail-lineheight);
+}
+
+/* --- Colors --- */
+.text-text-primary {
+  color: var(--color-text-primary);
+}
+.text-text-secondary {
+  color: var(--color-text-secondary);
+}
+.text-text-muted {
+  color: var(--color-text-muted);
+}
+.text-text-on-dark {
+  color: var(--color-text-on-dark);
+}
+.text-accent-primary {
+  color: var(--color-accent-primary);
+}
+.text-accent-fill {
+  color: var(--color-accent-fill);
+}
+.text-accent-on-dark {
+  color: var(--color-accent-on-dark);
+}
+
+/* --- Hovers --- */
+.hover-border-accent:hover {
+  border-color: var(--color-accent-primary);
+}
+.hover-text-secondary:hover {
+  color: var(--color-text-secondary);
+}
+.hover-text-primary:hover {
+  color: var(--color-text-primary);
+}
+
+/* --- Transitions --- */
+.transition-border {
+  transition: border-color var(--motion-duration-hover) var(--motion-ease-out);
+}

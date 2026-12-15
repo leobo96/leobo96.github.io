@@ -2,7 +2,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import react from '@vitejs/plugin-react';
 import { defineConfig, type Plugin } from 'vite';
-import tailwindcss from '@tailwindcss/vite';
 
 const repoRoot = import.meta.dirname;
 const staticAssets = new Set([
@@ -65,7 +64,7 @@ function copyStaticAssets(): Plugin {
 export default defineConfig({
   root: path.join(repoRoot, 'src'),
   publicDir: false,
-  plugins: [react(), tailwindcss(), serveRootAssets(), copyStaticAssets()],
+  plugins: [react(), serveRootAssets(), copyStaticAssets()],
   build: {
     outDir: path.join(repoRoot, 'dist'),
     emptyOutDir: true,

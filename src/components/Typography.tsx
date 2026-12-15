@@ -6,12 +6,7 @@ import type { ReactNode } from "react";
 
 /** Color schemes map to the oklch text tokens in `src/styles/tokens.css`. */
 export type ColorScheme =
-  | "primary"
-  | "secondary"
-  | "muted"
-  | "accent"
-  | "accent-fill"
-  | "on-dark";
+  "primary" | "secondary" | "muted" | "accent" | "accent-fill" | "on-dark";
 
 const COLOR_SCHEME_CLASSES: Record<ColorScheme, string> = {
   primary: "text-text-primary",
@@ -22,7 +17,7 @@ const COLOR_SCHEME_CLASSES: Record<ColorScheme, string> = {
   "on-dark": "text-text-on-dark",
 };
 
-/** Typographic sizes mirror the `--text-*` tokens in `tokens.css`. */
+/** Typographic sizes mirror the `--text-*` tokens in `src/styles/tokens.css`. */
 export type Size =
   | "hero"
   | "title"
@@ -31,7 +26,14 @@ export type Size =
   | "section"
   | "entryTitle"
   | "label"
-  | "rail";
+  | "rail"
+  | "mark"
+  | "markSm"
+  | "entryName"
+  | "entryLine"
+  | "navLink"
+  | "bookTitle"
+  | "tiny";
 
 const SIZE_CLASSES: Record<Size, string> = {
   hero: "text-[clamp(44px,6vw,64px)] leading-[1.05] tracking-[-0.015em]",
@@ -42,6 +44,13 @@ const SIZE_CLASSES: Record<Size, string> = {
   entryTitle: "text-[clamp(24px,4vw,27px)] leading-[1.25]",
   label: "text-[13px] tracking-[0.12em] uppercase",
   rail: "text-[14px] leading-[1.5]",
+  mark: "text-[32px]",
+  markSm: "text-[24px]",
+  entryName: "text-[17px] leading-[1.3]",
+  entryLine: "text-[15px] leading-[1.6]",
+  navLink: "text-[17px] leading-[1.4]",
+  bookTitle: "text-[16px] leading-[1.5]",
+  tiny: "text-[12px]",
 };
 
 /** Font weights. */
@@ -68,6 +77,25 @@ export const PRESETS: Record<string, Preset> = {
 
 export type PresetName = keyof typeof PRESETS;
 
+/** Heading level inferred from the size preset (used as the default `as`). */
+const SIZE_TO_HEADING: Record<Size, TypographyProps["as"]> = {
+  hero: "h1",
+  title: "h2",
+  lead: "p",
+  body: "p",
+  section: "h3",
+  entryTitle: "h3",
+  label: "span",
+  rail: "p",
+  mark: "span",
+  markSm: "span",
+  entryName: "span",
+  entryLine: "span",
+  navLink: "a",
+  bookTitle: "span",
+  tiny: "span",
+};
+
 /* ------------------------------------------------------------------ */
 /*  Component                                                         */
 /* ------------------------------------------------------------------ */
@@ -82,21 +110,13 @@ export type TypographyProps = {
   /** Override the preset's color scheme. */
   colorScheme?: ColorScheme;
   /** HTML element to render (defaults to `p`, `h1`–`h6` inferred from size). */
-  as?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span";
+  as?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span" | "a" | "button";
+  /** HTML id for anchor links / skip targets. */
+  id?: string;
+  /** Link target for anchor elements. */
+  href?: string;
   className?: string;
   children: ReactNode;
-};
-
-/** Heading level inferred from the size preset (used as the default `as`). */
-const SIZE_TO_HEADING: Record<Size, TypographyProps["as"]> = {
-  hero: "h1",
-  title: "h2",
-  lead: "p",
-  body: "p",
-  section: "h3",
-  entryTitle: "h3",
-  label: "span",
-  rail: "p",
 };
 
 export function Typography({
@@ -105,11 +125,16 @@ export function Typography({
   weight,
   colorScheme,
   as: asProp,
+  id,
+  href,
   className,
   children,
 }: TypographyProps) {
-  const [resolvedSize, resolvedWeight, resolvedColor]: [Size, Weight, ColorScheme] =
-    preset ? PRESETS[preset] : ["body", "regular", "primary"];
+  const [resolvedSize, resolvedWeight, resolvedColor]: [
+    Size,
+    Weight,
+    ColorScheme,
+  ] = preset ? PRESETS[preset] : ["body", "regular", "primary"];
 
   const finalSize = size ?? resolvedSize;
   const finalWeight = weight ?? resolvedWeight;
@@ -128,5 +153,9 @@ export function Typography({
     .filter(Boolean)
     .join(" ");
 
-  return <Tag className={classes}>{children}</Tag>;
+  return (
+    <Tag id={id} href={href} className={classes}>
+      {children}
+    </Tag>
+  );
 }

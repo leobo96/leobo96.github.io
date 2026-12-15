@@ -1,4 +1,5 @@
 import type { AnchorHTMLAttributes } from "react";
+import { Typography } from "./Typography";
 
 export function ExternalLink({
   children,
@@ -16,9 +17,14 @@ export function ExternalLink({
       className={[className].filter(Boolean).join(" ")}
     >
       {children}
-      <span className="text-[12px] text-text-secondary" aria-hidden="true">
+      <Typography
+        preset="tiny"
+        colorScheme="secondary"
+        as="span"
+        aria-hidden="true"
+      >
         ↗
-      </span>
+      </Typography>
     </a>
   );
 }

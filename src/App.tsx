@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { About } from "./components/About";
 import { Footer } from "./components/Footer";
 import { Hero } from "./components/Hero";
@@ -18,14 +18,17 @@ export default function App() {
       const t = localStorage.getItem("leo-theme");
       if (t === "dark" || t === "light") setTheme(t);
       const r = localStorage.getItem("leo-rail");
-      if (r === "collapsed" || r === "expanded") setCollapsed(r === "collapsed");
+      if (r === "collapsed" || r === "expanded")
+        setCollapsed(r === "collapsed");
     } catch {}
   }, []);
 
   const toggleTheme = useCallback(() => {
     setTheme((prev) => {
       const next = prev === "light" ? "dark" : "light";
-      try { localStorage.setItem("leo-theme", next); } catch {}
+      try {
+        localStorage.setItem("leo-theme", next);
+      } catch {}
       return next;
     });
   }, []);
@@ -33,7 +36,9 @@ export default function App() {
   const toggleRail = useCallback(() => {
     setCollapsed((prev) => {
       const next = !prev;
-      try { localStorage.setItem("leo-rail", next ? "collapsed" : "expanded"); } catch {}
+      try {
+        localStorage.setItem("leo-rail", next ? "collapsed" : "expanded");
+      } catch {}
       return next;
     });
   }, []);
@@ -45,7 +50,10 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    document.documentElement.setAttribute("data-rail", collapsed ? "collapsed" : "expanded");
+    document.documentElement.setAttribute(
+      "data-rail",
+      collapsed ? "collapsed" : "expanded",
+    );
   }, [collapsed]);
 
   useEffect(() => {
@@ -58,7 +66,10 @@ export default function App() {
 
   return (
     <div className="max-w-[var(--space-page-max)] mx-auto p-[var(--space-section-y)_var(--space-container-padding)]">
-      <a className="absolute left-[-9999px] top-auto w-[1px] h-[1px] overflow-hidden" href="#main">
+      <a
+        className="absolute left-[-9999px] top-auto w-[1px] h-[1px] overflow-hidden"
+        href="#main"
+      >
         Skip to content
       </a>
 
@@ -73,7 +84,12 @@ export default function App() {
             <Stack />
             <Letture />
           </main>
-          <Rail collapsed={collapsed} onCollapseToggle={toggleRail} theme={theme} onThemeToggle={toggleTheme} />
+          <Rail
+            collapsed={collapsed}
+            onCollapseToggle={toggleRail}
+            theme={theme}
+            onThemeToggle={toggleTheme}
+          />
         </div>
       )}
 

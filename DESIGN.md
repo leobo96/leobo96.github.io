@@ -654,3 +654,12 @@ large/graphic only, never small text.
 - Token in `oklch` come proprietà CSS custom, niente webfont CDN, una sola famiglia serif più mono di sistema.
 - Tailwind CSS v4 è usato come layer di utilità (classi utility); i token restano proprietà CSS custom in oklch.
 - Tema gestito con `data-theme` + toggle (luce di default, dark mai derivato da `prefers-color-scheme`).
+
+## Decisioni documentate (non implementate)
+
+Queste decisioni sono state valutate e scartate: il design resta com'è, le scelte sono solo documentate.
+
+- **Hero:** una sola riga lead (non due). La seconda riga "Psychology background applied to product work." non viene aggiunta; l'hero resta tipografico con una sola lead.
+- **About:** `PERSONAL_LINES` reso per indice (`PERSONAL_LINES[0]` / `PERSONAL_LINES[1]`); la seconda entrée (`PERSONAL_LINES[1]`, non definita) renderizza un paragrafo vuoto, lasciata com'è.
+- **Rail:** larghezza collassata a 56px (`--space-rail-width-collapsed`) non applicata; il rail resta 180px. "notes, late" e il testo del bottone non vengono nascosti nello stato collassato.
+- **Mobile:** `main` mantiene `max-width 760px` anche su mobile (nessun `max-width none`).

@@ -75,18 +75,8 @@ export default function App() {
 
       {/* Desktop: sidebar rail on right */}
       {!narrow && (
-        <div
-          className="grid gap-0"
-          style={{
-            gridTemplateColumns: `1fr ${collapsed ? "var(--space-rail-width-collapsed)" : "var(--space-rail-width)"}`,
-          }}
-        >
-          <main
-            id="main"
-            className={
-              narrow ? "max-w-none" : "max-w-[var(--space-content-max)]"
-            }
-          >
+        <div className="grid grid-cols-[1fr_var(--space-rail-width)] gap-0">
+          <main id="main" className="max-w-[var(--space-content-max)]">
             <Hero />
             <About />
             <Projects />
@@ -107,12 +97,7 @@ export default function App() {
       {narrow && (
         <>
           <MobileBar theme={theme} onThemeToggle={toggleTheme} />
-          <main
-            id="main"
-            className={
-              narrow ? "max-w-none" : "max-w-[var(--space-content-max)]"
-            }
-          >
+          <main id="main" className="max-w-[var(--space-content-max)]">
             <Hero />
             <About />
             <Projects />

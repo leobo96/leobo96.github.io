@@ -27,9 +27,6 @@ export function Hero() {
       <p className="font-serif italic text-[clamp(24px,4vw,28px)] leading-[1.3] text-text-secondary mb-[6px]">
         Full-stack product work in fintech at Plannix.
       </p>
-      <p className="font-serif italic text-[clamp(24px,4vw,28px)] leading-[1.3] text-text-secondary">
-        Psychology background applied to product work.
-      </p>
     </section>
   );
 }

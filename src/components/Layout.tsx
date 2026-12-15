@@ -63,9 +63,7 @@ export function Rail({
             className="inline-block w-[28px] h-[3px] bg-vivid-once rounded-[2px]"
             aria-hidden="true"
           ></span>
-          <span
-            className={`font-serif italic text-[14px] text-text-secondary ${collapsed ? "hidden" : ""}`}
-          >
+          <span className="font-serif italic text-[14px] text-text-secondary">
             notes, late
           </span>
         </a>
@@ -77,9 +75,7 @@ export function Rail({
           aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
           onClick={onCollapseToggle}
         >
-          <span className={collapsed ? "hidden" : ""} aria-hidden="true">
-            {collapsed ? "Open rail" : "Fold rail"}
-          </span>
+          <span aria-hidden="true">{collapsed ? "Open rail" : "Fold rail"}</span>
           <span className="text-[12px] text-text-secondary" aria-hidden="true">
             {collapsed ? "→" : "←"}
           </span>

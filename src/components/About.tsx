@@ -37,24 +37,12 @@ export function About() {
         <div className="about-text">
           <div className="flex gap-[32px] mb-[24px]">
             <div className="flex-1">
-              {PROFESSION_LINES.map((line) => (
-                <p
-                  key={line}
-                  className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]"
-                >
-                  {line}
-                </p>
-              ))}
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PROFESSION_LINES[0]}</p>
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PROFESSION_LINES[1]}</p>
             </div>
             <div className="flex-1">
-              {PERSONAL_LINES.map((line) => (
-                <p
-                  key={line}
-                  className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]"
-                >
-                  {line}
-                </p>
-              ))}
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PERSONAL_LINES[0]}</p>
+              <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-primary mb-[14px]">{PERSONAL_LINES[1]}</p>
             </div>
           </div>
           <p className="font-serif text-[clamp(18px,4vw,19px)] text-text-secondary flex items-center gap-[8px] flex-wrap">

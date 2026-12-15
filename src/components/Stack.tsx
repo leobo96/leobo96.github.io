@@ -300,16 +300,16 @@ function StackGrid({ items }: { items: StackItem[] }) {
   const count = items.length;
   return (
     <ul
-      className="grid gap-16 list-none p-0 m-0"
+      className="grid gap-[16px] list-none p-0 m-0"
       style={{ gridTemplateColumns: `repeat(${Math.min(count, 3)}, 1fr)` }}
     >
       {items.map((item) => (
         <li key={item.name}>
           <a
-            className="flex gap-12 items-start text-text-primary text-decoration-none p-14 border border-subtle rounded-card transition-border hover-border-accent"
+            className="flex gap-[12px] items-start text-text-primary text-decoration-none p-[14px] border border-border-subtle rounded-card transition-[border-color] duration-[var(--motion-duration-hover)] ease-[var(--motion-ease-out)] hover:border-accent-primary"
             href={item.href}
           >
-            <span className="shrink-0 w-28 h-28" aria-hidden="true">
+            <span className="shrink-0 w-[28px] h-[28px]" aria-hidden="true">
               <img
                 src={item.mark}
                 alt={item.alt}
@@ -320,11 +320,11 @@ function StackGrid({ items }: { items: StackItem[] }) {
               />
             </span>
             <span>
-              <span className="font-serif font-bold text-17 leading-13 text-text-primary inline">
+              <span className="font-serif font-bold text-[17px] leading-[1.3] text-text-primary inline">
                 {item.name}
                 <span aria-hidden="true"> ↗</span>
               </span>
-              <span className="font-serif text-15 leading-16 text-text-secondary">
+              <span className="font-serif text-[15px] leading-[1.6] text-text-secondary">
                 {item.line}
               </span>
             </span>
@@ -342,80 +342,80 @@ export function Stack() {
   return (
     <section
       id="stack"
-      className="scroll-mt-72"
+      className="scroll-mt-[72px]"
       aria-labelledby="stack-heading"
     >
       <h2
         id="stack-heading"
-        className="font-mono text-14 tracking-014 uppercase text-text-secondary mb-8"
+        className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mb-[8px]"
       >
         <span className="section-num text-accent-primary" aria-hidden="true">
           05
         </span>
         {" — "}Stack
       </h2>
-      <p className="font-serif text-body leading-165 text-text-secondary mb-32">
+      <p className="font-serif text-[clamp(18px,4vw,19px)] leading-[1.65] text-text-secondary mb-[32px]">
         What I reach for first, by job. The full inventory is folded underneath.
       </p>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Build
         </h3>
         <StackGrid items={BUILD_CORE} />
       </div>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Architecture
         </h3>
         <StackGrid items={ARCHITECTURE_DEVEX} />
       </div>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Backend &amp; Infra
         </h3>
         <StackGrid items={BACKEND_INFRA} />
       </div>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Testing & Tools
         </h3>
         <StackGrid items={TESTING_TOOLS} />
       </div>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Product & Observe
         </h3>
         <StackGrid items={OBSERVABILITY_PRODUCT} />
       </div>
-      <div className="mb-32">
-        <h3 className="font-mono text-13 tracking-014 uppercase text-text-secondary mb-16 pl-2">
+      <div className="mb-[32px]">
+        <h3 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary mb-[16px] pl-[2px]">
           Working with AI
         </h3>
         <StackGrid items={WORKING_WITH_AI} />
       </div>
-      <div className="flex justify-between items-baseline mt-32 mb-16">
-        <h3 className="font-mono text-14 tracking-014 uppercase text-text-secondary mt-32 mb-16">
+      <div className="flex justify-between items-baseline mt-[32px] mb-[16px]">
+        <h3 className="font-mono text-[14px] tracking-[0.14em] uppercase text-text-secondary mt-[32px] mb-[16px]">
           The rest of the inventory
         </h3>
         <button
           type="button"
-          className="font-mono text-13 tracking-014 uppercase text-text-secondary bg-none border-none cursor-pointer p-0 underline hover-text-primary"
+          className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary bg-none border-none cursor-pointer p-0 underline hover:text-text-primary"
           onClick={toggleInventory}
         >
           HIDE
         </button>
       </div>
-      <div className={hiddenInventory ? "hidden" : "flex flex-col gap-20"}>
+      <div className={hiddenInventory ? "hidden" : "flex flex-col gap-[20px]"}>
         {INVENTORY.map((row) => (
-          <div key={row.category} className="flex flex-col gap-8">
-            <h4 className="font-mono text-13 tracking-014 uppercase text-text-secondary">
+          <div key={row.category} className="flex flex-col gap-[8px]">
+            <h4 className="font-mono text-[13px] tracking-[0.14em] uppercase text-text-secondary">
               {row.category}
             </h4>
             <ul className="flex flex-wrap gap-0 list-none p-0 m-0">
               {row.tools.map((tool, i) => (
                 <li
                   key={tool.label}
-                  className="inline-flex items-center gap-6 font-serif text-15 text-text-primary mb-4"
+                  className="inline-flex items-center gap-[6px] font-serif text-[15px] text-text-primary mb-[4px]"
                 >
                   {i > 0 && <span className="text-text-secondary">, </span>}
                   {tool.mark ? (
@@ -425,7 +425,7 @@ export function Stack() {
                       width={16}
                       height={16}
                       loading="lazy"
-                      className="w-16 h-16 object-contain block"
+                      className="w-[16px] h-[16px] object-contain block"
                     />
                   ) : null}
                   <span>{tool.label}</span>

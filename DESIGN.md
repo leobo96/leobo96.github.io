@@ -279,8 +279,7 @@ restored, decoration removed, promise reduced, inventory open. Warm paper surfac
 the base version and the best one; dark is an optional full token remap
 behind the toggle, persisted per visitor, never taken from
 `prefers-color-scheme`, and absent entirely without JS (the page stays
-light and complete). Plain CSS custom properties in oklch, no Tailwind,
-fonts self-hosted.
+light and complete). Plain CSS custom properties in oklch, Tailwind CSS v4 utility layer, fonts self-hosted.
 
 **The Light-First Rule.** Design and review the light theme first; dark is
 a faithful remap, not a second page, and no detail exists only in dark.
@@ -646,7 +645,12 @@ large/graphic only, never small text.
   per-entry labels; keep the inventory open by default (Leonardo, 15 Dec 2026).
 - Don't use Turchese Vivo as text on light, or Blu scuro as small text
   on dark.
-- Don't introduce Tailwind, webfont CDNs, a sans, or a third type family.
 - Don't put decorative content in the rail, and don't let the subtitle outrank the name.
 - Don't let dark become the default — not from `prefers-color-scheme`,
   not from a stored choice on a first visit.
+
+## Implementazione
+
+- Token in `oklch` come proprietà CSS custom, niente webfont CDN, una sola famiglia serif più mono di sistema.
+- Tailwind CSS v4 è usato come layer di utilità (classi utility); i token restano proprietà CSS custom in oklch.
+- Tema gestito con `data-theme` + toggle (luce di default, dark mai derivato da `prefers-color-scheme`).

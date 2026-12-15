@@ -10,8 +10,10 @@
     "preview": "python3 -m http.server 4173"
   },
   "dependencies": {
+    "@tailwindcss/vite": "^4.3.5",
     "react": "^19.1.0",
-    "react-dom": "^19.1.0"
+    "react-dom": "^19.1.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.0.0",

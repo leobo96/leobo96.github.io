@@ -65,21 +65,28 @@ export default function App() {
   }, []);
 
   return (
-    <div className="page">
-      <a className="skip-link" href="#main">
+    <div className="max-w-[var(--space-page-max)] mx-auto p-[var(--space-section-y)_var(--space-container-padding)]">
+      <a
+        className="absolute left-[-9999px] top-auto w-[1px] h-[1px] overflow-hidden"
+        href="#main"
+      >
         Skip to content
       </a>
 
       {/* Desktop: sidebar rail on right */}
       {!narrow && (
         <div
-          className="grid"
+          className="grid gap-0"
           style={{
             gridTemplateColumns: `1fr ${collapsed ? "var(--space-rail-width-collapsed)" : "var(--space-rail-width)"}`,
-            gap: 0,
           }}
         >
-          <main id="main" className="main">
+          <main
+            id="main"
+            className={
+              narrow ? "max-w-none" : "max-w-[var(--space-content-max)]"
+            }
+          >
             <Hero />
             <About />
             <Projects />
@@ -100,7 +107,12 @@ export default function App() {
       {narrow && (
         <>
           <MobileBar theme={theme} onThemeToggle={toggleTheme} />
-          <main id="main" className="main">
+          <main
+            id="main"
+            className={
+              narrow ? "max-w-none" : "max-w-[var(--space-content-max)]"
+            }
+          >
             <Hero />
             <About />
             <Projects />

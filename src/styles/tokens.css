@@ -1,7 +1,8 @@
 /* Design tokens — extracted from DESIGN.md, source of truth for the site */
+@import "tailwindcss";
 
 /* --- Colors (light = base) --- */
-:root {
+@theme {
   --color-surface-page: oklch(0.927 0.018 81.3); /* Carta #EDE6DA */
   --color-surface-card: oklch(0.854 0.017 79.3); /* Sabbia pallida #D5CEC3 */
   --color-surface-dark: oklch(0.287 0.011 319.5); /* Carbone #2D292E */

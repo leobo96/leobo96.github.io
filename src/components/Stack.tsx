@@ -127,7 +127,15 @@ function StackGrid({ items }: { items: StackItem[] }) {
                 as="span"
               >
                 {item.name}
-                <span aria-hidden="true"> ↗</span>
+                <Typography
+                  size="tiny"
+                  colorScheme="secondary"
+                  as="span"
+                  aria-hidden="true"
+                >
+                  {" "}
+                  ↗
+                </Typography>
               </Typography>
               <Typography
                 size="entryLine"
@@ -239,7 +247,11 @@ export function Stack() {
             <ul className="flex flex-wrap gap-0 list-none p-0 m-0">
               {row.tools.map((tool, i) => (
                 <li key={tool} className="inline-flex items-center gap-[6px]">
-                  {i > 0 && <span className="text-text-secondary">, </span>}
+                  {i > 0 && (
+                    <Typography size="tiny" colorScheme="secondary" as="span">
+                      ,{" "}
+                    </Typography>
+                  )}
                   <Typography
                     size="entryLine"
                     weight="bold"

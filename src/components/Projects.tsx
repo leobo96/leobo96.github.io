@@ -17,9 +17,15 @@ export function Projects() {
           as="h2"
           id="projects-heading"
         >
-          <span className="section-num text-accent-primary" aria-hidden="true">
+          <Typography
+            size="label"
+            weight="bold"
+            colorScheme="accent"
+            as="span"
+            aria-hidden="true"
+          >
             {copy.projects.sectionNum}
-          </span>
+          </Typography>
           {" — "}
           {copy.projects.sectionTitle}
         </Typography>
@@ -82,7 +88,10 @@ export function Projects() {
                 className="font-serif text-[14px] text-text-secondary"
               >
                 {(side0.tags?.indexOf(tag) ?? -1) > 0 && (
-                  <span className="text-text-secondary"> · </span>
+                  <Typography size="tiny" colorScheme="secondary" as="span">
+                    {" "}
+                    ·{" "}
+                  </Typography>
                 )}
                 <a
                   className="text-accent-primary underline underline-[1px] underline-offset-[2px]"

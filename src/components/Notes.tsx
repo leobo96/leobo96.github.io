@@ -15,9 +15,15 @@ export function Notes() {
           as="h2"
           id="notes-heading"
         >
-          <span className="section-num text-accent-primary" aria-hidden="true">
+          <Typography
+            size="label"
+            weight="bold"
+            colorScheme="accent"
+            as="span"
+            aria-hidden="true"
+          >
             {copy.notes.length > 0 ? "04" : ""}
-          </span>
+          </Typography>
           {" — "}Notes
         </Typography>
         <Typography preset="body" colorScheme="secondary" as="p">
@@ -30,7 +36,13 @@ export function Notes() {
             key={n.title}
             className="pt-[24px] border-t border-border-subtle border-dotted flex gap-[24px]"
           >
-            <span className="shrink-0 w-[40px] text-right">
+            <Typography
+              size="entryLine"
+              weight="regular"
+              colorScheme="muted"
+              as="span"
+              aria-hidden="true"
+            >
               <Typography
                 size="entryLine"
                 weight="regular"
@@ -40,13 +52,15 @@ export function Notes() {
               >
                 4.{i + 1}
               </Typography>
-            </span>
+            </Typography>
             <div className="flex-1 min-w-0 flex flex-col gap-[6px]">
               <div className="inline-flex items-center gap-[6px]">
                 <Typography preset="label" colorScheme="secondary" as="span">
                   {copy.rail.noteLabel}
                 </Typography>
-                <span className="text-text-secondary">{copy.rail.sep}</span>
+                <Typography size="tiny" colorScheme="secondary" as="span">
+                  {copy.rail.sep}
+                </Typography>
                 <span className="text-text-secondary">
                   {copy.rail.notPublished}
                 </span>

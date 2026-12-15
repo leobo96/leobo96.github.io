@@ -15,9 +15,15 @@ export function About() {
         as="h2"
         id="about-heading"
       >
-        <span className="section-num text-accent-primary" aria-hidden="true">
+        <Typography
+          size="label"
+          weight="bold"
+          colorScheme="accent"
+          as="span"
+          aria-hidden="true"
+        >
           {copy.about.sectionNum}
-        </span>
+        </Typography>
         {" — "}
         {copy.about.sectionTitle}
       </Typography>
@@ -53,7 +59,9 @@ export function About() {
             {copy.about.external.map((l) => (
               <span key={l.href}>
                 <ExternalLink href={l.href}>{l.label}</ExternalLink>
-                <span className="text-text-muted"> · </span>
+                <Typography size="tiny" colorScheme="secondary" as="span">
+                  ·
+                </Typography>
               </span>
             ))}
           </div>

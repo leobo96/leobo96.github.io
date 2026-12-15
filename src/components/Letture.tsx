@@ -94,15 +94,21 @@ export function Letture() {
                   </Typography>
                   {book.author ? (
                     <>
-                      <span className="text-text-secondary"> — </span>
-                      <span className="italic text-text-secondary">
-                        {book.author}
-                      </span>
+                      <Typography size="tiny" colorScheme="secondary" as="span">
+                        {" "}
+                        —{" "}
+                      </Typography>
+                      <Typography size="tiny" colorScheme="secondary" as="span">
+                        <span className="italic">{book.author}</span>
+                      </Typography>
                     </>
                   ) : null}
                   {book.note ? (
                     <>
-                      <span className="text-text-secondary"> · </span>
+                      <Typography size="tiny" colorScheme="secondary" as="span">
+                        {" "}
+                        ·{" "}
+                      </Typography>
                       <Typography
                         size="rail"
                         weight="regular"

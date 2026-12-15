@@ -128,15 +128,17 @@ export function Rail({
                   .filter(Boolean)
                   .join(" ")}
               >
-                <Typography
-                  size="label"
-                  weight="bold"
-                  colorScheme="accent"
-                  as="span"
-                  aria-hidden="true"
-                >
-                  <span className="w-[32px] text-right">{link.num}</span>
-                </Typography>
+                <span className="w-[32px] text-right">
+                  <Typography
+                    size="label"
+                    weight="bold"
+                    colorScheme="accent"
+                    as="span"
+                    aria-hidden="true"
+                  >
+                    {link.num}
+                  </Typography>
+                </span>
                 <Typography
                   size="navLink"
                   weight="regular"

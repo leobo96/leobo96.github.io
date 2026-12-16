@@ -300,26 +300,48 @@ element has no fact behind it, it goes.
 
 ## Colors
 
-**Light**
-- Carta is the page (`surface-page`), Sabbia the card surface
-  (`surface-card`). Carbone is reserved for the footer (`surface-dark`).
-- Text is Nero notte, with Bruno scuro for secondary text.
-- The accent is Blu Mediterraneo (`accent-primary`), for large or bold
-  elements only. Small accent text uses the darker Blu scuro
-  (`accent-text-small`, on Carta only).
-- `accent-fill` (white on it: 5.78:1) survives only in text selection.
-- The skip link is a marginalia strip: in flow on focus, mono, exactly
-  the reading column wide, with a dotted hairline and an accent
-  underline, no fill. It pushes the page and never covers the LB
-  signature.
+### Palette
 
-**Dark** remaps every role.
-- Carbone is the page, with a card surface one step lighter. The footer
-  slab is raised toward Carbone. Text is Sabbia, and secondary text is
-  6.66:1 on Carbone.
-- The accent is Turchese Vivo (5.07:1 on Carbone). Every blue-text role
-  remaps to turquoise, because Blu scuro fails as small text on dark.
-- `accent-fill` is the one accent that does not remap.
+<!-- design:palette -->
+| Token | Light | Dark |
+|---|---|---|
+| `surface-page` | `oklch(0.927 0.018 81.3)`<br>Carta #EDE6DA | `oklch(0.287 0.011 319.5)`<br>Carbone #2D292E |
+| `surface-card` | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida #D5CEC3 | `oklch(0.335 0.012 314.7)`<br>#39353B, one step lighter |
+| `surface-dark` | `oklch(0.287 0.011 319.5)`<br>Carbone #2D292E | `oklch(0.255 0.011 319.5)`<br>dark slab raised toward Carbone |
+| `text-primary` | `oklch(0.174 0.013 300.3)`<br>Nero notte #110F15 | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida |
+| `text-secondary` | `oklch(0.404 0.02 52.1)`<br>Bruno scuro #52463F | `oklch(0.76 0.008 80)`<br>#BBB6B1 |
+| `text-on-dark` | `oklch(0.854 0.017 79.3)`<br>Sabbia pallida #D5CEC3 | `oklch(0.854 0.017 79.3)` |
+| `accent-primary` | `oklch(0.578 0.125 246.6)`<br>Blu Mediterraneo #2F7FBF | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo |
+| `accent-on-dark` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
+| `vivid-once` | `oklch(0.536 0.165 351.7)`<br>Magenta scuro #B03A78 | `oklch(0.68 0.131 351)`<br>magenta, desaturated ~20% |
+| `accent-fill` | `oklch(0.507 0.106 245.7)`<br>Blu scuro #276A9E | `oklch(0.507 0.106 245.7)`<br>unchanged from light |
+| `accent-text-small` | `oklch(0.507 0.106 245.7)`<br>Blu scuro, Carta only | `oklch(0.675 0.102 208.5)`<br>blue text remaps to turquoise |
+| `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
+| `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
+| `toggle-track` | `oklch(0.554 0.018 67.4)`<br>#7A7168, neutral | `oklch(0.52 0.012 72)`<br>neutral, edge survives on Carbone |
+| `toggle-track-on` | `oklch(0.43 0.014 67)`<br>neutral warm grey, one step darker | `oklch(0.52 0.012 72)`<br>track stays neutral when on |
+| `toggle-knob-on` | `oklch(0.675 0.102 208.5)`<br>Turchese Vivo #35A8B8 | same as light |
+<!-- /design:palette -->
+
+Generated from the frontmatter by `npm run design:sync`; do not edit by
+hand.
+
+### Roles, light and dark
+
+| Role | Light | Dark | Note |
+|---|---|---|---|
+| Page | Carta (`surface-page`) | Carbone | |
+| Card | Sabbia (`surface-card`) | One step lighter than Carbone | |
+| Footer slab | Carbone (`surface-dark`) | Raised toward Carbone | Light: footer only |
+| Text | Nero notte | Sabbia | |
+| Secondary text | Bruno scuro | 6.66:1 on Carbone | |
+| Accent | Blu Mediterraneo, large or bold only | Turchese Vivo, 5.07:1 on Carbone | Every blue-text role becomes turquoise in dark |
+| Small accent text | Blu scuro, on Carta only | Turquoise | Blu scuro fails as small text on dark |
+| `accent-fill` | Blu scuro, 5.78:1 with white | Does not remap | Text selection only |
+
+The skip link is a marginalia strip: in flow on focus, mono, exactly the
+reading column wide, with a dotted hairline and an accent underline and no
+fill. It pushes the page and never covers the LB signature.
 
 **Focus ring** is `accent-primary` on light and `accent-on-dark` on dark
 surfaces: 2px, 2px offset, visible everywhere.
@@ -372,14 +394,17 @@ Newsreader (OFL, self-hosted subset woff2: 400 text, 600 headings,
 the marginalia: rail, group and category labels, captions.
 
 **Scale**
-- Name: the protagonist (h1, 600, clamp 44-64px).
-- Job title: the subtitle under the name, serif 600 in ink at clamp
-  21-26px, one step below the section H2. It is ink, not link blue,
-  which would be a false affordance.
-- Section headings: serif 600 at 30px, protagonists of their sections
-  (14px mono over 27px entries was inverted).
-- Entry titles: 24px. Notes and book titles: 20px.
-- Group and category labels: mono 13px in secondary ink.
+
+| Role | Font | Size | Weight | Notes |
+|---|---|---|---|---|
+| Name (h1) | Serif | clamp 44-64px | 600 | The protagonist |
+| Job title | Serif, ink | clamp 21-26px | 600 | One step below the section H2. Ink, not link blue (a false affordance) |
+| Section heading | Serif | 30px (27px ≤640px) | 600 | Protagonist of its section; 14px mono over 27px entries was inverted |
+| Entry title | Serif | 24px | 600 linked, 400 unlinked | |
+| Notes and book titles | Serif | 20px | 400 | Notes are true italic |
+| Body | Serif | 19px (18px ≤640px) | 400 | Line height 1.65 |
+| Group and category labels | Mono | 13px | 400 | Secondary ink, 0.12em tracking, uppercase |
+| Rail | Mono | 14px | 400 | Line height 1.5 |
 
 **Hero text**
 - The job title is two nowrap segments joined by a middot separator. At
@@ -440,6 +465,53 @@ one voice by that test, never a third family. No sans anywhere.
 then a `{spacing.content-max}` reading column, with a
 `{spacing.page-gap}` gap. The page maxes out at `{spacing.page-max}`
 and the grid is centred. Rail and bar behaviour is under Components.
+
+**Spacing**
+
+<!-- design:spacing -->
+| Token | Value | Notes |
+|---|---|---|
+| `section-y` | 72px | About 64, Notes/Letture 56; ≤640px 48/48/44, 32px print |
+| `content-max` | 760px | reading column |
+| `rail-width` | 180px | marginalia sidebar on the right (Leonardo, 15 Dec 2026), full width even at 1025–1100px (gap compresses) |
+| `rail-width-collapsed` | 64px | thin strip: LB signature (note two lines), Open, theme switch, Milan label over value |
+| `page-gap` | 64px | 28px at 1025–1100px |
+| `page-max` | 1100px |  |
+| `container-padding` | 28px | 24px at 1025–1100px, 20px ≤640px |
+| `hero-padding` | 72px top, 56px bottom | 48/44px ≤1024px |
+| `about-portrait` | 216px | 184px at 1025–1100px, min(240px,66vw) flush left ≤640px (less void) |
+| `about-gap` | 44px | 32px at 1025–1100px |
+<!-- /design:spacing -->
+
+Generated from the frontmatter by `npm run design:sync`.
+
+**Breakpoints**
+
+| Width | What changes |
+|---|---|
+| >1100px | Full layout: 180px rail, 64px gap, 28px container padding |
+| 1025-1100px | Gap compresses to 28px, portrait 184px, container padding 24px |
+| ≤1024px | Rail becomes a one-row sticky top bar. Hero carries the signature. Footer becomes a dark slab |
+| ≤640px | Section spacing 48px, hero text 19px, portrait flush left, single-column Notes |
+| ≤522px | Job title segments stack and the middot drops |
+| ≤480px | Hero title stacks |
+| ≤430px, ≤340px | Further narrow-phone adjustments (listed breakpoints); at 320px the bar uses 14px edges and 13px type |
+
+| Viewport height | Rail behaviour |
+|---|---|
+| <850px | Air compresses; toggle and time stay whole at 720, 768 and 800px |
+| <760px | Foot becomes one sticky row |
+| <640px | Nav and Elsewhere pair into two columns |
+| 480px | Elsewhere still whole, no scrolling needed |
+| <480px | One more compression; the whole rail fits at 440px; below that, a More button and scrolling |
+
+```mermaid
+flowchart LR
+    A["Desktop >1024px<br/>rail + reading column"] -->|"≤1024px"| B["Tablet<br/>sticky top bar"]
+    B -->|"≤640px"| C["Phone<br/>one column, 48px sections"]
+    C -->|"≤480px"| D["Small phone<br/>hero title stacks"]
+    D -->|"320px"| E["Narrowest<br/>14px edges, 6px gaps"]
+```
 
 **Rail.**
 - The nav index has no heading ("Index" was removed 12 Dec 2026: the
@@ -652,21 +724,24 @@ positions and the sentence do not move. Nav underlines sit on the label
 span, never across the hit padding.
 
 **Motion** (Leonardo, 12 Dec 2026). Everything stops under
-`prefers-reduced-motion` and in print.
-- Hover and focus affordance belongs only to linked entries.
-  Unpublished notes stay still. The title colour transition is
-  synchronised with the `{motion.duration-ledger}` step.
-- Linked entries: the title steps 3px and the hairline darkens over
-  `{motion.duration-ledger}`. In Stack, the name steps 2px and the mark
-  wakes from its normalised tone.
-- Entrance: hero lines rise in order from an opacity floor of 0.4 at 40ms
-  stagger steps, and the magenta signature rule is drawn.
-- Scroll reveal is visible by default, because below-fold rows once sat
-  invisible at rest in dark. JS dims only rows strictly below the
-  viewport, to a 0.6 floor, and reveals them just before they enter. An
-  anchor in the URL reveals everything, and a 2s timeout reveals
-  whatever is left. No row can stay hidden or read as missing.
-- The portrait does not move.
+`prefers-reduced-motion` and in print. Hover and focus affordance belongs
+only to linked entries; unpublished notes stay still.
+
+| Effect | Where | Behaviour | Duration |
+|---|---|---|---|
+| Hover step | Linked entries | Title steps 3px, hairline darkens | `{motion.duration-ledger}` |
+| Hover step | Stack | Name steps 2px, mark wakes from its normalised tone | `{motion.duration-ledger}` |
+| Hover | Toggle, skip link | Colour change | `{motion.duration-hover}` |
+| Entrance | Hero lines | Rise in order from opacity 0.4, 40ms stagger | `{motion.duration-entrance}` |
+| Rule draw | Signature rule | Drawn after a 120ms delay | `{motion.duration-rule}` |
+| Scroll reveal | Rows below the viewport | Dim to 0.6, reveal just before entering | `{motion.duration-reveal}` |
+| Rail collapse | Grid column and rail | Reading column recentres | `{motion.duration-rail}` |
+
+Scroll reveal is visible by default, because below-fold rows once sat
+invisible at rest in dark. An anchor in the URL reveals everything, and a
+2s timeout reveals whatever is left, so no row can stay hidden. The
+portrait does not move. The title colour transition is synchronised with
+the ledger step.
 
 **Live datum.** Milan time is the one live value: mono, one per screen
 (rail on desktop, footer where the rail is absent), with a quiet `--:--`
@@ -705,12 +780,16 @@ Behaviour that used to sit in frontmatter comments, grouped by component.
 - At 320px: 14px edges, 6px nav gaps, 13px type, -0.11em tracking.
 
 **Stack**
-- Marks use optical size classes: solid boxes 26px, glyphs 27-28px, wide
-  marks 29px, AWS 27px, Architecture glyph 29px. Mobile scales 22/26.
-- Opacity, light: solid boxes 0.58-0.62, glyph and wide 0.70-0.78. Dark:
-  boxes 0.58-0.64, glyph and wide 0.70-0.80. Solid fields carry visual
-  weight by area, so they sit a class below glyphs.
-- Marks are official, grayscale, tone-normalised per brand via
+
+| Mark class | Size | Opacity, light | Opacity, dark |
+|---|---|---|---|
+| Solid box | 26px | 0.58-0.62 | 0.58-0.64 |
+| Glyph | 27-28px (AWS 27px, Architecture 29px) | 0.70-0.78 | 0.70-0.80 |
+| Wide mark | 29px | 0.70-0.78 | 0.70-0.80 |
+
+- Mobile scales the classes by 22/26. Solid boxes sit a class below
+  glyphs because a solid field carries visual weight by area.
+- Marks are official, grayscale and tone-normalised per brand via
   `data-mark`. Dark is sobered: strong inversion at reduced opacity.
 - Inventory is a native `<details>`, open by default (Leonardo,
   15 Dec 2026). The summary is ≥44px, visible without JS, with one
@@ -781,17 +860,19 @@ Behaviour that used to sit in frontmatter comments, grouped by component.
 
 ## Appendix — Contrast matrix (computed from oklch tokens)
 
+Bars are scaled to 16:1. The AA line for small text is 4.5:1 (██████ in length).
+
 | Role | On Carta | On Sabbia | On Carbone | On footer |
 |---|---|---|---|---|
-| text-primary (light) | 15.34 | 12.19 | — | — |
-| text-secondary (light) | 7.34 | 5.83 | — | — |
-| accent-primary (light, large/bold only) | 3.45 | 2.74 | — | — |
-| accent-text-small (light) | 4.65 | 3.70 | — | — |
-| vivid-once (light, rule only) | 4.55 | 3.61 | — | — |
-| text-primary (dark) | — | — | 9.17 | 11.12 |
-| text-secondary (dark) | — | — | 6.66 | 8.08 |
-| accent-primary (dark) | — | — | 5.07 | 6.15 |
-| vivid-once (dark, rule only) | — | — | 4.65 | 5.64 |
+| text-primary (light) | ███████████████████ 15.34 | ███████████████ 12.19 | — | — |
+| text-secondary (light) | █████████ 7.34 | ███████ 5.83 | — | — |
+| accent-primary (light, large/bold only) | ████ 3.45 | ███ 2.74 | — | — |
+| accent-text-small (light) | ██████ 4.65 | █████ 3.70 | — | — |
+| vivid-once (light, rule only) | ██████ 4.55 | █████ 3.61 | — | — |
+| text-primary (dark) | — | — | ███████████ 9.17 | ██████████████ 11.12 |
+| text-secondary (dark) | — | — | ████████ 6.66 | ██████████ 8.08 |
+| accent-primary (dark) | — | — | ██████ 5.07 | ████████ 6.15 |
+| vivid-once (dark, rule only) | — | — | ██████ 4.65 | ███████ 5.64 |
 
 White on `accent-fill`: 5.78. Small text roles meet AA (≥4.5) on their
 declared grounds; `accent-primary` light and the magenta rule are

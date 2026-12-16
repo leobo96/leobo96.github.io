@@ -4,7 +4,8 @@
 marginalia.css is the source of truth. This rewrites the value of each
 `colors.light.*`, `colors.dark.*` and `spacing.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
-leaves comments and every other line alone.
+leaves comments and every other line alone. It also rebuilds the palette
+and spacing tables between the `<!-- design:... -->` markers in the prose.
 
   python3 scripts/sync-design-tokens.py          # rewrite DESIGN.md
   python3 scripts/sync-design-tokens.py --check  # exit 1 on drift, no write
@@ -79,6 +80,76 @@ for line in front.split("\n"):
     out.append(line)
 
 new = "\n".join(out) + rest
+
+
+# --- Generated tables -------------------------------------------------------
+LINE = re.compile(r'^(\s+)([a-z0-9-]+):\s+"?([^"#]*?)"?\s*(?:#\s*(.*))?$')
+
+
+def section_rows(text: str, header: str, indent: int) -> dict[str, tuple[str, str]]:
+    """key -> (value, comment) for the lines directly under `header`."""
+    rows: dict[str, tuple[str, str]] = {}
+    inside = False
+    for line in text.split("\n"):
+        if line.rstrip() == header:
+            inside = True
+            continue
+        if inside:
+            if line and not line.startswith(" " * indent):
+                break
+            m = LINE.match(line)
+            if m and len(m[1]) == indent:
+                rows[m[2]] = (m[3].strip(), (m[4] or "").strip())
+    return rows
+
+
+def first_clause(comment: str) -> str:
+    return re.split(r"[;(]", comment)[0].strip(" ,")
+
+
+def palette_table(text: str) -> str:
+    lt = section_rows(text, "  light:", 4)
+    dk = section_rows(text, "  dark:", 4)
+    rows = ["| Token | Light | Dark |", "|---|---|---|"]
+    for key, (value, comment) in lt.items():
+        if not value.startswith("oklch"):
+            continue
+        name = first_clause(comment)
+        light = f"`{value}`" + (f"<br>{name}" if name else "")
+        if key in dk:
+            dv, dc = dk[key]
+            dname = first_clause(dc)
+            dark = f"`{dv}`" + (f"<br>{dname}" if dname else "")
+        else:
+            dark = "same as light"
+        rows.append(f"| `{key}` | {light} | {dark} |")
+    return "\n".join(rows)
+
+
+def spacing_table(text: str) -> str:
+    sp = section_rows(text, "spacing:", 2)
+    rows = ["| Token | Value | Notes |", "|---|---|---|"]
+    for key, (value, comment) in sp.items():
+        if key == "breakpoints":
+            continue
+        rows.append(f"| `{key}` | {value} | {comment} |")
+    return "\n".join(rows)
+
+
+def fill(doc: str, name: str, table: str) -> str:
+    start, end = f"<!-- design:{name} -->", f"<!-- /design:{name} -->"
+    if start not in doc:
+        return doc
+    a, b = doc.index(start) + len(start), doc.index(end)
+    return doc[:a] + "\n" + table + "\n" + doc[b:]
+
+
+_fm_end = new.index("\n---", 4)
+_front = new[:_fm_end]
+new = fill(new, "palette", palette_table(_front))
+new = fill(new, "spacing", spacing_table(_front))
+if new != MD and not changes:
+    changes.append("generated tables out of date")
 if changes:
     print("\n".join(changes))
 if "--check" in sys.argv:

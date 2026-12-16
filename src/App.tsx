@@ -349,6 +349,7 @@ function Home() {
             intro={NOTES_INTRO}
             entries={NOTES}
             compact
+            className="scroll-mt-24 py-56 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:py-44"
           />
           <Stack />
           <Letture />

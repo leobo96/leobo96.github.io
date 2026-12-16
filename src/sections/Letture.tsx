@@ -14,7 +14,7 @@ export function Letture() {
   const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Letture">
-      <p className="entries-intro">
+      <p className="mb-16 max-w-[36em] text-text-secondary">
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>

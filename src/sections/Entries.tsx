@@ -3,14 +3,23 @@ import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
 
-function Segments({ segments }: { segments: Segment[] }) {
+const cx = (...parts: (string | false | null | undefined)[]) =>
+  parts.filter(Boolean).join(" ");
+
+/* Inline links grow a >=44px hit box with padding; the negative margin
+   keeps the line rhythm where it was. */
+const INLINE_LINK =
+  "inline-block -mx-4 -my-8 px-4 py-8 transition-colors duration-[180ms] ease-out";
+const INLINE_LINK_TALL = "-my-12 py-12";
+
+function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
   return (
     <>
       {segments.map((segment, i) =>
         segment.href ? (
           <ExternalLink
             key={i}
-            className="entry-inline-link"
+            className={cx(INLINE_LINK, tall && INLINE_LINK_TALL)}
             href={segment.href}
             target="_blank"
             rel="noopener noreferrer"
@@ -18,7 +27,10 @@ function Segments({ segments }: { segments: Segment[] }) {
             <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
-            <span className="ext-icon" aria-hidden="true">
+            <span
+              className="ext-icon group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small"
+              aria-hidden="true"
+            >
               ↗
             </span>
           </ExternalLink>
@@ -56,47 +68,68 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
          stays plain text outside the link. The poster sits left
          at its declared 104px, text top-aligned with it
          (review87). */
-      <figure className="entry-figure">
+      <figure className="col-1 row-1 m-0 w-[min(104px,100%)] max-phone:w-[min(92px,100%)]">
         <a
-          className="entry-figure-link"
+          className="entry-figure-link block no-underline"
           href={entry.href}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
         >
-          <span className="entry-figure-frame">
+          <span className="block aspect-[184/276] overflow-hidden rounded-none border border-border-subtle">
             <img
               src={entry.image.src}
               alt=""
               width={entry.image.width}
               height={entry.image.height}
               loading="lazy"
+              className="block h-full w-full [transform:scale(1.04)] object-cover [filter:saturate(0.55)_sepia(0.16)_contrast(0.97)_brightness(0.995)] dark:[filter:saturate(0.28)_sepia(0.02)_contrast(0.98)_brightness(0.78)]"
             />
           </span>
         </a>
-        <figcaption>{entry.image.caption}</figcaption>
+        <figcaption className="mt-8 font-mono text-[13px] leading-[1.45] text-text-secondary">
+          {entry.image.caption}
+        </figcaption>
       </figure>
     ) : null;
 
   return (
     <li
-      className={[
-        "entry",
-        entry.href ? "entry-linked" : "entry-unpublished",
-        compact ? "entry-compact" : "",
-        figure ? "entry-with-figure" : "",
-      ]
-        .filter(Boolean)
-        .join(" ")}
+      className={cx(
+        "entry border-0 border-t border-dotted border-border-subtle py-16 transition-[border-top-color] duration-[180ms] ease-out first:border-t-0",
+        entry.href &&
+          "group/entry hover:border-t-[color-mix(in_oklch,var(--color-text-secondary)_42%,transparent)] focus-within:border-t-[color-mix(in_oklch,var(--color-text-secondary)_42%,transparent)]",
+        compact && "nth-2:border-t-0 max-phone:py-8 max-phone:nth-2:border-t",
+        figure &&
+          "grid grid-cols-[104px_minmax(0,1fr)] items-stretch gap-x-32 max-phone:grid-cols-[92px_minmax(0,1fr)] max-phone:items-start max-phone:gap-x-16",
+      )}
     >
-      <div className="entry-body">
-        <h3 className="entry-title">
+      <div
+        className={cx(
+          figure && "col-2 row-1 flex min-w-0 flex-col justify-between",
+        )}
+      >
+        <h3
+          className={cx(
+            "mb-8 font-serif leading-[1.25]",
+            compact ? "text-[20px] max-phone:mb-4" : "text-[24px]",
+            entry.href ? "font-semibold" : "font-normal",
+            compact &&
+              (entry.href ? "text-text-primary" : "text-text-secondary italic"),
+            entry.href &&
+              "transition-transform duration-[180ms] ease-out group-hover/entry:[transform:translateX(3px)] group-focus-within/entry:[transform:translateX(3px)] motion-reduce:group-hover/entry:[transform:none] motion-reduce:group-focus-within/entry:[transform:none]",
+          )}
+        >
           {entry.href ? (
             <ExternalLink
               href={entry.href}
               target="_blank"
               rel="noopener noreferrer"
+              className={cx(
+                "inline-block -my-8 py-8 text-text-primary decoration-accent-primary decoration-1 transition-colors duration-[180ms] ease-out hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
+                compact && "-my-12 py-12",
+              )}
             >
               <Typography
                 preset={compact ? "entryTitleCompact" : "entryTitle"}
@@ -104,7 +137,10 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               >
                 {entry.title}
               </Typography>
-              <span className="ext-icon" aria-hidden="true">
+              <span
+                className="ext-icon group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small"
+                aria-hidden="true"
+              >
                 ↗
               </span>
             </ExternalLink>
@@ -118,7 +154,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           )}
         </h3>
         {entry.meta ? (
-          <p className="entry-meta">
+          <p className="mb-8 font-mono text-[13px] tracking-[0.03em] text-text-secondary uppercase">
             {/* Segments stay whole (review87): Plannix's role line
                 fits 390px, and at 320px wraps between segments,
                 never after the comma. */}
@@ -132,14 +168,19 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
             ))}
           </p>
         ) : null}
-        <p className="entry-teaser">
+        <p
+          className={cx(
+            "max-w-[36em] text-text-secondary",
+            compact && "text-[17px] leading-[1.55]",
+          )}
+        >
           <Typography preset={compact ? "teaser" : "intro"} as="span">
             <Segments segments={teaserSegments} />
           </Typography>
         </p>
         {figureLinkSegments.length > 0 ? (
-          <p className="entry-figure-code">
-            <Segments segments={figureLinkSegments} />
+          <p className="pt-8 font-mono text-[13px] leading-[1.5]">
+            <Segments segments={figureLinkSegments} tall />
           </p>
         ) : null}
       </div>
@@ -170,6 +211,7 @@ export function EntrySection({
   entries,
   groups,
   compact = false,
+  className,
 }: {
   id: string;
   heading: string;
@@ -177,11 +219,12 @@ export function EntrySection({
   entries?: Entry[];
   groups?: EntryGroup[];
   compact?: boolean;
+  className?: string;
 }) {
   return (
-    <Section id={id} heading={heading}>
+    <Section id={id} heading={heading} className={className}>
       {intro ? (
-        <p className="entries-intro">
+        <p className="mb-16 max-w-[36em] text-text-secondary">
           <Typography preset="intro" as="span">
             {intro}
           </Typography>
@@ -195,19 +238,23 @@ export function EntrySection({
             compact: groupCompact,
             entries: groupEntries,
           }) => (
-            <div key={group} className="entry-group">
-              <h3 className="entry-group-heading">
+            <div key={group} className="mt-28 first-of-type:mt-8">
+              <h3 className="mb-2 text-text-secondary">
                 <Typography preset="groupLabel" as="span">
                   {group}
                 </Typography>
               </h3>
               {groupIntro ? (
-                <p className="entry-group-intro">
+                <p className="mb-8 max-w-[36em] text-text-secondary">
                   <Segments segments={groupIntro} />
                 </p>
               ) : null}
               <ol
-                className={groupCompact ? "entries entries-compact" : "entries"}
+                className={
+                  groupCompact
+                    ? "grid grid-cols-[1fr_1fr] gap-x-44 rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)]"
+                    : undefined
+                }
               >
                 {groupEntries.map((entry) => (
                   <EntryItem
@@ -221,7 +268,13 @@ export function EntrySection({
           ),
         )
       ) : (
-        <ol className={compact ? "entries entries-compact" : "entries"}>
+        <ol
+          className={
+            compact
+              ? "grid grid-cols-[1fr_1fr] gap-x-44 rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)]"
+              : undefined
+          }
+        >
           {(entries ?? []).map((entry) => (
             <EntryItem key={entry.title} entry={entry} compact={compact} />
           ))}

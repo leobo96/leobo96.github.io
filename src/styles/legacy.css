@@ -270,11 +270,6 @@ main {
   margin-bottom: var(--spacing-28);
 }
 
-#notes {
-  padding-block: var(--spacing-56);
-  scroll-margin-top: 24px;
-}
-
 #letture {
   /* Extra foot breathing (review79): the last section's anchor is
      clamped by the page foot; this lands its heading as high as
@@ -606,216 +601,6 @@ html[data-rail="collapsed"] .rail-mark {
 .mobile-bar {
   display: none;
 }
-.entry-figure figcaption {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--color-text-secondary);
-  margin-top: var(--spacing-8);
-}
-.entry-figure {
-  /* Declared plate width (review-90, hierarchy review85): the
-     184x276 poster source is displayed at 104px desktop / 92px
-     mobile, never upscaled, tops aligned with the entry text
-     (see .entry-with-figure). Smaller plate, same left axis and
-     same entry order — the poster stops outweighing the Plannix
-     entry above it without reopening the poster-left decision. */
-  margin: 0;
-  width: min(104px, 100%);
-}
-
-/* Poster left, text right, tops aligned (review87, restoring the
-   review-90 declaration review86 centred away): title and poster
-   share the top edge. */
-.entry-with-figure {
-  display: grid;
-  grid-template-columns: 104px minmax(0, 1fr);
-  column-gap: var(--spacing-32);
-  /* Stretch (review79): text column takes the poster's height and
-     its Code line anchors the bottom — no void under the teaser. */
-  align-items: stretch;
-}
-
-.entry-with-figure .entry-figure {
-  grid-column: 1;
-  grid-row: 1;
-}
-
-.entry-with-figure .entry-body {
-  grid-column: 2;
-  grid-row: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  /* Distributed, not top-loaded (review94): title+meta, teaser
-     and Code share the poster's height evenly — the 75px void
-     that sat between teaser and Code becomes two even gaps and
-     the teaser centres on the poster. Tops and bottoms still
-     align with figure and caption. */
-  justify-content: space-between;
-}
-
-.entry-figure-code {
-  /* 6px (review85): with the smaller 104px plate the distributed
-     gaps stay even and clear of the teaser instead of the Code
-     line crowding it. */
-  padding-top: var(--spacing-8);
-  font-family: var(--font-mono);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.entry-figure-code .entry-inline-link {
-  padding-block: var(--spacing-12);
-  margin-block: calc(var(--spacing-12) * -1);
-}
-.entry-figure-link {
-  display: block;
-  text-decoration: none;
-}
-.entry-figure-frame {
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 184 / 276;
-  border: 1px solid var(--color-border-subtle);
-  /* Square corners (round-4 review): a poster is a printed sheet,
-     not a rounded card; DESIGN.md already declared radius 0. */
-  border-radius: 0;
-}
-.entry-figure img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* The source poster's own corners are rounded; a slight scale
-     crops them so the plate reads truly square (round-4 review). */
-  transform: scale(1.04);
-  filter: saturate(0.55) sepia(0.16) contrast(0.97) brightness(0.995);
-}
-/* On Carbone the bright poster plate is dimmed so it stops glaring
-   (round-3 review: dark brightness). */
-[data-theme="dark"] .entry-figure img {
-  /* Sobered further (review79): no glare, no pink cast on Carbone. */
-  filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
-}
-
-/* --- Entries: Projects ledger, Notes compact grid --------------------------
-   No entry numbers, no per-entry labels (adversarial review): the
-   section heading and the mono group heading say what an entry is. */
-/* Intros state facts plainly — no italic apology (round-2 review). */
-.entries-intro {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-16);
-  max-width: 36em;
-}
-
-.entry-group {
-  margin-top: var(--spacing-28);
-}
-
-.entry-group:first-of-type {
-  margin-top: var(--spacing-8);
-}
-
-.entry-group-heading {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-2);
-}
-
-.entry-group-intro {
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-8);
-  max-width: 36em;
-}
-
-.entry {
-  padding-block: var(--spacing-16);
-  border-top: 1px dotted var(--color-border-subtle);
-}
-
-.entries .entry:first-child {
-  border-top: 0;
-}
-
-.entry-title {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: 24px;
-  line-height: 1.25;
-  margin-bottom: var(--spacing-8);
-}
-
-/* Non-link titles carry less weight (review85 V05): 600 is the
-   linked title's voice (with its underline and ↗); an unlinked
-   title — Plannix, the Notes drafts — sits at true 400 in the
-   same size and ink, so weight alone never promises a route.
-   Notes keep their italic secondary form on top of this. */
-.entry-unpublished .entry-title {
-  font-weight: 400;
-}
-
-/* Role line for the unlinked current-job entry: mono, secondary,
-   declares the entry without a link affordance. */
-.entry-meta {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.03em; /* review87: role line fits 390px on one line */
-  text-transform: uppercase;
-  color: var(--color-text-secondary);
-  margin-bottom: var(--spacing-8);
-}
-
-/* Role-line segments stay whole (review87): the wrap, when it
-   comes at 320px, falls between segments — never after a comma. */
-.entry-meta-segment {
-  white-space: nowrap;
-}
-
-/* Compact rows: Notes drafts (declared once in the intro, no link
-   affordance to fake) and the eight AI plugins (linked, ↗ signal).
-   Two-column grid, smaller titles — density without the full ledger
-   uniform (adversarial review). */
-.entries-compact {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  column-gap: var(--spacing-44);
-}
-
-.entry-compact {
-  padding-block: var(--spacing-16);
-}
-
-.entries-compact .entry:nth-child(2) {
-  border-top: 0;
-}
-
-.entry-compact .entry-title {
-  font-size: 20px;
-  color: var(--color-text-primary);
-}
-
-/* Draft titles read as drafts: italic, secondary ink — never like
-   the upright linked plugin titles. The draft state itself is
-   declared once in the section intro; no per-entry marker repeats
-   it (round-4 review). */
-#notes .entry-title {
-  /* True italic 400 (review79): the inherited 600 had no italic face
-     and the browser manufactured a faux bold italic. */
-  font-style: italic;
-  font-weight: 400;
-  color: var(--color-text-secondary);
-}
-
-.entry-compact .entry-teaser {
-  font-size: 17px;
-  line-height: 1.55;
-}
-
-/* Compact linked titles (AI plugins) keep the >=44px target. */
-.entry-compact .entry-title a {
-  padding-block: var(--spacing-12);
-  margin-block: calc(var(--spacing-12) * -1);
-}
 
 /* Letture: primary/secondary rows across the full reading column —
    the divider runs the whole measure, the secondary sits in the
@@ -870,42 +655,6 @@ html[data-rail="collapsed"] .rail-mark {
 .book-line {
   color: var(--color-text-secondary);
   margin-top: var(--spacing-2);
-}
-
-.entry-title a {
-  color: var(--color-text-primary);
-  text-decoration-color: var(--color-accent-primary);
-  text-decoration-thickness: 1px;
-  /* Declared >=44px target (review 2026-12-12 P2): padding grows the
-     hit box into the surrounding whitespace, negative margin keeps
-     the ledger rhythm exactly where it was. */
-  display: inline-block;
-  padding-block: var(--spacing-8);
-  margin-block: calc(var(--spacing-8) * -1);
-}
-
-.entry-title a {
-  transition: color 180ms var(--ease-out);
-}
-
-.entry-title a:hover,
-.entry:focus-within .entry-title a {
-  color: var(--color-accent-text-small);
-}
-
-/* Inline prose links meet the same declared 44px floor without moving
-   the sentence: padding grows the hit box, negative margin gives the
-   space back to the line (residual review 2026-12-12, "Code"). */
-.entry-inline-link {
-  display: inline-block;
-  padding: var(--spacing-8) var(--spacing-4);
-  margin: calc(var(--spacing-8) * -1) calc(var(--spacing-4) * -1);
-  transition: color 180ms var(--ease-out);
-}
-
-.entry-teaser {
-  color: var(--color-text-secondary);
-  max-width: 36em;
 }
 
 /* --- Stack: monochrome official marks, marginal rhythm --------------------- */
@@ -1481,7 +1230,6 @@ a.stack-name:hover {
     scroll-margin-top: 16px;
   }
 
-  #notes,
   #letture {
     scroll-margin-top: 32px;
   }
@@ -1521,7 +1269,6 @@ a.stack-name:hover {
     scroll-margin-top: 36px;
   }
 
-  #notes,
   #letture {
     scroll-margin-top: 40px;
   }
@@ -1560,10 +1307,6 @@ a.stack-name:hover {
     padding-inline: var(--spacing-24);
   }
 
-  .entries-compact {
-    column-gap: var(--spacing-32);
-  }
-
   .stack-grid {
     column-gap: var(--spacing-32);
   }
@@ -1582,10 +1325,6 @@ a.stack-name:hover {
   .section-heading {
   }
 
-  #notes {
-    padding-block: var(--spacing-44);
-  }
-
   #letture {
     padding-block: var(--spacing-44) var(--spacing-28);
   }
@@ -1594,43 +1333,8 @@ a.stack-name:hover {
     padding-block: var(--spacing-8);
   }
 
-  .entries-compact {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .entries-compact .entry:nth-child(2) {
-    border-top: 1px dotted var(--color-border-subtle);
-  }
-
-  .entry-compact {
-    padding-block: var(--spacing-8);
-  }
-
-  .entry-compact .entry-title {
-    margin-bottom: var(--spacing-4);
-  }
-
   body {
     font-size: 18px;
-  }
-
-  .entry-title a {
-    padding-block: var(--spacing-8);
-    margin-block: calc(var(--spacing-8) * -1);
-  }
-
-  /* Poster keeps the side-by-side layout on mobile at 92px
-     (review85 hierarchy, source still never upscaled); the text
-     column narrows and wraps beside it instead of stacking
-     over a void. */
-  .entry-with-figure {
-    grid-template-columns: 92px minmax(0, 1fr);
-    column-gap: var(--spacing-16);
-    align-items: start;
-  }
-
-  .entry-figure {
-    width: min(92px, 100%);
   }
 
   /* Letture mobile: meta under the title, full width, divider
@@ -1870,27 +1574,6 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   display: block;
 }
 
-/* Ledger micro-interactions, linked entries only: the title steps
-   3px into the page, the hairline darkens. Unpublished notes and
-   book rows stay still — no fake affordance. */
-.entry {
-  transition: border-top-color 180ms var(--ease-out);
-}
-
-.entry-title {
-  transition: transform 180ms var(--ease-out);
-}
-
-.entry-linked:hover,
-.entry-linked:focus-within {
-  border-top-color: color-mix(in oklch, var(--color-text-secondary) 42%, transparent);
-}
-
-.entry-linked:hover .entry-title,
-.entry-linked:focus-within .entry-title {
-  transform: translateX(3px);
-}
-
 /* Stack, reduced: name steps, mark wakes (the group rule is
    static — review85 V03 removed the per-item hairlines). */
 
@@ -2002,7 +1685,6 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     transform: none;
   }
 
-  .entry-linked:hover .entry-title,
   .entry:focus-within .entry-title,
   .stack-item:hover .stack-name,
   .stack-item:focus-within .stack-name,
@@ -2297,11 +1979,6 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   margin-left: 0.32em;
   text-decoration: none;
   vertical-align: 0.06em;
-}
-
-.entry-linked:hover .ext-icon,
-.entry-linked:focus-within .ext-icon {
-  color: var(--color-accent-text-small);
 }
 
 /* Stack too (review87): the ↗ is one signal at one size — 15px,

@@ -6,6 +6,28 @@ where each review touched it. Tags are verbatim from the old file; the
 excerpt is the start of the line the tag sat on. Full wording is in git
 history (`git log -p -- DESIGN.md`).
 
+
+## Decisions
+
+Dated decisions that used to sit inside `DESIGN.md` prose. The reasoning
+and pixel detail are in `DESIGN-ARCHIVE.md`.
+
+| Date | Decision | Source |
+|---|---|---|
+| 12 Dec 2026 | Direction A "Marginalia" chosen, with the linked/unpublished signal from direction B | Leonardo |
+| 12 Dec 2026 | Adversarial cuts after the 68/100 review: hierarchy restored, decoration removed, promise reduced, inventory open | Review |
+| 12 Dec 2026 | Rail index heading "Index" removed; Letture moved outside the sidebar, mobile bar keeps five labels without Home | Leonardo |
+| 12 Dec 2026 | "Psychology, then product." subtitle removed; the job title is the subtitle | Leonardo |
+| 12 Dec 2026 | Portrait caption removed; No-Decoration Rule adopted | Review |
+| 12 Dec 2026 | Dormant tokens removed; this file corrected to the code ("code wins") | Audit |
+| 12 Dec 2026 | Motion: ledger micro-interactions and a typographic entrance, from the Refero/Higgsfield proposals | Leonardo |
+| 15 Dec 2026 | Stack inventory open by default, not collapsed | Leonardo |
+| 15 Dec 2026 | Rail on the right of the reading column | Leonardo |
+| 15 Dec 2026 | Portrait stays saturated in dark, with bright dark accents | Leonardo |
+| 15 Dec 2026 | Site converted to TanStack Start with static prerender; ship from `main` | Leonardo |
+| 16 Dec 2026 | `Typography` component added; wired into pages in PR #6 | Leonardo |
+| 16 Dec 2026 | `DESIGN.md` cut to a table-first spec; prose archived | Leonardo |
+
 ## reviewcento N-01
 - *Colors*: with **one signature per screen**   : on desktop the…
 

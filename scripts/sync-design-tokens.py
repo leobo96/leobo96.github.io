@@ -4,11 +4,13 @@
 marginalia.css is the source of truth. This rewrites the value of each
 `colors.light.*`, `colors.dark.*` and `spacing.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
-leaves comments and every other line alone.
+leaves comments and every other line alone. It also rebuilds the palette,
+spacing, rules and responsive tables between the `<!-- design:... -->` markers in the prose.
 
   python3 scripts/sync-design-tokens.py          # rewrite DESIGN.md
   python3 scripts/sync-design-tokens.py --check  # exit 1 on drift, no write
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -21,12 +23,19 @@ MD = MD_PATH.read_text()
 DECL = re.compile(r"--([a-z0-9-]+):\s*([^;]+?);")
 
 
+def normalise(value: str) -> str:
+    """Drop comments and the line wrapping a formatter may add inside a value."""
+    value = re.sub(r"\s*/\*.*?\*/", "", value)
+    value = re.sub(r"\s+", " ", value).strip()
+    return value.replace("( ", "(").replace(" )", ")")
+
+
+
 def top_level_block(selector: str) -> dict[str, str]:
     """Custom properties declared directly in the first `selector { ... }` block."""
     start = CSS.index(selector + " {")
     end = CSS.index("\n}", start)
-    return {m[1]: re.sub(r"\s*/\*.*?\*/", "", m[2]).strip()
-            for m in DECL.finditer(CSS[start:end])}
+    return {m[1]: normalise(m[2]) for m in DECL.finditer(CSS[start:end])}
 
 
 light = top_level_block(":root")
@@ -72,6 +81,106 @@ for line in front.split("\n"):
     out.append(line)
 
 new = "\n".join(out) + rest
+
+
+# --- Generated tables -------------------------------------------------------
+LINE = re.compile(r'^(\s+)([a-z0-9-]+):\s+"?([^"#]*?)"?\s*(?:#\s*(.*))?$')
+
+
+def section_rows(text: str, header: str, indent: int) -> dict[str, tuple[str, str]]:
+    """key -> (value, comment) for the lines directly under `header`."""
+    rows: dict[str, tuple[str, str]] = {}
+    inside = False
+    for line in text.split("\n"):
+        if line.rstrip() == header:
+            inside = True
+            continue
+        if inside:
+            if line and not line.startswith(" " * indent):
+                break
+            m = LINE.match(line)
+            if m and len(m[1]) == indent:
+                rows[m[2]] = (m[3].strip(), (m[4] or "").strip())
+    return rows
+
+
+def first_clause(comment: str) -> str:
+    return re.split(r"[;(]", comment)[0].strip(" ,")
+
+
+def palette_table(text: str) -> str:
+    lt = section_rows(text, "  light:", 4)
+    dk = section_rows(text, "  dark:", 4)
+    rows = ["| Token | Light | Dark |", "|---|---|---|"]
+    for key, (value, comment) in lt.items():
+        if not value.startswith("oklch"):
+            continue
+        name = first_clause(comment)
+        light = f"`{value}`" + (f"<br>{name}" if name else "")
+        if key in dk:
+            dv, dc = dk[key]
+            dname = first_clause(dc)
+            dark = f"`{dv}`" + (f"<br>{dname}" if dname else "")
+        else:
+            dark = "same as light"
+        rows.append(f"| `{key}` | {light} | {dark} |")
+    return "\n".join(rows)
+
+
+def spacing_table(text: str) -> str:
+    sp = section_rows(text, "spacing:", 2)
+    rows = ["| Token | Value |", "|---|---|"]
+    for key, (value, _comment) in sp.items():
+        rows.append(f"| `{key}` | {value} |")
+    return "\n".join(rows)
+
+
+def json_items(text: str, header: str) -> list[dict]:
+    """Items of a list under `header`, one JSON object per line: `  - {"k": "v"}`."""
+    items, inside = [], False
+    for line in text.split("\n"):
+        if line.rstrip() == header:
+            inside = True
+            continue
+        if inside:
+            m = re.match(r"^\s+- (\{.*\})\s*$", line)
+            if m:
+                items.append(json.loads(m[1]))
+            elif line and not line.startswith(" "):
+                break
+    return items
+
+
+def rules_table(text: str) -> str:
+    rows = ["| ID | Rule | Applies to |", "|---|---|---|"]
+    for r in json_items(text, "rules:"):
+        rows.append(f"| `{r['id']}` | {r['rule']} | {r['applies']} |")
+    return "\n".join(rows)
+
+
+def responsive_table(text: str) -> str:
+    rows = ["| Viewport | What changes |", "|---|---|"]
+    for r in json_items(text, "responsive:"):
+        rows.append(f"| {r['at']} | {r['change']} |")
+    return "\n".join(rows)
+
+
+def fill(doc: str, name: str, table: str) -> str:
+    start, end = f"<!-- design:{name} -->", f"<!-- /design:{name} -->"
+    if start not in doc:
+        return doc
+    a, b = doc.index(start) + len(start), doc.index(end)
+    return doc[:a] + "\n" + table + "\n" + doc[b:]
+
+
+_fm_end = new.index("\n---", 4)
+_front = new[:_fm_end]
+new = fill(new, "palette", palette_table(_front))
+new = fill(new, "spacing", spacing_table(_front))
+new = fill(new, "rules", rules_table(_front))
+new = fill(new, "responsive", responsive_table(_front))
+if new != MD and not changes:
+    changes.append("generated tables out of date")
 if changes:
     print("\n".join(changes))
 if "--check" in sys.argv:

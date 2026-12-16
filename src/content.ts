@@ -315,6 +315,10 @@ export const STACK_INVENTORY = [
       { name: 'Stripe webhooks' },
       { name: 'SaltEdge' },
       { name: 'GoCardless' },
+      { name: 'Flanks' },
+      { name: 'ActiveCampaign' },
+      { name: 'Airtable' },
+      { name: 'Cal.com' },
     ],
   },
   {

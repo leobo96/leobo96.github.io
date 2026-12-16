@@ -336,6 +336,7 @@ export const STACK_INVENTORY = [
     tools: [
       { name: 'OpenTelemetry' },
       { name: 'LaunchDarkly' },
+      { name: 'Mixpanel' },
     ],
   },
   {

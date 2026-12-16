@@ -683,7 +683,8 @@ Behaviour that used to sit in frontmatter comments, grouped by component.
   Milan time form one foot.
 - Height reserves the 63px hairline footer.
 - From 850px viewport height the air compresses, so toggle and time stay
-  whole at 720, 768 and 800px.
+  whole at 720, 768 and 800px. (The 786px rail had overflowed at 800 and
+  768px and lost the Milan time at 720px.)
 - Below 760px the foot becomes one sticky row.
 - Below 640px nav and Elsewhere pair into two columns, so Elsewhere is
   whole at 480px tall without scrolling. Targets stay ≥44px.

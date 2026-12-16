@@ -46,11 +46,9 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
 }
 
 /* Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
-   official marks rendered grayscale, dark-inverted like the Stack
-   marks, so brand colours never enter the palette. A wordmark logo
-   replaces the title text (kept sr-only for AT); a plain mark sits
-   before the serif title; 96 Toolkit's lockup is the name itself
-   with the magenta family asterisk. */
+   every product mark is the same squircle tile before the serif
+   title. Third-party marks render grayscale so brand colours never
+   enter the palette; the 96* mark keeps its palette colours. */
 function EntryTitle({ entry, compact }: { entry: Entry; compact?: boolean }) {
   const title = (
     <Typography preset={compact ? "entryTitleCompact" : "entryTitle"} as="span">
@@ -70,18 +68,10 @@ function EntryTitle({ entry, compact }: { entry: Entry; compact?: boolean }) {
       width={entry.logo.width}
       height={entry.logo.height}
       loading="lazy"
-      className={entry.logo.colour ? "block shrink-0 rounded-[7px] object-contain" : "block shrink-0 rounded-none object-contain opacity-85 [filter:grayscale(1)_contrast(1.05)] dark:opacity-80 dark:[filter:grayscale(1)_invert(0.88)_brightness(1.05)]"}
+      className={entry.logo.colour ? "block shrink-0 rounded-[7px] object-contain ring-1 ring-black/10 dark:ring-white/20" : "block shrink-0 rounded-[7px] object-contain ring-1 ring-black/10 dark:ring-white/20 [filter:grayscale(1)_contrast(1.05)]"}
       style={{ width: entry.logo.width, height: entry.logo.height }}
     />
   );
-  if (entry.logo.wordmark) {
-    return (
-      <>
-        <span className="sr-only">{entry.title}</span>
-        {img}
-      </>
-    );
-  }
   return (
     <span className="inline-flex items-center gap-12 max-phone:flex-col max-phone:items-start max-phone:gap-8">
       {img}

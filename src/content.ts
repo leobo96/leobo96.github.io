@@ -70,14 +70,13 @@ export type Entry = {
       shown inside the entry beside its text. */
   image?: { src: string; alt: string; caption: string; width: number; height: number }
   /** Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
-      an official mark, rendered grayscale like the Stack marks
-      (DESIGN.md, The Monochrome Marks Rule) so brand colours never
-      enter the palette. `wordmark` logos carry the name themselves
-      and replace the title text; a plain mark sits before it.
-      'asterisk' is the 96 Toolkit family sign: the serif name plus
-      the magenta asterisk, the Marginalia level-2 lockup. */
+      every product mark is the same squircle tile before the serif
+      title. Third-party marks render grayscale (DESIGN.md, The
+      Monochrome Marks Rule) so brand colours never enter the
+      palette; `colour` is only for the 96* family mark.
+      'asterisk' is the text-only family lockup. */
   logo?:
-    | { src: string; alt: string; width: number; height: number; wordmark?: boolean; colour?: boolean }
+    | { src: string; alt: string; width: number; height: number; colour?: boolean }
     | 'asterisk'
   href: string | null
   teaser: Segment[]
@@ -117,7 +116,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
     entries: [
   {
     title: 'Plannix',
-    logo: { src: '/plannix-logo.webp', alt: 'Plannix', width: 150, height: 35, wordmark: true },
+    logo: { src: '/plannix-tile.webp', alt: '', width: 30, height: 30 },
     meta: 'Product Engineer · fintech, current role',
     href: null,
     teaser: [
@@ -128,7 +127,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
   },
   {
     title: 'Cinema Milano oggi',
-    logo: { src: '/cinema-milano-logo.webp', alt: '', width: 30, height: 30 },
+    logo: { src: '/cinema-tile.webp', alt: '', width: 30, height: 30 },
     // Meta mirrors Plannix's role line (review94). No poster figure:
     // every product entry has the same ledger form, logo lockup only
     // (Leonardo, 16 Dec 2026).
@@ -151,54 +150,54 @@ export const PROJECT_GROUPS: EntryGroup[] = [
       title: '96 Toolkit',
       logo: { src: '/96-toolkit-logo.svg', alt: '', width: 30, height: 30, colour: true },
       meta: 'Agent toolkit · marketplace',
-      href: 'https://github.com/leobo96/leo-agent-plugins',
+      href: 'https://github.com/leobo96/96-toolkit',
       teaser: [
         {
           text: 'My working method, written down as one marketplace of agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. Install what you need — ',
         },
-        { text: 'Wiki', href: 'https://leobo96.github.io/leo-agent-plugins/' },
+        { text: 'Wiki', href: 'https://leobo96.github.io/96-toolkit/' },
         { text: '. The main pieces:' },
       ],
     },
     entries: [
       {
         title: '96 Management',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/management',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/management',
         teaser: [{ text: 'The orchestrator: sizes each change, routes and briefs the roles, coordinates review.' }],
       },
       {
         title: '96 Product',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/product',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/product',
         teaser: [{ text: 'The product team as agents: PM, design and engineering roles, each with a parallel reviewer.' }],
       },
       {
         title: '96 Visual',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/visual',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/visual',
         teaser: [{ text: 'Visual foundations, colour and typography rules, web and slide design — judged by a parallel reviewer.' }],
       },
       {
         title: '96 DevEx',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/dev-ex',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/dev-ex',
         teaser: [{ text: 'Developer experience for agents and codebase: rules into enforcement, declutter, analytics audits.' }],
       },
       {
         title: '96 QA',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/qa',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/qa',
         teaser: [{ text: 'Independent verification: test architecture, suite audits by what each test protects, sign-off gate.' }],
       },
       {
         title: '96 Guard',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/guard',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/guard',
         teaser: [{ text: 'Guard hooks and lint rules that stop risky commands before they run — force-push, prod, lockfiles.' }],
       },
       {
         title: '96 Documentation',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/documentation',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/documentation',
         teaser: [{ text: 'Docs governance: raw sources as truth, a curated wiki built from them one approved page at a time.' }],
       },
       {
         title: '96 Copywriting',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/copywriting',
+        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/copywriting',
         teaser: [{ text: 'Personal copy as a builder/reviewer split: drafts from a claim ledger, reviewed in a fresh context.' }],
       },
     ],

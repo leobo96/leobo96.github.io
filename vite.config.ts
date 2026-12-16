@@ -16,6 +16,8 @@ const ROOT_ASSETS = [
   'plannix-logo.webp',
   'cinema-milano-logo.webp',
   '96-toolkit-logo.svg',
+  'plannix-tile.webp',
+  'cinema-tile.webp',
   'favicon.svg',
   'apple-touch-icon.png',
   'og.png',

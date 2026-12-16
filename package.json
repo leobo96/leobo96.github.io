@@ -10,7 +10,7 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "biome check src",
+    "lint": "npm run design:check && biome check src",
     "preview": "vite preview",
     "design:sync": "python3 scripts/sync-design-tokens.py",
     "design:check": "python3 scripts/sync-design-tokens.py --check"

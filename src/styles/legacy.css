@@ -93,12 +93,6 @@ ol {
   outline-color: var(--color-focus-ring-on-dark);
 }
 
-@media (max-width: 1024px) {
-  .site-footer :focus-visible {
-    outline-color: var(--color-focus-ring-on-dark);
-  }
-}
-
 /* Skip link (review86 V03, box review85 V02): Marginalia form, not
    a filled pill. Visually hidden until focus, then an in-flow
    marginal strip whose BOX is the reading column itself — same
@@ -238,39 +232,10 @@ ol {
   .hero-signature {
     display: none;
   }
-
-  .footer-time {
-    display: none;
-  }
-
-  /* One signature per screen also at the page foot (review 2026-12-12
-     P3): the sticky rail signature is still on screen when the footer
-     arrives on tall viewports, so the footer colophon copy steps
-     aside on desktop and returns where the rail is absent. */
-  .footer-signature {
-    display: none;
-  }
 }
 
 .rail-signature-rule {
   margin-top: var(--spacing-8);
-}
-
-.footer-signature {
-  margin-bottom: var(--spacing-12);
-}
-
-.footer-signature .signature-mark {
-  font-size: 24px;
-  color: var(--color-text-on-dark);
-}
-
-.footer-signature .signature-rule {
-  margin-top: var(--spacing-8);
-}
-
-.footer-signature .signature-note {
-  color: color-mix(in oklch, var(--color-text-on-dark) 78%, transparent);
 }
 
 /* --- Page grid: marginalia rail + reading column --------------------------- */
@@ -1674,163 +1639,6 @@ a.stack-name:hover {
   }
 }
 
-/* --- Footer ----------------------------------------------------------------
-   Aligned to the reading column on the same grid as .page, never
-   centred. Desktop (review-90): no slab — a hairline on the page
-   surface and the colophon, coherent with the ledger rules above;
-   the rail already carries signature and Elsewhere, so the footer
-   repeats neither. At <=1024px, where the rail is absent, the dark
-   slab returns with the full LB signature and the contact links.
-   Declared void (review91 V06): the desktop band is exactly the
-   63px the rail reserves, hairline across the full column,
-   colophon on the left axis; the empty right of the measure is
-   margin, not a missing block — signature, contacts and Milan
-   time are already on screen in the rail and are not repeated
-   to fill it. */
-.site-footer {
-  /* Positioned above the fixed rail, whose height reserves this
-     footer: at the page foot nothing in the rail is pushed off
-     the top or half-covered (round-4 review). */
-  position: relative;
-  z-index: 60;
-  background: var(--color-surface-page);
-  color: var(--color-text-secondary);
-  border-top: 1px solid var(--color-border-subtle);
-  padding-block: var(--spacing-16) var(--spacing-16);
-  text-align: left;
-}
-
-.footer-inner {
-  display: grid;
-  grid-template-columns: minmax(0, var(--content-max)) var(--rail-width);
-  gap: var(--page-gap);
-  justify-content: center;
-  max-width: 1100px;
-  margin-inline: auto;
-  padding-inline: var(--spacing-28);
-}
-
-.footer-body {
-  grid-column: 1;
-  min-width: 0;
-}
-
-.footer-links {
-  display: none;
-  flex-wrap: wrap;
-  gap: var(--spacing-4) var(--spacing-28);
-  font-family: var(--font-mono);
-  font-size: 14px;
-}
-
-@media (max-width: 1024px) {
-  .footer-inner {
-    display: block;
-    /* Same centred 760px measure as the top-bar page column. */
-    max-width: calc(var(--content-max) + 56px);
-    padding-inline: var(--spacing-28);
-  }
-
-  .footer-links {
-    display: flex;
-  }
-
-  .site-footer {
-    background: var(--color-surface-dark);
-    color: var(--color-text-on-dark);
-    border-top-color: var(--color-border-on-dark);
-    padding-block: var(--spacing-28) var(--spacing-32);
-  }
-}
-
-@media (max-width: 640px) {
-  .footer-inner {
-    max-width: calc(var(--content-max) + 40px);
-    padding-inline: var(--spacing-20);
-  }
-
-  /* Contact links (review79): 13px mono, 15px arrows like every
-     external link — one row at 390px, wrapping whole to a second
-     row at 320px instead of shrinking type and arrows to fit. */
-  .footer-links {
-    gap: var(--spacing-4) var(--spacing-16);
-    font-size: 13px;
-  }
-
-  .footer-links a {
-    white-space: nowrap;
-  }
-}
-
-.footer-links a {
-  color: var(--color-accent-on-dark);
-  text-decoration-color: var(--color-accent-on-dark);
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-}
-
-.footer-links a:hover {
-  color: var(--color-text-on-dark);
-}
-
-.footer-colophon {
-  font-style: italic;
-  font-size: 17px;
-  color: var(--color-text-secondary);
-}
-
-/* Desktop balance (review87): the colophon sits on the reading
-   column's left axis, with every heading and entry above it —
-   review86's right-aligned lone line read stranded. No invented
-   element, no repeated signature/contacts/time. */
-@media (min-width: 1025px) {
-  .footer-colophon {
-    text-align: left;
-  }
-
-  /* Dark desktop footer closure (review86 V08, review85 V07):
-     still no signature/contacts repeat and the same 63px height
-     the rail reserves, but the band itself now closes the page —
-     the darker surface-dark step under a stronger hairline, the
-     colophon stepped up toward ink. On Carbone the page-surface
-     band read as the page simply stopping. */
-  [data-theme="dark"] .site-footer {
-    background: var(--color-surface-dark);
-    border-top-color: color-mix(in oklch, var(--color-text-on-dark) 36%, transparent);
-  }
-
-  [data-theme="dark"] .footer-colophon {
-    color: color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary));
-  }
-}
-
-@media (max-width: 1024px) {
-  .footer-colophon {
-    color: var(--color-text-on-dark);
-    margin-top: var(--spacing-8);
-  }
-}
-
-@media print {
-  .site-footer {
-    background: none;
-    color: var(--color-text-secondary);
-  }
-
-  .footer-colophon {
-    color: var(--color-text-secondary);
-  }
-
-  .footer-signature .signature-mark {
-    color: var(--color-text-primary);
-  }
-
-  .footer-signature .signature-note {
-    color: var(--color-text-secondary);
-  }
-}
-
 /* --- Responsive: rail becomes a top bar with visible nav ------------------- */
 @media (max-width: 1024px) {
   .page {
@@ -2016,8 +1824,7 @@ a.stack-name:hover {
     --rail-width: var(--rail-width-collapsed);
   }
 
-  .page,
-  .footer-inner {
+  .page {
     padding-inline: var(--spacing-24);
   }
 
@@ -2312,17 +2119,8 @@ a.stack-name:hover {
 
 /* --- Print ----------------------------------------------------------------- */
 @media print {
-  .hero-signature,
-  .footer-signature {
+  .hero-signature {
     display: flex;
-  }
-
-  .footer-links {
-    display: flex;
-  }
-
-  .footer-inner {
-    display: block;
   }
 
   /* The inventory prints in full where the engine allows forcing
@@ -2464,13 +2262,6 @@ html[data-rail="collapsed"] .rail-time {
 
 html[data-rail="collapsed"] .rail-time .milan-label {
   display: block;
-}
-
-.footer-time {
-  font-family: var(--font-mono);
-  font-style: normal;
-  font-size: 13px;
-  color: var(--color-text-on-dark);
 }
 
 /* Ledger micro-interactions, linked entries only: the title steps

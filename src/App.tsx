@@ -354,27 +354,39 @@ function Home() {
           <Letture />
         </main>
       </div>
-      <footer className="site-footer">
+      <footer className="relative z-[60] border-t border-border-subtle bg-surface-page py-16 text-left text-text-secondary max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-[color-mix(in_oklch,var(--color-text-on-dark)_36%,transparent)] rail:dark:bg-surface-dark print:bg-transparent print:text-text-secondary">
         {/* Aligned to the reading column, not centred. Desktop
             (review-90): hairline + colophon on the page surface —
             no slab, no signature fragment, contacts stay in the
             rail's Elsewhere. At <=1024px the slab returns with the
             full LB signature (same stacked form as everywhere)
-            above the contacts. */}
-        <div className="footer-inner">
-          <div className="footer-body">
-            <p className="signature footer-signature" aria-hidden="true">
-              <span className="signature-mark">{SIGNATURE.mark}</span>
-              <span className="signature-rule" />
-              <span className="signature-note">{SIGNATURE.note}</span>
+            above the contacts. Sits above the fixed rail, whose
+            height reserves this footer (z-60). */}
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
+          <div className="col-start-1 min-w-0">
+            <p
+              className="signature mb-12 rail:hidden print:flex"
+              aria-hidden="true"
+            >
+              <span className="signature-mark text-[24px] text-text-on-dark print:text-text-primary">
+                {SIGNATURE.mark}
+              </span>
+              <span className="signature-rule mt-8" />
+              <span className="signature-note text-[color-mix(in_oklch,var(--color-text-on-dark)_78%,transparent)] print:text-text-secondary">
+                {SIGNATURE.note}
+              </span>
             </p>
-            <nav className="footer-links" aria-label="Elsewhere">
+            <nav
+              className="hidden flex-wrap gap-x-28 gap-y-4 font-mono text-[14px] max-rail:flex max-phone:gap-x-16 max-phone:text-[13px] print:flex"
+              aria-label="Elsewhere"
+            >
               {ABOUT.links.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
+                  className="inline-flex min-h-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                 >
                   {link.label}
                   <span className="ext-icon" aria-hidden="true">
@@ -383,8 +395,9 @@ function Home() {
                 </a>
               ))}
             </nav>
-            <p className="footer-colophon">
-              {FOOTER.colophon} <MilanTime className="footer-time" />
+            <p className="text-[17px] text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-[color-mix(in_oklch,var(--color-text-primary)_90%,var(--color-text-secondary))] print:text-text-secondary">
+              {FOOTER.colophon}{" "}
+              <MilanTime className="font-mono text-[13px] text-text-on-dark not-italic rail:hidden" />
             </p>
           </div>
         </div>

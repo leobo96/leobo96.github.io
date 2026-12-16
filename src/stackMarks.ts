@@ -76,6 +76,15 @@ export const STACK_MARKS: Record<string, MarkTone> = {
     invert: 0.05,
     brightDark: 0.8,
   },
+  vercel: {
+    w: 24,
+    h: 21,
+    opacity: 0.72,
+    bright: 0.9,
+    opacityDark: 0.72,
+    invert: 0.88,
+    brightDark: 1,
+  },
   vitest: {
     w: 29,
     h: 19,

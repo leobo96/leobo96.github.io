@@ -249,6 +249,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
       { name: 'SST', logo: '/stack/sst.svg', href: 'https://sst.dev', line: 'AWS infrastructure, defined in code.' },
       { name: 'AWS', logo: '/stack/aws.png', href: 'https://aws.amazon.com', line: 'Lambda, EventBridge, SQS, DynamoDB — event\u2011driven in production.' },
       { name: 'Redis', logo: '/stack/upstash.png', href: 'https://upstash.com', line: 'Upstash cache behind Cinema Milano, refreshed on a schedule.' },
+      { name: 'Vercel', logo: '/stack/vercel.svg', href: 'https://vercel.com', line: 'Where Cinema Milano ships, preview on every push.' },
     ],
   },
   {
@@ -305,16 +306,7 @@ export const STACK_INVENTORY = [
       { name: 'REST APIs' },
       { name: 'Repository pattern' },
       { name: 'Event sourcing' },
-    ],
-  },
-  {
-    category: 'AWS',
-    tools: [
-      { name: 'Lambda' },
-      { name: 'EventBridge' },
-      { name: 'SQS' },
-      { name: 'DynamoDB' },
-      { name: 'CDK' },
+      { name: 'AWS CDK' },
     ],
   },
   {
@@ -354,7 +346,6 @@ export const STACK_INVENTORY = [
       { name: 'Supabase / Postgres' },
       { name: 'tRPC' },
       { name: 'Remotion' },
-      { name: 'Vercel' },
     ],
   },
 ] as const

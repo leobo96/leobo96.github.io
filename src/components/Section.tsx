@@ -16,7 +16,7 @@ type SectionProps = {
  */
 export function Section({ id, heading, children }: SectionProps) {
   const headingNode = (
-    <Typography preset="section" as="h2" id={`${id}-heading`}>
+    <Typography preset="sectionHeading" as="h2" id="{`${id}">
       {heading}
     </Typography>
   );

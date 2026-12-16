@@ -9,22 +9,11 @@ export function Footer() {
     <footer className="site-footer">
       <div className="footer-inner">
         <div className="footer-body">
-          <Typography
-            size="markSm"
-            weight="bold"
-            colorScheme="secondary"
-            as="span"
-            aria-hidden="true"
-          >
+          <Typography preset="signatureMark" as="span" aria-hidden="true">
             {SIGNATURE.mark}
           </Typography>
           <span className="signature-rule" />
-          <Typography
-            size="markSm"
-            colorScheme="secondary"
-            as="span"
-            aria-hidden="true"
-          >
+          <Typography preset="signatureNote" as="span" aria-hidden="true">
             {SIGNATURE.note}
           </Typography>
           <nav className="footer-links" aria-label="Elsewhere">
@@ -35,7 +24,7 @@ export function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Typography size="navLink" colorScheme="secondary" as="span">
+                <Typography preset="elsewhereLink" as="span">
                   {l.label}
                 </Typography>
                 <span className="ext-icon" aria-hidden="true">
@@ -44,12 +33,7 @@ export function Footer() {
               </a>
             ))}
           </nav>
-          <Typography
-            size="entryLine"
-            weight="regular"
-            colorScheme="secondary"
-            as="p"
-          >
+          <Typography preset="colophon" as="p">
             {FOOTER.colophon}
           </Typography>
           <MilanTime className="footer-time" />

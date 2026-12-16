@@ -14,48 +14,25 @@ export function Letture() {
   const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Letture">
-      <p className="entries-intro">
-        <Typography
-          size="entryLine"
-          weight="regular"
-          colorScheme="secondary"
-          as="span"
-        >
-          {LETTURE.intro}
-        </Typography>
-      </p>
+      <Typography preset="intro" as="p" className="entries-intro">
+        {LETTURE.intro}
+      </Typography>
       <ol className="book-rows">
         {LETTURE.books.map((book) => (
           <li key={book.primary} className="book-row">
-            <h3 className="book-title">
-              <Typography size="bookTitle" as="span">
-                {book.primary}
-              </Typography>
-            </h3>
+            <Typography preset="bookTitle" as="h3" className="book-title">
+              {book.primary}
+            </Typography>
             {/* Dotted leader joins title to its secondary (review86):
                 the margin note no longer floats across a void. */}
             <span className="book-leader" aria-hidden="true" />
-            <p className="book-secondary">
-              <Typography
-                size="entryLine"
-                weight="regular"
-                colorScheme="secondary"
-                as="span"
-              >
-                {book.secondary}
-              </Typography>
-            </p>
+            <Typography preset="bookMeta" as="p" className="book-secondary">
+              {book.secondary}
+            </Typography>
             {book.line ? (
-              <p className="book-line">
-                <Typography
-                  size="entryLine"
-                  weight="regular"
-                  colorScheme="secondary"
-                  as="span"
-                >
-                  {book.line}
-                </Typography>
-              </p>
+              <Typography preset="caption" as="p" className="book-line">
+                {book.line}
+              </Typography>
             ) : null}
           </li>
         ))}

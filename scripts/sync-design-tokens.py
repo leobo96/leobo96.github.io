@@ -202,14 +202,27 @@ def spacing_literals() -> list[str]:
     return bad
 
 
-_literals = spacing_literals()
+def type_overrides() -> list[str]:
+    """Typography call sites that pass size, weight or colour (R-type-roles)."""
+    bad = []
+    for f in sorted(Path("src").rglob("*.tsx")):
+        if f.name == "Typography.tsx":
+            continue
+        text = f.read_text()
+        for m in re.finditer(r"<Typography\b[^>]*>", text, flags=re.S):
+            if re.search(r"\b(size|weight|colorScheme)=", m[0]):
+                bad.append(f"{f}:{text.count(chr(10), 0, m.start()) + 1} Typography passes size, weight or colorScheme")
+    return bad
+
+
+_literals = spacing_literals() + type_overrides()
 
 if changes:
     print("\n".join(changes))
 if "--check" in sys.argv:
     if _literals:
         print("\n".join(_literals))
-        print(f"R-spacing-scale: {len(_literals)} spacing value(s) use a raw px literal; use var(--space-N)")
+        print(f"R-spacing-scale / R-type-roles: {len(_literals)} finding(s); use var(--space-N) and Typography roles")
     if changes or _literals:
         if changes:
             print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")

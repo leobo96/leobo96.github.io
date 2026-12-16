@@ -15,49 +15,42 @@ export function Hero() {
   return (
     <section id="home" className="section hero" aria-labelledby="home-heading">
       <span className="signature hero-signature" aria-hidden="true">
-        <Typography
-          size="markSm"
-          weight="bold"
-          colorScheme="secondary"
-          as="span"
-        >
+        <Typography preset="signatureMark" as="span">
           {SIGNATURE.mark}
         </Typography>
       </span>
       <span className="signature-rule" />
-      <span className="signature-note" aria-hidden="true">
-        <Typography size="markSm" colorScheme="secondary" as="span">
-          {SIGNATURE.note}
-        </Typography>
-      </span>
-      <Typography preset="hero" as="h1" id="home-heading">
+      <Typography
+        preset="signatureNote"
+        as="span"
+        className="signature-note"
+        aria-hidden="true"
+      >
+        {SIGNATURE.note}
+      </Typography>
+      <Typography preset="name" as="h1" id="home-heading">
         {HOME.name}
       </Typography>
       <p className="hero-title-line">
-        <Typography preset="lead" as="span">
+        <span>
           {HOME.titleSegments.map((segment, i) => (
             <span key={segment}>
               {i > 0 ? <span className="hero-title-sep"> · </span> : null}
-              <span className="hero-title-segment">
-                <Typography
-                  size="entryTitle"
-                  weight="bold"
-                  colorScheme="primary"
-                  as="span"
-                >
-                  {segment}
-                </Typography>
-              </span>
+              <Typography
+                preset="jobTitle"
+                as="span"
+                className="hero-title-segment"
+              >
+                {segment}
+              </Typography>
             </span>
           ))}
-        </Typography>
+        </span>
       </p>
       {HOME.lines.map((line) => (
-        <p className="hero-line" key={line}>
-          <Typography preset="lead" as="span">
-            {line}
-          </Typography>
-        </p>
+        <Typography preset="heroLine" as="p" className="hero-line" key={line}>
+          {line}
+        </Typography>
       ))}
     </section>
   );

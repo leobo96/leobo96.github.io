@@ -45,11 +45,14 @@ function ThemeToggle({
       <span className="theme-toggle-track" aria-hidden="true">
         <span className="theme-toggle-knob" aria-hidden="true" />
       </span>
-      <span className="theme-toggle-label" aria-hidden="true">
-        <Typography size="tiny" colorScheme="secondary" as="span">
-          {dark ? "Dark" : "Light"}
-        </Typography>
-      </span>
+      <Typography
+        preset="controlLabel"
+        as="span"
+        className="theme-toggle-label"
+        aria-hidden="true"
+      >
+        {dark ? "Dark" : "Light"}
+      </Typography>
     </button>
   );
 }
@@ -130,19 +133,14 @@ export function SiteHeader({
             href="#home"
             onClick={() => onNavigate("home")}
           >
-            <Typography
-              size="markSm"
-              weight="bold"
-              colorScheme="primary"
-              as="span"
-            >
+            <Typography preset="railMark" as="span">
               {signature.mark}
             </Typography>
             <span
               className="signature-rule rail-signature-rule"
               aria-hidden="true"
             />
-            <Typography size="markSm" colorScheme="secondary" as="span">
+            <Typography preset="railNote" as="span">
               {signature.note}
             </Typography>
           </a>
@@ -161,11 +159,14 @@ export function SiteHeader({
           >
             {/* Context in the label itself (review-90): "Fold rail"
                 expanded; the 64px strip keeps the short "Open". */}
-            <span className="rail-toggle-label" aria-hidden="true">
-              <Typography size="tiny" colorScheme="secondary" as="span">
-                {railExpanded ? "Fold rail" : "Open"}
-              </Typography>
-            </span>
+            <Typography
+              preset="controlLabel"
+              as="span"
+              className="rail-toggle-label"
+              aria-hidden="true"
+            >
+              {railExpanded ? "Fold rail" : "Open"}
+            </Typography>
             <span className="rail-toggle-chevron" aria-hidden="true">
               {railExpanded ? "›" : "‹"}
             </span>
@@ -193,7 +194,7 @@ export function SiteHeader({
                   {/* Label span (review91 V01): the >=44px hit box grows
                   by compensated padding; hover/current underlines
                   stay on the text, never across the padding. */}
-                  <Typography size="navLink" colorScheme="primary" as="span">
+                  <Typography preset="navItem" as="span">
                     {item.label}
                   </Typography>
                 </a>
@@ -201,13 +202,7 @@ export function SiteHeader({
           </nav>
 
           <div className="rail-block">
-            <Typography
-              preset="section"
-              weight="bold"
-              colorScheme="accent"
-              as="span"
-              aria-hidden="true"
-            >
+            <Typography preset="railHeading" as="span" aria-hidden="true">
               Elsewhere
             </Typography>
             {aboutLinks.map((link) => (
@@ -217,7 +212,7 @@ export function SiteHeader({
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                <Typography size="navLink" colorScheme="secondary" as="span">
+                <Typography preset="elsewhereLink" as="span">
                   {link.label}
                 </Typography>
                 <span className="ext-icon" aria-hidden="true">
@@ -265,7 +260,7 @@ export function SiteHeader({
                 }
                 onClick={() => onNavigate(item.id)}
               >
-                <Typography size="navLink" colorScheme="primary" as="span">
+                <Typography preset="navItem" as="span">
                   {item.label}
                 </Typography>
               </a>

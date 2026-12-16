@@ -15,12 +15,7 @@ function Segments({ segments }: { segments: Segment[] }) {
             target="_blank"
             rel="noopener noreferrer"
           >
-            <Typography
-              size="entryLine"
-              weight="regular"
-              colorScheme="secondary"
-              as="span"
-            >
+            <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
             <span className="ext-icon" aria-hidden="true">
@@ -28,13 +23,7 @@ function Segments({ segments }: { segments: Segment[] }) {
             </span>
           </ExternalLink>
         ) : (
-          <Typography
-            size="entryLine"
-            weight="regular"
-            colorScheme="secondary"
-            as="span"
-            key={i}
-          >
+          <Typography preset="inlineLink" as="span">
             {segment.text}
           </Typography>
         ),
@@ -110,9 +99,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               rel="noopener noreferrer"
             >
               <Typography
-                size="entryTitle"
-                weight="bold"
-                colorScheme="primary"
+                preset={compact ? "entryTitleCompact" : "entryTitle"}
                 as="span"
               >
                 {entry.title}
@@ -123,9 +110,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
             </ExternalLink>
           ) : (
             <Typography
-              size="entryTitle"
-              weight="bold"
-              colorScheme="primary"
+              preset={compact ? "entryTitleCompact" : "entryTitle"}
               as="span"
             >
               {entry.title}
@@ -140,16 +125,20 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
             {entry.meta.split(" · ").map((segment, i) => (
               <span key={segment}>
                 {i > 0 ? " · " : null}
-                <Typography size="label" colorScheme="secondary" as="span">
+                <Typography preset="metaLabel" as="span">
                   {segment}
                 </Typography>
               </span>
             ))}
           </p>
         ) : null}
-        <p className="entry-teaser">
+        <Typography
+          preset={compact ? "teaser" : "intro"}
+          as="p"
+          className="entry-teaser"
+        >
           <Segments segments={teaserSegments} />
-        </p>
+        </Typography>
         {figureLinkSegments.length > 0 ? (
           <p className="entry-figure-code">
             <Segments segments={figureLinkSegments} />
@@ -194,16 +183,9 @@ export function EntrySection({
   return (
     <Section id={id} heading={heading}>
       {intro ? (
-        <p className="entries-intro">
-          <Typography
-            size="entryLine"
-            weight="regular"
-            colorScheme="secondary"
-            as="span"
-          >
-            {intro}
-          </Typography>
-        </p>
+        <Typography preset="intro" as="p" className="entries-intro">
+          {intro}
+        </Typography>
       ) : null}
       {groups ? (
         groups.map(
@@ -214,11 +196,13 @@ export function EntrySection({
             entries: groupEntries,
           }) => (
             <div key={group} className="entry-group">
-              <h3 className="entry-group-heading">
-                <Typography size="label" colorScheme="secondary" as="span">
-                  {group}
-                </Typography>
-              </h3>
+              <Typography
+                preset="groupLabel"
+                as="h3"
+                className="entry-group-heading"
+              >
+                {group}
+              </Typography>
               {groupIntro ? (
                 <p className="entry-group-intro">
                   <Segments segments={groupIntro} />

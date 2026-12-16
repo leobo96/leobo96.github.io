@@ -20,28 +20,14 @@ export function Stack() {
   const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">
-      <p className="entries-intro">
-        <Typography
-          size="entryLine"
-          weight="regular"
-          colorScheme="secondary"
-          as="span"
-        >
-          {STACK_INTRO}
-        </Typography>
-      </p>
+      <Typography preset="intro" as="p" className="entries-intro">
+        {STACK_INTRO}
+      </Typography>
       {STACK.map((group) => (
         <div key={group.category} className="stack-group">
-          <h3 className="stack-category">
-            <Typography
-              size="entryTitle"
-              weight="bold"
-              colorScheme="primary"
-              as="span"
-            >
-              {group.category}
-            </Typography>
-          </h3>
+          <Typography preset="groupLabel" as="h3" className="stack-category">
+            {group.category}
+          </Typography>
           <ul className={`stack-grid stack-grid-count-${group.tools.length}`}>
             {group.tools.map((tool) => (
               <li key={tool.name} className="stack-item">
@@ -71,12 +57,7 @@ export function Stack() {
                           target="_blank"
                           rel="noopener noreferrer"
                         >
-                          <Typography
-                            size="entryTitle"
-                            weight="bold"
-                            colorScheme="primary"
-                            as="span"
-                          >
+                          <Typography preset="stackName" as="span">
                             {tool.name}
                           </Typography>
                           <span className="ext-icon" aria-hidden="true">
@@ -85,26 +66,18 @@ export function Stack() {
                         </ExternalLink>
                       ) : (
                         <span className="stack-name stack-name-static">
-                          <Typography
-                            size="entryTitle"
-                            weight="bold"
-                            colorScheme="primary"
-                            as="span"
-                          >
+                          <Typography preset="stackName" as="span">
                             {tool.name}
                           </Typography>
                         </span>
                       )}
-                      <span className="stack-line">
-                        <Typography
-                          size="entryLine"
-                          weight="regular"
-                          colorScheme="secondary"
-                          as="span"
-                        >
-                          {tool.line}
-                        </Typography>
-                      </span>
+                      <Typography
+                        preset="caption"
+                        as="span"
+                        className="stack-line"
+                      >
+                        {tool.line}
+                      </Typography>
                     </span>
                   </div>
                 ) : (
@@ -165,27 +138,19 @@ export function Stack() {
                               {i > 0 ? (
                                 <span className="stack-name-sep"> · </span>
                               ) : null}
-                              <Typography
-                                size="entryTitle"
-                                weight="bold"
-                                colorScheme="primary"
-                                as="span"
-                              >
+                              <Typography preset="stackName" as="span">
                                 {pair.join(" · ")}
                               </Typography>
                             </span>
                           ))}
                       </span>
-                      <span className="stack-line">
-                        <Typography
-                          size="entryLine"
-                          weight="regular"
-                          colorScheme="secondary"
-                          as="span"
-                        >
-                          {tool.line}
-                        </Typography>
-                      </span>
+                      <Typography
+                        preset="caption"
+                        as="span"
+                        className="stack-line"
+                      >
+                        {tool.line}
+                      </Typography>
                     </span>
                   </div>
                 )}
@@ -197,16 +162,13 @@ export function Stack() {
 
       <details className="stack-inventory-details" open>
         <summary className="stack-inventory-summary">
-          <span className="stack-inventory-summary-label">
-            <Typography
-              size="entryTitle"
-              weight="bold"
-              colorScheme="primary"
-              as="span"
-            >
-              The rest of the inventory
-            </Typography>
-          </span>
+          <Typography
+            preset="inventoryTitle"
+            as="span"
+            className="stack-inventory-summary-label"
+          >
+            The rest of the inventory
+          </Typography>
           <span className="stack-inventory-summary-hint" aria-hidden="true">
             <span className="stack-inventory-hint-closed">Show all</span>
             <span className="stack-inventory-hint-open">Hide</span>
@@ -216,11 +178,13 @@ export function Stack() {
         <div className="stack-inventory">
           {STACK_INVENTORY.map((group) => (
             <div key={group.category} className="stack-inventory-row">
-              <h4 className="stack-inventory-category">
-                <Typography size="label" colorScheme="secondary" as="span">
-                  {group.category}
-                </Typography>
-              </h4>
+              <Typography
+                preset="groupLabel"
+                as="h4"
+                className="stack-inventory-category"
+              >
+                {group.category}
+              </Typography>
               <ul className="stack-inventory-tools">
                 {group.tools.map((tool, i) => (
                   <li key={tool.name} className="stack-inventory-tool">
@@ -235,12 +199,7 @@ export function Stack() {
                       </span>
                     ) : null}
                     <span>
-                      <Typography
-                        size="entryLine"
-                        weight="regular"
-                        colorScheme="secondary"
-                        as="span"
-                      >
+                      <Typography preset="inventoryTool" as="span">
                         {tool.name}
                       </Typography>
                     </span>

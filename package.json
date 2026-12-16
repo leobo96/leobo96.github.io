@@ -11,7 +11,9 @@
     "build": "vite build",
     "typecheck": "tsc --noEmit",
     "lint": "biome check src",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "design:sync": "python3 scripts/sync-design-tokens.py",
+    "design:check": "python3 scripts/sync-design-tokens.py --check"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",

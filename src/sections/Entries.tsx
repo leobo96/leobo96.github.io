@@ -196,7 +196,7 @@ export function EntrySection({
       {intro ? (
         <p className="entries-intro">
           <Typography
-            preset="entryLine"
+            size="entryLine"
             weight="regular"
             colorScheme="secondary"
             as="span"

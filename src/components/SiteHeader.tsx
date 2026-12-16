@@ -131,7 +131,7 @@ export function SiteHeader({
             onClick={() => onNavigate("home")}
           >
             <Typography
-              preset="markSm"
+              size="markSm"
               weight="bold"
               colorScheme="primary"
               as="span"
@@ -142,7 +142,7 @@ export function SiteHeader({
               className="signature-rule rail-signature-rule"
               aria-hidden="true"
             />
-            <Typography preset="markSm" colorScheme="secondary" as="span">
+            <Typography size="markSm" colorScheme="secondary" as="span">
               {signature.note}
             </Typography>
           </a>

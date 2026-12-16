@@ -22,7 +22,7 @@ export function Stack() {
     <Section id="stack" heading="Stack">
       <p className="entries-intro">
         <Typography
-          preset="entryLine"
+          size="entryLine"
           weight="regular"
           colorScheme="secondary"
           as="span"
@@ -97,7 +97,7 @@ export function Stack() {
                       )}
                       <span className="stack-line">
                         <Typography
-                          preset="entryLine"
+                          size="entryLine"
                           weight="regular"
                           colorScheme="secondary"
                           as="span"
@@ -178,7 +178,7 @@ export function Stack() {
                       </span>
                       <span className="stack-line">
                         <Typography
-                          preset="entryLine"
+                          size="entryLine"
                           weight="regular"
                           colorScheme="secondary"
                           as="span"
@@ -236,7 +236,7 @@ export function Stack() {
                     ) : null}
                     <span>
                       <Typography
-                        preset="entryLine"
+                        size="entryLine"
                         weight="regular"
                         colorScheme="secondary"
                         as="span"

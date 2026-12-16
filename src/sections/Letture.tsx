@@ -16,7 +16,7 @@ export function Letture() {
     <Section id="letture" heading="Letture">
       <p className="entries-intro">
         <Typography
-          preset="entryLine"
+          size="entryLine"
           weight="regular"
           colorScheme="secondary"
           as="span"
@@ -28,7 +28,7 @@ export function Letture() {
         {LETTURE.books.map((book) => (
           <li key={book.primary} className="book-row">
             <h3 className="book-title">
-              <Typography preset="bookTitle" as="span">
+              <Typography size="bookTitle" as="span">
                 {book.primary}
               </Typography>
             </h3>
@@ -37,7 +37,7 @@ export function Letture() {
             <span className="book-leader" aria-hidden="true" />
             <p className="book-secondary">
               <Typography
-                preset="entryLine"
+                size="entryLine"
                 weight="regular"
                 colorScheme="secondary"
                 as="span"
@@ -48,7 +48,7 @@ export function Letture() {
             {book.line ? (
               <p className="book-line">
                 <Typography
-                  preset="entryLine"
+                  size="entryLine"
                   weight="regular"
                   colorScheme="secondary"
                   as="span"

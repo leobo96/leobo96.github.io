@@ -10,7 +10,7 @@ export function Footer() {
       <div className="footer-inner">
         <div className="footer-body">
           <Typography
-            preset="markSm"
+            size="markSm"
             weight="bold"
             colorScheme="secondary"
             as="span"
@@ -20,7 +20,7 @@ export function Footer() {
           </Typography>
           <span className="signature-rule" />
           <Typography
-            preset="markSm"
+            size="markSm"
             colorScheme="secondary"
             as="span"
             aria-hidden="true"
@@ -45,7 +45,7 @@ export function Footer() {
             ))}
           </nav>
           <Typography
-            preset="entryLine"
+            size="entryLine"
             weight="regular"
             colorScheme="secondary"
             as="p"

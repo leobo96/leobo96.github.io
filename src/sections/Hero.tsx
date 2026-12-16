@@ -16,7 +16,7 @@ export function Hero() {
     <section id="home" className="section hero" aria-labelledby="home-heading">
       <span className="signature hero-signature" aria-hidden="true">
         <Typography
-          preset="markSm"
+          size="markSm"
           weight="bold"
           colorScheme="secondary"
           as="span"

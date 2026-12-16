@@ -310,9 +310,9 @@ rules:
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
-  - {"id": "R-no-tailwind", "rule": "No Tailwind, webfont CDNs, sans or third type family.", "applies": "Build, type"}
-  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first.", "applies": "All CSS"}
-  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new role in `marginalia.css`.", "applies": "All TSX"}
+  - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
+  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
   - {"id": "R-source-of-truth", "rule": "`src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there.", "applies": "Tokens"}
@@ -370,9 +370,9 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
-| `R-no-tailwind` | No Tailwind, webfont CDNs, sans or third type family. | Build, type |
-| `R-spacing-scale` | Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first. | All CSS |
-| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new role in `marginalia.css`. | All TSX |
+| `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
+| `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
 | `R-source-of-truth` | `src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there. | Tokens |
@@ -467,8 +467,8 @@ The system mono stack carries the marginalia.
 ### Typography roles
 
 Every piece of text takes one role: `<Typography preset="entryTitle" as="h3">`.
-A role is one class, `type-<role>`, in `marginalia.css`, and it owns family,
-size, weight, style, line height, tracking, case and colour. Call sites pass
+A role is a set of utilities over a `--text-<role>` token in `type.css`, and it
+owns family, size, weight, style, line height, tracking, case and colour. Call sites pass
 `preset` and the tag, never size, weight or colour. A new look is a new role.
 
 | Group | Roles |

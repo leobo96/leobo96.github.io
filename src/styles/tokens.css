@@ -1,3 +1,9 @@
-/* Marginalia tokens live in marginalia.css; fonts in fonts.css. */
+/* Tokens in marginalia.css, type.css and motion.css; fonts in fonts.css; global
+   defaults in base.css. base.css sits in a layer below the utilities, so a utility
+   always wins over a default. */
+@layer theme, base, utilities;
 @import "./fonts.css";
 @import "./marginalia.css";
+@import "./type.css";
+@import "./motion.css";
+@import "./base.css" layer(base);

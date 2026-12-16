@@ -2,6 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
+import tailwindcss from '@tailwindcss/vite'
 import viteReact from '@vitejs/plugin-react'
 import { defineConfig, type Plugin } from 'vite'
 
@@ -56,6 +57,7 @@ const config = defineConfig({
         crawlLinks: true,
       },
     }),
+    tailwindcss(),
     viteReact(),
     copyStaticAssets(),
   ],

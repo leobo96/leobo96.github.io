@@ -1,0 +1,126 @@
+/* Global defaults: reset, page, links, selection and focus ring. Everything else is
+   utilities in the markup. Tokens live in marginalia.css and type.css. */
+:root {
+  color-scheme: light;
+}
+
+/* --- Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+/* Fragment load (review87): the native anchor jump must be
+   instant — smooth-scrolling it while fonts/layout settle
+   overshoots the heading line and the scroll-spy disagrees with
+   the fragment. The boot script adds .anchor-load when the URL
+   carries a hash; the app removes it once settled (nav clicks
+   remove it first, so they keep their smooth scroll). */
+html.anchor-load {
+  scroll-behavior: auto;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
+     synthesis off means no faux bold italic can ever be manufactured. */
+  font-synthesis: none;
+}
+
+/* One link dialect (review79): every content/external link shares the
+   same underline geometry — 1px, 3px offset, accent rule. Text colour
+   follows context (ink titles/names, accent inline prose, secondary
+   Elsewhere, turquoise on the dark footer slab); internal nav is the
+   one declared exception (no rule at rest, 2px current-state rule). */
+a {
+  color: var(--color-accent-text-small);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-focus-ring-on-dark);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Skip target (review94): main takes focus from the skip link;
+   no outline around the whole column — the visible skip link
+   was the indicator. */
+#main:focus {
+  outline: none;
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  /* The inventory prints in full where the engine allows forcing
+     closed <details> content visible. */
+  details:not([open]) > .stack-inventory {
+    display: block;
+  }
+
+  a[href^="http"]:not(.entry-figure-link)::after {
+    content: " (" attr(href) ")";
+    font-size: 13px;
+  }
+}

@@ -17,6 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "src/styles/marginalia.css").read_text()
+LEGACY = (ROOT / "src/styles/base.css").read_text()
 MD_PATH = ROOT / "DESIGN.md"
 MD = MD_PATH.read_text()
 
@@ -35,10 +36,15 @@ def top_level_block(selector: str) -> dict[str, str]:
     """Custom properties declared directly in the first `selector { ... }` block."""
     start = CSS.index(selector + " {")
     end = CSS.index("\n}", start)
-    return {m[1]: normalise(m[2]) for m in DECL.finditer(CSS[start:end])}
+    out = {}
+    for m in DECL.finditer(CSS[start:end]):
+        key = re.sub(r"^color-", "", m[1])
+        key = re.sub(r"^spacing-(\d+)$", r"space-\1", key)
+        out[key] = normalise(m[2])
+    return out
 
 
-light = top_level_block(":root")
+light = top_level_block("@theme static")
 dark = top_level_block('[data-theme="dark"]')
 # Dark inherits whatever it does not redeclare.
 dark_effective = {**light, **dark}
@@ -191,13 +197,13 @@ SPACING_DECL = re.compile(
 
 def spacing_literals() -> list[str]:
     """Spacing declarations that still hold a px literal (R-spacing-scale)."""
-    masked = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), CSS, flags=re.S)
+    masked = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), LEGACY, flags=re.S)
     bad = []
     for m in SPACING_DECL.finditer(masked):
         for lit in re.findall(r"(?<![\w.-])-?\d*\.?\d+px\b", m[2]):
             if abs(float(lit[:-2])) >= 2:
                 line = masked.count("\n", 0, m.start()) + 1
-                bad.append(f"marginalia.css:{line} {m[1]}: {m[2].strip()}")
+                bad.append(f"base.css:{line} {m[1]}: {m[2].strip()}")
                 break
     return bad
 
@@ -222,7 +228,7 @@ if changes:
 if "--check" in sys.argv:
     if _literals:
         print("\n".join(_literals))
-        print(f"R-spacing-scale / R-type-roles: {len(_literals)} finding(s); use var(--space-N) and Typography roles")
+        print(f"R-spacing-scale / R-type-roles: {len(_literals)} finding(s); use var(--spacing-N) and Typography roles")
     if changes or _literals:
         if changes:
             print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")

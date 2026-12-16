@@ -181,11 +181,38 @@ new = fill(new, "rules", rules_table(_front))
 new = fill(new, "responsive", responsive_table(_front))
 if new != MD and not changes:
     changes.append("generated tables out of date")
+
+# --- Spacing literals ---------------------------------------------------------
+SPACING_DECL = re.compile(
+    r"(?<![-\w])((?:padding|margin|gap|row-gap|column-gap)"
+    r"(?:-(?:top|bottom|left|right|block|inline)(?:-(?:start|end))?)?)\s*:\s*([^;{}]+);"
+)
+
+
+def spacing_literals() -> list[str]:
+    """Spacing declarations that still hold a px literal (R-spacing-scale)."""
+    masked = re.sub(r"/\*.*?\*/", lambda m: re.sub(r"[^\n]", " ", m[0]), CSS, flags=re.S)
+    bad = []
+    for m in SPACING_DECL.finditer(masked):
+        for lit in re.findall(r"(?<![\w.-])-?\d*\.?\d+px\b", m[2]):
+            if abs(float(lit[:-2])) >= 2:
+                line = masked.count("\n", 0, m.start()) + 1
+                bad.append(f"marginalia.css:{line} {m[1]}: {m[2].strip()}")
+                break
+    return bad
+
+
+_literals = spacing_literals()
+
 if changes:
     print("\n".join(changes))
 if "--check" in sys.argv:
-    if changes:
-        print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")
+    if _literals:
+        print("\n".join(_literals))
+        print(f"R-spacing-scale: {len(_literals)} spacing value(s) use a raw px literal; use var(--space-N)")
+    if changes or _literals:
+        if changes:
+            print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")
         sys.exit(1)
     print("DESIGN.md tokens match marginalia.css")
 elif changes:

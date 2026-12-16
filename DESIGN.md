@@ -193,6 +193,21 @@ spacing:
   hero-padding: "72px top, 56px bottom"
   about-portrait: 216px
   about-gap: 44px
+  space-2: 2px
+  space-4: 4px
+  space-8: 8px
+  space-12: 12px
+  space-16: 16px
+  space-20: 20px
+  space-24: 24px
+  space-28: 28px
+  space-32: 32px
+  space-40: 40px
+  space-44: 44px
+  space-48: 48px
+  space-56: 56px
+  space-64: 64px
+  space-72: 72px
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
   height: [850, 760, 640]
@@ -296,6 +311,7 @@ rules:
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
   - {"id": "R-no-tailwind", "rule": "No Tailwind, webfont CDNs, sans or third type family.", "applies": "Build, type"}
+  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first.", "applies": "All CSS"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
   - {"id": "R-source-of-truth", "rule": "`src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there.", "applies": "Tokens"}
@@ -354,6 +370,7 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
 | `R-no-tailwind` | No Tailwind, webfont CDNs, sans or third type family. | Build, type |
+| `R-spacing-scale` | Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first. | All CSS |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
 | `R-source-of-truth` | `src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there. | Tokens |
@@ -479,9 +496,26 @@ pages look unstyled, look here first.
 | `hero-padding` | 72px top, 56px bottom |
 | `about-portrait` | 216px |
 | `about-gap` | 44px |
+| `space-2` | 2px |
+| `space-4` | 4px |
+| `space-8` | 8px |
+| `space-12` | 12px |
+| `space-16` | 16px |
+| `space-20` | 20px |
+| `space-24` | 24px |
+| `space-28` | 28px |
+| `space-32` | 32px |
+| `space-40` | 40px |
+| `space-44` | 44px |
+| `space-48` | 48px |
+| `space-56` | 56px |
+| `space-64` | 64px |
+| `space-72` | 72px |
 <!-- /design:spacing -->
 
 *Generated.* Breakpoint lists are in the frontmatter.
+
+The `space-N` steps are the scale (2-72px). Off-scale values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. Hairlines (0, 1px) stay literal.
 
 ### Responsive behaviour
 

@@ -15,12 +15,7 @@ export function Letture() {
   return (
     <Section id="letture" heading="Letture">
       <p className="entries-intro">
-        <Typography
-          preset="entryLine"
-          weight="regular"
-          colorScheme="secondary"
-          as="span"
-        >
+        <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
       </p>
@@ -36,23 +31,13 @@ export function Letture() {
                 the margin note no longer floats across a void. */}
             <span className="book-leader" aria-hidden="true" />
             <p className="book-secondary">
-              <Typography
-                preset="entryLine"
-                weight="regular"
-                colorScheme="secondary"
-                as="span"
-              >
+              <Typography preset="bookMeta" as="span">
                 {book.secondary}
               </Typography>
             </p>
             {book.line ? (
               <p className="book-line">
-                <Typography
-                  preset="entryLine"
-                  weight="regular"
-                  colorScheme="secondary"
-                  as="span"
-                >
+                <Typography preset="caption" as="span">
                   {book.line}
                 </Typography>
               </p>

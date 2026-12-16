@@ -32,10 +32,10 @@ export function MilanTime({ className }: { className?: string }) {
       className={className}
       aria-label={time ? `Milan, ${time}` : undefined}
     >
-      <Typography size="label" colorScheme="secondary" as="span">
+      <Typography preset="clockLabel" as="span">
         Milan{" "}
       </Typography>
-      <Typography size="markSm" weight="bold" colorScheme="primary" as="span">
+      <Typography preset="clockTime" as="span">
         {time ?? "--:--"}
       </Typography>
     </span>

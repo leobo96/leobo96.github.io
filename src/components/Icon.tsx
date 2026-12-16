@@ -46,7 +46,7 @@ export function Icon({
       strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
-      className={`ml-[4px] text-text-secondary shrink-0 ${className ?? ""}`}
+      className={className ? `icon ${className}` : "icon"}
       aria-hidden="true"
       {...props}
     >

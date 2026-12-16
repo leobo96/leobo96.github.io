@@ -30,7 +30,9 @@
   --accent-text-small: oklch(0.507 0.106 245.7); /* Blu scuro, Carta-only */
 
   /* Borders & focus */
-  --border-subtle: oklch(0.174 0.013 300.3 / 0.16); /* review87: hairlines must read */
+  --border-subtle: oklch(
+    0.174 0.013 300.3 / 0.16
+  ); /* review87: hairlines must read */
   --border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
   --focus-ring: var(--accent-primary);
   --focus-ring-on-dark: var(--accent-on-dark);
@@ -53,6 +55,22 @@
 
   /* Spacing & layout */
   --space-section-y: 72px;
+  /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
+  --space-2: 2px;
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-16: 16px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-40: 40px;
+  --space-44: 44px;
+  --space-48: 48px;
+  --space-56: 56px;
+  --space-64: 64px;
+  --space-72: 72px;
   --content-max: 760px;
   --rail-width: 180px;
   --rail-width-collapsed: 64px;
@@ -72,7 +90,9 @@
 
   --surface-page: oklch(0.287 0.011 319.5); /* Carbone #2D292E */
   --surface-card: oklch(0.335 0.012 314.7); /* #39353B, one step lighter */
-  --surface-dark: oklch(0.255 0.011 319.5); /* review86 V08: slab raised toward Carbone, no near-black band in dark */
+  --surface-dark: oklch(
+    0.255 0.011 319.5
+  ); /* review86 V08: slab raised toward Carbone, no near-black band in dark */
 
   --text-primary: oklch(0.854 0.017 79.3); /* Sabbia pallida */
   --text-secondary: oklch(0.76 0.008 80); /* #BBB6B1, 7.11:1 on Carbone */
@@ -84,7 +104,9 @@
   --accent-text-small: oklch(0.675 0.102 208.5);
   /* Magenta desaturated ~20% in chroma, lightened for dark: 4.64:1 on Carbone */
   --vivid-once: oklch(0.68 0.131 351);
-  --accent-fill: oklch(0.507 0.106 245.7); /* unchanged: white on it is 5.77:1 */
+  --accent-fill: oklch(
+    0.507 0.106 245.7
+  ); /* unchanged: white on it is 5.77:1 */
 
   --border-subtle: oklch(0.854 0.017 79.3 / 0.24); /* review87 */
   --focus-ring: var(--accent-on-dark);
@@ -209,7 +231,7 @@ ol {
      outside the box instead of hugging its top edge at y=0. */
   overflow: visible;
   clip-path: none;
-  margin-top: 6px;
+  margin-top: var(--space-8);
   display: flex;
   align-items: center;
   min-height: 44px;
@@ -218,8 +240,11 @@ ol {
      formula follows --rail-width), so the focus outline frames
      the column the link skips to — never the whole viewport. */
   width: var(--content-max);
-  margin-left: calc((100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) / 2);
-  padding-inline: 8px;
+  margin-left: calc(
+    (100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) /
+    2
+  );
+  padding-inline: var(--space-8);
   background: var(--surface-page);
   color: var(--text-primary);
   font-family: var(--font-mono);
@@ -292,11 +317,11 @@ ol {
   font-size: 16px;
   line-height: 1.3;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: var(--space-4);
 }
 
 .hero-signature {
-  margin-bottom: 24px;
+  margin-bottom: var(--space-24);
 }
 
 .hero-signature .signature-mark {
@@ -304,7 +329,7 @@ ol {
 }
 
 .hero-signature .signature-rule {
-  margin-top: 6px;
+  margin-top: var(--space-8);
 }
 
 /* One signature per screen (review-cento N-01): above 1024px the sticky
@@ -332,11 +357,11 @@ ol {
 }
 
 .rail-signature-rule {
-  margin-top: 6px;
+  margin-top: var(--space-8);
 }
 
 .footer-signature {
-  margin-bottom: 12px;
+  margin-bottom: var(--space-12);
 }
 
 .footer-signature .signature-mark {
@@ -345,7 +370,7 @@ ol {
 }
 
 .footer-signature .signature-rule {
-  margin-top: 6px;
+  margin-top: var(--space-8);
 }
 
 .footer-signature .signature-note {
@@ -360,7 +385,7 @@ ol {
   justify-content: center;
   max-width: 1100px;
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-inline: var(--space-28);
   transition: grid-template-columns var(--duration-rail) var(--ease-out);
 }
 
@@ -377,7 +402,7 @@ main {
   min-width: 0;
   /* Page foot (review86 V05): no end-mark; the trimmed trailing
      space alone closes the page before the footer hairline. */
-  padding-bottom: 16px;
+  padding-bottom: var(--space-16);
 }
 
 .section {
@@ -405,7 +430,7 @@ main {
   line-height: 1.2;
   letter-spacing: -0.01em;
   color: var(--text-primary);
-  margin-bottom: 28px;
+  margin-bottom: var(--space-28);
 }
 
 /* Sober composition variation between sections (adversarial review:
@@ -414,12 +439,12 @@ main {
    grid with an open inventory, Letture narrow title—author rows.
    The quieter sections also breathe less. */
 #about {
-  padding-block: 64px;
+  padding-block: var(--space-64);
   scroll-margin-top: 16px; /* heading lands with the others */
 }
 
 #notes {
-  padding-block: 56px;
+  padding-block: var(--space-56);
   scroll-margin-top: 24px;
 }
 
@@ -429,7 +454,7 @@ main {
      possible without inventing a void to reach the spy band.
      Bottom trimmed (review86 V05): no end-mark, no trailing void;
      the desktop fragment lands at max scroll, footer in view. */
-  padding-block: 56px 28px;
+  padding-block: var(--space-56) var(--space-28);
   scroll-margin-top: 24px;
 }
 
@@ -442,10 +467,17 @@ main {
      reserves the footer slab. The grid still reserves its column. */
   position: fixed;
   top: 0;
-  left: calc((100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) / 2 + var(--content-max) + var(--page-gap));
+  left: calc(
+    (100vw - var(--rail-width) - var(--page-gap) - var(--content-max)) /
+    2 +
+    var(--content-max) +
+    var(--page-gap)
+  );
   width: var(--rail-width);
   z-index: 40;
-  transition: width var(--duration-rail) var(--ease-out), left var(--duration-rail) var(--ease-out);
+  transition:
+    width var(--duration-rail) var(--ease-out),
+    left var(--duration-rail) var(--ease-out);
   /* Height reserves the desktop hairline footer (63px): at the page
      foot the toggle and Milan time sit whole above it instead of
      being half-covered (round-4 review, review-90 footer). */
@@ -454,13 +486,13 @@ main {
   overflow-y: auto;
   overflow-x: hidden;
   overscroll-behavior: contain;
-  padding: 52px 0 32px;
+  padding: var(--space-56) 0 var(--space-32);
   font-family: var(--font-mono);
   font-size: 14px;
   line-height: 1.5;
   display: flex;
   flex-direction: column;
-  gap: 40px;
+  gap: var(--space-40);
   /* Void distributed (review86 V04): at tall viewports the spare
      height splits between head/body and body/foot instead of
      pooling in one empty stretch above the foot. */
@@ -476,7 +508,7 @@ main {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: 8px;
+  gap: var(--space-8);
 }
 
 .rail-body {
@@ -484,7 +516,7 @@ main {
   flex-direction: column;
   /* Internal air grows a little with viewport height (review86
      V04), absorbing part of the tall-rail void in the rhythm. */
-  gap: clamp(32px, 5vh, 56px);
+  gap: clamp(var(--space-32), 5vh, var(--space-56));
   /* Elsewhere sits directly under the nav (round-4 review): the
      round-3 bottom anchoring left a ~315px void in the rail's
      middle. The remaining space falls between Elsewhere and the
@@ -509,8 +541,8 @@ html.js .rail-toggle {
   justify-content: center;
   min-width: 44px;
   height: 44px;
-  gap: 4px;
-  padding: 0 2px;
+  gap: var(--space-4);
+  padding: 0 var(--space-2);
   background: none;
   border: 0;
   border-radius: 0;
@@ -539,7 +571,7 @@ html[data-rail="collapsed"] .rail-toggle {
   min-width: 56px;
   white-space: nowrap;
   flex-direction: row;
-  gap: 4px;
+  gap: var(--space-4);
 }
 
 html[data-rail="collapsed"] .rail-toggle-label {
@@ -559,7 +591,7 @@ html[data-rail="collapsed"] .rail-toggle-chevron {
    divider, the control reads as its own annotation. */
 html.js .rail-toggle {
   border-left: 1px dotted var(--border-subtle);
-  padding-left: 12px;
+  padding-left: var(--space-12);
 }
 
 /* Collapsed (review86): same left axis and same elements as the
@@ -582,7 +614,7 @@ html[data-rail="collapsed"] .rail {
 html[data-rail="collapsed"] .rail-head {
   flex-direction: column;
   align-items: flex-start;
-  gap: 12px;
+  gap: var(--space-12);
 }
 
 html[data-rail="collapsed"] .rail-mark {
@@ -610,7 +642,7 @@ html[data-rail="collapsed"] .rail-toggle {
 html[data-rail="collapsed"] .rail .theme-toggle {
   flex-direction: column;
   align-items: flex-start;
-  gap: 6px;
+  gap: var(--space-8);
   padding: 0;
 }
 
@@ -635,7 +667,7 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
   font-size: 16px;
   line-height: 1.3;
   color: var(--text-secondary);
-  margin-top: 4px;
+  margin-top: var(--space-4);
 }
 
 .rail-label {
@@ -646,8 +678,8 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
   text-transform: uppercase;
   color: var(--text-secondary);
   border-top: 1px dotted var(--border-subtle);
-  padding-top: 16px;
-  margin-bottom: 8px;
+  padding-top: var(--space-16);
+  margin-bottom: var(--space-8);
   /* Rule spans the Elsewhere block exactly — its right edge aligns
      with the widest contact link, not mid-link (review-90). */
   justify-self: stretch;
@@ -668,7 +700,7 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
 .site-nav a {
   color: var(--text-secondary);
   text-decoration: none;
-  padding-block: 11px;
+  padding-block: var(--space-12);
   min-height: 48px;
   /* Target width >=44px too (review91 V01): Home was 34px wide,
      About/Notes/Stack 42px — height alone cleared 44. The hit
@@ -676,8 +708,8 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
      margin, so label positions and rail rhythm do not move;
      the extra width falls in the rail's own margin. */
   min-width: 44px;
-  padding-right: 12px;
-  margin-right: -12px;
+  padding-right: var(--space-12);
+  margin-right: calc(var(--space-12) * -1);
   display: inline-flex;
   align-items: center;
 }
@@ -690,7 +722,7 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
   text-decoration-color: var(--accent-primary);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
-  padding-block: 11px;
+  padding-block: var(--space-12);
   min-height: 48px;
   display: inline-flex;
   align-items: center;
@@ -723,11 +755,11 @@ html[data-rail="collapsed"] .rail .theme-toggle-label {
 .rail-foot {
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  gap: var(--space-8);
   /* Hairline anchors the foot (review79): the breathing space above
      it reads as margin, not as a missing block. */
   border-top: 1px dotted var(--border-subtle);
-  padding-top: 16px;
+  padding-top: var(--space-16);
 }
 
 html[data-rail="collapsed"] .rail-foot {
@@ -771,10 +803,10 @@ html.js .theme-toggle {
 
 .theme-toggle {
   align-items: center;
-  gap: 9px;
+  gap: var(--space-8);
   min-height: 44px;
   min-width: 44px;
-  padding: 0 4px;
+  padding: 0 var(--space-4);
   background: none;
   border: 0;
   cursor: pointer;
@@ -880,7 +912,7 @@ html.js .theme-toggle {
   font-size: 13px;
   line-height: 1.45;
   color: var(--text-secondary);
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 .entry-figure {
   /* Declared plate width (review-90, hierarchy review85): the
@@ -899,7 +931,7 @@ html.js .theme-toggle {
 .entry-with-figure {
   display: grid;
   grid-template-columns: 104px minmax(0, 1fr);
-  column-gap: 32px;
+  column-gap: var(--space-32);
   /* Stretch (review79): text column takes the poster's height and
      its Code line anchors the bottom — no void under the teaser. */
   align-items: stretch;
@@ -928,15 +960,15 @@ html.js .theme-toggle {
   /* 6px (review85): with the smaller 104px plate the distributed
      gaps stay even and clear of the teaser instead of the Code
      line crowding it. */
-  padding-top: 6px;
+  padding-top: var(--space-8);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .entry-figure-code .entry-inline-link {
-  padding-block: 13px;
-  margin-block: -13px;
+  padding-block: var(--space-12);
+  margin-block: calc(var(--space-12) * -1);
 }
 .entry-figure-link {
   display: block;
@@ -971,15 +1003,11 @@ html.js .theme-toggle {
 .hero {
   /* Tighter than the old 96px top: the typographic hero carried a
      tall void above and below (round-3 review). */
-  padding-block: 72px 56px;
+  padding-block: var(--space-72) var(--space-56);
 }
 
 .hero h1 {
-  font-family: var(--font-serif);
-  font-weight: 600;
-  font-size: clamp(44px, 6vw, 64px);
   line-height: 1.05;
-  letter-spacing: -0.015em;
 }
 
 /* The job title is the subtitle, protagonist under the name
@@ -993,7 +1021,7 @@ html.js .theme-toggle {
   /* Ink, not link blue (review-90): the exact title is a statement,
      not a route — accent colour here was a false affordance. */
   color: var(--text-primary);
-  margin-top: 16px;
+  margin-top: var(--space-16);
 }
 
 /* Two nowrap segments: the break, when it comes, falls before the
@@ -1019,12 +1047,11 @@ html.js .theme-toggle {
 }
 
 .hero-line {
-  font-size: 20px;
   line-height: 1.55;
   /* Balanced wrap (review79): no orphan "at Plannix." on mobile. */
   text-wrap: balance;
   color: var(--text-secondary);
-  margin-top: 14px;
+  margin-top: var(--space-16);
   max-width: 34em;
 }
 
@@ -1033,7 +1060,7 @@ html.js .theme-toggle {
   display: grid;
   grid-template-columns: 216px minmax(0, 1fr);
   grid-template-areas: "portrait copy";
-  column-gap: 44px;
+  column-gap: var(--space-44);
   /* Whole right column (heading + copy) centred vertically on
      the photo frame. About is the one section whose heading sits in
      the content column, because the portrait defines its measure. */
@@ -1045,12 +1072,12 @@ html.js .theme-toggle {
 }
 
 .about-text .section-heading {
-  margin-bottom: 28px;
+  margin-bottom: var(--space-28);
 }
 
 .about-story {
   max-width: 36em;
-  margin-bottom: 16px;
+  margin-bottom: var(--space-16);
 }
 
 .about-story:last-child {
@@ -1063,36 +1090,31 @@ html.js .theme-toggle {
 /* Intros state facts plainly — no italic apology (round-2 review). */
 .entries-intro {
   color: var(--text-secondary);
-  margin-bottom: 16px;
+  margin-bottom: var(--space-16);
   max-width: 36em;
 }
 
 .entry-group {
-  margin-top: 28px;
+  margin-top: var(--space-28);
 }
 
 .entry-group:first-of-type {
-  margin-top: 8px;
+  margin-top: var(--space-8);
 }
 
 .entry-group-heading {
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 400;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
   color: var(--text-secondary);
-  margin-bottom: 2px;
+  margin-bottom: var(--space-2);
 }
 
 .entry-group-intro {
   color: var(--text-secondary);
-  margin-bottom: 8px;
+  margin-bottom: var(--space-8);
   max-width: 36em;
 }
 
 .entry {
-  padding-block: 18px;
+  padding-block: var(--space-16);
   border-top: 1px dotted var(--border-subtle);
 }
 
@@ -1105,7 +1127,7 @@ html.js .theme-toggle {
   font-weight: 600;
   font-size: 24px;
   line-height: 1.25;
-  margin-bottom: 6px;
+  margin-bottom: var(--space-8);
 }
 
 /* Non-link titles carry less weight (review85 V05): 600 is the
@@ -1125,7 +1147,7 @@ html.js .theme-toggle {
   letter-spacing: 0.03em; /* review87: role line fits 390px on one line */
   text-transform: uppercase;
   color: var(--text-secondary);
-  margin-bottom: 6px;
+  margin-bottom: var(--space-8);
 }
 
 /* Role-line segments stay whole (review87): the wrap, when it
@@ -1141,11 +1163,11 @@ html.js .theme-toggle {
 .entries-compact {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 44px;
+  column-gap: var(--space-44);
 }
 
 .entry-compact {
-  padding-block: 14px;
+  padding-block: var(--space-16);
 }
 
 .entries-compact .entry:nth-child(2) {
@@ -1176,8 +1198,8 @@ html.js .theme-toggle {
 
 /* Compact linked titles (AI plugins) keep the >=44px target. */
 .entry-compact .entry-title a {
-  padding-block: 10px;
-  margin-block: -10px;
+  padding-block: var(--space-12);
+  margin-block: calc(var(--space-12) * -1);
 }
 
 /* Letture: primary/secondary rows across the full reading column —
@@ -1194,27 +1216,24 @@ html.js .theme-toggle {
   grid-template-columns: auto minmax(24px, 1fr) auto;
   /* Wider insets (review94): the leader never touches the title,
      so it cannot read as the title's underline. */
-  column-gap: 18px;
+  column-gap: var(--space-16);
   align-items: baseline;
-  padding-block: 12px;
+  padding-block: var(--space-12);
   border-top: 1px dotted var(--border-subtle);
 }
 
 .book-row:first-child {
   border-top: 0;
-  padding-top: 4px;
+  padding-top: var(--space-4);
 }
 
 .book-title {
-  font-family: var(--font-serif);
   /* Weight semantics (review91 V02): 600 is the protagonist
      weight — section headings, linked entry titles, the LB mark.
      Book rows are unlinked ledger entries ("nothing to click"),
      so their titles sit at text weight 400; the h3 semantics
      stay, size and leader carry the row. Same logic as the
      italic-400 draft note titles. */
-  font-weight: 400;
-  font-size: 20px;
   line-height: 1.3;
 }
 
@@ -1222,13 +1241,12 @@ html.js .theme-toggle {
   /* Paler than the row rules (review94): a guide for the eye,
      not a link affordance — the rows are not clickable and the
      intro says so. */
-  border-bottom: 1px dotted color-mix(in oklch, var(--text-secondary) 30%, transparent);
+  border-bottom: 1px dotted
+    color-mix(in oklch, var(--text-secondary) 30%, transparent);
   transform: translateY(-5px);
 }
 
 .book-secondary {
-  font-family: var(--font-mono);
-  font-size: 13px;
   color: var(--text-secondary);
   text-align: right;
   white-space: nowrap;
@@ -1236,7 +1254,7 @@ html.js .theme-toggle {
 
 .book-line {
   color: var(--text-secondary);
-  margin-top: 2px;
+  margin-top: var(--space-2);
 }
 
 .entry-title a {
@@ -1247,8 +1265,8 @@ html.js .theme-toggle {
      hit box into the surrounding whitespace, negative margin keeps
      the ledger rhythm exactly where it was. */
   display: inline-block;
-  padding-block: 7px;
-  margin-block: -7px;
+  padding-block: var(--space-8);
+  margin-block: calc(var(--space-8) * -1);
 }
 
 .entry-title a {
@@ -1265,8 +1283,8 @@ html.js .theme-toggle {
    space back to the line (residual review 2026-12-12, "Code"). */
 .entry-inline-link {
   display: inline-block;
-  padding: 10px 5px;
-  margin: -10px -5px;
+  padding: var(--space-8) var(--space-4);
+  margin: calc(var(--space-8) * -1) calc(var(--space-4) * -1);
   transition: color 180ms var(--ease-out);
 }
 
@@ -1277,7 +1295,7 @@ html.js .theme-toggle {
 
 /* --- Stack: monochrome official marks, marginal rhythm --------------------- */
 .stack-group {
-  margin-top: 26px;
+  margin-top: var(--space-28);
 }
 
 /* Group rule at full column measure (review85 V03): one dotted
@@ -1293,14 +1311,14 @@ html.js .theme-toggle {
   text-transform: uppercase;
   color: var(--text-secondary);
   border-bottom: 1px dotted var(--border-subtle);
-  padding-bottom: 8px;
-  margin-bottom: 2px;
+  padding-bottom: var(--space-8);
+  margin-bottom: var(--space-2);
 }
 
 .stack-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  column-gap: 40px;
+  column-gap: var(--space-40);
   list-style: none;
 }
 
@@ -1308,7 +1326,7 @@ html.js .theme-toggle {
    hole in the second row (residual review 2026-12-12). */
 .stack-grid-count-3 {
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 28px;
+  column-gap: var(--space-28);
 }
 
 /* One mark column for every group (round-4 review): the
@@ -1357,7 +1375,7 @@ html.js .theme-toggle {
 }
 
 .stack-item {
-  padding-block: 11px;
+  padding-block: var(--space-12);
   /* No per-item rule (review85 V03): the category rule above
      runs the full column; segmented item rules only broke it. */
 }
@@ -1365,7 +1383,7 @@ html.js .theme-toggle {
 .stack-link {
   display: grid;
   grid-template-columns: 36px minmax(0, 1fr);
-  gap: 12px;
+  gap: var(--space-12);
   align-items: start;
   min-height: 44px;
   color: inherit;
@@ -1422,27 +1440,172 @@ html.js .theme-toggle {
   opacity: var(--mark-opacity, 0.72);
 }
 
-.stack-mark img[data-mark="typescript"] { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.9; --mark-opacity-dark: 0.64; --mark-invert: 0.88; --mark-bright-dark: 1.02; }
-.stack-mark img[data-mark="react"]      { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.7; --mark-bright: 0.82; --mark-opacity-dark: 0.7; --mark-invert: 0.82; --mark-bright-dark: 1; }
-.stack-mark img[data-mark="tanstack"]   { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.88; --mark-opacity-dark: 0.62; --mark-invert: 0.78; --mark-bright-dark: 0.98; } /* solid tile: box class; source vector is 180px intrinsic, displayed 26px, never upscaled (review86) */
-.stack-mark img[data-mark="hono"]       { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.72; --mark-bright: 0.88; --mark-opacity-dark: 0.74; --mark-invert: 0.68; --mark-bright-dark: 1.05; }
-.stack-mark img[data-mark="sst"]        { --mark-w: 29px; --mark-h: 22px; --mark-opacity: 0.78; --mark-bright: 0.7; --mark-opacity-dark: 0.72; --mark-invert: 0.18; --mark-bright-dark: 0.85; }
-.stack-mark img[data-mark="aws"]        { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.60; --mark-bright: 1; --mark-opacity-dark: 0.60; --mark-invert: 0.86; --mark-bright-dark: 1; }
-.stack-mark img[data-mark="upstash"]    { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.5; --mark-opacity-dark: 0.72; --mark-invert: 0.05; --mark-bright-dark: 0.8; }
-.stack-mark img[data-mark="vitest"]     { --mark-w: 29px; --mark-h: 19px; --mark-opacity: 0.78; --mark-bright: 0.58; --mark-opacity-dark: 0.78; --mark-invert: 0.12; --mark-bright-dark: 0.88; }
-.stack-mark img[data-mark="playwright"] { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.8; --mark-opacity-dark: 0.76; --mark-invert: 0.72; --mark-bright-dark: 1.05; }
-.stack-mark img[data-mark="storybook"]  { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.95; --mark-opacity-dark: 0.62; --mark-invert: 0.86; --mark-bright-dark: 1; }
-.stack-mark img[data-mark="bruno"]      { --mark-w: 29px; --mark-h: 29px; --mark-opacity: 0.78; --mark-bright: 0.68; --mark-opacity-dark: 0.8; --mark-invert: 0.18; --mark-bright-dark: 1; } /* glyph sits small inside its source padding (review94) */
-.stack-mark img[data-mark="oxc"]        { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.74; --mark-bright: 0.9; --mark-opacity-dark: 0.76; --mark-invert: 0.85; --mark-bright-dark: 1.05; } /* typographic Ox mark, monochrome */
-.stack-mark img[data-mark="turborepo"]  { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.62; --mark-bright: 0.8; --mark-opacity-dark: 0.60; --mark-invert: 0.72; --mark-bright-dark: 0.95; }
-.stack-mark img[data-mark="sentry"]     { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.60; --mark-bright: 1; --mark-opacity-dark: 0.60; --mark-invert: 0.86; --mark-bright-dark: 1; }
-.stack-mark img[data-mark="posthog"]    { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.58; --mark-bright: 1.05; --mark-opacity-dark: 0.58; --mark-invert: 0.86; --mark-bright-dark: 0.98; }
-.stack-mark img[data-mark="intercom"]   { --mark-w: 26px; --mark-h: 26px; --mark-opacity: 0.58; --mark-bright: 1.05; --mark-opacity-dark: 0.58; --mark-invert: 0.86; --mark-bright-dark: 0.98; }
-.stack-mark img[data-mark="claude"]     { --mark-w: 28px; --mark-h: 28px; --mark-opacity: 0.72; --mark-bright: 0.85; --mark-opacity-dark: 0.76; --mark-invert: 0.68; --mark-bright-dark: 1.08; }
-.stack-mark img[data-mark="github"]     { --mark-w: 27px; --mark-h: 27px; --mark-opacity: 0.7; --mark-bright: 0.9; --mark-opacity-dark: 0.7; --mark-invert: 0.76; --mark-bright-dark: 0.95; }
+.stack-mark img[data-mark="typescript"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.62;
+  --mark-bright: 0.9;
+  --mark-opacity-dark: 0.64;
+  --mark-invert: 0.88;
+  --mark-bright-dark: 1.02;
+}
+.stack-mark img[data-mark="react"] {
+  --mark-w: 28px;
+  --mark-h: 28px;
+  --mark-opacity: 0.7;
+  --mark-bright: 0.82;
+  --mark-opacity-dark: 0.7;
+  --mark-invert: 0.82;
+  --mark-bright-dark: 1;
+}
+.stack-mark img[data-mark="tanstack"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.62;
+  --mark-bright: 0.88;
+  --mark-opacity-dark: 0.62;
+  --mark-invert: 0.78;
+  --mark-bright-dark: 0.98;
+} /* solid tile: box class; source vector is 180px intrinsic, displayed 26px, never upscaled (review86) */
+.stack-mark img[data-mark="hono"] {
+  --mark-w: 27px;
+  --mark-h: 27px;
+  --mark-opacity: 0.72;
+  --mark-bright: 0.88;
+  --mark-opacity-dark: 0.74;
+  --mark-invert: 0.68;
+  --mark-bright-dark: 1.05;
+}
+.stack-mark img[data-mark="sst"] {
+  --mark-w: 29px;
+  --mark-h: 22px;
+  --mark-opacity: 0.78;
+  --mark-bright: 0.7;
+  --mark-opacity-dark: 0.72;
+  --mark-invert: 0.18;
+  --mark-bright-dark: 0.85;
+}
+.stack-mark img[data-mark="aws"] {
+  --mark-w: 27px;
+  --mark-h: 27px;
+  --mark-opacity: 0.6;
+  --mark-bright: 1;
+  --mark-opacity-dark: 0.6;
+  --mark-invert: 0.86;
+  --mark-bright-dark: 1;
+}
+.stack-mark img[data-mark="upstash"] {
+  --mark-w: 29px;
+  --mark-h: 29px;
+  --mark-opacity: 0.78;
+  --mark-bright: 0.5;
+  --mark-opacity-dark: 0.72;
+  --mark-invert: 0.05;
+  --mark-bright-dark: 0.8;
+}
+.stack-mark img[data-mark="vitest"] {
+  --mark-w: 29px;
+  --mark-h: 19px;
+  --mark-opacity: 0.78;
+  --mark-bright: 0.58;
+  --mark-opacity-dark: 0.78;
+  --mark-invert: 0.12;
+  --mark-bright-dark: 0.88;
+}
+.stack-mark img[data-mark="playwright"] {
+  --mark-w: 29px;
+  --mark-h: 29px;
+  --mark-opacity: 0.78;
+  --mark-bright: 0.8;
+  --mark-opacity-dark: 0.76;
+  --mark-invert: 0.72;
+  --mark-bright-dark: 1.05;
+}
+.stack-mark img[data-mark="storybook"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.62;
+  --mark-bright: 0.95;
+  --mark-opacity-dark: 0.62;
+  --mark-invert: 0.86;
+  --mark-bright-dark: 1;
+}
+.stack-mark img[data-mark="bruno"] {
+  --mark-w: 29px;
+  --mark-h: 29px;
+  --mark-opacity: 0.78;
+  --mark-bright: 0.68;
+  --mark-opacity-dark: 0.8;
+  --mark-invert: 0.18;
+  --mark-bright-dark: 1;
+} /* glyph sits small inside its source padding (review94) */
+.stack-mark img[data-mark="oxc"] {
+  --mark-w: 28px;
+  --mark-h: 28px;
+  --mark-opacity: 0.74;
+  --mark-bright: 0.9;
+  --mark-opacity-dark: 0.76;
+  --mark-invert: 0.85;
+  --mark-bright-dark: 1.05;
+} /* typographic Ox mark, monochrome */
+.stack-mark img[data-mark="turborepo"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.62;
+  --mark-bright: 0.8;
+  --mark-opacity-dark: 0.6;
+  --mark-invert: 0.72;
+  --mark-bright-dark: 0.95;
+}
+.stack-mark img[data-mark="sentry"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.6;
+  --mark-bright: 1;
+  --mark-opacity-dark: 0.6;
+  --mark-invert: 0.86;
+  --mark-bright-dark: 1;
+}
+.stack-mark img[data-mark="posthog"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.58;
+  --mark-bright: 1.05;
+  --mark-opacity-dark: 0.58;
+  --mark-invert: 0.86;
+  --mark-bright-dark: 0.98;
+}
+.stack-mark img[data-mark="intercom"] {
+  --mark-w: 26px;
+  --mark-h: 26px;
+  --mark-opacity: 0.58;
+  --mark-bright: 1.05;
+  --mark-opacity-dark: 0.58;
+  --mark-invert: 0.86;
+  --mark-bright-dark: 0.98;
+}
+.stack-mark img[data-mark="claude"] {
+  --mark-w: 28px;
+  --mark-h: 28px;
+  --mark-opacity: 0.72;
+  --mark-bright: 0.85;
+  --mark-opacity-dark: 0.76;
+  --mark-invert: 0.68;
+  --mark-bright-dark: 1.08;
+}
+.stack-mark img[data-mark="github"] {
+  --mark-w: 27px;
+  --mark-h: 27px;
+  --mark-opacity: 0.7;
+  --mark-bright: 0.9;
+  --mark-opacity-dark: 0.7;
+  --mark-invert: 0.76;
+  --mark-bright-dark: 0.95;
+}
 
 [data-theme="dark"] .stack-mark img {
-  filter: grayscale(1) invert(var(--mark-invert, 0.8)) brightness(var(--mark-bright-dark, 0.95));
+  filter: grayscale(1) invert(var(--mark-invert, 0.8))
+    brightness(var(--mark-bright-dark, 0.95));
   opacity: var(--mark-opacity-dark, 0.72);
 }
 
@@ -1451,7 +1614,7 @@ html.js .theme-toggle {
   font-size: 14px;
   letter-spacing: 0.04em;
   margin-bottom: 1px;
-  padding-top: 2px;
+  padding-top: var(--space-2);
   color: var(--text-primary);
   text-decoration: underline;
   text-decoration-color: var(--accent-primary);
@@ -1469,8 +1632,8 @@ a.stack-name {
   /* Short names (SST, AWS) keep the 44px target even with the
      quieter ↗ (review86). */
   min-width: 44px;
-  padding: 13px 6px 13px 0;
-  margin: -11px 0 -12px;
+  padding: var(--space-12) var(--space-8) var(--space-12) 0;
+  margin: calc(var(--space-12) * -1) 0 calc(var(--space-12) * -1);
 }
 
 .stack-item:hover a.stack-name,
@@ -1480,7 +1643,6 @@ a.stack-name:hover {
 
 .stack-line {
   color: var(--text-secondary);
-  font-size: 16px;
   line-height: 1.4;
   text-wrap: pretty;
 }
@@ -1490,7 +1652,7 @@ a.stack-name:hover {
    Native disclosure keeps it keyboard/AT accessible and usable
    without JS; the summary is a >=44px target with a visible hint. */
 .stack-inventory-details {
-  margin-top: 36px;
+  margin-top: var(--space-40);
   border-top: 1px dotted var(--border-subtle);
 }
 
@@ -1498,9 +1660,9 @@ a.stack-name:hover {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 16px;
+  gap: var(--space-16);
   min-height: 44px;
-  padding-block: 10px;
+  padding-block: var(--space-8);
   cursor: pointer;
   list-style: none;
 }
@@ -1510,16 +1672,13 @@ a.stack-name:hover {
 }
 
 .stack-inventory-summary-label {
-  font-family: var(--font-serif);
-  font-style: italic;
-  font-size: 20px;
   color: var(--text-secondary);
 }
 
 .stack-inventory-summary-hint {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: var(--space-8);
   font-family: var(--font-mono);
   font-size: 13px;
   letter-spacing: 0.08em;
@@ -1554,21 +1713,16 @@ a.stack-name:hover {
      pushed Side projects' last tool (Vercel) onto an orphan line;
    text-only tools now fit one line beside the full category. */
   grid-template-columns: 212px minmax(0, 1fr);
-  gap: 20px;
-  padding-block: 11px;
+  gap: var(--space-20);
+  padding-block: var(--space-12);
   border-top: 1px dotted var(--border-subtle);
 }
 
 .stack-inventory-category {
-  font-family: var(--font-mono);
-  font-size: 13px;
   /* Categories are secondary labels, like every group label on the
      page; the tools themselves carry the ink (review86). */
-  font-weight: 400;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
   color: var(--text-secondary);
-  margin: 3px 0 0;
+  margin: var(--space-4) 0 0;
   /* One line, always: "Payments & integrations" wrapped at 168px. */
   white-space: nowrap;
 }
@@ -1581,14 +1735,14 @@ a.stack-name:hover {
      line and the longest rows (Frontend, Side projects) still
      hold one line at the full measure (measured; 10px wrapped
      them with a dangling middot). */
-  gap: 7px 8px;
+  gap: var(--space-8) var(--space-8);
   align-items: center;
 }
 
 .stack-inventory-tool {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: var(--space-8);
   font-family: var(--font-mono);
   font-size: 13px;
   line-height: 1.35;
@@ -1619,8 +1773,8 @@ a.stack-name:hover {
 @media (max-width: 640px) {
   .stack-inventory-row {
     grid-template-columns: minmax(0, 1fr);
-    gap: 10px;
-    padding-block: 14px;
+    gap: var(--space-8);
+    padding-block: var(--space-16);
   }
 }
 
@@ -1646,7 +1800,7 @@ a.stack-name:hover {
   background: var(--surface-page);
   color: var(--text-secondary);
   border-top: 1px solid var(--border-subtle);
-  padding-block: 16px 18px;
+  padding-block: var(--space-16) var(--space-16);
   text-align: left;
 }
 
@@ -1657,7 +1811,7 @@ a.stack-name:hover {
   justify-content: center;
   max-width: 1100px;
   margin-inline: auto;
-  padding-inline: 28px;
+  padding-inline: var(--space-28);
 }
 
 .footer-body {
@@ -1668,7 +1822,7 @@ a.stack-name:hover {
 .footer-links {
   display: none;
   flex-wrap: wrap;
-  gap: 4px 28px;
+  gap: var(--space-4) var(--space-28);
   font-family: var(--font-mono);
   font-size: 14px;
 }
@@ -1678,7 +1832,7 @@ a.stack-name:hover {
     display: block;
     /* Same centred 760px measure as the top-bar page column. */
     max-width: calc(var(--content-max) + 56px);
-    padding-inline: 28px;
+    padding-inline: var(--space-28);
   }
 
   .footer-links {
@@ -1689,21 +1843,21 @@ a.stack-name:hover {
     background: var(--surface-dark);
     color: var(--text-on-dark);
     border-top-color: var(--border-on-dark);
-    padding-block: 26px 30px;
+    padding-block: var(--space-28) var(--space-32);
   }
 }
 
 @media (max-width: 640px) {
   .footer-inner {
     max-width: calc(var(--content-max) + 40px);
-    padding-inline: 20px;
+    padding-inline: var(--space-20);
   }
 
   /* Contact links (review79): 13px mono, 15px arrows like every
      external link — one row at 390px, wrapping whole to a second
      row at 320px instead of shrinking type and arrows to fit. */
   .footer-links {
-    gap: 4px 18px;
+    gap: var(--space-4) var(--space-16);
     font-size: 13px;
   }
 
@@ -1758,7 +1912,7 @@ a.stack-name:hover {
 @media (max-width: 1024px) {
   .footer-colophon {
     color: var(--text-on-dark);
-    margin-top: 8px;
+    margin-top: var(--space-8);
   }
 }
 
@@ -1789,7 +1943,7 @@ a.stack-name:hover {
        top bar (round-3 review), narrowing only with the viewport. */
     max-width: calc(var(--content-max) + 56px);
     margin-inline: auto;
-    padding-inline: 28px;
+    padding-inline: var(--space-28);
   }
 
   main {
@@ -1809,11 +1963,11 @@ a.stack-name:hover {
     flex-wrap: nowrap;
     align-items: center;
     justify-content: space-between;
-    gap: 8px;
-    margin-inline: -28px;
+    gap: var(--space-8);
+    margin-inline: calc(var(--space-28) * -1);
     /* On the reading-column grid (review87): nav starts where the
        column starts, toggle ends where it ends, at 1024px too. */
-    padding: 6px 28px;
+    padding: var(--space-8) var(--space-28);
     background: var(--surface-page);
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -1821,17 +1975,17 @@ a.stack-name:hover {
   .mobile-nav {
     display: flex;
     flex-wrap: nowrap;
-    gap: 2px 16px;
+    gap: var(--space-2) var(--space-16);
     font-family: var(--font-mono);
     font-size: 13px;
     white-space: nowrap;
   }
 
   .mobile-nav a {
-    gap: 4px;
+    gap: var(--space-4);
     color: var(--text-secondary);
     text-decoration: none;
-    padding-block: 10px;
+    padding-block: var(--space-8);
     min-height: 44px;
     /* Target width >=44px too (review91 V01): About/Notes/Stack
        were 39px at tablet, 32px at 320px. +12px padding right,
@@ -1843,8 +1997,8 @@ a.stack-name:hover {
        to its own item. Letture's box ends exactly at the toggle
        separator at 320px, never over the switch. */
     min-width: 44px;
-    padding-right: 12px;
-    margin-right: -12px;
+    padding-right: var(--space-12);
+    margin-right: calc(var(--space-12) * -1);
     display: inline-flex;
     align-items: center;
   }
@@ -1883,7 +2037,7 @@ a.stack-name:hover {
   }
 
   .hero {
-    padding-block: 48px 44px;
+    padding-block: var(--space-48) var(--space-44);
   }
 }
 
@@ -1894,32 +2048,32 @@ a.stack-name:hover {
    against a 32px toggle gap). */
 @media (min-width: 641px) and (max-width: 1024px) {
   .mobile-bar {
-    gap: 24px;
+    gap: var(--space-24);
   }
 
   .mobile-nav {
     flex: none;
     justify-content: flex-start;
-    gap: 2px 28px;
+    gap: var(--space-2) var(--space-28);
     padding-right: 0;
   }
 
   .mobile-bar .theme-toggle {
     margin-left: auto;
     border-left: 1px dotted var(--border-subtle);
-    padding-left: 20px;
+    padding-left: var(--space-20);
   }
 }
 
 @media (max-width: 640px) {
   .page {
     max-width: calc(var(--content-max) + 40px);
-    padding-inline: 20px;
+    padding-inline: var(--space-20);
   }
 
   .mobile-bar {
-    margin-inline: -20px;
-    padding-inline: 20px; /* nav/toggle on the content edges */
+    margin-inline: calc(var(--space-20) * -1);
+    padding-inline: var(--space-20); /* nav/toggle on the content edges */
   }
 
   /* Phone anchor: heading lands ~84px, inside the 96px band. */
@@ -1968,21 +2122,20 @@ a.stack-name:hover {
 
   .page,
   .footer-inner {
-    padding-inline: 24px;
+    padding-inline: var(--space-24);
   }
-
 
   .about-grid {
     grid-template-columns: 184px minmax(0, 1fr);
-    column-gap: 32px;
+    column-gap: var(--space-32);
   }
 
   .entries-compact {
-    column-gap: 32px;
+    column-gap: var(--space-32);
   }
 
   .stack-grid {
-    column-gap: 32px;
+    column-gap: var(--space-32);
   }
 }
 
@@ -1993,7 +2146,7 @@ a.stack-name:hover {
 
   /* Five section labels on one row (no Home): text only. */
   .mobile-nav {
-    gap: 2px 14px;
+    gap: var(--space-2) var(--space-16);
   }
 
   /* Phone toggle form (review-90): the state word plus a square
@@ -2003,7 +2156,7 @@ a.stack-name:hover {
      is not a sixth nav item at phone widths either. */
   .mobile-bar .theme-toggle {
     border-left: 1px dotted var(--border-subtle);
-    padding-left: 14px;
+    padding-left: var(--space-16);
   }
 
   .mobile-bar .theme-toggle-track {
@@ -2015,7 +2168,7 @@ a.stack-name:hover {
     display: inline-block;
     width: 9px;
     height: 9px;
-    margin-right: 6px;
+    margin-right: var(--space-8);
     border-radius: 1px;
     /* Same hollow/filled state language as the plate knob. */
     background: var(--toggle-knob);
@@ -2029,15 +2182,14 @@ a.stack-name:hover {
   }
 
   .section-heading {
-    font-size: 27px;
   }
 
   .hero {
-    padding-block: 40px 36px;
+    padding-block: var(--space-40) var(--space-40);
   }
 
   .hero-signature {
-    margin-bottom: 18px;
+    margin-bottom: var(--space-16);
   }
 
   /* Hero balance (review90): at 20px the balanced line broke
@@ -2051,19 +2203,19 @@ a.stack-name:hover {
   }
 
   #about {
-    padding-block: 48px;
+    padding-block: var(--space-48);
   }
 
   #notes {
-    padding-block: 44px;
+    padding-block: var(--space-44);
   }
 
   #letture {
-    padding-block: 44px 28px;
+    padding-block: var(--space-44) var(--space-28);
   }
 
   .stack-item {
-    padding-block: 9px;
+    padding-block: var(--space-8);
   }
 
   .entries-compact {
@@ -2075,11 +2227,11 @@ a.stack-name:hover {
   }
 
   .entry-compact {
-    padding-block: 10px;
+    padding-block: var(--space-8);
   }
 
   .entry-compact .entry-title {
-    margin-bottom: 4px;
+    margin-bottom: var(--space-4);
   }
 
   .about-grid {
@@ -2088,7 +2240,7 @@ a.stack-name:hover {
       "heading"
       "copy"
       "portrait";
-    row-gap: 20px;
+    row-gap: var(--space-20);
     align-items: start;
     padding-bottom: 0;
   }
@@ -2116,15 +2268,13 @@ a.stack-name:hover {
     justify-self: start;
   }
 
-
   body {
     font-size: 18px;
   }
 
-
   .entry-title a {
-    padding-block: 8px;
-    margin-block: -8px;
+    padding-block: var(--space-8);
+    margin-block: calc(var(--space-8) * -1);
   }
 
   /* Poster keeps the side-by-side layout on mobile at 92px
@@ -2133,7 +2283,7 @@ a.stack-name:hover {
      over a void. */
   .entry-with-figure {
     grid-template-columns: 92px minmax(0, 1fr);
-    column-gap: 18px;
+    column-gap: var(--space-16);
     align-items: start;
   }
 
@@ -2145,8 +2295,8 @@ a.stack-name:hover {
      across the whole column (round-3 review). */
   .book-row {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2px;
-    padding-block: 14px;
+    row-gap: var(--space-2);
+    padding-block: var(--space-16);
   }
 
   .book-leader {
@@ -2163,7 +2313,7 @@ a.stack-name:hover {
   .stack-grid,
   .stack-grid-count-3 {
     grid-template-columns: 1fr 1fr;
-    column-gap: 20px;
+    column-gap: var(--space-20);
   }
 
   .stack-grid-count-1 {
@@ -2186,8 +2336,8 @@ a.stack-name:hover {
     grid-template-areas:
       "mark name"
       "line line";
-    column-gap: 8px;
-    row-gap: 2px;
+    column-gap: var(--space-8);
+    row-gap: var(--space-2);
   }
 
   .stack-body {
@@ -2217,8 +2367,8 @@ a.stack-name:hover {
     grid-template-areas:
       "mark name"
       "line line";
-    column-gap: 8px;
-    row-gap: 2px;
+    column-gap: var(--space-8);
+    row-gap: var(--space-2);
   }
 
   .stack-mark {
@@ -2242,12 +2392,11 @@ a.stack-name:hover {
   }
 
   .stack-line {
-    font-size: 15px;
     line-height: 1.4;
   }
 
   .stack-group {
-    margin-top: 16px;
+    margin-top: var(--space-16);
   }
 }
 
@@ -2308,7 +2457,7 @@ a.stack-name:hover {
   }
 
   .section {
-    padding-block: 32px;
+    padding-block: var(--space-32);
   }
 }
 
@@ -2317,7 +2466,7 @@ a.stack-name:hover {
    13px; only gaps and the switch track tighten). */
 @media (max-width: 430px) {
   .mobile-bar {
-    padding-inline: 12px;
+    padding-inline: var(--space-12);
   }
 
   /* Track flush right in the 44px button, so its visual right margin
@@ -2331,17 +2480,17 @@ a.stack-name:hover {
     /* Tracking pays for the toggle separator (review94): at
        360px the squeezed toggle label overflowed the bar. */
     letter-spacing: -0.05em;
-    gap: 2px 10px;
+    gap: var(--space-2) var(--space-8);
   }
 
   .mobile-nav a {
-    gap: 3px;
+    gap: var(--space-4);
   }
 
   .mobile-bar .theme-toggle {
     flex: none;
-    gap: 7px;
-    padding-left: 10px;
+    gap: var(--space-8);
+    padding-left: var(--space-8);
   }
 
   .mobile-bar .theme-toggle-label {
@@ -2357,30 +2506,30 @@ a.stack-name:hover {
        toggle against Letture. Type stays 13px. The toggle
        separator (review94) is paid for the same way: tighter
        tracking and nav gaps, never smaller type. */
-    padding-inline: 14px;
-    gap: 8px;
+    padding-inline: var(--space-16);
+    gap: var(--space-8);
   }
 
   .mobile-nav {
     font-size: 13px;
     letter-spacing: -0.11em;
-    gap: 2px 6px;
+    gap: var(--space-2) var(--space-8);
   }
 
   .mobile-bar .theme-toggle {
-    padding-left: 8px;
+    padding-left: var(--space-8);
   }
 
   .mobile-nav a {
-    gap: 2px;
+    gap: var(--space-2);
   }
 
   .mobile-bar .theme-toggle {
-    gap: 4px;
+    gap: var(--space-4);
   }
 
   .mobile-bar .theme-toggle-label::before {
-    margin-right: 4px;
+    margin-right: var(--space-4);
   }
 }
 
@@ -2402,7 +2551,7 @@ a.stack-name:hover {
      the same dotted marginal rule as everywhere else. The bar
      form keeps its dotted border-left before the toggle. */
   border-top: 1px dotted var(--border-subtle);
-  padding-top: 8px;
+  padding-top: var(--space-8);
   align-self: flex-start;
 }
 
@@ -2454,11 +2603,15 @@ html[data-rail="collapsed"] .rail-time .milan-label {
 
 .stack-name {
   display: inline-block;
-  transition: transform 180ms var(--ease-out), color 180ms var(--ease-out);
+  transition:
+    transform 180ms var(--ease-out),
+    color 180ms var(--ease-out);
 }
 
 .stack-mark img {
-  transition: opacity 180ms var(--ease-out), transform 180ms var(--ease-out);
+  transition:
+    opacity 180ms var(--ease-out),
+    transform 180ms var(--ease-out);
 }
 
 .stack-item:hover .stack-name,
@@ -2498,14 +2651,26 @@ html[data-rail="collapsed"] .rail-time .milan-label {
 }
 
 /* Reduced stagger (round-4 review): 40ms steps, done by ~620ms. */
-.hero > *:nth-child(2) { animation-delay: 40ms; }
-.hero > *:nth-child(3) { animation-delay: 80ms; }
-.hero > *:nth-child(4) { animation-delay: 120ms; }
-.hero > *:nth-child(5) { animation-delay: 160ms; }
+.hero > *:nth-child(2) {
+  animation-delay: 40ms;
+}
+.hero > *:nth-child(3) {
+  animation-delay: 80ms;
+}
+.hero > *:nth-child(4) {
+  animation-delay: 120ms;
+}
+.hero > *:nth-child(5) {
+  animation-delay: 160ms;
+}
 
 @keyframes rule-draw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .signature-rule {
@@ -2584,12 +2749,12 @@ html[data-rail="collapsed"] .rail-time .milan-label {
      rail scrolls with a fade cue over the pinned foot. */
 @media (min-width: 1025px) and (max-height: 850px) {
   .rail {
-    padding: 32px 0 20px;
-    gap: 28px;
+    padding: var(--space-32) 0 var(--space-20);
+    gap: var(--space-28);
   }
 
   .rail-body {
-    gap: 24px;
+    gap: var(--space-24);
   }
 
   .site-nav a,
@@ -2598,27 +2763,28 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   }
 
   .rail-label {
-    padding-top: 12px;
-    margin-bottom: 4px;
+    padding-top: var(--space-12);
+    margin-bottom: var(--space-4);
   }
 
   .rail-foot {
-    gap: 12px;
-    padding-top: 12px;
+    gap: var(--space-12);
+    padding-top: var(--space-12);
   }
 }
 
 @media (min-width: 1025px) and (max-height: 760px) {
   .rail {
-    padding: 18px 0 12px;
-    gap: 16px;
+    padding: var(--space-16) 0 var(--space-12);
+    gap: var(--space-16);
     scrollbar-width: thin;
-    scrollbar-color: color-mix(in oklch, var(--text-secondary) 45%, transparent) transparent;
+    scrollbar-color: color-mix(in oklch, var(--text-secondary) 45%, transparent)
+      transparent;
     scroll-padding-block-end: 64px;
   }
 
   .rail-body {
-    gap: 14px;
+    gap: var(--space-16);
   }
 
   .site-nav a,
@@ -2627,8 +2793,8 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   }
 
   .rail-label {
-    padding-top: 10px;
-    margin-bottom: 2px;
+    padding-top: var(--space-8);
+    margin-bottom: var(--space-2);
   }
 
   .rail-foot {
@@ -2637,14 +2803,14 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     z-index: 2;
     flex-direction: row;
     align-items: center;
-    gap: 8px;
-    padding-block: 8px 2px;
+    gap: var(--space-8);
+    padding-block: var(--space-8) var(--space-2);
     background: var(--surface-page);
   }
 
   .rail .theme-toggle {
     padding: 0;
-    gap: 6px;
+    gap: var(--space-8);
   }
 
   .rail-foot .rail-time {
@@ -2659,7 +2825,7 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     border-top: 0;
     border-left: 1px dotted var(--border-subtle);
     padding-top: 0;
-    padding-left: 8px;
+    padding-left: var(--space-8);
   }
 
   .rail-foot .theme-toggle-label {
@@ -2667,29 +2833,29 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   }
 
   html[data-rail="collapsed"] .rail-head {
-    gap: 8px;
+    gap: var(--space-8);
   }
 
   html[data-rail="collapsed"] .rail-foot {
     flex-direction: column;
     align-items: flex-start;
-    gap: 10px;
+    gap: var(--space-8);
   }
 }
 
 @media (min-width: 1025px) and (max-height: 640px) {
   .rail {
-    padding: 12px 0 8px;
-    gap: 10px;
+    padding: var(--space-12) 0 var(--space-8);
+    gap: var(--space-8);
   }
 
   .rail-body {
-    gap: 10px;
+    gap: var(--space-8);
   }
 
   .site-nav {
     grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
+    column-gap: var(--space-12);
   }
 
   .site-nav a {
@@ -2699,12 +2865,12 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   .rail-block {
     width: auto;
     grid-template-columns: 1fr 1fr;
-    column-gap: 12px;
+    column-gap: var(--space-12);
   }
 
   .rail-label {
     grid-column: 1 / -1;
-    padding-top: 8px;
+    padding-top: var(--space-8);
     margin-bottom: 0;
   }
 
@@ -2717,7 +2883,7 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   }
 
   .rail-foot {
-    padding-block: 6px 0;
+    padding-block: var(--space-8) 0;
   }
 }
 
@@ -2735,12 +2901,12 @@ html[data-rail="collapsed"] .rail-time .milan-label {
    focused Instagram whole above the foot. */
 @media (min-width: 1025px) and (max-height: 479px) {
   .rail {
-    padding: 6px 0 4px;
-    gap: 6px;
+    padding: var(--space-8) 0 var(--space-4);
+    gap: var(--space-8);
   }
 
   .rail-body {
-    gap: 6px;
+    gap: var(--space-8);
   }
 
   .rail-mark {
@@ -2748,20 +2914,20 @@ html[data-rail="collapsed"] .rail-time .milan-label {
   }
 
   .rail-signature-rule {
-    margin-top: 4px;
+    margin-top: var(--space-4);
   }
 
   .rail-mark-note {
     font-size: 15px;
-    margin-top: 2px;
+    margin-top: var(--space-2);
   }
 
   .rail-label {
-    padding-top: 4px;
+    padding-top: var(--space-4);
   }
 
   .rail-foot {
-    padding-block: 4px 0;
+    padding-block: var(--space-4) 0;
   }
 
   /* No cue in this tier: at 439-479px the rail fits whole.
@@ -2796,7 +2962,7 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     align-items: flex-end;
     min-width: 44px;
     min-height: 44px;
-    padding: 0 0 3px 12px;
+    padding: 0 0 var(--space-4) var(--space-12);
     background: linear-gradient(
       to top,
       var(--surface-page) 0,
@@ -2822,7 +2988,7 @@ html[data-rail="collapsed"] .rail-time .milan-label {
 
   .rail-more-cue-label {
     border-top: 1px dotted var(--border-subtle);
-    padding-top: 4px;
+    padding-top: var(--space-4);
   }
 
   /* Folded rail has no hidden body; at the rail's end the cue
@@ -2861,4 +3027,248 @@ html[data-rail="collapsed"] .rail-time .milan-label {
 .stack-name .ext-icon {
   font-size: 15px;
   opacity: 1;
+}
+
+.icon {
+  margin-left: var(--space-4);
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+/* --- Typography roles ------------------------------------------------------
+   One class per role (src/components/Typography.tsx). A role owns family,
+   size, weight, style, line-height, tracking, case and colour. Roles that sit
+   inside a link (navItem, elsewhereLink, stackName, entryTitle, bookTitle,
+   inlineLink) set no colour: the link state (hover, current) owns it. */
+.type-name {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(44px, 6vw, 64px);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--text-primary);
+}
+.type-jobTitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: clamp(21px, 2.6vw, 26px);
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.type-heroLine {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.type-sectionHeading {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 30px;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+}
+.type-body {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(18px, 4vw, 19px);
+  line-height: 1.65;
+  color: var(--text-primary);
+}
+.type-intro {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 19px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+.type-teaser {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.type-inlineLink {
+  font: inherit;
+}
+.type-entryTitle {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.25;
+}
+.type-entryTitleCompact {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 20px;
+  line-height: 1.25;
+}
+.type-noteTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.25;
+  color: var(--text-secondary);
+}
+.type-groupLabel {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.type-metaLabel {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.65;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+.type-stackName {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 1.65;
+  letter-spacing: 0.04em;
+}
+.type-caption {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+}
+.type-inventoryTitle {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--text-primary);
+}
+.type-inventoryTool {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.35;
+  color: var(--text-secondary);
+}
+.type-bookTitle {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.type-bookMeta {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+.type-navItem {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.type-elsewhereLink {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: inherit;
+  line-height: inherit;
+  letter-spacing: inherit;
+}
+.type-railHeading {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 13px;
+  line-height: 1.5;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+.type-controlLabel {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+.type-clockLabel {
+  font-family: var(--font-mono);
+  font-weight: 400;
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.type-clockTime {
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+}
+.type-signatureMark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 24px;
+  line-height: 1.1;
+  color: var(--text-secondary);
+}
+.type-signatureNote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+.type-railMark {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+.type-railNote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--text-secondary);
+}
+.type-colophon {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 640px) {
+  .type-sectionHeading {
+    font-size: 27px;
+  }
+  .type-heroLine {
+    font-size: 19px;
+    letter-spacing: -0.005em;
+  }
+  .type-stackName {
+    font-size: 13px;
+    letter-spacing: 0.01em;
+  }
+  .type-caption {
+    font-size: 15px;
+  }
 }

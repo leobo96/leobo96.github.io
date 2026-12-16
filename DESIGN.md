@@ -193,6 +193,21 @@ spacing:
   hero-padding: "72px top, 56px bottom"
   about-portrait: 216px
   about-gap: 44px
+  space-2: 2px
+  space-4: 4px
+  space-8: 8px
+  space-12: 12px
+  space-16: 16px
+  space-20: 20px
+  space-24: 24px
+  space-28: 28px
+  space-32: 32px
+  space-40: 40px
+  space-44: 44px
+  space-48: 48px
+  space-56: 56px
+  space-64: 64px
+  space-72: 72px
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
   height: [850, 760, 640]
@@ -296,6 +311,8 @@ rules:
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
   - {"id": "R-no-tailwind", "rule": "No Tailwind, webfont CDNs, sans or third type family.", "applies": "Build, type"}
+  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first.", "applies": "All CSS"}
+  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new role in `marginalia.css`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
   - {"id": "R-source-of-truth", "rule": "`src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there.", "applies": "Tokens"}
@@ -354,6 +371,8 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
 | `R-no-tailwind` | No Tailwind, webfont CDNs, sans or third type family. | Build, type |
+| `R-spacing-scale` | Padding, margin and gap use the `space-N` scale through `var(--space-N)`. Only 0 and 1px hairlines stay literal. A new step is added to the scale first. | All CSS |
+| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new role in `marginalia.css`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
 | `R-source-of-truth` | `src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there. | Tokens |
@@ -445,20 +464,26 @@ The system mono stack carries the marginalia.
 - Headings use `text-wrap: balance`, prose `text-wrap: pretty`.
 - Index teasers stay under about 140 characters, two lines.
 
-### Typography component
+### Typography roles
 
-`src/components/Typography.tsx` names the scale as presets and is used in
-10 page files (PR #6). It does not yet match this file:
+Every piece of text takes one role: `<Typography preset="entryTitle" as="h3">`.
+A role is one class, `type-<role>`, in `marginalia.css`, and it owns family,
+size, weight, style, line height, tracking, case and colour. Call sites pass
+`preset` and the tag, never size, weight or colour. A new look is a new role.
 
-| Issue | Detail | Checked |
-|---|---|---|
-| Undefined classes | Emits Tailwind-style utilities (`text-text-primary`, `text-[14px]`, `font-serif`). No Tailwind dependency or stylesheet defines them, so they apply no style | `package.json`, `src/styles` searched. Not checked in a browser |
-| Missing token | `text-text-muted` has no counterpart here or in `marginalia.css` | Searched |
-| Sizes differ | `section` is 14px uppercase bold accent (spec: serif 600, 30px, ink); `title` is 21px (spec: clamp 21-26px) | Compared to code |
-| Wrong voice | `label` and `rail` are serif (spec: mono) | Compared to code |
+| Group | Roles |
+|---|---|
+| Hero | `name`, `jobTitle`, `heroLine` |
+| Headings | `sectionHeading`, `entryTitle`, `entryTitleCompact`, `noteTitle`, `inventoryTitle`, `bookTitle` |
+| Prose | `body`, `intro`, `teaser`, `caption`, `colophon` |
+| Labels | `groupLabel`, `metaLabel`, `railHeading`, `controlLabel`, `bookMeta`, `inventoryTool`, `stackName` |
+| Links | `navItem`, `elsewhereLink`, `inlineLink` |
+| Signature | `signatureMark`, `signatureNote`, `railMark`, `railNote` |
+| Clock | `clockLabel`, `clockTime` |
 
-Until reconciled, treat this file and `marginalia.css` as the truth. If the
-pages look unstyled, look here first.
+- Link roles (`navItem`, `elsewhereLink`, `inlineLink`, `entryTitle*`, `bookTitle`, `stackName`) set no colour, so hover and current states come from the link.
+- `navItem`, `elsewhereLink` and `inlineLink` take their size from the container (rail, footer, top bar, prose).
+- `Typography` takes no `className`. Layout classes (margin, max-width) go on a wrapper element around it.
 
 ## Layout
 
@@ -479,9 +504,26 @@ pages look unstyled, look here first.
 | `hero-padding` | 72px top, 56px bottom |
 | `about-portrait` | 216px |
 | `about-gap` | 44px |
+| `space-2` | 2px |
+| `space-4` | 4px |
+| `space-8` | 8px |
+| `space-12` | 12px |
+| `space-16` | 16px |
+| `space-20` | 20px |
+| `space-24` | 24px |
+| `space-28` | 28px |
+| `space-32` | 32px |
+| `space-40` | 40px |
+| `space-44` | 44px |
+| `space-48` | 48px |
+| `space-56` | 56px |
+| `space-64` | 64px |
+| `space-72` | 72px |
 <!-- /design:spacing -->
 
 *Generated.* Breakpoint lists are in the frontmatter.
+
+The `space-N` steps are the scale (2-72px). Off-scale values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. Hairlines (0, 1px) stay literal.
 
 ### Responsive behaviour
 

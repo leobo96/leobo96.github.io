@@ -435,25 +435,33 @@ the marginalia: rail, group and category labels, captions.
   Detail lives on the linked page.
 - Headings use `text-wrap: balance`, prose `text-wrap: pretty`.
 
-**Typography component (16 Dec 2026, not yet wired in).**
-`src/components/Typography.tsx` is a typed wrapper that names the type
-scale as presets (`hero`, `title`, `lead`, `body`, `section`,
-`entryTitle`, `label`, `rail`) built from three independent axes: size,
-weight (`bold` | `regular`, both serif) and colour scheme (`primary`,
-`secondary`, `muted`, `accent`, `accent-fill`, `on-dark`). Each axis can
-be overridden per use. No page imports it yet; the CSS in
-`src/styles/marginalia.css` is still what renders. It does not match
-this file, and the mismatches are open, not decisions:
-- It emits Tailwind utility classes (`text-text-primary`, `text-[14px]`),
-  but the site has no Tailwind. Those classes resolve to nothing today.
-- `text-text-muted` has no matching token in `marginalia.css`; this file
-  defines no muted text role.
-- Its sizes differ from the specs above: `section` is 14px uppercase
-  bold accent (spec: serif 600, 30px, ink), `title` is 21px (spec: clamp
-  21-26px), `label` and `rail` are serif (spec: mono). Under the
-  Two-Voice Rule below, mono elements must stay mono.
-Until it is rewired to the tokens and these are reconciled, treat the
-values in this file and `marginalia.css` as the truth.
+**Typography component (16 Dec 2026; wired into the pages by PR #6).**
+`src/components/Typography.tsx` names the type scale as presets and is
+now used across the page components (about 44 call sites in 10 files:
+Hero, Entries, Stack, Letture, About, Section, SiteHeader, Footer,
+MilanTime, ExternalLink). It builds each style from three independent
+axes, and each can be overridden per use.
+
+| Axis | Values |
+|---|---|
+| Preset | `hero`, `title`, `lead`, `body`, `section`, `entryTitle`, `label`, `rail` |
+| Size | the preset sizes, plus `mark`, `markSm`, `entryName`, `entryLine`, `navLink`, `bookTitle`, `tiny` |
+| Weight | `bold`, `regular` (both serif) |
+| Colour scheme | `primary`, `secondary`, `muted`, `accent`, `accent-fill`, `on-dark` |
+
+It does not yet match this file. These mismatches are open, not
+decisions:
+
+| Issue | Detail | Checked |
+|---|---|---|
+| Classes it emits are not defined | It outputs Tailwind-style utilities (`text-text-primary`, `text-[14px]`, `font-serif`). The site has no Tailwind dependency and no stylesheet defines them, so they apply no style | `package.json` and `src/styles` searched, none found. Not checked in a browser |
+| Missing token | `text-text-muted` has no counterpart in `marginalia.css`; this file defines no muted text role | Searched |
+| Sizes differ from the specs above | `section` is 14px uppercase bold accent (spec: serif 600, 30px, ink); `title` is 21px (spec: clamp 21-26px) | Compared to the code |
+| Wrong voice | `label` and `rail` are serif (spec: mono). The Two-Voice Rule below says mono elements stay mono | Compared to the code |
+
+Until the component is rewired to the tokens and these are reconciled,
+treat the values in this file and `marginalia.css` as the truth. If the
+pages look unstyled in a browser, this is the first place to look.
 
 **The Two-Voice Rule.** Serif is the book (name, job-title subtitle, titles, prose);
 mono is the annotation (nav, group labels, captions). A new element picks

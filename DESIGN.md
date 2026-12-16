@@ -182,12 +182,12 @@ spacing:
   hero-padding: "72px top, 56px bottom"  # 48/44px ≤1024px
   about-portrait: 216px     # 184px at 1025–1100px, min(240px,66vw) flush left ≤640px (less void)
   about-gap: 44px          # 32px at 1025–1100px
-  breakpoints: "1100 / 1024 / 640 / 480 / 430 / 340px + max-height 850/760/640px rail"  # top bar ≤1024px; hero title stacks ≤480px; rail compresses from 850px tall
+  breakpoints: "1100 / 1024 / 640 / 480 / 430 / 340px + max-height 850/760/640px rail"  # top bar ≤1024px; hero title stacks ≤480px; rail compresses at 850/760/640px tall
 motion:
   duration-hover: 150ms     # toggle, skip link
   duration-ledger: 180ms    # entry/stack hover-focus, rail toggle
   duration-rail: 280ms      # grid column + fixed rail left/width transition (rail right of the reading column) on collapse
-  duration-reveal: 450ms    # scroll reveal once, opacity floor 0.6 (low-risk); visible by default, JS dims only below-viewport rows, reveals before entry, anchor+2s timeout fallbacks
+  duration-reveal: 450ms    # scroll reveal, once; visible by default (see Components, Motion)
   duration-entrance: 500ms  # hero lines, opacity floor 0.4, stagger 0–160ms in 40ms steps
   duration-rule: 500ms      # signature rule draw, 120ms delay
   ease-out: "cubic-bezier(0.23, 1, 0.32, 1)"
@@ -199,17 +199,17 @@ borders:
   focus: "2px solid focus-ring, 2px offset, 4px radius"
 iconography:
   nav: "none — text labels only, no icons, no numbers"
-  external: "↗ mono, one fixed 15px size on all external links, margin gap (no underlined space), target _blank, rel noopener noreferrer; internal anchor links stay same-tab"
-  stack-marks: "optical classes by area/shape, extremes compressed: range 26-29px, light opacity: solid boxes 0.58-0.62, glyph/wide 0.70-0.78; dark boxes 0.58-0.64, glyph/wide 0.70-0.80 (solid field carries weight by area) — solid boxes 26px, glyphs 27-28px, wide 29px, AWS 27px, Architecture glyph 29px; mobile scales 22/26; official, grayscale, tone normalised per brand via data-mark, screenshot-verified light and dark; dark sobered: strong inversion at reduced opacity, legible without glaring; inventory text-only, no marks"
+  external: "↗ in mono, 15px, on every external link; opens in a new tab (target _blank, rel noopener noreferrer)"
+  stack-marks: "grayscale official logos in optical size classes, 22-29px; detail under Components"
 components:
   rail:
     width: "{spacing.rail-width}"
-    position: fixed         # aligned to the grid column; text-label nav (5 items; Letture outside the sidebar), Elsewhere under the nav (32px gap), theme toggle + Milan time as one rail foot; height reserves the 63px hairline footer; from 850px viewport height air compresses (toggle + Milan time visible whole at 720/768/800px), below 760px the foot (toggle + Milan time) becomes one sticky row, below 640px nav/Elsewhere pair into two columns so Elsewhere stays visible whole at 480px without scrolling (targets >=44px; below 480px one more compression (signature one size down, same form) fits the whole rail incl. Instagram at 440px, real More button in secondary ink + scroll below that, no fade over the link )
-    collapsible: true       # desktop; collapsed 64px strip keeps full LB signature (note stacked two lines, >=44px target), one-row Open toggle, theme plate over state word, Milan label over value — one left axis
+    position: fixed         # desktop; behaviour under Components, Rail
+    collapsible: true       # desktop only; collapsed width {spacing.rail-width-collapsed}
   mobile-bar:
     background: "{colors.roles.surface-page}"
     borderBottom: "1px solid {colors.roles.border-subtle}"
-    position: sticky        # ≤1024px, one row on the reading-column grid: tablet nav grouped left on 28px gaps, toggle separated at the right column edge by space + dotted rule; 5 visible nav labels (no Home) + theme switch with state word, no name; at the hero no item is current; 320px: 14px edges, 6px nav gaps, 13px type, -0.11em tracking
+    position: sticky        # ≤1024px, one row; detail under Components, Mobile bar
   favicon:
     source: public/favicon.svg  # LB mark + magenta rule on Carta, apple-touch PNG fallback
   og-image:
@@ -218,26 +218,26 @@ components:
     borderTop: "1px dotted {colors.roles.border-subtle}"
     paddingBlock: 18px
   projects:
-    groups: "Product projects (full ledger) / AI projects (8 main plugins, compact two-column rows, marketplace linked in group intro), mono secondary group headings"
+    groups: "Product projects (full ledger); AI projects (8 main plugins, compact two-column rows)"
     rows: "{components.entry-row}"
   notes:
     rows: "compact two-column grid (one column ≤640px), 20px titles, 14px block padding (10px ≤640px)"
-    unpublished: "draft state declared once in the section intro, no per-entry DRAFT marker; true italic 400 secondary titles (no faux bold; font-synthesis none page-wide), no link, no hover affordance"
+    unpublished: "true italic 400, secondary ink, no link, no hover state"
   stack:
     favouriteRowPaddingBlock: 11px
-    inventory: "native <details>, open by default (Leonardo 15 Dec 2026), summary >=44px, no-JS visible, one signal only — Show all/Hide word, no chevron; complete stack visible, toggle stays; tools joined by aria-hidden middot separators in secondary ink, dropped <=819px where rows wrap so none dangles at a line start"
+    inventory: "native <details>, open by default, text only"
     inventoryRowPaddingBlock: "11px desktop, 14px ≤640px"
-    favouriteMark: "optical classes 26-29px by area/shape; mobile scale 22/26; group rule full column under the category label, no per-item rules"
+    favouriteMark: "26-29px by area and shape; 22/26px on mobile"
     inventoryMark: none     # inventory is text-only throughout
-    groups: "two-tool two columns, three-tool three columns desktop; mobile two columns, description spans the item under mark+name, third item spans both: name on the siblings axis, description at the full item width under mark+name at every phone width, Architecture full width"
+    groups: "two-tool groups in two columns, three-tool in three; two columns on phones"
   architecture-entry:
     kind: "declared interest, not a tool (with developer experience, About opening line)"
     mark: "monochrome marginal line glyph in secondary ink, no brand mark, no external link, full-width row"
   letture:
-    rows: "primary/secondary rows across the full reading column, titles h3 at weight 400 (600 is protagonist/linked weight, book rows are unlinked ledger entries), pale dotted leader inset from the title (guide, not link affordance — intro declares nothing to click); only known metadata, missing Wallace title declared in the margin; no end-mark — trimmed trailing space and the footer hairline close the page"
+    rows: "primary/secondary rows, titles h3 at weight 400, pale dotted leader"
     externalLinks: none     # internal section, outside the sidebar; no footer list
   signature:
-    mark: LB                    # serif 600; ONE stacked form everywhere: rail head desktop / hero ≤1024px (one per screen), footer ≤1024px + print, favicon, og:image
+    mark: LB                    # serif 600, one stacked form everywhere (see Colors, LB Signature Rule)
     rule: "{colors.roles.vivid-once}"  # 28x3px everywhere, under the mark
     note: "notes, late"         # serif italic 16px under the rule, travels with the signature only
   portrait:
@@ -245,13 +245,13 @@ components:
     width: "{spacing.about-portrait}"
     borderRadius: "{rounded.portrait}"
     border: "{borders.portrait}"
-    treatment: "variant A clean — no shadow, no overlay, no Ken Burns; light unfiltered, dark saturated brightness(0.94) saturate(1.04) contrast(1.01) with a stronger frame hairline (Leonardo 15 Dec 2026: keep photo saturated with bright dark accents); mobile min(240px,66vw) flush left"
+    treatment: "clean: no shadow, no overlay; light unfiltered, dark slightly saturated; min(240px, 66vw) flush left on mobile"
   proof-figure:
-    source: public/cinema-milano.webp  # one listing poster (not a UI screenshot, no showtime), 184x276 source displayed 104px desktop / 92px mobile (smaller plate so it stops outweighing Plannix), never upscaled; poster left, entry text right, tops AND bottoms aligned — title+meta, teaser and Code distributed over the poster height, no centre void (meta Side project · live); square corners, hairline, lazy, mono caption "A poster.", light saturate(0.55) sepia(0.16) contrast(0.97), dark saturate(0.28) sepia(0.02) brightness(0.78); duplicate figure link tabindex=-1 aria-hidden
+    source: public/cinema-milano.webp  # one listing poster, 104px desktop / 92px mobile; detail under Components, Proof figure
   footer:
     background: "{colors.roles.surface-page}"   # desktop hairline footer; dark slab only ≤1024px
     color: "{colors.roles.text-secondary}"
-    paddingBlock: "16px top, 18px bottom (26/30px ≤1024px slab)"  # hairline + colophon on the reading column LEFT axis desktop; full LB signature + contacts ≤1024px (one row 390px, wrap whole 320px at 13px/15px arrows); no name/title repeat
+    paddingBlock: "16px top, 18px bottom (26/30px ≤1024px slab)"  # desktop: hairline + colophon on the reading column left axis
   theme-toggle:
     track: "{colors.roles.toggle-track}"        # neutral in both states
     trackOn: "{colors.roles.toggle-track-on}"   # neutral warm grey, never a turquoise slab
@@ -300,91 +300,115 @@ element has no fact behind it, it goes.
 
 ## Colors
 
-Light: Carta page (`surface-page`), Sabbia surface
-(`surface-card`), Carbone reserved for the footer (`surface-dark`). Text
-is Nero notte with Bruno scuro secondary. The accent is Blu Mediterraneo
-(`accent-primary`) for large or bold elements; small accent text uses the
-darker Blu scuro (`accent-text-small`, Carta only); `accent-fill`
-(white on it: 5.78:1) survives only in selection; the skip link is a
-Marginalia strip: in-flow on focus, mono annotation,
-its box exactly the reading column, dotted hairline,
-accent underline, no fill —
-it pushes the page and never covers the LB signature.
+**Light**
+- Carta is the page (`surface-page`), Sabbia the card surface
+  (`surface-card`). Carbone is reserved for the footer (`surface-dark`).
+- Text is Nero notte, with Bruno scuro for secondary text.
+- The accent is Blu Mediterraneo (`accent-primary`), for large or bold
+  elements only. Small accent text uses the darker Blu scuro
+  (`accent-text-small`, on Carta only).
+- `accent-fill` (white on it: 5.78:1) survives only in text selection.
+- The skip link is a marginalia strip: in flow on focus, mono, exactly
+  the reading column wide, with a dotted hairline and an accent
+  underline, no fill. It pushes the page and never covers the LB
+  signature.
 
-Dark remaps every role: Carbone page, one-step-lighter card surface,
-footer slab raised toward Carbone, Sabbia text, secondary text at 6.66:1 on Carbone. On dark
-the accent is Turchese Vivo (5.07:1 on Carbone); every blue-text role
-remaps to turquoise because Blu scuro as small text fails on dark.
-`accent-fill` is the one accent that does not remap.
+**Dark** remaps every role.
+- Carbone is the page, with a card surface one step lighter. The footer
+  slab is raised toward Carbone. Text is Sabbia, and secondary text is
+  6.66:1 on Carbone.
+- The accent is Turchese Vivo (5.07:1 on Carbone). Every blue-text role
+  remaps to turquoise, because Blu scuro fails as small text on dark.
+- `accent-fill` is the one accent that does not remap.
+
+**Focus ring** is `accent-primary` on light and `accent-on-dark` on dark
+surfaces: 2px, 2px offset, visible everywhere.
 
 **The LB Signature Rule** (supersedes the former Vivid-Once count, same
 colour and restraint). The signature is the LB mark in serif 600, a short
 magenta rule under it, and the italic detail "notes, late" under the
-rule — ONE stacked form everywhere, only the mark size
-changes with context. It recurs, measured,
-with **one signature per screen**: on desktop the
-fixed rail head carries it as the clickable running head (28×3px rule,
-kept when collapsed, ≥44px target) and the hero frontispiece copy steps aside; at
-≤1024px, where the rail is absent, the hero carries it over the name
-(same 28×3px rule) and it is not clickable — the two copies are never
-co-visible with divergent affordance. The footer signature (same
-stacked form, on the dark slab) completes the page where the rail
-is absent (≤1024px and print); on desktop the footer is a hairline
-plus colophon on the page surface with no signature
-fragment, because the fixed rail signature is still on screen when
-the footer arrives — one signature per screen holds at the page
-foot too, and the rail height reserves the 63px footer so
-signature, toggle and time are never cut. "notes, late" travels
-with the signature only, never as a colophon fragment. Favicon and
-og:image carry the same stacked form off-page; the og card has no
-fake rail nav — every line centred on the card axis:
-signature as one unit, name, ink job title, hero
-line, optically centred by measured ink.
-Letture is an internal section outside the sidebar (Leonardo,
-12 Dec 2026): compact title—author rows, reachable by scroll and from
-the mobile bar; no rail entry, no footer book list; scroll-spy hands over to Letture once its heading reaches the upper viewport or the page foot, so desktop shows no current item instead of a stale Stack. Print (rail
-hidden) restores the hero signature. The darkened magenta `vivid-once` (#B03A78,
-4.55:1 on Carta; dark remap desaturated ~20%, 4.65:1 on Carbone) exists
-only as that rule: never a background, never text, never a second vivid
-colour or a larger magenta shape beside it. The darkened value is a
-conscious, closed decision (P3 gamut risk known and accepted); do not
-reopen it without a new decision.
+rule. It has one stacked form everywhere; only the mark size changes
+with context. There is **one signature per screen**.
+- Desktop: the fixed rail head carries it as the clickable running head
+  (28×3px rule, kept when collapsed, ≥44px target). The hero copy
+  steps aside.
+- ≤1024px, where the rail is absent: the hero carries it over the name
+  (same 28×3px rule), not clickable. The two copies are never visible
+  together with different affordances.
+- Footer: the same stacked form on the dark slab, only where the rail is
+  absent (≤1024px and print). On desktop the footer is a hairline and
+  colophon with no signature, because the rail signature is still on
+  screen. The rail height reserves the 63px footer so signature, toggle
+  and time are never cut.
+- "notes, late" travels with the signature only, never as a colophon
+  fragment.
+- Favicon and `og:image` carry the same stacked form off-page. The og
+  card has no fake rail nav; every line is centred on the card axis
+  (signature as one unit, name, ink job title, hero line), optically
+  centred by measured ink.
+- Print (rail hidden) restores the hero signature.
 
-Dormant tokens were removed 12 Dec 2026 (review finding): no token is defined without a use. Code wins over this file: where they
-diverged in the 12 Dec 2026 audit, this file was corrected to the code. Focus ring is `accent-primary` on light, `accent-on-dark`
-on dark surfaces, 2px with 2px offset, visible everywhere.
+**The magenta.** The darkened `vivid-once` (#B03A78; 4.55:1 on Carta, and
+in dark desaturated about 20%, 4.65:1 on Carbone) exists only as that
+rule. Never a background, never text, never a second vivid colour or a
+larger magenta shape beside it. The value is a closed decision (P3 gamut
+risk known and accepted); do not reopen it without a new decision.
+
+**Letture and the rail** (Leonardo, 12 Dec 2026). Letture is an internal
+section outside the sidebar: compact title and author rows, reachable by
+scroll and from the mobile bar, with no rail entry and no footer book
+list. Scroll-spy hands over to Letture once its heading reaches the upper
+viewport or the page foot, so desktop shows no current item instead of a
+stale Stack.
+
+**Tokens.** No token is defined without a use (dormant tokens removed
+12 Dec 2026). Code wins over this file; where they diverged in the
+12 Dec 2026 audit, this file was corrected to the code.
 
 ## Typography
 
 Newsreader (OFL, self-hosted subset woff2: 400 text, 600 headings,
-400 true italic) carries the whole page; the system mono stack carries
-the marginalia — rail, group/category labels, captions. Section
-headings are serif 600 at 30px, protagonists of their sections
-(14px mono over 27px entries was inverted);
-entry titles sit below at 24px, Notes and book titles at 20px,
-group/category labels mono 13px in secondary ink.
-The name is the protagonist (h1, 600, clamp 44–64px); the exact job
-title is the subtitle under it, serif 600 ink at clamp 21–26px (not link blue  false affordance) (one step below the section H2), in
-two nowrap segments joined by a middot separator span: at ≤522px
-the segments stack (the joined title stops fitting one line there) and the separator drops, so no middot dangles
-at a line end or starts a line, followed by one hero
-line, balanced so no orphan word drops alone on mobile
-(19px ≤640px so it takes the full measure on one
-line at 390px instead of a narrow balanced column ). The Plannix role line follows the same segment rule — one
-line at 390px, wrapping between segments at 320px, never after
-the comma. Linked entries carry a ↗ signal (15px, opacity 1,
-ink — Stack included; footer included at every width)
-to their specific artifacts. One link dialect: every
-content/external link — entry titles, inline prose, Stack names,
-Elsewhere, footer contacts — shares the same underline geometry
-(1px, 3px offset, accent rule); text colour follows context, and
-internal nav is the one declared exception (no rule at rest, 2px
-current-state rule). Notes titles are true italic 400 with
-font-synthesis off page-wide — no faux bold italic. unpublished notes carry no label or
-number — the section intro declares the draft state once instead of
-repeating "not published yet" on every row. Index teasers stay scan-length (≤ ~140
-characters, two lines); detail lives on the linked page. Headings
-`text-wrap: balance`, prose `text-wrap: pretty`.
+400 true italic) carries the whole page. The system mono stack carries
+the marginalia: rail, group and category labels, captions.
+
+**Scale**
+- Name: the protagonist (h1, 600, clamp 44-64px).
+- Job title: the subtitle under the name, serif 600 in ink at clamp
+  21-26px, one step below the section H2. It is ink, not link blue,
+  which would be a false affordance.
+- Section headings: serif 600 at 30px, protagonists of their sections
+  (14px mono over 27px entries was inverted).
+- Entry titles: 24px. Notes and book titles: 20px.
+- Group and category labels: mono 13px in secondary ink.
+
+**Hero text**
+- The job title is two nowrap segments joined by a middot separator. At
+  ≤522px the joined title stops fitting one line, so the segments stack
+  and the separator drops. No middot dangles at a line end or starts one.
+- One hero line follows, balanced so no orphan word drops alone on
+  mobile. It is 19px at ≤640px, so it takes the full measure on one line
+  at 390px instead of a narrow balanced column.
+- The Plannix role line follows the same segment rule: one line at
+  390px, wrapping between segments at 320px, never after the comma.
+
+**Links**
+- Linked entries carry a ↗ signal (15px, opacity 1, ink) to their
+  specific artifacts. Stack is included, and the footer at every width.
+- One link dialect: every content or external link (entry titles, inline
+  prose, Stack names, Elsewhere, footer contacts) shares the same
+  underline geometry: 1px, 3px offset, accent rule. Text colour follows
+  context.
+- Internal nav is the one declared exception: no rule at rest, a 2px
+  current-state rule.
+
+**Text**
+- Notes titles are true italic 400 with `font-synthesis` off page-wide,
+  so there is no faux bold italic.
+- Unpublished notes carry no label or number. The section intro declares
+  the draft state once instead of repeating "not published yet" per row.
+- Index teasers stay scan-length (about 140 characters, two lines).
+  Detail lives on the linked page.
+- Headings use `text-wrap: balance`, prose `text-wrap: pretty`.
 
 **Typography component (16 Dec 2026, not yet wired in).**
 `src/components/Typography.tsx` is a typed wrapper that names the type
@@ -412,164 +436,158 @@ one voice by that test, never a third family. No sans anywhere.
 
 ## Layout
 
-Two columns on desktop: `{spacing.rail-width}` fixed rail (aligned
-to the reserved grid column) +
-`{spacing.content-max}` reading column, `{spacing.page-gap}` gap,
-`{spacing.page-max}` page max, grid centred. The rail index carries no heading
-("Index" removed 12 Dec 2026 — the links explain themselves; the
-Elsewhere label stays because it names what follows. Letture is an
-internal section outside the sidebar: the rail omits it, the mobile
-bar keeps five labels without Home, per Leonardo 12 Dec 2026).
-Elsewhere sits under the nav; the theme toggle and Milan time form
-one rail foot pinned to the bottom, anchored by a dotted hairline,
-with a dotted separator between the toggle state word and the time
-(the bar form keeps its dotted border-left before the
-toggle, Fold is dotted-separated from the signature). Declared voids, mitigated: tall-rail spare height
-splits evenly between head/body and body/foot and the internal
-gap grows with viewport height, instead of pooling above the
-foot; collapsed, the foot anchors at the rail foot and the spare
-height is one declared middle margin between head and foot — the
-margin is the folded state, no invented content fills it. The
-desktop footer band is exactly the 63px the rail reserves,
-hairline across the full column, colophon on the left axis; its
-empty right is margin (signature/contacts/time already on screen
-in the rail, never repeated to fill it). From 850px viewport height the air
-compresses (the 786px rail already overflowed at
-800/768px and lost the Milan time at 720px); below 760px the
-foot becomes one row; below 640px nav and
-Elsewhere pair into two columns, so Elsewhere is visible whole at
-480px tall with no scrolling to discover contacts (before,
-it hid behind the pinned foot). Targets stay ≥44px, the
-signature keeps its form; below 480px one more compression fits the
-whole rail (Instagram included) at 440px, and below that it scrolls
-with a real More button in secondary ink over the pinned foot, no fade over the Instagram link. The folded rail
-is a labelled Sidebar landmark with its body inert + aria-hidden;
-toggle word and Milan time share one baseline in the
-row foot. Anchor landings put every section
-heading on one line inside the scroll-spy band (~81px desktop,
-~88px tablet, ~85px phone, per-section scroll-margin compensating
-section padding), so fragment load, nav click and first manual
-gesture agree on the current item; a fragment load
-lands instantly (smooth scroll suspended by the boot script
-until settled), nav clicks keep the smooth scroll. Letture, the
-last section, is clamped by the page foot: its heading lands
-visible in the upper viewport with the current item agreeing, and
-extra foot breathing lands it as high as possible — no invented
-void to force it into the band. Nav is text
-only — no icons (the Projects house glyph was the tell), no numbers. It is collapsible on desktop (toggle 44px, aria-expanded, persisted like
-the theme, expanded by default and without JS): collapsed it is a `{spacing.rail-width-collapsed}`
-strip keeping the full LB signature (note stacked in two lines),
-the one-row Open toggle, the theme switch and Milan time (label
-over value) on one left axis, and
-the reading column recentres with a `{motion.duration-rail}` grid transition that
-prefers-reduced-motion removes. Sections separated by hairlines with
-serif protagonist headings, and composed differently on purpose
-(one monotone ledger for 6197px): About is the
-photo plate, Projects the full ledger, Notes a compact two-column
-grid, Stack the mark grid with open inventory, Letture full-column
-primary/secondary rows; quieter sections breathe less. At ≤1024px the rail becomes a one-row
-sticky top bar on the reading-column grid — on tablet the five
-labels group at the left on one 28px gap and the theme toggle is
-separated at the right edge by space and a dotted marginal rule,
-never reading as a sixth nav item (the spread layout
-left 102px nav gaps against a 32px toggle gap); at 320px, 14px
-edges and 7px nav gaps at the full 13px. Five visible section
-labels (no Home) plus theme switch, no name repeated above the
-h1, no hamburger, the nav never disappears. The footer is a colophon aligned to the
-reading column's left axis (desktop: hairline + "Set in
-Newsreader." on the page surface, balanced with the headings
-above it, not stranded at the right edge;
-where the rail is absent: dark slab with the full LB signature,
-contacts on one row at 390px wrapping whole at 320px (13px type, 15px arrows — never shrunk to fit), and the colophon; contact links only
-≤1024px, never duplicating the rail Elsewhere), never centred and
-never a repeat of name and title. Print: rail and bar
-hidden, external URLs spelled out.
+**Grid.** Two columns on desktop: a `{spacing.rail-width}` fixed rail,
+then a `{spacing.content-max}` reading column, with a
+`{spacing.page-gap}` gap. The page maxes out at `{spacing.page-max}`
+and the grid is centred. Rail and bar behaviour is under Components.
 
-**The No-Decoration Rule**(12 Dec 2026). No nav
-icons, no section/entry numbers, no bracket counts, no per-entry
-labels: the heading and the group label already name the thing, and
-every decorative signal taxed the real ones. The rail carries one
-signal at a time — signature, nav, Elsewhere, Milan time. No mono
-measure below 13px on desktop, the Fold/Open toggle label included
-(it was 11px). Group/category labels and Elsewhere are mono
-secondary; section headings carry primary ink in serif.
+**Rail.**
+- The nav index has no heading ("Index" was removed 12 Dec 2026: the
+  links explain themselves). The Elsewhere label stays because it names
+  what follows.
+- Letture is an internal section outside the sidebar. The rail omits it,
+  and the mobile bar keeps five labels without Home (Leonardo,
+  12 Dec 2026).
+- Nav is text only: no icons (the Projects house glyph was the tell) and
+  no numbers.
+- The theme toggle and Milan time form one foot, pinned to the bottom
+  and anchored by a dotted hairline, with a dotted separator between
+  the state word and the time. The toggle word and the time share one
+  baseline.
+- It collapses on desktop: a 44px toggle with `aria-expanded`, persisted
+  like the theme, expanded by default and without JS. The reading column
+  recentres with a `{motion.duration-rail}` grid transition that
+  `prefers-reduced-motion` removes.
+- The folded rail is a labelled Sidebar landmark with its body `inert`
+  and `aria-hidden`.
+
+**Declared voids.** Empty space is allowed where it is named.
+- Tall rail: spare height splits evenly between head/body and body/foot,
+  and the internal gap grows with viewport height. It never pools above
+  the foot.
+- Collapsed rail: the foot anchors at the bottom and the spare height is
+  one middle margin. That margin is the folded state; no content fills it.
+- Desktop footer: exactly the 63px the rail reserves, hairline across
+  the column, colophon on the left axis. Its empty right side is margin.
+  Signature, contacts and time are already in the rail, so they are
+  never repeated to fill it.
+
+**Scroll position.**
+- Anchor landings put every section heading on one line inside the
+  scroll-spy band (about 81px desktop, 88px tablet, 85px phone), using a
+  per-section `scroll-margin` that offsets section padding. A fragment
+  load, a nav click and the first manual scroll then agree on the
+  current item.
+- A fragment load lands instantly (the boot script suspends smooth
+  scroll until it settles). Nav clicks keep the smooth scroll.
+- Letture is last and clamped by the page foot. Its heading lands
+  visible in the upper viewport with the current item agreeing, and
+  extra foot space lands it as high as possible. No invented void forces
+  it into the band.
+
+**Sections.** Hairlines separate sections. Each is composed differently
+on purpose, because one monotone ledger ran 6197px: About is the photo
+plate, Projects the full ledger, Notes a compact two-column grid, Stack
+the mark grid with an open inventory, Letture full-column
+primary/secondary rows. Quieter sections breathe less.
+
+**At ≤1024px** the rail becomes a one-row sticky top bar on the
+reading-column grid.
+- Tablet: the five labels group left on one 28px gap. The toggle is
+  separated at the right edge by space and a dotted rule, so it never
+  reads as a sixth nav item. (A spread layout left 102px nav gaps
+  against a 32px toggle gap.)
+- At 320px: 14px edges and 7px nav gaps, at the full 13px.
+- Five labels plus the theme switch, no name repeated above the h1, no
+  hamburger. The nav never disappears.
+
+**Footer.** A colophon on the reading column's left axis, never centred
+and never a repeat of name and title.
+- Desktop: a hairline and "Set in Newsreader." on the page surface,
+  balanced with the headings above it, not stranded at the right edge.
+- Where the rail is absent: a dark slab with the full LB signature,
+  contacts on one row at 390px (wrapping whole at 320px, 13px type and
+  15px arrows, never shrunk to fit) and the colophon. Contact links
+  appear only at ≤1024px, never duplicating the rail's Elsewhere.
+- Print: rail and bar hidden, external URLs spelled out.
+
+**The No-Decoration Rule** (12 Dec 2026). No nav icons, no section or
+entry numbers, no bracket counts, no per-entry labels. The heading and
+the group label already name the thing, and every decorative signal
+taxed the real ones.
+- The rail carries one signal at a time: signature, nav, Elsewhere,
+  Milan time.
+- No mono text below 13px on desktop, the Fold/Open label included (it
+  was 11px).
+- Group labels and Elsewhere are mono in secondary ink. Section headings
+  are serif in primary ink.
 
 **The Real-Material Rule.** Two anchors, both real: Leonardo's LinkedIn
-portrait in About, left of the path copy in a two-column grid (one
-column on mobile, portrait flush left under the copy), and one Cinema
-Milano oggi listing poster inside its entry as proof (lazy, hairline,
-mono caption, no mockup chrome). The hero stays
-typographic. The portrait keeps the original full 3:4 frame — resized,
-never cropped — with the whole right column (section heading + copy,
-as one block) centred vertically on the photo frame. The
-portrait carries no caption (removed 12 Dec 2026), and About repeats
-no contact links (rail Elsewhere carries them; the footer repeats
-them only where the rail is absent). About is the
-one section whose heading sits inside the content column rather than
-above it, because the portrait defines the section's measure; mobile
-stacks heading, copy, portrait. Variant A clean:
-4px radius, hairline border, no shadow, no overlay, no Ken Burns
-(fetchpriority high, not lazy: it sits just below the hero); light
-unfiltered, dark keeps the photo saturated at brightness(0.94)
-saturate(1.04) contrast(1.01) (Leonardo 15 Dec 2026, superseding the
-sober desaturation of ).
-Mobile plate is min(240px, 66vw) flush left (the 208px
-plate left a 142px void at 390px), balanced against the copy
-measure.
-The Cinema image is one complete listing poster — not a UI
-screenshot and it carries no showtime, so the caption says "A poster." The 184×276 source is displayed at 104px (92px mobile hierarchy vs Plannix),
-never upscaled, square corners, poster left with the entry text in
-the column to its right, tops and bottoms aligned: title+meta,
-teaser and the Code link distribute over the poster height so
-no void opens in the middle of the text column; warmed and desaturated so it stops
-out-shouting the palette, dimmed further in dark. The
-figure link duplicates the title URL for the mouse only
-(tabindex=-1, aria-hidden); the entry title is the one route for
-keyboard and AT. No stock, no decorative imagery;
-a third image needs a fact behind it.
+portrait in About, and one Cinema Milano oggi listing poster as proof
+inside its entry. No stock imagery and no decorative images; a third
+image needs a fact behind it. The hero stays typographic.
+
+*Portrait.*
+- It keeps the original full 3:4 frame, resized and never cropped. In a
+  two-column grid it sits left of the copy, with the whole right column
+  (heading and copy as one block) centred vertically on the frame.
+- On mobile the heading, copy and portrait stack, with the portrait
+  flush left under the copy. The plate is min(240px, 66vw), balanced
+  against the copy measure (the 208px plate left a 142px void at 390px).
+- No caption (removed 12 Dec 2026). About repeats no contact links: the
+  rail's Elsewhere carries them, and the footer repeats them only where
+  the rail is absent.
+- About is the one section whose heading sits inside the content column,
+  because the portrait defines the section's measure.
+- 4px radius, hairline border, no shadow, overlay or Ken Burns. It loads
+  with `fetchpriority="high"`, not lazy, since it sits just below the
+  hero.
+- Light is unfiltered. Dark keeps the photo saturated (Leonardo,
+  15 Dec 2026, superseding the earlier sober desaturation).
+
+*Poster.*
+- It is one complete listing poster, not a UI screenshot, and it carries
+  no showtime, so the caption says "A poster."
+- It is warmed and desaturated so it stops out-shouting the palette, and
+  dimmed further in dark. Values are under Components, Proof figure.
+- The figure link duplicates the title URL for the mouse only
+  (`tabindex="-1"`, `aria-hidden`). The entry title is the one route for
+  keyboard and assistive technology.
 
 **The Monochrome Marks Rule.** Third-party tool logos come from the
-official sites, are shown in optical classes by area and shape,
-extremes compressed: solid boxes 26px so they stop
-reading as slabs, wide marks 29px so their glyph survives,
-glyphs 27–28px, AWS 27px for its wordmark, Architecture glyph
-29px — a 26–29px range; opacity by class: solid
-boxes 0.58–0.62 light / 0.58–0.64 dark (a solid field carries
-weight by area, so at glyph opacity it still read as a slab),
-glyph/wide marks 0.70–0.78 light / 0.70–0.80 dark;
-mobile scales every class by 22/26. Grayscale (inverted in dark),
-never bringing brand colours into the palette. Tone is normalised
-per brand on top of the class size (opacity/filter keyed by
-`data-mark`, screenshot-verified in both themes): pale line marks
-are darkened in light and lifted in dark toward the common grey;
-solid boxes sit a class below glyphs (opacity 0.58–0.62); in dark
-they invert strongly (0.84–0.88) at reduced opacity (0.78–0.82 sobered), so the slab goes light and its glyph dark —
-legible on Carbone without glaring as a pale tile. Each favourite tool links by its mono name alone (underlined,
-↗ signal, 44px-minimum target); the mark beside it is not a silent
-second target. One dry line; rows with hairline dividers; two-tool
-groups in two columns, three-tool groups in one three-column row
-desktop and, on mobile, two columns with the description spanning
-the item under mark and name (127px lines ran to five
-rows) and the third item spanning both with its description at
-the full item width under mark+name, so no grid
-hole opens and no description runs narrow beside a void. Architecture interests wrap between
-middot segment pairs, never inside one and never leaving a middot
-dangling at a line end. The Architecture
-favourite is a declared interest, not a tool: monochrome marginal
-line glyph in secondary ink (never the one blue logo), no
-brand mark, no external link, full-width row. Developer experience
-stands beside architecture in the About opening line and in the
-Testing & tools favourites. Favourite rows are
-compact (`{components.stack.favouriteRowPaddingBlock}` block padding). Underneath, the rest of the inventory is
-in a native `<details>`, open by default (Leonardo, 15 Dec 2026:
-not collapsed; toggle stays) — keyboard/AT accessible,
-visible without JS; inside,
-compact ledger rows by category (secondary 400 categories, ink tools  hierarchy), TEXT-ONLY throughout — half the
-rows had no clean mark, so marks read as missing; the favourites
-above carry the marks, the inventory is a plain list, AWS services
-included in their own row. No favourite duplicates in
-the inventory. A marginal index of preferences first, inventory second
-— not a badge wall.
+official sites and stay grayscale (inverted in dark), so brand colours
+never enter the palette. Sizes and opacities are under Components,
+Stack.
+- Tone is normalised per brand on top of the size class, using
+  opacity and filter keyed by `data-mark`, checked by screenshot in both
+  themes. Pale line marks are darkened in light and lifted in dark
+  toward a common grey.
+- In dark, solid boxes invert strongly (0.84-0.88) at reduced opacity
+  (0.78-0.82). The slab goes light and its glyph dark: legible on
+  Carbone without glaring as a pale tile.
+- A favourite tool links by its mono name alone: underlined, with the ↗
+  signal and a 44px minimum target. The mark beside it is not a second
+  target.
+- Rows have hairline dividers and one dry line each. Two-tool groups use
+  two columns, three-tool groups one three-column row on desktop. On
+  mobile the description spans the item under mark and name (127px lines
+  ran to five rows), and the third item spans both columns so no grid
+  hole opens.
+- Architecture interests wrap between middot pairs, never inside one and
+  never leaving a middot dangling at a line end.
+- Architecture is a declared interest, not a tool: a monochrome
+  marginal line glyph in secondary ink (never the one blue logo), no
+  brand mark, no external link, full-width row. Developer experience
+  stands beside architecture in the About opening line and in the
+  Testing & tools favourites.
+- Favourite rows are compact (`{components.stack.favouriteRowPaddingBlock}`
+  block padding).
+- The inventory sits underneath, text-only, because half the rows had no
+  clean mark and marks read as missing. Favourites carry the marks. AWS
+  services have their own row, and no favourite repeats in the
+  inventory. Ledger rows are grouped by category (secondary 400
+  categories, ink tools). The order is a marginal index of preferences
+  first, the inventory second, never a badge wall.
 
 **The Ledger Rule.** Indexes are rows with dividers, never card grids.
 Proof is listed, not boxed.
@@ -595,51 +613,152 @@ padding when nesting.
 
 ## Components
 
-Marginalia rail (LB signature, text-label scroll-spy nav without
-heading or Letture, Elsewhere under the nav, Milan time and
-theme toggle as one foot pinned to the bottom (sticky in a low
-viewport) — hairline marginalia plate,
-hollow paper knob off (ink edge), turquoise filled on, state word always beside it —
-desktop collapse toggle: a mono "Fold rail"/"Open" label
-and serif chevron on one row in both states, plain, never a boxed
-dashboard control, 44px target kept; visible label, accessible
-name and tooltip share the one Fold/Open rail wording, and the
-skip link says "Skip to main content" and moves focus to main
- and its one-row mobile top-bar form are
-specified in the frontmatter. Favicon is the LB mark with the magenta rule on Carta
-(SVG, apple-touch PNG fallback); og:image is a 1200×630 PNG generated
-from the palette and the self-hosted Newsreader subsets
-(scripts/generate-share-assets.py), name protagonist, job title
-under it, composition optically centred with no empty bottom
-half. Buttons no longer exist in CSS — the
-identity card has no call to action; do not add one without a
-PRODUCT.md decision. Entry rows, portrait, proof figure, footer and toggle are
-specified in the frontmatter. Skip link first in tab order. Touch
-targets ≥44px in BOTH dimensions — entry title links, the inline
-prose link and every nav label included (Home was
-34px wide, phone About/Notes/Stack 32px): via padding into the
-surrounding whitespace with compensating negative margin so the
-ledger rhythm, label positions and the sentence do not move;
-nav underlines sit on the label span, never across hit padding.
-Canonical URL declared once, matching og:url. Ledger hover/focus affordance belongs
-only to linked entries; unpublished notes stay still, and the title
-colour transition is synchronised with the `{motion.duration-ledger}` step. Motion (Leonardo, 12 Dec 2026, Refero/Higgsfield proposals 1-4 in
-CSS): ledger micro-interactions on hover/focus for linked entries
-only (title steps 3px, hairline darkens, `{motion.duration-ledger}`; Stack
-reduced — name steps 2px, mark wakes from its normalised tone); a
-sober typographic entrance (hero lines rise in order from an opacity
-floor of 0.4, 40ms stagger steps, magenta signature rule drawn).
-Scroll reveal is visible by default(below-fold
-rows sat invisible at rest in dark): JS dims only rows strictly
-below the viewport to a low-risk 0.6 floor, reveals rows just
-before they enter, an anchor in the URL reveals everything, and a
-2s timeout fallback reveals whatever is left — no row can stay
-hidden or read as missing. The
-portrait does not move. The marginalia carries one live datum —
-Milan time, mono, one per screen (rail on desktop, footer where the
-rail is absent), quiet `--:--` fallback without JS. No bracket
-counts. Everything
-stops under `prefers-reduced-motion` and in print.
+Token values for each component are in the frontmatter. Behaviour,
+sizes and breakpoints are under Component details below.
+
+**Rail and toggle**
+- The rail holds the LB signature, a text-label scroll-spy nav (no
+  heading, no Letture), Elsewhere under the nav, and the Milan time and
+  theme toggle as one foot pinned to the bottom (sticky in a low
+  viewport).
+- The toggle is a hairline marginalia plate. The knob is a hollow paper
+  square with an ink edge when off, and filled turquoise when on. The
+  state word is always beside it.
+- The desktop collapse control is a mono "Fold rail" / "Open" label with
+  a serif chevron on one row in both states. It is plain, never a boxed
+  dashboard control, and keeps a 44px target.
+- The visible label, accessible name and tooltip share the one Fold/Open
+  wording.
+- The skip link says "Skip to main content", comes first in tab order and
+  moves focus to main.
+
+**Favicon and share image**
+- Favicon: the LB mark with the magenta rule on Carta (SVG, with an
+  apple-touch PNG fallback).
+- `og:image`: a 1200×630 PNG generated from the palette and the
+  self-hosted Newsreader subsets (`scripts/generate-share-assets.py`).
+  Name as protagonist, job title under it, composition optically
+  centred with no empty bottom half.
+- The canonical URL is declared once and matches `og:url`.
+
+**Buttons.** None exist in the CSS. The identity card has no call to
+action; do not add one without a `PRODUCT.md` decision.
+
+**Touch targets** are ≥44px in both dimensions, including entry title
+links, the inline prose link and every nav label (Home was 34px wide,
+phone About/Notes/Stack 32px). Padding extends into the surrounding
+whitespace with a compensating negative margin, so ledger rhythm, label
+positions and the sentence do not move. Nav underlines sit on the label
+span, never across the hit padding.
+
+**Motion** (Leonardo, 12 Dec 2026). Everything stops under
+`prefers-reduced-motion` and in print.
+- Hover and focus affordance belongs only to linked entries.
+  Unpublished notes stay still. The title colour transition is
+  synchronised with the `{motion.duration-ledger}` step.
+- Linked entries: the title steps 3px and the hairline darkens over
+  `{motion.duration-ledger}`. In Stack, the name steps 2px and the mark
+  wakes from its normalised tone.
+- Entrance: hero lines rise in order from an opacity floor of 0.4 at 40ms
+  stagger steps, and the magenta signature rule is drawn.
+- Scroll reveal is visible by default, because below-fold rows once sat
+  invisible at rest in dark. JS dims only rows strictly below the
+  viewport, to a 0.6 floor, and reveals them just before they enter. An
+  anchor in the URL reveals everything, and a 2s timeout reveals
+  whatever is left. No row can stay hidden or read as missing.
+- The portrait does not move.
+
+**Live datum.** Milan time is the one live value: mono, one per screen
+(rail on desktop, footer where the rail is absent), with a quiet `--:--`
+fallback without JS. No bracket counts.
+
+### Component details
+
+Behaviour that used to sit in frontmatter comments, grouped by component.
+
+**Rail** (desktop)
+- Aligned to the grid column. Five text-label nav items; Letture is
+  outside the sidebar.
+- Elsewhere sits under the nav with a 32px gap. The theme toggle and
+  Milan time form one foot.
+- Height reserves the 63px hairline footer.
+- From 850px viewport height the air compresses, so toggle and time stay
+  whole at 720, 768 and 800px.
+- Below 760px the foot becomes one sticky row.
+- Below 640px nav and Elsewhere pair into two columns, so Elsewhere is
+  whole at 480px tall without scrolling. Targets stay ≥44px.
+- Below 480px one more compression applies (signature one size down,
+  same form). The whole rail, Instagram included, fits at 440px. Below
+  that a real More button in secondary ink and scrolling take over, with
+  no fade over the link.
+- Collapsed (a 64px strip): the full LB signature (note on two lines,
+  ≥44px target), a one-row Open toggle, the theme plate over its state
+  word, and the Milan label over its value, all on one left axis.
+
+**Mobile bar** (≤1024px)
+- One row on the reading-column grid. Tablet nav is grouped left on 28px
+  gaps; the toggle is separated at the right column edge by space and a
+  dotted rule.
+- Five visible nav labels (no Home) plus the theme switch with its state
+  word. No name. At the hero no item is current.
+- At 320px: 14px edges, 6px nav gaps, 13px type, -0.11em tracking.
+
+**Stack**
+- Marks use optical size classes: solid boxes 26px, glyphs 27-28px, wide
+  marks 29px, AWS 27px, Architecture glyph 29px. Mobile scales 22/26.
+- Opacity, light: solid boxes 0.58-0.62, glyph and wide 0.70-0.78. Dark:
+  boxes 0.58-0.64, glyph and wide 0.70-0.80. Solid fields carry visual
+  weight by area, so they sit a class below glyphs.
+- Marks are official, grayscale, tone-normalised per brand via
+  `data-mark`. Dark is sobered: strong inversion at reduced opacity.
+- Inventory is a native `<details>`, open by default (Leonardo,
+  15 Dec 2026). The summary is ≥44px, visible without JS, with one
+  signal only: the Show all / Hide word, no chevron.
+- Inventory tools are joined by aria-hidden middots in secondary ink.
+  They drop at ≤819px, where rows wrap, so none dangles at a line start.
+- Favourites: a group rule runs the full column under the category
+  label, with no per-item rules.
+- Groups: on phones the description spans the item under mark and name.
+  A third item spans both columns, with its name on the siblings' axis.
+  Architecture is full width.
+
+**Letture rows**
+- Primary and secondary rows across the full reading column. Titles are
+  h3 at weight 400: 600 is the weight for protagonists and linked
+  titles, and book rows are unlinked ledger entries.
+- A pale dotted leader sits inset from the title. It is a guide, not a
+  link affordance; the intro declares nothing to click.
+- Only known metadata is shown; the missing Wallace title is declared in
+  the margin. No end-mark: trimmed trailing space and the footer
+  hairline close the page.
+
+**Notes**
+- Unpublished notes are declared once in the section intro, with no
+  per-entry DRAFT marker. Titles are true italic 400, no faux bold
+  (`font-synthesis: none` page-wide).
+
+**Portrait**
+- Clean treatment: no shadow, overlay or Ken Burns. Dark mode is
+  saturated: brightness(0.94) saturate(1.04) contrast(1.01), with a
+  stronger frame hairline (Leonardo, 15 Dec 2026: keep the photo
+  saturated with bright dark accents).
+
+**Proof figure**
+- One listing poster (not a UI screenshot, no showtime). 184x276 source
+  shown at 104px desktop and 92px mobile, never upscaled, so it does not
+  outweigh Plannix.
+- Poster left, entry text right, tops and bottoms aligned. Title and
+  meta, teaser and Code are spread over the poster height, so there is
+  no void in the centre. Meta reads "Side project · live".
+- Square corners, hairline, lazy loading, mono caption "A poster."
+  Light: saturate(0.55) sepia(0.16) contrast(0.97). Dark:
+  saturate(0.28) sepia(0.02) brightness(0.78).
+- The duplicate figure link has `tabindex="-1"` and `aria-hidden`.
+
+**Footer**
+- Desktop: hairline and colophon on the reading column's left axis.
+- ≤1024px: the full LB signature and contacts. One row at 390px, wrapping
+  whole at 320px with 13px text and 15px arrows. No name or title repeat.
 
 ## Do's and Don'ts
 

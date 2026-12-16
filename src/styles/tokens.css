@@ -3,4 +3,5 @@
 @layer theme, legacy, utilities;
 @import "./fonts.css";
 @import "./marginalia.css";
+@import "./type.css";
 @import "./legacy.css" layer(legacy);

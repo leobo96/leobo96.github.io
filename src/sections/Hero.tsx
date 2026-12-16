@@ -1,3 +1,4 @@
+import { SIGNATURE_RULE } from "../components/signatureRule";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 
@@ -19,15 +20,18 @@ export function Hero() {
       aria-labelledby="home-heading"
     >
       <span
-        className="signature hero-signature mb-24 max-phone:mb-16 rail:hidden print:flex"
+        className="mb-24 flex flex-col items-start max-phone:mb-16 rail:hidden print:flex"
         aria-hidden="true"
       >
         <Typography preset="signatureMark" as="span">
           {SIGNATURE.mark}
         </Typography>
       </span>
-      <span className="signature-rule" />
-      <span className="signature-note" aria-hidden="true">
+      <span className={SIGNATURE_RULE} />
+      <span
+        className="mt-4 font-serif text-[16px] leading-[1.3] text-text-secondary italic"
+        aria-hidden="true"
+      >
         <Typography preset="signatureNote" as="span">
           {SIGNATURE.note}
         </Typography>

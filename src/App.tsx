@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { MilanTime } from "./components/MilanTime";
 import { SiteHeader } from "./components/SiteHeader";
+import { SIGNATURE_RULE } from "./components/signatureRule";
 import type { NavId } from "./hooks/useContent";
 import { useContent } from "./hooks/useContent";
 import { useRail } from "./rail";
@@ -320,7 +321,7 @@ function Home() {
       <a className="skip-link" href="#main">
         Skip to main content
       </a>
-      <div className="page">
+      <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 transition-[grid-template-columns] duration-[var(--duration-rail)] ease-out rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -335,7 +336,11 @@ function Home() {
         />
         {/* tabIndex -1 (review94): the skip link actually moves
             focus here, not just the scroll position. */}
-        <main id="main" tabIndex={-1}>
+        <main
+          id="main"
+          tabIndex={-1}
+          className="col-start-1 min-w-0 pb-16 max-rail:mx-auto max-rail:max-w-[var(--content-max)]"
+        >
           <Hero />
           <About />
           <EntrySection
@@ -366,14 +371,14 @@ function Home() {
         <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
           <div className="col-start-1 min-w-0">
             <p
-              className="signature mb-12 rail:hidden print:flex"
+              className="mb-12 flex flex-col items-start rail:hidden print:flex"
               aria-hidden="true"
             >
-              <span className="signature-mark text-[24px] text-text-on-dark print:text-text-primary">
+              <span className="font-serif text-[24px] leading-[1.1] font-semibold text-text-on-dark print:text-text-primary">
                 {SIGNATURE.mark}
               </span>
-              <span className="signature-rule mt-8" />
-              <span className="signature-note text-[color-mix(in_oklch,var(--color-text-on-dark)_78%,transparent)] print:text-text-secondary">
+              <span className={`${SIGNATURE_RULE} mt-8`} />
+              <span className="mt-4 font-serif text-[16px] leading-[1.3] text-[color-mix(in_oklch,var(--color-text-on-dark)_78%,transparent)] italic print:text-text-secondary">
                 {SIGNATURE.note}
               </span>
             </p>

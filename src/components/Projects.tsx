@@ -1,6 +1,9 @@
-import { PROJECT_GROUPS } from '../content'
-import { EntrySection } from '../sections/Entries'
+import { useContent } from "../hooks/useContent";
+import { EntrySection } from "../sections/Entries";
 
 export function Projects() {
-  return <EntrySection id="projects" heading="Projects" groups={PROJECT_GROUPS} />
+  const { PROJECT_GROUPS } = useContent();
+  return (
+    <EntrySection id="projects" heading="Projects" groups={PROJECT_GROUPS} />
+  );
 }

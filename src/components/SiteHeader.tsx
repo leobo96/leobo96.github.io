@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Typography } from "../components/Typography";
-import { ABOUT, NAV_ITEMS, type NavId, SIGNATURE } from "../content";
+import type { NavId } from "../content";
 import type { Theme } from "../theme";
 import { MilanTime } from "./MilanTime";
 
@@ -17,6 +17,9 @@ type SiteHeaderProps = {
   onToggleRail: () => void;
   onNavigate: (id: NavId) => void;
   topbar: boolean;
+  navItems: readonly { id: NavId; label: string }[];
+  aboutLinks: readonly { label: string; href: string }[];
+  signature: { mark: string; note: string };
 };
 
 function ThemeToggle({
@@ -73,6 +76,9 @@ export function SiteHeader({
   onToggleRail,
   onNavigate,
   topbar,
+  navItems,
+  aboutLinks,
+  signature,
 }: SiteHeaderProps) {
   // Rail overflow cue (review90 V01/V02): a real button, not a
   // pseudo-element tag in link ink over a fade. It only renders
@@ -130,14 +136,14 @@ export function SiteHeader({
               colorScheme="primary"
               as="span"
             >
-              {SIGNATURE.mark}
+              {signature.mark}
             </Typography>
             <span
               className="signature-rule rail-signature-rule"
               aria-hidden="true"
             />
             <Typography preset="markSm" colorScheme="secondary" as="span">
-              {SIGNATURE.note}
+              {signature.note}
             </Typography>
           </a>
           <button
@@ -173,23 +179,25 @@ export function SiteHeader({
           aria-hidden={!railExpanded || undefined}
         >
           <nav className="site-nav" aria-label="Sections">
-            {NAV_ITEMS.filter((item) => item.id !== "letture").map((item) => (
-              <a
-                key={item.id}
-                href={`#${item.id}`}
-                aria-current={
-                  !topbar && activeId === item.id ? "true" : undefined
-                }
-                onClick={() => onNavigate(item.id)}
-              >
-                {/* Label span (review91 V01): the >=44px hit box grows
+            {navItems
+              .filter((item) => item.id !== "letture")
+              .map((item) => (
+                <a
+                  key={item.id}
+                  href={`#${item.id}`}
+                  aria-current={
+                    !topbar && activeId === item.id ? "true" : undefined
+                  }
+                  onClick={() => onNavigate(item.id)}
+                >
+                  {/* Label span (review91 V01): the >=44px hit box grows
                   by compensated padding; hover/current underlines
                   stay on the text, never across the padding. */}
-                <Typography size="navLink" colorScheme="primary" as="span">
-                  {item.label}
-                </Typography>
-              </a>
-            ))}
+                  <Typography size="navLink" colorScheme="primary" as="span">
+                    {item.label}
+                  </Typography>
+                </a>
+              ))}
           </nav>
 
           <div className="rail-block">
@@ -202,7 +210,7 @@ export function SiteHeader({
             >
               Elsewhere
             </Typography>
-            {ABOUT.links.map((link) => (
+            {aboutLinks.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -246,18 +254,22 @@ export function SiteHeader({
           {/* No Home in the top bar (round-3 review): the hero is the
               top of the page and the bar's five labels stay >=13px
               even at 320px. */}
-          {NAV_ITEMS.filter((item) => item.id !== "home").map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={topbar && activeId === item.id ? "true" : undefined}
-              onClick={() => onNavigate(item.id)}
-            >
-              <Typography size="navLink" colorScheme="primary" as="span">
-                {item.label}
-              </Typography>
-            </a>
-          ))}
+          {navItems
+            .filter((item) => item.id !== "home")
+            .map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={
+                  topbar && activeId === item.id ? "true" : undefined
+                }
+                onClick={() => onNavigate(item.id)}
+              >
+                <Typography size="navLink" colorScheme="primary" as="span">
+                  {item.label}
+                </Typography>
+              </a>
+            ))}
         </nav>
         <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
       </header>

@@ -1,5 +1,5 @@
 import { Typography } from "../components/Typography";
-import { HOME, SIGNATURE } from "../content";
+import { useContent } from "../hooks/useContent";
 
 /**
  * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
@@ -11,6 +11,7 @@ import { HOME, SIGNATURE } from "../content";
  * (review87), and one line.
  */
 export function Hero() {
+  const { HOME, SIGNATURE } = useContent();
   return (
     <section id="home" className="section hero" aria-labelledby="home-heading">
       <span className="signature hero-signature" aria-hidden="true">

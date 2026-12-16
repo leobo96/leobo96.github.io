@@ -1,7 +1,7 @@
 import { ExternalLink } from "../components/ExternalLink";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
-import { STACK, STACK_INTRO, STACK_INVENTORY } from "../content";
+import { useContent } from "../hooks/useContent";
 
 /**
  * Preferred stack by category on the page; the full inventory in
@@ -17,6 +17,7 @@ import { STACK, STACK_INTRO, STACK_INVENTORY } from "../content";
  * inventory stays compact and text-only.
  */
 export function Stack() {
+  const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">
       <p className="entries-intro">

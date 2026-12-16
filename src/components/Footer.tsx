@@ -1,9 +1,10 @@
 import { Typography } from "../components/Typography";
-import { ABOUT, FOOTER, SIGNATURE } from "../content";
+import { useContent } from "../hooks/useContent";
 import { MilanTime } from "./MilanTime";
 
 /** Footer colophon; App renders the same markup inline in the page flow. */
 export function Footer() {
+  const { ABOUT, FOOTER, SIGNATURE } = useContent();
   return (
     <footer className="site-footer">
       <div className="footer-inner">

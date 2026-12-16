@@ -1,6 +1,6 @@
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
-import { ABOUT } from "../content";
+import { useContent } from "../hooks/useContent";
 
 /**
  * About: short identity card, portrait as marginal plate. Contact
@@ -8,6 +8,7 @@ import { ABOUT } from "../content";
  * them (adversarial review 12 Dec 2026).
  */
 export function About() {
+  const { ABOUT } = useContent();
   return (
     <Section id="about" heading="About">
       {(heading) => (

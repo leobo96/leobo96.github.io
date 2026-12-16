@@ -1,6 +1,6 @@
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
-import { LETTURE } from "../content";
+import { useContent } from "../hooks/useContent";
 
 /**
  * Letture: full-column primary/secondary rows of books Leonardo
@@ -11,6 +11,7 @@ import { LETTURE } from "../content";
  * and never shown as placeholder text.
  */
 export function Letture() {
+  const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Letture">
       <p className="entries-intro">

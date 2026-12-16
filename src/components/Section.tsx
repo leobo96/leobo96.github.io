@@ -16,10 +16,13 @@ type SectionProps = {
  */
 export function Section({ id, heading, children }: SectionProps) {
   const headingNode = (
-    <Typography preset="sectionHeading" as="h2" id="{`${id}">
-      {heading}
-    </Typography>
+    <h2 id={`${id}-heading`} className="section-heading">
+      <Typography preset="sectionHeading" as="span">
+        {heading}
+      </Typography>
+    </h2>
   );
+
 
   return (
     <section id={id} className="section" aria-labelledby={`${id}-heading`}>

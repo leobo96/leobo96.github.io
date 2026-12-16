@@ -21,12 +21,19 @@ MD = MD_PATH.read_text()
 DECL = re.compile(r"--([a-z0-9-]+):\s*([^;]+?);")
 
 
+def normalise(value: str) -> str:
+    """Drop comments and the line wrapping a formatter may add inside a value."""
+    value = re.sub(r"\s*/\*.*?\*/", "", value)
+    value = re.sub(r"\s+", " ", value).strip()
+    return value.replace("( ", "(").replace(" )", ")")
+
+
+
 def top_level_block(selector: str) -> dict[str, str]:
     """Custom properties declared directly in the first `selector { ... }` block."""
     start = CSS.index(selector + " {")
     end = CSS.index("\n}", start)
-    return {m[1]: re.sub(r"\s*/\*.*?\*/", "", m[2]).strip()
-            for m in DECL.finditer(CSS[start:end])}
+    return {m[1]: normalise(m[2]) for m in DECL.finditer(CSS[start:end])}
 
 
 light = top_level_block(":root")

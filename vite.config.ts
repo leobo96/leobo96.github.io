@@ -13,6 +13,8 @@ const repoRoot = import.meta.dirname
 const ROOT_ASSETS = [
   'leonardo.jpg',
   'cinema-milano.webp',
+  'plannix-logo.webp',
+  'cinema-milano-logo.webp',
   'favicon.svg',
   'apple-touch-icon.png',
   'og.png',

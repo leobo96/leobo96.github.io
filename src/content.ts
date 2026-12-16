@@ -69,6 +69,16 @@ export type Entry = {
   /** Real-material proof image (a listing poster, not a UI screenshot),
       shown inside the entry beside its text. */
   image?: { src: string; alt: string; caption: string; width: number; height: number }
+  /** Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
+      an official mark, rendered grayscale like the Stack marks
+      (DESIGN.md, The Monochrome Marks Rule) so brand colours never
+      enter the palette. `wordmark` logos carry the name themselves
+      and replace the title text; a plain mark sits before it.
+      'asterisk' is the 96 Toolkit family sign: the serif name plus
+      the magenta asterisk, the Marginalia level-2 lockup. */
+  logo?:
+    | { src: string; alt: string; width: number; height: number; wordmark?: boolean }
+    | 'asterisk'
   href: string | null
   teaser: Segment[]
 }
@@ -79,17 +89,22 @@ export type EntryGroup = {
   intro?: Segment[]
   /** Compact two-column rows instead of the full ledger. */
   compact?: boolean
+  /** Full-ledger entry above the compact rows: the container the
+      compact entries belong to (96 Toolkit above its plugins). */
+  lead?: Entry
   entries: Entry[]
 }
 
 /**
  * Projects, separated from notes (Leonardo, 12 Dec 2026): product
- * projects first, then AI projects — the main agent plugins, one
- * entry each, described from their own manifests (Leonardo,
- * 12 Dec 2026: not the whole repo as one generic entry, and the
- * single-skill entries it replaces are absorbed by their plugins —
- * test-suite audit in leo-qa, analytics audit in leo-dev-ex).
+ * projects first, then the AI project — 96 Toolkit, the marketplace
+ * that contains the agent plugins, as the lead entry, with the main
+ * plugins one compact entry each under their 96 names (restructured
+ * 16 Dec 2026, when the leo-* plugins were renamed into the toolkit;
+ * the single-skill entries they replaced stay absorbed by their
+ * plugins — test-suite audit in 96 QA, analytics audit in 96 DevEx).
  * Compact rows keep eight plugins from outweighing the product side.
+ * Each product entry heads with its logo lockup (16 Dec 2026).
  * The product side carries the current job as a real, unlinked entry
  * (role declared in its meta line, teaser from the CV: financial
  * planning, Hono/event-driven, team Claude Code workflow) beside
@@ -102,6 +117,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
     entries: [
   {
     title: 'Plannix',
+    logo: { src: '/plannix-logo.webp', alt: 'Plannix', width: 150, height: 35, wordmark: true },
     meta: 'Product Engineer · fintech, current role',
     href: null,
     teaser: [
@@ -112,6 +128,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
   },
   {
     title: 'Cinema Milano oggi',
+    logo: { src: '/cinema-milano-logo.webp', alt: '', width: 30, height: 30 },
     // Meta mirrors Plannix's role line (review94): it names what
     // the entry is and, with the distributed text column, closes
     // the void that sat between teaser and Code beside the poster.
@@ -142,50 +159,58 @@ export const PROJECT_GROUPS: EntryGroup[] = [
   {
     group: 'AI projects',
     compact: true,
-    intro: [
-      { text: 'My working method, written down as plugins, in one ' },
-      { text: 'marketplace', href: 'https://github.com/leobo96/leo-agent-plugins' },
-      { text: '; the main ones:' },
-    ],
+    lead: {
+      title: '96 Toolkit',
+      logo: 'asterisk',
+      meta: 'Agent toolkit · marketplace',
+      href: 'https://github.com/leobo96/leo-agent-plugins',
+      teaser: [
+        {
+          text: 'My working method, written down as one marketplace of agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. Install what you need — ',
+        },
+        { text: 'Wiki', href: 'https://leobo96.github.io/leo-agent-plugins/' },
+        { text: '. The main pieces:' },
+      ],
+    },
     entries: [
       {
-        title: 'leo-ctpo',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-ctpo',
+        title: '96 Management',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/management',
         teaser: [{ text: 'The orchestrator: sizes each change, routes and briefs the roles, coordinates review.' }],
       },
       {
-        title: 'leo-product',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-product',
+        title: '96 Product',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/product',
         teaser: [{ text: 'The product team as agents: PM, design and engineering roles, each with a parallel reviewer.' }],
       },
       {
-        title: 'leo-visual',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-visual',
+        title: '96 Visual',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/visual',
         teaser: [{ text: 'Visual foundations, colour and typography rules, web and slide design — judged by a parallel reviewer.' }],
       },
       {
-        title: 'leo-dev-ex',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-dev-ex',
+        title: '96 DevEx',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/dev-ex',
         teaser: [{ text: 'Developer experience for agents and codebase: rules into enforcement, declutter, analytics audits.' }],
       },
       {
-        title: 'leo-qa',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-qa',
+        title: '96 QA',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/qa',
         teaser: [{ text: 'Independent verification: test architecture, suite audits by what each test protects, sign-off gate.' }],
       },
       {
-        title: 'leo-guardians',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-guardians',
+        title: '96 Guard',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/guard',
         teaser: [{ text: 'Guard hooks and lint rules that stop risky commands before they run — force-push, prod, lockfiles.' }],
       },
       {
-        title: 'leo-librarian',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-librarian',
+        title: '96 Documentation',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/documentation',
         teaser: [{ text: 'Docs governance: raw sources as truth, a curated wiki built from them one approved page at a time.' }],
       },
       {
-        title: 'leo-copywriter',
-        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/leo-copywriter',
+        title: '96 Copywriting',
+        href: 'https://github.com/leobo96/leo-agent-plugins/tree/main/plugins/copywriting',
         teaser: [{ text: 'Personal copy as a builder/reviewer split: drafts from a claim ledger, reviewed in a fresh context.' }],
       },
     ],

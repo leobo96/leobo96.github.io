@@ -45,6 +45,51 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
   );
 }
 
+/* Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
+   official marks rendered grayscale, dark-inverted like the Stack
+   marks, so brand colours never enter the palette. A wordmark logo
+   replaces the title text (kept sr-only for AT); a plain mark sits
+   before the serif title; 96 Toolkit's lockup is the name itself
+   with the magenta family asterisk. */
+function EntryTitle({ entry, compact }: { entry: Entry; compact?: boolean }) {
+  const title = (
+    <Typography preset={compact ? "entryTitleCompact" : "entryTitle"} as="span">
+      {entry.title}
+      {entry.logo === "asterisk" ? (
+        <span className="text-vivid-once" aria-hidden="true">
+          *
+        </span>
+      ) : null}
+    </Typography>
+  );
+  if (!entry.logo || entry.logo === "asterisk") return title;
+  const img = (
+    <img
+      src={entry.logo.src}
+      alt={entry.logo.alt}
+      width={entry.logo.width}
+      height={entry.logo.height}
+      loading="lazy"
+      className="block shrink-0 rounded-none object-contain opacity-85 [filter:grayscale(1)_contrast(1.05)] dark:opacity-80 dark:[filter:grayscale(1)_invert(0.88)_brightness(1.05)]"
+      style={{ width: entry.logo.width, height: entry.logo.height }}
+    />
+  );
+  if (entry.logo.wordmark) {
+    return (
+      <>
+        <span className="sr-only">{entry.title}</span>
+        {img}
+      </>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-12 max-phone:flex-col max-phone:items-start max-phone:gap-8">
+      {img}
+      {title}
+    </span>
+  );
+}
+
 function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
   /* With a proof figure, the teaser's link segment (Cinema's Code)
      leaves the sentence and anchors the bottom of the text column
@@ -132,12 +177,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
                 compact && "-my-12 py-12",
               )}
             >
-              <Typography
-                preset={compact ? "entryTitleCompact" : "entryTitle"}
-                as="span"
-              >
-                {entry.title}
-              </Typography>
+              <EntryTitle entry={entry} compact={compact} />
               <span
                 className={`${EXT_ICON} group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small`}
                 aria-hidden="true"
@@ -146,12 +186,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               </span>
             </ExternalLink>
           ) : (
-            <Typography
-              preset={compact ? "entryTitleCompact" : "entryTitle"}
-              as="span"
-            >
-              {entry.title}
-            </Typography>
+            <EntryTitle entry={entry} compact={compact} />
           )}
         </h3>
         {entry.meta ? (
@@ -200,10 +235,10 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
  * the intro declares the draft state once for the whole section
  * and no per-entry draft marker repeats it (round-4 review); the
  * italic secondary titles still never read like linked plugin
- * titles. The AI plugin group renders compact too — eight
- * plugins, one entry each, without outweighing the product side;
- * its intro links the whole marketplace instead of a generic
- * repo entry.
+ * titles. The AI group leads with 96 Toolkit, the marketplace the
+ * plugins belong to, full-ledger with its asterisk lockup; the
+ * eight main plugins follow compact, one entry each, without
+ * outweighing the product side (16 Dec 2026).
  */
 export function EntrySection({
   id,
@@ -237,6 +272,7 @@ export function EntrySection({
             group,
             intro: groupIntro,
             compact: groupCompact,
+            lead: groupLead,
             entries: groupEntries,
           }) => (
             <div key={group} className="mt-28 first-of-type:mt-8">
@@ -249,6 +285,11 @@ export function EntrySection({
                 <p className="mb-8 max-w-[36em] text-text-secondary">
                   <Segments segments={groupIntro} />
                 </p>
+              ) : null}
+              {groupLead ? (
+                <ol>
+                  <EntryItem entry={groupLead} />
+                </ol>
               ) : null}
               <ol
                 className={

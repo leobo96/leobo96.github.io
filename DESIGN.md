@@ -300,12 +300,12 @@ rules:
   - {"id": "R-light-first", "rule": "Light is the base. Dark is a full token remap behind a persisted toggle, never taken from `prefers-color-scheme`, and absent without JS.", "applies": "Theme"}
   - {"id": "R-two-voice", "rule": "Serif is the book (name, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family.", "applies": "Type"}
   - {"id": "R-one-signature", "rule": "One LB signature per screen: rail head on desktop, hero at ≤1024px, footer slab only where the rail is absent.", "applies": "Signature"}
-  - {"id": "R-magenta-once", "rule": "Magenta is the signature rule only. Never a background, never text, never a second vivid colour.", "applies": "Colour"}
+  - {"id": "R-magenta-once", "rule": "Magenta is the signature rule and the 96 Toolkit family asterisk only. Never a background, never body text, never a second vivid colour.", "applies": "Colour"}
   - {"id": "R-no-decoration", "rule": "No nav icons, section or entry numbers, bracket counts or per-entry labels.", "applies": "Nav, entries"}
   - {"id": "R-flat", "rule": "No shadows, cards, gradients or icon tiles. To stand out, change surface or type.", "applies": "All surfaces"}
   - {"id": "R-ledger", "rule": "Indexes are rows with dividers, never card grids.", "applies": "Projects, Notes, Stack, Letture"}
-  - {"id": "R-real-material", "rule": "Two real images only: the portrait and the Cinema Milano poster. A third needs a fact behind it.", "applies": "Imagery"}
-  - {"id": "R-mono-marks", "rule": "Tool logos are official, grayscale and in optical size classes. Brand colours never enter the palette.", "applies": "Stack"}
+  - {"id": "R-real-material", "rule": "Real images only: the portrait, the Cinema Milano poster, and the official product logos in Projects (grayscale). Anything else needs a fact behind it.", "applies": "Imagery"}
+  - {"id": "R-mono-marks", "rule": "Tool and product logos are official, grayscale and in optical size classes. Brand colours never enter the palette.", "applies": "Stack, Projects"}
   - {"id": "R-one-link-dialect", "rule": "All content and external links share one underline (1px, 3px offset, accent). External links carry ↗ and open in a new tab. Internal nav is the only exception.", "applies": "Links"}
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
@@ -360,12 +360,12 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-light-first` | Light is the base. Dark is a full token remap behind a persisted toggle, never taken from `prefers-color-scheme`, and absent without JS. | Theme |
 | `R-two-voice` | Serif is the book (name, titles, prose). Mono is the annotation (nav, labels, captions). No sans, no third family. | Type |
 | `R-one-signature` | One LB signature per screen: rail head on desktop, hero at ≤1024px, footer slab only where the rail is absent. | Signature |
-| `R-magenta-once` | Magenta is the signature rule only. Never a background, never text, never a second vivid colour. | Colour |
+| `R-magenta-once` | Magenta is the signature rule and the 96 Toolkit family asterisk only. Never a background, never body text, never a second vivid colour. | Colour |
 | `R-no-decoration` | No nav icons, section or entry numbers, bracket counts or per-entry labels. | Nav, entries |
 | `R-flat` | No shadows, cards, gradients or icon tiles. To stand out, change surface or type. | All surfaces |
 | `R-ledger` | Indexes are rows with dividers, never card grids. | Projects, Notes, Stack, Letture |
-| `R-real-material` | Two real images only: the portrait and the Cinema Milano poster. A third needs a fact behind it. | Imagery |
-| `R-mono-marks` | Tool logos are official, grayscale and in optical size classes. Brand colours never enter the palette. | Stack |
+| `R-real-material` | Real images only: the portrait, the Cinema Milano poster, and the official product logos in Projects (grayscale). Anything else needs a fact behind it. | Imagery |
+| `R-mono-marks` | Tool and product logos are official, grayscale and in optical size classes. Brand colours never enter the palette. | Stack, Projects |
 | `R-one-link-dialect` | All content and external links share one underline (1px, 3px offset, accent). External links carry ↗ and open in a new tab. Internal nav is the only exception. | Links |
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
@@ -572,7 +572,7 @@ Sections are separated by hairlines and composed differently on purpose.
 | Mobile bar (≤1024px) | `mobile-bar.*`; 5 labels plus theme switch, no name, no hamburger | Toggle separated by a dotted rule so it never reads as a sixth item |
 | Theme toggle | `theme-toggle.*` | Hairline plate with state word always visible. Knob is hollow paper when off, turquoise when on |
 | Signature | `signature.*`; LB mark, 28×3px magenta rule, "notes, late" | One stacked form everywhere. Print restores the hero signature |
-| Projects, Notes | `entry-row.*`, `notes.*` | Hover affordance for linked entries only. Unpublished notes stay still |
+| Projects, Notes | `entry-row.*`, `notes.*` | Hover affordance for linked entries only. Unpublished notes stay still. Product entries head with a grayscale logo lockup; 96 Toolkit leads the AI group, its plugins compact below (16 Dec 2026) |
 | Stack | `stack.*`; favourites with marks, then inventory | Inventory is a native `<details>`, open by default, text only. Favourite links by mono name alone |
 | Letture | `letture.*` | Rows are h3 at weight 400 with a pale dotted leader. No end-mark |
 | Portrait | `portrait.*`; full 3:4 frame | Never cropped. No caption. 4px radius, no shadow. Dark stays saturated |

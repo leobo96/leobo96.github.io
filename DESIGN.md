@@ -304,7 +304,7 @@ rules:
   - {"id": "R-no-decoration", "rule": "No nav icons, section or entry numbers, bracket counts or per-entry labels.", "applies": "Nav, entries"}
   - {"id": "R-flat", "rule": "No shadows, cards, gradients or icon tiles. To stand out, change surface or type.", "applies": "All surfaces"}
   - {"id": "R-ledger", "rule": "Indexes are rows with dividers, never card grids.", "applies": "Projects, Notes, Stack, Letture"}
-  - {"id": "R-real-material", "rule": "Real images only: the portrait, the Cinema Milano poster, and the official product logos in Projects (grayscale). Anything else needs a fact behind it.", "applies": "Imagery"}
+  - {"id": "R-real-material", "rule": "Real images only: the portrait and the official product logos in Projects (grayscale; the 96* mark keeps its palette colours). Anything else needs a fact behind it.", "applies": "Imagery"}
   - {"id": "R-mono-marks", "rule": "Tool and product logos are official, grayscale and in optical size classes. Brand colours never enter the palette.", "applies": "Stack, Projects"}
   - {"id": "R-one-link-dialect", "rule": "All content and external links share one underline (1px, 3px offset, accent). External links carry ↗ and open in a new tab. Internal nav is the only exception.", "applies": "Links"}
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
@@ -364,7 +364,7 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-no-decoration` | No nav icons, section or entry numbers, bracket counts or per-entry labels. | Nav, entries |
 | `R-flat` | No shadows, cards, gradients or icon tiles. To stand out, change surface or type. | All surfaces |
 | `R-ledger` | Indexes are rows with dividers, never card grids. | Projects, Notes, Stack, Letture |
-| `R-real-material` | Real images only: the portrait, the Cinema Milano poster, and the official product logos in Projects (grayscale). Anything else needs a fact behind it. | Imagery |
+| `R-real-material` | Real images only: the portrait and the official product logos in Projects (grayscale; the 96* mark keeps its palette colours). Anything else needs a fact behind it. | Imagery |
 | `R-mono-marks` | Tool and product logos are official, grayscale and in optical size classes. Brand colours never enter the palette. | Stack, Projects |
 | `R-one-link-dialect` | All content and external links share one underline (1px, 3px offset, accent). External links carry ↗ and open in a new tab. Internal nav is the only exception. | Links |
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |

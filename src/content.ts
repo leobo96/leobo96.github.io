@@ -77,7 +77,7 @@ export type Entry = {
       'asterisk' is the 96 Toolkit family sign: the serif name plus
       the magenta asterisk, the Marginalia level-2 lockup. */
   logo?:
-    | { src: string; alt: string; width: number; height: number; wordmark?: boolean }
+    | { src: string; alt: string; width: number; height: number; wordmark?: boolean; colour?: boolean }
     | 'asterisk'
   href: string | null
   teaser: Segment[]
@@ -129,22 +129,10 @@ export const PROJECT_GROUPS: EntryGroup[] = [
   {
     title: 'Cinema Milano oggi',
     logo: { src: '/cinema-milano-logo.webp', alt: '', width: 30, height: 30 },
-    // Meta mirrors Plannix's role line (review94): it names what
-    // the entry is and, with the distributed text column, closes
-    // the void that sat between teaser and Code beside the poster.
+    // Meta mirrors Plannix's role line (review94). No poster figure:
+    // every product entry has the same ledger form, logo lockup only
+    // (Leonardo, 16 Dec 2026).
     meta: 'Side project · live',
-    image: {
-      /* One complete listing poster: the image is a poster, not a
-         screenshot and it carries no showtime, so the caption says
-         exactly that. The 184x276 source is displayed at 104px wide
-         (92px on mobile), never upscaled (review-90; smaller plate
-         review85 so it stops outweighing Plannix above it). */
-      src: '/cinema-milano.webp',
-      alt: 'A film poster from the Cinema Milano oggi listings',
-      caption: 'A poster.',
-      width: 104,
-      height: 156,
-    },
     href: 'https://cinema-milano-six.vercel.app',
     teaser: [
       {
@@ -161,7 +149,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
     compact: true,
     lead: {
       title: '96 Toolkit',
-      logo: 'asterisk',
+      logo: { src: '/96-toolkit-logo.svg', alt: '', width: 30, height: 30, colour: true },
       meta: 'Agent toolkit · marketplace',
       href: 'https://github.com/leobo96/leo-agent-plugins',
       teaser: [

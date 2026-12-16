@@ -70,7 +70,7 @@ function EntryTitle({ entry, compact }: { entry: Entry; compact?: boolean }) {
       width={entry.logo.width}
       height={entry.logo.height}
       loading="lazy"
-      className="block shrink-0 rounded-none object-contain opacity-85 [filter:grayscale(1)_contrast(1.05)] dark:opacity-80 dark:[filter:grayscale(1)_invert(0.88)_brightness(1.05)]"
+      className={entry.logo.colour ? "block shrink-0 rounded-[7px] object-contain" : "block shrink-0 rounded-none object-contain opacity-85 [filter:grayscale(1)_contrast(1.05)] dark:opacity-80 dark:[filter:grayscale(1)_invert(0.88)_brightness(1.05)]"}
       style={{ width: entry.logo.width, height: entry.logo.height }}
     />
   );

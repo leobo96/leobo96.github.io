@@ -45,8 +45,6 @@ export type TypographyProps = {
   as?: "p" | "h1" | "h2" | "h3" | "h4" | "h5" | "h6" | "span" | "a" | "button";
   id?: string;
   href?: string;
-  /** Layout hook only (max-width, margins). Never type styling. */
-  className?: string;
   "aria-hidden"?: boolean | "true" | "false";
   children: React.ReactNode;
 };
@@ -56,7 +54,6 @@ export function Typography({
   as: asProp,
   id,
   href,
-  className,
   "aria-hidden": ariaHidden,
   children,
 }: TypographyProps) {
@@ -66,7 +63,7 @@ export function Typography({
       id={id}
       href={href}
       aria-hidden={ariaHidden}
-      className={className ? `type-${preset} ${className}` : `type-${preset}`}
+      className={`type-${preset}`}
     >
       {children}
     </Tag>

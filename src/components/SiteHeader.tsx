@@ -45,14 +45,11 @@ function ThemeToggle({
       <span className="theme-toggle-track" aria-hidden="true">
         <span className="theme-toggle-knob" aria-hidden="true" />
       </span>
-      <Typography
-        preset="controlLabel"
-        as="span"
-        className="theme-toggle-label"
-        aria-hidden="true"
-      >
-        {dark ? "Dark" : "Light"}
-      </Typography>
+      <span className="theme-toggle-label" aria-hidden="true">
+        <Typography preset="controlLabel" as="span">
+          {dark ? "Dark" : "Light"}
+        </Typography>
+      </span>
     </button>
   );
 }
@@ -159,14 +156,11 @@ export function SiteHeader({
           >
             {/* Context in the label itself (review-90): "Fold rail"
                 expanded; the 64px strip keeps the short "Open". */}
-            <Typography
-              preset="controlLabel"
-              as="span"
-              className="rail-toggle-label"
-              aria-hidden="true"
-            >
-              {railExpanded ? "Fold rail" : "Open"}
-            </Typography>
+            <span className="rail-toggle-label" aria-hidden="true">
+              <Typography preset="controlLabel" as="span">
+                {railExpanded ? "Fold rail" : "Open"}
+              </Typography>
+            </span>
             <span className="rail-toggle-chevron" aria-hidden="true">
               {railExpanded ? "›" : "‹"}
             </span>

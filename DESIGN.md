@@ -483,7 +483,7 @@ size, weight, style, line height, tracking, case and colour. Call sites pass
 
 - Link roles (`navItem`, `elsewhereLink`, `inlineLink`, `entryTitle*`, `bookTitle`, `stackName`) set no colour, so hover and current states come from the link.
 - `navItem`, `elsewhereLink` and `inlineLink` take their size from the container (rail, footer, top bar, prose).
-- `className` on `Typography` is for layout only (margin, max-width).
+- `Typography` takes no `className`. Layout classes (margin, max-width) go on a wrapper element around it.
 
 ## Layout
 

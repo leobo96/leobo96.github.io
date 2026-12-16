@@ -14,25 +14,33 @@ export function Letture() {
   const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Letture">
-      <Typography preset="intro" as="p" className="entries-intro">
-        {LETTURE.intro}
-      </Typography>
+      <p className="entries-intro">
+        <Typography preset="intro" as="span">
+          {LETTURE.intro}
+        </Typography>
+      </p>
       <ol className="book-rows">
         {LETTURE.books.map((book) => (
           <li key={book.primary} className="book-row">
-            <Typography preset="bookTitle" as="h3" className="book-title">
-              {book.primary}
-            </Typography>
+            <h3 className="book-title">
+              <Typography preset="bookTitle" as="span">
+                {book.primary}
+              </Typography>
+            </h3>
             {/* Dotted leader joins title to its secondary (review86):
                 the margin note no longer floats across a void. */}
             <span className="book-leader" aria-hidden="true" />
-            <Typography preset="bookMeta" as="p" className="book-secondary">
-              {book.secondary}
-            </Typography>
-            {book.line ? (
-              <Typography preset="caption" as="p" className="book-line">
-                {book.line}
+            <p className="book-secondary">
+              <Typography preset="bookMeta" as="span">
+                {book.secondary}
               </Typography>
+            </p>
+            {book.line ? (
+              <p className="book-line">
+                <Typography preset="caption" as="span">
+                  {book.line}
+                </Typography>
+              </p>
             ) : null}
           </li>
         ))}

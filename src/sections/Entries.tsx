@@ -132,13 +132,11 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
             ))}
           </p>
         ) : null}
-        <Typography
-          preset={compact ? "teaser" : "intro"}
-          as="p"
-          className="entry-teaser"
-        >
-          <Segments segments={teaserSegments} />
-        </Typography>
+        <p className="entry-teaser">
+          <Typography preset={compact ? "teaser" : "intro"} as="span">
+            <Segments segments={teaserSegments} />
+          </Typography>
+        </p>
         {figureLinkSegments.length > 0 ? (
           <p className="entry-figure-code">
             <Segments segments={figureLinkSegments} />
@@ -183,9 +181,11 @@ export function EntrySection({
   return (
     <Section id={id} heading={heading}>
       {intro ? (
-        <Typography preset="intro" as="p" className="entries-intro">
-          {intro}
-        </Typography>
+        <p className="entries-intro">
+          <Typography preset="intro" as="span">
+            {intro}
+          </Typography>
+        </p>
       ) : null}
       {groups ? (
         groups.map(
@@ -196,13 +196,11 @@ export function EntrySection({
             entries: groupEntries,
           }) => (
             <div key={group} className="entry-group">
-              <Typography
-                preset="groupLabel"
-                as="h3"
-                className="entry-group-heading"
-              >
-                {group}
-              </Typography>
+              <h3 className="entry-group-heading">
+                <Typography preset="groupLabel" as="span">
+                  {group}
+                </Typography>
+              </h3>
               {groupIntro ? (
                 <p className="entry-group-intro">
                   <Segments segments={groupIntro} />

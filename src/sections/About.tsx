@@ -17,14 +17,11 @@ export function About() {
             {heading}
             <div className="about-copy">
               {ABOUT.paragraphs.map((paragraph) => (
-                <Typography
-                  preset="body"
-                  as="p"
-                  className="about-story"
-                  key={paragraph.slice(0, 24)}
-                >
-                  {paragraph}
-                </Typography>
+                <p className="about-story" key={paragraph.slice(0, 24)}>
+                  <Typography preset="body" as="span">
+                    {paragraph}
+                  </Typography>
+                </p>
               ))}
             </div>
           </div>

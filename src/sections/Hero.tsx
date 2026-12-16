@@ -20,14 +20,11 @@ export function Hero() {
         </Typography>
       </span>
       <span className="signature-rule" />
-      <Typography
-        preset="signatureNote"
-        as="span"
-        className="signature-note"
-        aria-hidden="true"
-      >
-        {SIGNATURE.note}
-      </Typography>
+      <span className="signature-note" aria-hidden="true">
+        <Typography preset="signatureNote" as="span">
+          {SIGNATURE.note}
+        </Typography>
+      </span>
       <Typography preset="name" as="h1" id="home-heading">
         {HOME.name}
       </Typography>
@@ -36,21 +33,21 @@ export function Hero() {
           {HOME.titleSegments.map((segment, i) => (
             <span key={segment}>
               {i > 0 ? <span className="hero-title-sep"> · </span> : null}
-              <Typography
-                preset="jobTitle"
-                as="span"
-                className="hero-title-segment"
-              >
-                {segment}
-              </Typography>
+              <span className="hero-title-segment">
+                <Typography preset="jobTitle" as="span">
+                  {segment}
+                </Typography>
+              </span>
             </span>
           ))}
         </span>
       </p>
       {HOME.lines.map((line) => (
-        <Typography preset="heroLine" as="p" className="hero-line" key={line}>
-          {line}
-        </Typography>
+        <p className="hero-line" key={line}>
+          <Typography preset="heroLine" as="span">
+            {line}
+          </Typography>
+        </p>
       ))}
     </section>
   );

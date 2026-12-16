@@ -73,7 +73,7 @@ const RAIL_FOOT =
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
    overflows; only its bottom strip is plated so it never covers the link above. */
 const RAIL_CUE =
-  "absolute right-0 bottom-[calc(100%+2px)] z-[3] min-h-44 min-w-44 cursor-pointer items-end rounded-none border-0 bg-[linear-gradient(to_top,var(--color-surface-page)_0,var(--color-surface-page)_26px,transparent_26px)] pt-0 pr-0 pb-4 pl-12 font-mono text-[13px] leading-none tracking-[0.14em] whitespace-nowrap text-text-secondary uppercase transition-[color] duration-[180ms] ease-out hover:text-accent-text-small rail-collapsed:hidden!";
+  "absolute right-0 bottom-[calc(100%+2px)] z-[3] min-h-44 min-w-44 cursor-pointer items-end rounded-none border-0 bg-transparent bg-[linear-gradient(to_top,var(--color-surface-page)_0,var(--color-surface-page)_26px,transparent_26px)] pt-0 pr-0 pb-4 pl-12 font-mono text-[13px] leading-none tracking-[0.14em] whitespace-nowrap text-text-secondary uppercase transition-[color] duration-[180ms] ease-out hover:text-accent-text-small rail-collapsed:hidden!";
 const RAIL_TIME =
   "self-start border-0 border-t border-dotted border-border-subtle pt-8 font-mono text-[13px] text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:leading-[1.35] rail-short:self-center rail-short:border-t-0 rail-short:border-l rail-short:pt-0 rail-short:pl-8 rail-short:leading-none rail-short:whitespace-nowrap rail-short:rail-collapsed:leading-[1.35]";
 

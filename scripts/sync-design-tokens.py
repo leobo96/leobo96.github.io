@@ -4,12 +4,13 @@
 marginalia.css is the source of truth. This rewrites the value of each
 `colors.light.*`, `colors.dark.*` and `spacing.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
-leaves comments and every other line alone. It also rebuilds the palette
-and spacing tables between the `<!-- design:... -->` markers in the prose.
+leaves comments and every other line alone. It also rebuilds the palette,
+spacing, rules and responsive tables between the `<!-- design:... -->` markers in the prose.
 
   python3 scripts/sync-design-tokens.py          # rewrite DESIGN.md
   python3 scripts/sync-design-tokens.py --check  # exit 1 on drift, no write
 """
+import json
 import re
 import sys
 from pathlib import Path
@@ -128,11 +129,39 @@ def palette_table(text: str) -> str:
 
 def spacing_table(text: str) -> str:
     sp = section_rows(text, "spacing:", 2)
-    rows = ["| Token | Value | Notes |", "|---|---|---|"]
-    for key, (value, comment) in sp.items():
-        if key == "breakpoints":
+    rows = ["| Token | Value |", "|---|---|"]
+    for key, (value, _comment) in sp.items():
+        rows.append(f"| `{key}` | {value} |")
+    return "\n".join(rows)
+
+
+def json_items(text: str, header: str) -> list[dict]:
+    """Items of a list under `header`, one JSON object per line: `  - {"k": "v"}`."""
+    items, inside = [], False
+    for line in text.split("\n"):
+        if line.rstrip() == header:
+            inside = True
             continue
-        rows.append(f"| `{key}` | {value} | {comment} |")
+        if inside:
+            m = re.match(r"^\s+- (\{.*\})\s*$", line)
+            if m:
+                items.append(json.loads(m[1]))
+            elif line and not line.startswith(" "):
+                break
+    return items
+
+
+def rules_table(text: str) -> str:
+    rows = ["| ID | Rule | Applies to |", "|---|---|---|"]
+    for r in json_items(text, "rules:"):
+        rows.append(f"| `{r['id']}` | {r['rule']} | {r['applies']} |")
+    return "\n".join(rows)
+
+
+def responsive_table(text: str) -> str:
+    rows = ["| Viewport | What changes |", "|---|---|"]
+    for r in json_items(text, "responsive:"):
+        rows.append(f"| {r['at']} | {r['change']} |")
     return "\n".join(rows)
 
 
@@ -148,6 +177,8 @@ _fm_end = new.index("\n---", 4)
 _front = new[:_fm_end]
 new = fill(new, "palette", palette_table(_front))
 new = fill(new, "spacing", spacing_table(_front))
+new = fill(new, "rules", rules_table(_front))
+new = fill(new, "responsive", responsive_table(_front))
 if new != MD and not changes:
     changes.append("generated tables out of date")
 if changes:

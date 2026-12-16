@@ -118,7 +118,7 @@ export const PROJECT_GROUPS: EntryGroup[] = [
     title: 'Plannix',
     logo: { src: '/plannix-tile.webp', alt: '', width: 30, height: 30 },
     meta: 'Product Engineer · fintech, current role',
-    href: null,
+    href: 'https://plannix.co',
     teaser: [
       {
         text: 'Financial-planning product, full-stack — Hono and event-driven backends on AWS, plus the Claude Code workflow I set up for the team.',
@@ -150,57 +150,16 @@ export const PROJECT_GROUPS: EntryGroup[] = [
       title: '96 Toolkit',
       logo: { src: '/96-toolkit-logo.svg', alt: '', width: 30, height: 30, colour: true },
       meta: 'Agent toolkit · marketplace',
-      href: 'https://github.com/leobo96/96-toolkit',
+      href: 'https://leobo96.github.io/96-toolkit/',
       teaser: [
         {
           text: 'My working method, written down as one marketplace of agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. Install what you need — ',
         },
-        { text: 'Wiki', href: 'https://leobo96.github.io/96-toolkit/' },
-        { text: '. The main pieces:' },
+        { text: 'GitHub', href: 'https://github.com/leobo96/96-toolkit' },
+        { text: '.' },
       ],
     },
-    entries: [
-      {
-        title: '96 Management',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/management',
-        teaser: [{ text: 'The orchestrator: sizes each change, routes and briefs the roles, coordinates review.' }],
-      },
-      {
-        title: '96 Product',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/product',
-        teaser: [{ text: 'The product team as agents: PM, design and engineering roles, each with a parallel reviewer.' }],
-      },
-      {
-        title: '96 Visual',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/visual',
-        teaser: [{ text: 'Visual foundations, colour and typography rules, web and slide design — judged by a parallel reviewer.' }],
-      },
-      {
-        title: '96 DevEx',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/dev-ex',
-        teaser: [{ text: 'Developer experience for agents and codebase: rules into enforcement, declutter, analytics audits.' }],
-      },
-      {
-        title: '96 QA',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/qa',
-        teaser: [{ text: 'Independent verification: test architecture, suite audits by what each test protects, sign-off gate.' }],
-      },
-      {
-        title: '96 Guard',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/guard',
-        teaser: [{ text: 'Guard hooks and lint rules that stop risky commands before they run — force-push, prod, lockfiles.' }],
-      },
-      {
-        title: '96 Documentation',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/documentation',
-        teaser: [{ text: 'Docs governance: raw sources as truth, a curated wiki built from them one approved page at a time.' }],
-      },
-      {
-        title: '96 Copywriting',
-        href: 'https://github.com/leobo96/96-toolkit/tree/main/plugins/copywriting',
-        teaser: [{ text: 'Personal copy as a builder/reviewer split: drafts from a claim ledger, reviewed in a fresh context.' }],
-      },
-    ],
+    entries: [],
   },
 ]
 

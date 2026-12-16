@@ -11,7 +11,7 @@ import { Typography } from "./Typography";
  * after hydration, so there is no mismatch and no stale time is
  * ever presented as live.
  */
-export function MilanTime({ className }: { className?: string }) {
+export function MilanTime({ className, onDark }: { className?: string; onDark?: boolean }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -29,7 +29,11 @@ export function MilanTime({ className }: { className?: string }) {
 
   return (
     <span
-      className={className}
+      className={
+        onDark
+          ? `${className ?? ""} [&>span:first-child]:text-[color-mix(in_oklch,var(--color-text-on-dark)_82%,transparent)]! [&>span:last-child]:text-text-on-dark!`
+          : className
+      }
       aria-label={time ? `Milan, ${time}` : undefined}
     >
       <Typography preset="clockLabel" as="span">

@@ -49,13 +49,21 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
    every product mark is the same squircle tile before the serif
    title. Third-party marks render grayscale so brand colours never
    enter the palette; the 96* mark keeps its palette colours. */
-function EntryTitle({ entry, compact }: { entry: Entry; compact?: boolean }) {
+function EntryTitle({ entry, compact, linked }: { entry: Entry; compact?: boolean; linked?: boolean }) {
   const title = (
     <Typography preset={compact ? "entryTitleCompact" : "entryTitle"} as="span">
       {entry.title}
       {entry.logo === "asterisk" ? (
         <span className="text-vivid-once" aria-hidden="true">
           *
+        </span>
+      ) : null}
+      {linked ? (
+        <span
+          className={`${EXT_ICON} group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small`}
+          aria-hidden="true"
+        >
+          ↗
         </span>
       ) : null}
     </Typography>
@@ -167,13 +175,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
                 compact && "-my-12 py-12",
               )}
             >
-              <EntryTitle entry={entry} compact={compact} />
-              <span
-                className={`${EXT_ICON} group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small`}
-                aria-hidden="true"
-              >
-                ↗
-              </span>
+              <EntryTitle entry={entry} compact={compact} linked />
             </ExternalLink>
           ) : (
             <EntryTitle entry={entry} compact={compact} />
@@ -224,11 +226,9 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
  * compact (smaller titles, two-column grid, no link affordance):
  * the intro declares the draft state once for the whole section
  * and no per-entry draft marker repeats it (round-4 review); the
- * italic secondary titles still never read like linked plugin
- * titles. The AI group leads with 96 Toolkit, the marketplace the
- * plugins belong to, full-ledger with its asterisk lockup; the
- * eight main plugins follow compact, one entry each, without
- * outweighing the product side (16 Dec 2026).
+ * italic secondary titles still never read like linked titles.
+ * The AI group is the single 96 Toolkit entry, title linking to
+ * the wiki, GitHub linked in the body (Leonardo, 16 Dec 2026).
  */
 export function EntrySection({
   id,

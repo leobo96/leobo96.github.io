@@ -410,7 +410,7 @@ function Home() {
             </nav>
             <p className="text-[17px] text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-[color-mix(in_oklch,var(--color-text-primary)_90%,var(--color-text-secondary))] print:text-text-secondary">
               {FOOTER.colophon}{" "}
-              <MilanTime className="font-mono text-[13px] text-text-on-dark not-italic rail:hidden" />
+              <MilanTime onDark className="font-mono text-[13px] text-text-on-dark not-italic rail:hidden" />
             </p>
           </div>
         </div>

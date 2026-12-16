@@ -1,3 +1,4 @@
-/* Marginalia tokens live in marginalia.css; fonts in fonts.css. */
+/* Tokens in marginalia.css; fonts in fonts.css; legacy.css shrinks as components move to utilities. */
 @import "./fonts.css";
 @import "./marginalia.css";
+@import "./legacy.css";

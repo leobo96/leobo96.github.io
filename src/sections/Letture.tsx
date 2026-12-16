@@ -1,5 +1,6 @@
-import { LETTURE } from '../content'
-import { Section } from '../components/Section'
+import { Section } from "../components/Section";
+import { Typography } from "../components/Typography";
+import { LETTURE } from "../content";
 
 /**
  * Letture: full-column primary/secondary rows of books Leonardo
@@ -12,16 +13,49 @@ import { Section } from '../components/Section'
 export function Letture() {
   return (
     <Section id="letture" heading="Letture">
-      <p className="entries-intro">{LETTURE.intro}</p>
+      <p className="entries-intro">
+        <Typography
+          preset="entryLine"
+          weight="regular"
+          colorScheme="secondary"
+          as="span"
+        >
+          {LETTURE.intro}
+        </Typography>
+      </p>
       <ol className="book-rows">
         {LETTURE.books.map((book) => (
           <li key={book.primary} className="book-row">
-            <h3 className="book-title">{book.primary}</h3>
+            <h3 className="book-title">
+              <Typography preset="bookTitle" as="span">
+                {book.primary}
+              </Typography>
+            </h3>
             {/* Dotted leader joins title to its secondary (review86):
                 the margin note no longer floats across a void. */}
             <span className="book-leader" aria-hidden="true" />
-            <p className="book-secondary">{book.secondary}</p>
-            {book.line ? <p className="book-line">{book.line}</p> : null}
+            <p className="book-secondary">
+              <Typography
+                preset="entryLine"
+                weight="regular"
+                colorScheme="secondary"
+                as="span"
+              >
+                {book.secondary}
+              </Typography>
+            </p>
+            {book.line ? (
+              <p className="book-line">
+                <Typography
+                  preset="entryLine"
+                  weight="regular"
+                  colorScheme="secondary"
+                  as="span"
+                >
+                  {book.line}
+                </Typography>
+              </p>
+            ) : null}
           </li>
         ))}
       </ol>
@@ -29,5 +63,5 @@ export function Letture() {
           trailing space and the footer hairline close the page.
           No signature repeat, no contacts; those decisions stand. */}
     </Section>
-  )
+  );
 }

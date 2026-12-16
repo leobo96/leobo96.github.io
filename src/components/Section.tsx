@@ -1,10 +1,11 @@
-import type { ReactNode } from 'react'
+import type { ReactNode } from "react";
+import { Typography } from "../components/Typography";
 
 type SectionProps = {
-  id: string
-  heading: string
-  children: ReactNode | ((heading: ReactNode) => ReactNode)
-}
+  id: string;
+  heading: string;
+  children: ReactNode | ((heading: ReactNode) => ReactNode);
+};
 
 /**
  * Section shell: the heading is the protagonist of its section —
@@ -15,14 +16,14 @@ type SectionProps = {
  */
 export function Section({ id, heading, children }: SectionProps) {
   const headingNode = (
-    <h2 id={`${id}-heading`} className="section-heading">
+    <Typography preset="section" as="h2" id={`${id}-heading`}>
       {heading}
-    </h2>
-  )
+    </Typography>
+  );
 
   return (
     <section id={id} className="section" aria-labelledby={`${id}-heading`}>
-      {typeof children === 'function' ? (
+      {typeof children === "function" ? (
         children(headingNode)
       ) : (
         <>
@@ -31,5 +32,5 @@ export function Section({ id, heading, children }: SectionProps) {
         </>
       )}
     </section>
-  )
+  );
 }

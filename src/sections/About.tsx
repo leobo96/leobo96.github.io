@@ -1,5 +1,6 @@
-import { ABOUT } from '../content'
-import { Section } from '../components/Section'
+import { Section } from "../components/Section";
+import { Typography } from "../components/Typography";
+import { ABOUT } from "../content";
 
 /**
  * About: short identity card, portrait as marginal plate. Contact
@@ -10,30 +11,32 @@ export function About() {
   return (
     <Section id="about" heading="About">
       {(heading) => (
-      <div className="about-grid">
-        <div className="about-text">
-          {heading}
-          <div className="about-copy">
-            {ABOUT.paragraphs.map((paragraph) => (
-              <p className="about-story" key={paragraph.slice(0, 24)}>
-                {paragraph}
-              </p>
-            ))}
+        <div className="about-grid">
+          <div className="about-text">
+            {heading}
+            <div className="about-copy">
+              {ABOUT.paragraphs.map((paragraph) => (
+                <p className="about-story" key={paragraph.slice(0, 24)}>
+                  <Typography preset="body" as="span">
+                    {paragraph}
+                  </Typography>
+                </p>
+              ))}
+            </div>
           </div>
+          <figure className="about-portrait">
+            <span className="about-portrait-frame">
+              <img
+                src="/leonardo.jpg"
+                alt="Leonardo Bonaventura"
+                width={480}
+                height={640}
+                fetchPriority="high"
+              />
+            </span>
+          </figure>
         </div>
-        <figure className="about-portrait">
-          <span className="about-portrait-frame">
-            <img
-              src="/leonardo.jpg"
-              alt="Leonardo Bonaventura"
-              width={480}
-              height={640}
-              fetchPriority="high"
-            />
-          </span>
-        </figure>
-      </div>
       )}
     </Section>
-  )
+  );
 }

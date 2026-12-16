@@ -1,32 +1,32 @@
-import { useEffect, useRef, useState } from 'react'
-
-import { ABOUT, NAV_ITEMS, SIGNATURE, type NavId } from '../content'
-import type { Theme } from '../theme'
-import { MilanTime } from './MilanTime'
+import { useEffect, useRef, useState } from "react";
+import { Typography } from "../components/Typography";
+import { ABOUT, NAV_ITEMS, type NavId, SIGNATURE } from "../content";
+import type { Theme } from "../theme";
+import { MilanTime } from "./MilanTime";
 
 type SiteHeaderProps = {
-  activeId: NavId
+  activeId: NavId;
   /** True in the ≤1024px top-bar layout: aria-current is applied only
       to the nav that is actually visible, so no orphan current state
       sits in the hidden rail / top bar (round-3 review). In the rail
       layout Letture is deliberately unmarked — it stays outside the
       sidebar by decision, and no rail item claims it. */
-  theme: Theme
-  railExpanded: boolean
-  onToggleTheme: () => void
-  onToggleRail: () => void
-  onNavigate: (id: NavId) => void
-  topbar: boolean
-}
+  theme: Theme;
+  railExpanded: boolean;
+  onToggleTheme: () => void;
+  onToggleRail: () => void;
+  onNavigate: (id: NavId) => void;
+  topbar: boolean;
+};
 
 function ThemeToggle({
   theme,
   onToggleTheme,
 }: {
-  theme: Theme
-  onToggleTheme: () => void
+  theme: Theme;
+  onToggleTheme: () => void;
 }) {
-  const dark = theme === 'dark'
+  const dark = theme === "dark";
   return (
     <button
       type="button"
@@ -34,17 +34,21 @@ function ThemeToggle({
       role="switch"
       aria-checked={dark}
       aria-label="Dark mode"
-      title={dark ? 'Dark theme — switch to light' : 'Light theme — switch to dark'}
+      title={
+        dark ? "Dark theme — switch to light" : "Light theme — switch to dark"
+      }
       onClick={onToggleTheme}
     >
       <span className="theme-toggle-track" aria-hidden="true">
         <span className="theme-toggle-knob" aria-hidden="true" />
       </span>
       <span className="theme-toggle-label" aria-hidden="true">
-        {dark ? 'Dark' : 'Light'}
+        <Typography size="tiny" colorScheme="secondary" as="span">
+          {dark ? "Dark" : "Light"}
+        </Typography>
       </span>
     </button>
-  )
+  );
 }
 
 /**
@@ -75,40 +79,66 @@ export function SiteHeader({
   // (CSS) where the expanded rail actually overflows (<=438px
   // tall); activating it scrolls the rail to its end and lands
   // focus on the revealed Instagram link, then it steps aside.
-  const railRef = useRef<HTMLElement>(null)
-  const [railAtEnd, setRailAtEnd] = useState(false)
+  const railRef = useRef<HTMLElement>(null);
+  const [railAtEnd, setRailAtEnd] = useState(false);
   const syncRailEnd = () => {
-    const rail = railRef.current
+    const rail = railRef.current;
     if (rail) {
-      setRailAtEnd(rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2)
+      setRailAtEnd(rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2);
     }
-  }
+  };
   useEffect(() => {
-    syncRailEnd()
-    window.addEventListener('resize', syncRailEnd)
-    return () => window.removeEventListener('resize', syncRailEnd)
-  }, [railExpanded])
+    syncRailEnd();
+    window.addEventListener("resize", syncRailEnd);
+    return () => window.removeEventListener("resize", syncRailEnd);
+  }, [railExpanded]);
   const showRailEnd = () => {
-    const rail = railRef.current
-    if (!rail) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    rail.scrollTo({ top: rail.scrollHeight, behavior: reduced ? 'auto' : 'smooth' })
+    const rail = railRef.current;
+    if (!rail) return;
+    const reduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
+    rail.scrollTo({
+      top: rail.scrollHeight,
+      behavior: reduced ? "auto" : "smooth",
+    });
     rail
-      .querySelector<HTMLElement>('.rail-block a:last-child')
-      ?.focus({ preventScroll: true })
-  }
+      .querySelector<HTMLElement>(".rail-block a:last-child")
+      ?.focus({ preventScroll: true });
+  };
   return (
     <>
       {/* Labelled complementary landmark (review85 V06): the
           folded rail still announces what it is, and the body
           below is inert + aria-hidden while folded — display:none
           alone left the state implicit for AT. */}
-      <aside className="rail" aria-label="Sidebar" ref={railRef} onScroll={syncRailEnd}>
+      <aside
+        className="rail"
+        aria-label="Sidebar"
+        ref={railRef}
+        onScroll={syncRailEnd}
+      >
         <div className="rail-head">
-          <a className="rail-mark" href="#home" onClick={() => onNavigate('home')}>
-            {SIGNATURE.mark}
-            <span className="signature-rule rail-signature-rule" aria-hidden="true" />
-            <span className="rail-mark-note">{SIGNATURE.note}</span>
+          <a
+            className="rail-mark"
+            href="#home"
+            onClick={() => onNavigate("home")}
+          >
+            <Typography
+              preset="markSm"
+              weight="bold"
+              colorScheme="primary"
+              as="span"
+            >
+              {SIGNATURE.mark}
+            </Typography>
+            <span
+              className="signature-rule rail-signature-rule"
+              aria-hidden="true"
+            />
+            <Typography preset="markSm" colorScheme="secondary" as="span">
+              {SIGNATURE.note}
+            </Typography>
           </a>
           <button
             type="button"
@@ -119,14 +149,20 @@ export function SiteHeader({
             // accessible name and tooltip all say Fold/Open rail —
             // no Collapse/Expand/sidebar synonyms, and the visible
             // text stays inside the accessible name.
-            aria-label={railExpanded ? 'Fold rail' : 'Open rail'}
-            title={railExpanded ? 'Fold rail' : 'Open rail'}
+            aria-label={railExpanded ? "Fold rail" : "Open rail"}
+            title={railExpanded ? "Fold rail" : "Open rail"}
             onClick={onToggleRail}
           >
             {/* Context in the label itself (review-90): "Fold rail"
                 expanded; the 64px strip keeps the short "Open". */}
-            <span className="rail-toggle-label" aria-hidden="true">{railExpanded ? 'Fold rail' : 'Open'}</span>
-            <span className="rail-toggle-chevron" aria-hidden="true">{railExpanded ? '›' : '‹'}</span>
+            <span className="rail-toggle-label" aria-hidden="true">
+              <Typography size="tiny" colorScheme="secondary" as="span">
+                {railExpanded ? "Fold rail" : "Open"}
+              </Typography>
+            </span>
+            <span className="rail-toggle-chevron" aria-hidden="true">
+              {railExpanded ? "›" : "‹"}
+            </span>
           </button>
         </div>
 
@@ -136,30 +172,52 @@ export function SiteHeader({
           inert={!railExpanded}
           aria-hidden={!railExpanded || undefined}
         >
-        <nav className="site-nav" aria-label="Sections">
-          {NAV_ITEMS.filter((item) => item.id !== 'letture').map((item) => (
-            <a
-              key={item.id}
-              href={`#${item.id}`}
-              aria-current={!topbar && activeId === item.id ? 'true' : undefined}
-              onClick={() => onNavigate(item.id)}
-            >
-              {/* Label span (review91 V01): the >=44px hit box grows
+          <nav className="site-nav" aria-label="Sections">
+            {NAV_ITEMS.filter((item) => item.id !== "letture").map((item) => (
+              <a
+                key={item.id}
+                href={`#${item.id}`}
+                aria-current={
+                  !topbar && activeId === item.id ? "true" : undefined
+                }
+                onClick={() => onNavigate(item.id)}
+              >
+                {/* Label span (review91 V01): the >=44px hit box grows
                   by compensated padding; hover/current underlines
                   stay on the text, never across the padding. */}
-              <span className="nav-label">{item.label}</span>
-            </a>
-          ))}
-        </nav>
+                <Typography size="navLink" colorScheme="primary" as="span">
+                  {item.label}
+                </Typography>
+              </a>
+            ))}
+          </nav>
 
-        <div className="rail-block">
-          <p className="rail-label" aria-hidden="true">Elsewhere</p>
-          {ABOUT.links.map((link) => (
-            <a key={link.href} href={link.href} target="_blank" rel="noopener noreferrer">
-              {link.label}<span className="ext-icon" aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+          <div className="rail-block">
+            <Typography
+              preset="section"
+              weight="bold"
+              colorScheme="accent"
+              as="span"
+              aria-hidden="true"
+            >
+              Elsewhere
+            </Typography>
+            {ABOUT.links.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <Typography size="navLink" colorScheme="secondary" as="span">
+                  {link.label}
+                </Typography>
+                <span className="ext-icon" aria-hidden="true">
+                  ↗
+                </span>
+              </a>
+            ))}
+          </div>
         </div>
 
         {/* Rail foot: toggle + Milan time as one unit, so a low
@@ -170,7 +228,7 @@ export function SiteHeader({
               Hidden unless the rail overflows; gone at its end. */}
           <button
             type="button"
-            className={`rail-more-cue${railAtEnd ? ' rail-more-cue-done' : ''}`}
+            className={`rail-more-cue${railAtEnd ? " rail-more-cue-done" : ""}`}
             aria-label="Show more in sidebar"
             onClick={showRailEnd}
           >
@@ -188,19 +246,21 @@ export function SiteHeader({
           {/* No Home in the top bar (round-3 review): the hero is the
               top of the page and the bar's five labels stay >=13px
               even at 320px. */}
-          {NAV_ITEMS.filter((item) => item.id !== 'home').map((item) => (
+          {NAV_ITEMS.filter((item) => item.id !== "home").map((item) => (
             <a
               key={item.id}
               href={`#${item.id}`}
-              aria-current={topbar && activeId === item.id ? 'true' : undefined}
+              aria-current={topbar && activeId === item.id ? "true" : undefined}
               onClick={() => onNavigate(item.id)}
             >
-              <span className="nav-label">{item.label}</span>
+              <Typography size="navLink" colorScheme="primary" as="span">
+                {item.label}
+              </Typography>
             </a>
           ))}
         </nav>
         <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
       </header>
     </>
-  )
+  );
 }

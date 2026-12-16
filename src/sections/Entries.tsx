@@ -1,20 +1,46 @@
-import type { Entry, EntryGroup, Segment } from '../content'
-import { Section } from '../components/Section'
+import { ExternalLink } from "../components/ExternalLink";
+import { Section } from "../components/Section";
+import { Typography } from "../components/Typography";
+import type { Entry, EntryGroup, Segment } from "../content";
 
 function Segments({ segments }: { segments: Segment[] }) {
   return (
     <>
       {segments.map((segment, i) =>
         segment.href ? (
-          <a key={i} className="entry-inline-link" href={segment.href} target="_blank" rel="noopener noreferrer">
-            {segment.text}<span className="ext-icon" aria-hidden="true">↗</span>
-          </a>
+          <ExternalLink
+            key={i}
+            className="entry-inline-link"
+            href={segment.href}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Typography
+              size="entryLine"
+              weight="regular"
+              colorScheme="secondary"
+              as="span"
+            >
+              {segment.text}
+            </Typography>
+            <span className="ext-icon" aria-hidden="true">
+              ↗
+            </span>
+          </ExternalLink>
         ) : (
-          <span key={i}>{segment.text}</span>
+          <Typography
+            size="entryLine"
+            weight="regular"
+            colorScheme="secondary"
+            as="span"
+            key={i}
+          >
+            {segment.text}
+          </Typography>
         ),
       )}
     </>
-  )
+  );
 }
 
 function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
@@ -23,15 +49,15 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
      (review79): poster and text share top and bottom edges instead
      of the teaser ending halfway down the poster. The trailing
      full stop that followed the link goes with it. */
-  const hasFigure = Boolean(entry.image && entry.href)
+  const hasFigure = Boolean(entry.image && entry.href);
   const teaserSegments = hasFigure
     ? entry.teaser.filter(
-        (segment) => !segment.href && segment.text.trim() !== '.',
+        (segment) => !segment.href && segment.text.trim() !== ".",
       )
-    : entry.teaser
+    : entry.teaser;
   const figureLinkSegments = hasFigure
     ? entry.teaser.filter((segment) => segment.href)
-    : []
+    : [];
   const figure =
     entry.image && entry.href ? (
       /* The figure is proof and a mouse route to the same URL as
@@ -45,7 +71,8 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
         <a
           className="entry-figure-link"
           href={entry.href}
-          target="_blank" rel="noopener noreferrer"
+          target="_blank"
+          rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
         >
@@ -61,27 +88,48 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
         </a>
         <figcaption>{entry.image.caption}</figcaption>
       </figure>
-    ) : null
+    ) : null;
 
   return (
     <li
       className={[
-        'entry',
-        entry.href ? 'entry-linked' : 'entry-unpublished',
-        compact ? 'entry-compact' : '',
-        figure ? 'entry-with-figure' : '',
+        "entry",
+        entry.href ? "entry-linked" : "entry-unpublished",
+        compact ? "entry-compact" : "",
+        figure ? "entry-with-figure" : "",
       ]
         .filter(Boolean)
-        .join(' ')}
+        .join(" ")}
     >
       <div className="entry-body">
         <h3 className="entry-title">
           {entry.href ? (
-            <a href={entry.href} target="_blank" rel="noopener noreferrer">
-              {entry.title}<span className="ext-icon" aria-hidden="true">↗</span>
-            </a>
+            <ExternalLink
+              href={entry.href}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <Typography
+                size="entryTitle"
+                weight="bold"
+                colorScheme="primary"
+                as="span"
+              >
+                {entry.title}
+              </Typography>
+              <span className="ext-icon" aria-hidden="true">
+                ↗
+              </span>
+            </ExternalLink>
           ) : (
-            entry.title
+            <Typography
+              size="entryTitle"
+              weight="bold"
+              colorScheme="primary"
+              as="span"
+            >
+              {entry.title}
+            </Typography>
           )}
         </h3>
         {entry.meta ? (
@@ -89,10 +137,12 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
             {/* Segments stay whole (review87): Plannix's role line
                 fits 390px, and at 320px wraps between segments,
                 never after the comma. */}
-            {entry.meta.split(' · ').map((segment, i) => (
+            {entry.meta.split(" · ").map((segment, i) => (
               <span key={segment}>
-                {i > 0 ? ' · ' : null}
-                <span className="entry-meta-segment">{segment}</span>
+                {i > 0 ? " · " : null}
+                <Typography size="label" colorScheme="secondary" as="span">
+                  {segment}
+                </Typography>
               </span>
             ))}
           </p>
@@ -108,7 +158,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
       </div>
       {figure}
     </li>
-  )
+  );
 }
 
 /**
@@ -134,39 +184,67 @@ export function EntrySection({
   groups,
   compact = false,
 }: {
-  id: string
-  heading: string
-  intro?: string
-  entries?: Entry[]
-  groups?: EntryGroup[]
-  compact?: boolean
+  id: string;
+  heading: string;
+  intro?: string;
+  entries?: Entry[];
+  groups?: EntryGroup[];
+  compact?: boolean;
 }) {
   return (
     <Section id={id} heading={heading}>
-      {intro ? <p className="entries-intro">{intro}</p> : null}
-      {groups
-        ? groups.map(({ group, intro: groupIntro, compact: groupCompact, entries: groupEntries }) => (
+      {intro ? (
+        <p className="entries-intro">
+          <Typography
+            preset="entryLine"
+            weight="regular"
+            colorScheme="secondary"
+            as="span"
+          >
+            {intro}
+          </Typography>
+        </p>
+      ) : null}
+      {groups ? (
+        groups.map(
+          ({
+            group,
+            intro: groupIntro,
+            compact: groupCompact,
+            entries: groupEntries,
+          }) => (
             <div key={group} className="entry-group">
-              <h3 className="entry-group-heading">{group}</h3>
+              <h3 className="entry-group-heading">
+                <Typography size="label" colorScheme="secondary" as="span">
+                  {group}
+                </Typography>
+              </h3>
               {groupIntro ? (
                 <p className="entry-group-intro">
                   <Segments segments={groupIntro} />
                 </p>
               ) : null}
-              <ol className={groupCompact ? 'entries entries-compact' : 'entries'}>
+              <ol
+                className={groupCompact ? "entries entries-compact" : "entries"}
+              >
                 {groupEntries.map((entry) => (
-                  <EntryItem key={entry.title} entry={entry} compact={groupCompact} />
+                  <EntryItem
+                    key={entry.title}
+                    entry={entry}
+                    compact={groupCompact}
+                  />
                 ))}
               </ol>
             </div>
-          ))
-        : (
-          <ol className={compact ? 'entries entries-compact' : 'entries'}>
-            {(entries ?? []).map((entry) => (
-              <EntryItem key={entry.title} entry={entry} compact={compact} />
-            ))}
-          </ol>
-        )}
+          ),
+        )
+      ) : (
+        <ol className={compact ? "entries entries-compact" : "entries"}>
+          {(entries ?? []).map((entry) => (
+            <EntryItem key={entry.title} entry={entry} compact={compact} />
+          ))}
+        </ol>
+      )}
     </Section>
-  )
+  );
 }

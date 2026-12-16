@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useState } from "react";
+
+import { Typography } from "./Typography";
 
 /**
  * The one live datum in the marginalia (Leonardo, 12 Dec 2026): the
@@ -10,25 +12,32 @@ import { useEffect, useState } from 'react'
  * ever presented as live.
  */
 export function MilanTime({ className }: { className?: string }) {
-  const [time, setTime] = useState<string | null>(null)
+  const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
     const format = () =>
-      new Intl.DateTimeFormat('en-GB', {
-        hour: '2-digit',
-        minute: '2-digit',
+      new Intl.DateTimeFormat("en-GB", {
+        hour: "2-digit",
+        minute: "2-digit",
         hour12: false,
-        timeZone: 'Europe/Rome',
-      }).format(new Date())
-    setTime(format())
-    const id = window.setInterval(() => setTime(format()), 30_000)
-    return () => window.clearInterval(id)
-  }, [])
+        timeZone: "Europe/Rome",
+      }).format(new Date());
+    setTime(format());
+    const id = window.setInterval(() => setTime(format()), 30_000);
+    return () => window.clearInterval(id);
+  }, []);
 
   return (
-    <span className={className} aria-label={time ? `Milan, ${time}` : undefined}>
-      <span className="milan-label">Milan </span>
-      <span className="milan-value">{time ?? '--:--'}</span>
+    <span
+      className={className}
+      aria-label={time ? `Milan, ${time}` : undefined}
+    >
+      <Typography size="label" colorScheme="secondary" as="span">
+        Milan{" "}
+      </Typography>
+      <Typography size="markSm" weight="bold" colorScheme="primary" as="span">
+        {time ?? "--:--"}
+      </Typography>
     </span>
-  )
+  );
 }

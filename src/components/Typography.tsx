@@ -1,16 +1,9 @@
-import type { SVGProps } from "react";
-
 /* ------------------------------------------------------------------ */
 /*  Design tokens — from src/styles/tokens.css (oklch custom props)   */
 /* ------------------------------------------------------------------ */
 
 export type ColorScheme =
-  | "primary"
-  | "secondary"
-  | "muted"
-  | "accent"
-  | "accent-fill"
-  | "on-dark";
+  "primary" | "secondary" | "muted" | "accent" | "accent-fill" | "on-dark";
 
 const COLOR_SCHEME_CLASSES: Record<ColorScheme, string> = {
   primary: "text-text-primary",

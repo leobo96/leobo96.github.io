@@ -59,6 +59,15 @@ const RAIL_LINK_BASE =
   "inline-flex min-h-48 items-center py-12 rail-850:min-h-44 rail-short:min-h-44 rail-640:whitespace-nowrap rail:[@media(max-width:1100px)]:whitespace-nowrap";
 const RAIL_NAV_LINK = `${RAIL_LINK_BASE} -mr-12 min-w-44 pr-12 no-underline`;
 const RAIL_ELSEWHERE_LINK = `${RAIL_LINK_BASE} underline decoration-accent-primary decoration-1 underline-offset-[3px] text-text-secondary hover:text-accent-text-small rail-640:last:col-span-full`;
+/* Elsewhere label: a dotted rule spans the block, so it ends at the widest link. */
+const RAIL_LABEL =
+  "mb-8 justify-self-stretch border-0 border-t border-dotted border-border-subtle pt-16 rail-850:mb-4 rail-850:pt-12 rail-short:mb-2 rail-short:pt-8 rail-640:col-span-full rail-640:mb-0 rail-479:pt-4";
+/* Nav label underline: the 2px current rule or the 1px hover rule sits on the label only,
+   never across the hit padding. */
+const LABEL_CURRENT =
+  "text-text-primary [&>span]:underline [&>span]:decoration-accent-primary [&>span]:decoration-2 [&>span]:underline-offset-[5px]";
+const LABEL_HOVER =
+  "text-text-secondary hover:text-accent-text-small hover:[&>span]:underline hover:[&>span]:decoration-accent-primary hover:[&>span]:decoration-1 hover:[&>span]:underline-offset-[3px]";
 const RAIL_FOOT =
   "flex flex-col gap-8 border-0 border-t border-dotted border-border-subtle pt-16 rail-collapsed:mt-auto rail-collapsed:items-start rail-850:gap-12 rail-850:pt-12 rail-short:sticky rail-short:bottom-0 rail-short:z-[2] rail-short:flex-row rail-short:items-center rail-short:gap-8 rail-short:bg-surface-page rail-short:pt-8 rail-short:pb-2 rail-short:rail-collapsed:flex-col rail-short:rail-collapsed:items-start rail-short:rail-collapsed:gap-8 rail-640:pt-8 rail-640:pb-0 rail-479:pt-4";
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
@@ -249,7 +258,7 @@ export function SiteHeader({
                 <a
                   key={item.id}
                   href={`#${item.id}`}
-                  className={`${RAIL_NAV_LINK} ${!topbar && activeId === item.id ? "text-text-primary" : "text-text-secondary hover:text-accent-text-small"}`}
+                  className={`${RAIL_NAV_LINK} ${!topbar && activeId === item.id ? LABEL_CURRENT : LABEL_HOVER}`}
                   aria-current={
                     !topbar && activeId === item.id ? "true" : undefined
                   }
@@ -266,9 +275,11 @@ export function SiteHeader({
           </nav>
 
           <div className={RAIL_BLOCK} id="rail-elsewhere">
-            <Typography preset="railHeading" as="span" aria-hidden="true">
-              Elsewhere
-            </Typography>
+            <div className={RAIL_LABEL}>
+              <Typography preset="railHeading" as="span" aria-hidden="true">
+                Elsewhere
+              </Typography>
+            </div>
             {aboutLinks.map((link) => (
               <a
                 key={link.href}
@@ -327,7 +338,7 @@ export function SiteHeader({
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className={`${BAR_LINK} ${topbar && activeId === item.id ? "text-text-primary" : "text-text-secondary"}`}
+                className={`${BAR_LINK} ${topbar && activeId === item.id ? LABEL_CURRENT : "text-text-secondary"}`}
                 aria-current={
                   topbar && activeId === item.id ? "true" : undefined
                 }

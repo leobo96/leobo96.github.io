@@ -1,4 +1,5 @@
-import { HOME, SIGNATURE } from '../content'
+import { Typography } from "../components/Typography";
+import { HOME, SIGNATURE } from "../content";
 
 /**
  * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
@@ -12,25 +13,51 @@ import { HOME, SIGNATURE } from '../content'
 export function Hero() {
   return (
     <section id="home" className="section hero" aria-labelledby="home-heading">
-      <p className="signature hero-signature" aria-hidden="true">
-        <span className="signature-mark">{SIGNATURE.mark}</span>
-        <span className="signature-rule" />
-        <span className="signature-note">{SIGNATURE.note}</span>
-      </p>
-      <h1 id="home-heading">{HOME.name}</h1>
+      <span className="signature hero-signature" aria-hidden="true">
+        <Typography
+          preset="markSm"
+          weight="bold"
+          colorScheme="secondary"
+          as="span"
+        >
+          {SIGNATURE.mark}
+        </Typography>
+      </span>
+      <span className="signature-rule" />
+      <span className="signature-note" aria-hidden="true">
+        <Typography size="markSm" colorScheme="secondary" as="span">
+          {SIGNATURE.note}
+        </Typography>
+      </span>
+      <Typography preset="hero" as="h1" id="home-heading">
+        {HOME.name}
+      </Typography>
       <p className="hero-title-line">
-        {HOME.titleSegments.map((segment, i) => (
-          <span key={segment}>
-            {i > 0 ? <span className="hero-title-sep"> · </span> : null}
-            <span className="hero-title-segment">{segment}</span>
-          </span>
-        ))}
+        <Typography preset="lead" as="span">
+          {HOME.titleSegments.map((segment, i) => (
+            <span key={segment}>
+              {i > 0 ? <span className="hero-title-sep"> · </span> : null}
+              <span className="hero-title-segment">
+                <Typography
+                  size="entryTitle"
+                  weight="bold"
+                  colorScheme="primary"
+                  as="span"
+                >
+                  {segment}
+                </Typography>
+              </span>
+            </span>
+          ))}
+        </Typography>
       </p>
       {HOME.lines.map((line) => (
         <p className="hero-line" key={line}>
-          {line}
+          <Typography preset="lead" as="span">
+            {line}
+          </Typography>
         </p>
       ))}
     </section>
-  )
+  );
 }

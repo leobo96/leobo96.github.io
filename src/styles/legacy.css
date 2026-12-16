@@ -210,30 +210,6 @@ ol {
   margin-top: var(--spacing-4);
 }
 
-.hero-signature {
-  margin-bottom: var(--spacing-24);
-}
-
-.hero-signature .signature-mark {
-  font-size: 20px;
-}
-
-.hero-signature .signature-rule {
-  margin-top: var(--spacing-8);
-}
-
-/* One signature per screen (review-cento N-01): above 1024px the sticky
-   rail already carries the LB signature (the clickable running head),
-   so the hero frontispiece copy steps aside instead of duplicating it
-   co-visibly. At ≤1024px the rail is gone and the hero copy returns.
-   Milan time follows the same rule (adversarial review): rail on
-   desktop, footer only where the rail is absent. */
-@media (min-width: 1025px) {
-  .hero-signature {
-    display: none;
-  }
-}
-
 .rail-signature-rule {
   margin-top: var(--spacing-8);
 }
@@ -292,16 +268,6 @@ main {
   letter-spacing: -0.01em;
   color: var(--color-text-primary);
   margin-bottom: var(--spacing-28);
-}
-
-/* Sober composition variation between sections (adversarial review:
-   one monotone ledger for 6197px). About is the photo plate, Projects
-   the full ledger, Notes a compact two-column grid, Stack the mark
-   grid with an open inventory, Letture narrow title—author rows.
-   The quieter sections also breathe less. */
-#about {
-  padding-block: var(--spacing-64);
-  scroll-margin-top: 16px; /* heading lands with the others */
 }
 
 #notes {
@@ -500,17 +466,6 @@ html[data-rail="collapsed"] .rail-toggle {
   border-top: 1px dotted var(--color-border-subtle);
 }
 
-html[data-rail="collapsed"] .rail .theme-toggle {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: var(--spacing-8);
-  padding: 0;
-}
-
-html[data-rail="collapsed"] .rail .theme-toggle-label {
-  min-width: 0;
-}
-
 .rail-mark {
   font-family: var(--font-serif);
   font-weight: 600;
@@ -651,123 +606,6 @@ html[data-rail="collapsed"] .rail-mark {
 .mobile-bar {
   display: none;
 }
-
-/* --- Theme toggle ---------------------------------------------------------- */
-/* Hidden without JS: the page is light and complete. */
-.theme-toggle {
-  display: none;
-}
-
-html.js .theme-toggle {
-  display: inline-flex;
-}
-
-.theme-toggle {
-  align-items: center;
-  gap: var(--spacing-8);
-  min-height: 44px;
-  min-width: 44px;
-  padding: 0 var(--spacing-4);
-  background: none;
-  border: 0;
-  cursor: pointer;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
-  color: var(--color-text-primary);
-}
-
-/* Marginalia plate: a hairline rectangle with a square knob — the
-   ledger's own geometry (dotted rules, square poster corners), not
-   a pill. The word beside it names the current state in both
-   layouts; aria-checked carries it for AT. */
-.theme-toggle-track {
-  flex: none;
-  position: relative;
-  width: 36px;
-  height: 18px;
-  border: 1px solid var(--color-toggle-track);
-  border-radius: 2px;
-  background: transparent;
-  transition: border-color var(--duration-hover) var(--ease-out);
-}
-
-.theme-toggle-knob {
-  position: absolute;
-  top: 2px;
-  left: 2px;
-  width: 14px;
-  height: 12px;
-  border-radius: 1px;
-  /* Hollow in light (review85 V07): paper fill, ink edge — the
-     state reads before the word does. Filled turquoise in dark. */
-  background: var(--color-toggle-knob);
-  box-shadow: inset 0 0 0 1.5px var(--color-toggle-knob-edge);
-  transition:
-    transform var(--duration-hover) var(--ease-out),
-    background-color var(--duration-hover) var(--ease-out),
-    box-shadow var(--duration-hover) var(--ease-out);
-}
-
-.theme-toggle[aria-checked="true"] .theme-toggle-track {
-  border-color: var(--color-toggle-track-on);
-}
-
-.theme-toggle[aria-checked="true"] .theme-toggle-knob {
-  transform: translateX(16px);
-  background: var(--color-toggle-knob-on);
-  box-shadow: none;
-}
-
-.theme-toggle-label {
-  min-width: 5ch;
-  text-align: left;
-}
-
-/* --- Real-material anchors: portrait + proof screenshot --------------------
-   The LinkedIn portrait lives in About as a marginal plate, not in the
-   typographic hero. Variant A clean (adversarial review 12 Dec 2026):
-   full frame uncropped, 4px radius, hairline border, and nothing else —
-   no filter, no shadow, no overlay, no Ken Burns. The proof screenshot
-   is cropped in CSS (the white right field and the cut-off poster
-   row go), warmed toward Carta and desaturated so its orange UI
-   stops shouting over the palette. It is proof, not a link, so it
-   is a declared-width plate recropped at the source (round-3). */
-.about-portrait {
-  grid-area: portrait;
-  position: relative;
-  width: min(216px, 100%);
-  justify-self: start;
-  margin: 0;
-}
-.about-portrait-frame {
-  position: relative;
-  display: block;
-  overflow: hidden;
-  aspect-ratio: 3 / 4;
-  border: 1px solid color-mix(in oklch, var(--color-text-secondary) 24%, transparent);
-  border-radius: 4px;
-}
-.about-portrait img {
-  display: block;
-  width: 100%;
-  height: auto;
-  aspect-ratio: 3 / 4;
-  object-fit: contain;
-}
-
-/* Dark only (Leonardo, 15 Dec 2026): keep the portrait saturated,
-   coherent with the bright dark accents — the earlier sober
-   desaturation (brightness(0.7) saturate(0.44)) washed it out.
-   Only a slight brightness settle so the pale wall/shirt do not
-   glare on Carbone; shape A untouched, light stays unfiltered. */
-[data-theme="dark"] .about-portrait img {
-  filter: brightness(0.94) saturate(1.04) contrast(1.01);
-}
-
-[data-theme="dark"] .about-portrait-frame {
-  border-color: color-mix(in oklch, var(--color-text-secondary) 36%, transparent);
-}
 .entry-figure figcaption {
   font-family: var(--font-mono);
   font-size: 13px;
@@ -859,90 +697,6 @@ html.js .theme-toggle {
 [data-theme="dark"] .entry-figure img {
   /* Sobered further (review79): no glare, no pink cast on Carbone. */
   filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
-}
-/* --- Hero frontispiece ----------------------------------------------------- */
-.hero {
-  /* Tighter than the old 96px top: the typographic hero carried a
-     tall void above and below (round-3 review). */
-  padding-block: var(--spacing-72) var(--spacing-56);
-}
-
-.hero h1 {
-  line-height: 1.05;
-}
-
-/* The job title is the subtitle, protagonist under the name
-   (Leonardo, 12 Dec 2026: the psychology lead is gone). */
-.hero-title-line {
-  font-weight: 600;
-  /* One step below the 30px section H2 (27px mobile): the subtitle
-     no longer ties the section headings (round-3 review). */
-  font-size: clamp(21px, 2.6vw, 26px);
-  line-height: 1.3;
-  /* Ink, not link blue (review-90): the exact title is a statement,
-     not a route — accent colour here was a false affordance. */
-  color: var(--color-text-primary);
-  margin-top: var(--spacing-16);
-}
-
-/* Two nowrap segments: the break, when it comes, falls before the
-   middot segment — the middot is never orphaned at a line start. */
-.hero-title-segment {
-  white-space: nowrap;
-}
-
-/* Middot is its own span (review87, mirroring the Architecture
-   segments): when the title stacks on a phone the separator goes
-   with the break — no middot dangling at a line end. The stack
-   breakpoint is where the joined title stops fitting one line
-   (review90: at 481-522px it wrapped with the middot dangling
-   at the first line's end). */
-@media (max-width: 522px) {
-  .hero-title-segment {
-    display: block;
-  }
-
-  .hero-title-sep {
-    display: none;
-  }
-}
-
-.hero-line {
-  line-height: 1.55;
-  /* Balanced wrap (review79): no orphan "at Plannix." on mobile. */
-  text-wrap: balance;
-  color: var(--color-text-secondary);
-  margin-top: var(--spacing-16);
-  max-width: 34em;
-}
-
-/* --- About ----------------------------------------------------------------- */
-.about-grid {
-  display: grid;
-  grid-template-columns: 216px minmax(0, 1fr);
-  grid-template-areas: "portrait copy";
-  column-gap: var(--spacing-44);
-  /* Whole right column (heading + copy) centred vertically on
-     the photo frame. About is the one section whose heading sits in
-     the content column, because the portrait defines its measure. */
-  align-items: center;
-}
-
-.about-text {
-  grid-area: copy;
-}
-
-.about-text .section-heading {
-  margin-bottom: var(--spacing-28);
-}
-
-.about-story {
-  max-width: 36em;
-  margin-bottom: var(--spacing-16);
-}
-
-.about-story:last-child {
-  margin-bottom: 0;
 }
 
 /* --- Entries: Projects ledger, Notes compact grid --------------------------
@@ -1707,10 +1461,6 @@ a.stack-name:hover {
     align-items: center;
   }
 
-  .mobile-bar .theme-toggle {
-    padding: 0;
-  }
-
   .mobile-nav a[aria-current="true"] {
     color: var(--color-text-primary);
   }
@@ -1731,17 +1481,9 @@ a.stack-name:hover {
     scroll-margin-top: 16px;
   }
 
-  #about {
-    scroll-margin-top: 24px;
-  }
-
   #notes,
   #letture {
     scroll-margin-top: 32px;
-  }
-
-  .hero {
-    padding-block: var(--spacing-48) var(--spacing-44);
   }
 }
 
@@ -1761,12 +1503,6 @@ a.stack-name:hover {
     gap: var(--spacing-2) var(--spacing-28);
     padding-right: 0;
   }
-
-  .mobile-bar .theme-toggle {
-    margin-left: auto;
-    border-left: 1px dotted var(--color-border-subtle);
-    padding-left: var(--spacing-20);
-  }
 }
 
 @media (max-width: 640px) {
@@ -1782,10 +1518,6 @@ a.stack-name:hover {
 
   /* Phone anchor: heading lands ~84px, inside the 96px band. */
   .section {
-    scroll-margin-top: 36px;
-  }
-
-  #about {
     scroll-margin-top: 36px;
   }
 
@@ -1828,11 +1560,6 @@ a.stack-name:hover {
     padding-inline: var(--spacing-24);
   }
 
-  .about-grid {
-    grid-template-columns: 184px minmax(0, 1fr);
-    column-gap: var(--spacing-32);
-  }
-
   .entries-compact {
     column-gap: var(--spacing-32);
   }
@@ -1852,61 +1579,7 @@ a.stack-name:hover {
     gap: var(--spacing-2) var(--spacing-16);
   }
 
-  /* Phone toggle form (review-90): the state word plus a square
-     marker — the plate would crowd the one-row bar, the word
-     never goes. Same switch, same >=44px target. The dotted
-     separator the tablet bar already had (review94): the toggle
-     is not a sixth nav item at phone widths either. */
-  .mobile-bar .theme-toggle {
-    border-left: 1px dotted var(--color-border-subtle);
-    padding-left: var(--spacing-16);
-  }
-
-  .mobile-bar .theme-toggle-track {
-    display: none;
-  }
-
-  .mobile-bar .theme-toggle-label::before {
-    content: "";
-    display: inline-block;
-    width: 9px;
-    height: 9px;
-    margin-right: var(--spacing-8);
-    border-radius: 1px;
-    /* Same hollow/filled state language as the plate knob. */
-    background: var(--color-toggle-knob);
-    box-shadow: inset 0 0 0 1.5px var(--color-toggle-knob-edge);
-    vertical-align: -1px;
-  }
-
-  .mobile-bar .theme-toggle[aria-checked="true"] .theme-toggle-label::before {
-    background: var(--color-toggle-knob-on);
-    box-shadow: none;
-  }
-
   .section-heading {
-  }
-
-  .hero {
-    padding-block: var(--spacing-40) var(--spacing-40);
-  }
-
-  .hero-signature {
-    margin-bottom: var(--spacing-16);
-  }
-
-  /* Hero balance (review90): at 20px the balanced line broke
-     into a narrow 191/166px column inside the 350px measure at
-     390px, void to its right. At 19px it takes the full measure
-     on one line at 390px and still balances into two even lines
-     below that — never the pretty-wrap orphan "at Plannix." */
-  .hero-line {
-    font-size: 19px;
-    letter-spacing: -0.005em;
-  }
-
-  #about {
-    padding-block: var(--spacing-48);
   }
 
   #notes {
@@ -1935,40 +1608,6 @@ a.stack-name:hover {
 
   .entry-compact .entry-title {
     margin-bottom: var(--spacing-4);
-  }
-
-  .about-grid {
-    grid-template-columns: minmax(0, 1fr);
-    grid-template-areas:
-      "heading"
-      "copy"
-      "portrait";
-    row-gap: var(--spacing-20);
-    align-items: start;
-    padding-bottom: 0;
-  }
-
-  /* Mobile: heading, copy, portrait stack in that order. */
-  .about-text {
-    display: contents;
-  }
-
-  .about-text .section-heading {
-    grid-area: heading;
-    margin-bottom: 0;
-  }
-
-  .about-copy {
-    grid-area: copy;
-    padding-top: 0;
-  }
-
-  .about-portrait {
-    /* Flush left on the copy axis, widened (review79):
-       min(240px, 66vw) — the 208px plate left a 142px void at
-       390px. Shape A unchanged. */
-    width: min(240px, 66vw);
-    justify-self: start;
   }
 
   body {
@@ -2119,9 +1758,6 @@ a.stack-name:hover {
 
 /* --- Print ----------------------------------------------------------------- */
 @media print {
-  .hero-signature {
-    display: flex;
-  }
 
   /* The inventory prints in full where the engine allows forcing
      closed <details> content visible. */
@@ -2135,7 +1771,6 @@ a.stack-name:hover {
 
   .rail,
   .mobile-bar,
-  .theme-toggle,
   .rail-toggle,
   .skip-link {
     display: none !important;
@@ -2163,12 +1798,6 @@ a.stack-name:hover {
     padding-inline: var(--spacing-12);
   }
 
-  /* Track flush right in the 44px button, so its visual right margin
-     equals the bar's left padding (review-correzione micro-observation). */
-  .mobile-bar .theme-toggle {
-    justify-content: flex-end;
-  }
-
   .mobile-nav {
     font-size: 13px;
     /* Tracking pays for the toggle separator (review94): at
@@ -2179,17 +1808,6 @@ a.stack-name:hover {
 
   .mobile-nav a {
     gap: var(--spacing-4);
-  }
-
-  .mobile-bar .theme-toggle {
-    flex: none;
-    gap: var(--spacing-8);
-    padding-left: var(--spacing-8);
-  }
-
-  .mobile-bar .theme-toggle-label {
-    min-width: 0;
-    white-space: nowrap;
   }
 }
 
@@ -2210,20 +1828,8 @@ a.stack-name:hover {
     gap: var(--spacing-2) var(--spacing-8);
   }
 
-  .mobile-bar .theme-toggle {
-    padding-left: var(--spacing-8);
-  }
-
   .mobile-nav a {
     gap: var(--spacing-2);
-  }
-
-  .mobile-bar .theme-toggle {
-    gap: var(--spacing-4);
-  }
-
-  .mobile-bar .theme-toggle-label::before {
-    margin-right: var(--spacing-4);
   }
 }
 
@@ -2495,11 +2101,6 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     background: var(--color-surface-page);
   }
 
-  .rail .theme-toggle {
-    padding: 0;
-    gap: var(--spacing-8);
-  }
-
   .rail-foot .rail-time {
     white-space: nowrap;
     /* Row form (review86 V07): the separator turns with the foot.
@@ -2513,10 +2114,6 @@ html[data-rail="collapsed"] .rail-time .milan-label {
     border-left: 1px dotted var(--color-border-subtle);
     padding-top: 0;
     padding-left: var(--spacing-8);
-  }
-
-  .rail-foot .theme-toggle-label {
-    line-height: 1;
   }
 
   html[data-rail="collapsed"] .rail-head {

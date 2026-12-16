@@ -13,8 +13,15 @@ import { useContent } from "../hooks/useContent";
 export function Hero() {
   const { HOME, SIGNATURE } = useContent();
   return (
-    <section id="home" className="section hero" aria-labelledby="home-heading">
-      <span className="signature hero-signature" aria-hidden="true">
+    <section
+      id="home"
+      className="section hero pt-72 pb-56 max-rail:pt-48 max-rail:pb-44 max-phone:py-40"
+      aria-labelledby="home-heading"
+    >
+      <span
+        className="signature hero-signature mb-24 max-phone:mb-16 rail:hidden print:flex"
+        aria-hidden="true"
+      >
         <Typography preset="signatureMark" as="span">
           {SIGNATURE.mark}
         </Typography>
@@ -28,12 +35,14 @@ export function Hero() {
       <Typography preset="name" as="h1" id="home-heading">
         {HOME.name}
       </Typography>
-      <p className="hero-title-line">
+      <p className="mt-16 text-[clamp(21px,2.6vw,26px)] leading-[1.3] font-semibold text-text-primary">
         <span>
           {HOME.titleSegments.map((segment, i) => (
             <span key={segment}>
-              {i > 0 ? <span className="hero-title-sep"> · </span> : null}
-              <span className="hero-title-segment">
+              {i > 0 ? (
+                <span className="[@media(max-width:522px)]:hidden"> · </span>
+              ) : null}
+              <span className="whitespace-nowrap [@media(max-width:522px)]:block">
                 <Typography preset="jobTitle" as="span">
                   {segment}
                 </Typography>
@@ -43,7 +52,10 @@ export function Hero() {
         </span>
       </p>
       {HOME.lines.map((line) => (
-        <p className="hero-line" key={line}>
+        <p
+          className="mt-16 max-w-[34em] leading-[1.55] text-balance text-text-secondary max-phone:text-[19px] max-phone:tracking-[-0.005em]"
+          key={line}
+        >
           <Typography preset="heroLine" as="span">
             {line}
           </Typography>

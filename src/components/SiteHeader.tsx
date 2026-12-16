@@ -22,18 +22,33 @@ type SiteHeaderProps = {
   signature: { mark: string; note: string };
 };
 
+const TOGGLE_BASE =
+  "group hidden min-h-44 min-w-44 cursor-pointer items-center gap-8 border-0 bg-transparent px-4 py-0 font-mono text-[13px] tracking-[0.04em] text-text-primary js:inline-flex print:hidden!";
+/* Rail: stacks in the 64px collapsed strip, tightens on a short viewport. */
+const TOGGLE_RAIL =
+  "rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:p-0 rail-short:p-0";
+/* Top bar: a dotted divider from tablet down, the plate becomes a small square on phones. */
+const TOGGLE_BAR =
+  "max-rail:p-0 tablet:ml-auto tablet:border-l tablet:border-dotted tablet:border-border-subtle tablet:pl-20 max-phone:border-l max-phone:border-dotted max-phone:border-border-subtle max-phone:pl-16 narrow:flex-none narrow:justify-end narrow:pl-8 tiny:gap-4 tiny:pl-8";
+const LABEL_RAIL = "rail-collapsed:min-w-0 rail-short:leading-none";
+const LABEL_BAR =
+  "narrow:min-w-0 narrow:whitespace-nowrap max-phone:before:mr-8 max-phone:before:inline-block max-phone:before:h-[9px] max-phone:before:w-[9px] max-phone:before:rounded-[1px] max-phone:before:bg-toggle-knob max-phone:before:align-[-1px] max-phone:before:shadow-[inset_0_0_0_1.5px_var(--color-toggle-knob-edge)] max-phone:before:content-[''] max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none tiny:before:mr-4";
+
 function ThemeToggle({
   theme,
   onToggleTheme,
+  placement,
 }: {
   theme: Theme;
   onToggleTheme: () => void;
+  placement: "rail" | "bar";
 }) {
+  const bar = placement === "bar";
   const dark = theme === "dark";
   return (
     <button
       type="button"
-      className="theme-toggle"
+      className={`${TOGGLE_BASE} ${bar ? TOGGLE_BAR : TOGGLE_RAIL}`}
       role="switch"
       aria-checked={dark}
       aria-label="Dark mode"
@@ -42,10 +57,19 @@ function ThemeToggle({
       }
       onClick={onToggleTheme}
     >
-      <span className="theme-toggle-track" aria-hidden="true">
-        <span className="theme-toggle-knob" aria-hidden="true" />
+      <span
+        className={`relative w-[36px] h-[18px] flex-none rounded-[2px] border border-toggle-track bg-transparent transition-[border-color] duration-[var(--duration-hover)] ease-out group-aria-checked:border-toggle-track-on${bar ? " max-phone:hidden" : ""}`}
+        aria-hidden="true"
+      >
+        <span
+          className="absolute top-2 left-2 h-[12px] w-[14px] rounded-[1px] bg-toggle-knob shadow-[inset_0_0_0_1.5px_var(--color-toggle-knob-edge)] transition-[translate,background-color,box-shadow] duration-[var(--duration-hover)] ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none"
+          aria-hidden="true"
+        />
       </span>
-      <span className="theme-toggle-label" aria-hidden="true">
+      <span
+        className={`min-w-[5ch] text-left ${bar ? LABEL_BAR : LABEL_RAIL}`}
+        aria-hidden="true"
+      >
         <Typography preset="controlLabel" as="span">
           {dark ? "Dark" : "Light"}
         </Typography>
@@ -233,7 +257,11 @@ export function SiteHeader({
               More ↓
             </span>
           </button>
-          <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+          <ThemeToggle
+            theme={theme}
+            onToggleTheme={onToggleTheme}
+            placement="rail"
+          />
           <MilanTime className="rail-time" />
         </div>
       </aside>
@@ -260,7 +288,11 @@ export function SiteHeader({
               </a>
             ))}
         </nav>
-        <ThemeToggle theme={theme} onToggleTheme={onToggleTheme} />
+        <ThemeToggle
+          theme={theme}
+          onToggleTheme={onToggleTheme}
+          placement="bar"
+        />
       </header>
     </>
   );

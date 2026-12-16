@@ -4,6 +4,7 @@ import { Typography } from "../components/Typography";
 type SectionProps = {
   id: string;
   heading: string;
+  className?: string;
   children: ReactNode | ((heading: ReactNode) => ReactNode);
 };
 
@@ -14,7 +15,7 @@ type SectionProps = {
  * numbering was decoration. Group/category labels inside stay mono
  * and secondary; entry titles sit below the heading at 24px.
  */
-export function Section({ id, heading, children }: SectionProps) {
+export function Section({ id, heading, className, children }: SectionProps) {
   const headingNode = (
     <h2 id={`${id}-heading`} className="section-heading">
       <Typography preset="sectionHeading" as="span">
@@ -23,9 +24,12 @@ export function Section({ id, heading, children }: SectionProps) {
     </h2>
   );
 
-
   return (
-    <section id={id} className="section" aria-labelledby={`${id}-heading`}>
+    <section
+      id={id}
+      className={className ? `section ${className}` : "section"}
+      aria-labelledby={`${id}-heading`}
+    >
       {typeof children === "function" ? (
         children(headingNode)
       ) : (

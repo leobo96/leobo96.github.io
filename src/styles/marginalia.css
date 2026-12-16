@@ -6,6 +6,14 @@
 
 /* dark: variant follows the persisted toggle, never prefers-color-scheme. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+/* html.js is set once scripts run; without it the page stays light and complete. */
+@custom-variant js (&:where(.js *));
+@custom-variant rail-collapsed (&:where([data-rail="collapsed"] *));
+/* Rail on a short desktop viewport; tablet is the top bar between phone and rail. */
+@custom-variant rail-short (@media (min-width: 1025px) and (max-height: 760px));
+@custom-variant tablet (@media (min-width: 641px) and (max-width: 1024px));
+@custom-variant narrow (@media (max-width: 430px));
+@custom-variant tiny (@media (max-width: 340px));
 
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
@@ -64,6 +72,7 @@
   /* Spacing & layout */
   --space-section-y: 72px;
   /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
+  --spacing-0: 0px;
   --spacing-2: 2px;
   --spacing-4: 4px;
   --spacing-8: 8px;

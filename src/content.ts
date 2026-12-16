@@ -319,6 +319,8 @@ export const STACK_INVENTORY = [
       { name: 'ActiveCampaign' },
       { name: 'Airtable' },
       { name: 'Cal.com' },
+      { name: 'Zapier' },
+      { name: 'Slack' },
     ],
   },
   {

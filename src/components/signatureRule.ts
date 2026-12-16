@@ -1,3 +1,3 @@
-/** The magenta rule under the LB mark. `signature-rule` stays as the hook for the draw-in animation. */
+/** The magenta rule under the LB mark. It draws in once. */
 export const SIGNATURE_RULE =
-  "signature-rule block h-[3px] w-[28px] flex-none rounded-[2px] bg-vivid-once";
+  "block h-[3px] w-[28px] flex-none origin-left animate-rule-draw rounded-[2px] bg-vivid-once motion-reduce:animate-none print:animate-none";

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Typography } from "../components/Typography";
 import type { NavId } from "../content";
 import type { Theme } from "../theme";
+import { EXT_ICON } from "./extIcon";
 import { MilanTime } from "./MilanTime";
 import { SIGNATURE_RULE } from "./signatureRule";
 
@@ -279,7 +280,7 @@ export function SiteHeader({
                 <Typography preset="elsewhereLink" as="span">
                   {link.label}
                 </Typography>
-                <span className="ext-icon" aria-hidden="true">
+                <span className={EXT_ICON} aria-hidden="true">
                   ↗
                 </span>
               </a>

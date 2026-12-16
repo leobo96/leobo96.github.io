@@ -1,0 +1,55 @@
+/* Motion tokens and the scroll-reveal state. Keyframes live here; utilities apply
+   them (animate-hero-rise, animate-rule-draw). */
+@theme static {
+  --animate-hero-rise: hero-rise 500ms var(--ease-out) both;
+  --animate-rule-draw: rule-draw 500ms var(--ease-out) 120ms both;
+
+  /* Opacity floor 0.4 (round-4 review): the entrance is a settle,
+     never a fade from invisible. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0.4;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+
+/* Hairline scroll reveal, once. Visible by default: JS adds .reveal
+   only to rows strictly below the viewport, with anchor and timeout
+   fallbacks that reveal everything (see App.tsx). */
+.reveal {
+  /* Low-risk floor (review-90): a row below the viewport is barely
+     dimmed, never invisible — if the observer never fires, the
+     page still reads complete. */
+  opacity: 0.6;
+  transform: translateY(4px);
+}
+
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out),
+    border-top-color 450ms var(--ease-out);
+}
+
+@media (prefers-reduced-motion: reduce), print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

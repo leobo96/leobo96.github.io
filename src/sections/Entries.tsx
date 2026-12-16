@@ -1,4 +1,5 @@
 import { ExternalLink } from "../components/ExternalLink";
+import { EXT_ICON } from "../components/extIcon";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
@@ -28,7 +29,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
               {segment.text}
             </Typography>
             <span
-              className="ext-icon group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small"
+              className={`${EXT_ICON} group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small`}
               aria-hidden="true"
             >
               ↗
@@ -138,7 +139,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
                 {entry.title}
               </Typography>
               <span
-                className="ext-icon group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small"
+                className={`${EXT_ICON} group-hover/entry:text-accent-text-small group-focus-within/entry:text-accent-text-small`}
                 aria-hidden="true"
               >
                 ↗

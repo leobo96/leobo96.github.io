@@ -1,7 +1,9 @@
-/* Tokens in marginalia.css; fonts in fonts.css. legacy.css sits in a layer below
-   the utilities, so a utility always wins while components migrate; it shrinks to nothing. */
-@layer theme, legacy, utilities;
+/* Tokens in marginalia.css, type.css and motion.css; fonts in fonts.css; global
+   defaults in base.css. base.css sits in a layer below the utilities, so a utility
+   always wins over a default. */
+@layer theme, base, utilities;
 @import "./fonts.css";
 @import "./marginalia.css";
 @import "./type.css";
-@import "./legacy.css" layer(legacy);
+@import "./motion.css";
+@import "./base.css" layer(base);

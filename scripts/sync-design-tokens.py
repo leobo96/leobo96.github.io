@@ -17,7 +17,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 CSS = (ROOT / "src/styles/marginalia.css").read_text()
-LEGACY = (ROOT / "src/styles/legacy.css").read_text()
+LEGACY = (ROOT / "src/styles/base.css").read_text()
 MD_PATH = ROOT / "DESIGN.md"
 MD = MD_PATH.read_text()
 
@@ -203,7 +203,7 @@ def spacing_literals() -> list[str]:
         for lit in re.findall(r"(?<![\w.-])-?\d*\.?\d+px\b", m[2]):
             if abs(float(lit[:-2])) >= 2:
                 line = masked.count("\n", 0, m.start()) + 1
-                bad.append(f"legacy.css:{line} {m[1]}: {m[2].strip()}")
+                bad.append(f"base.css:{line} {m[1]}: {m[2].strip()}")
                 break
     return bad
 

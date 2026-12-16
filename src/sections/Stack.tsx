@@ -1,4 +1,5 @@
 import { ExternalLink } from "../components/ExternalLink";
+import { EXT_ICON } from "../components/extIcon";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -97,7 +98,7 @@ export function Stack() {
                           <Typography preset="stackName" as="span">
                             {tool.name}
                           </Typography>
-                          <span className="ext-icon" aria-hidden="true">
+                          <span className={EXT_ICON} aria-hidden="true">
                             ↗
                           </span>
                         </ExternalLink>

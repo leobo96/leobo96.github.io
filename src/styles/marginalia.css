@@ -150,3 +150,8 @@
 html[data-rail="collapsed"] {
   --rail-width: var(--rail-width-collapsed);
 }
+@media (max-width: 640px) {
+  :root {
+    --space-section-y: 48px;
+  }
+}

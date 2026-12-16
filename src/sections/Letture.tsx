@@ -13,7 +13,11 @@ import { useContent } from "../hooks/useContent";
 export function Letture() {
   const { LETTURE } = useContent();
   return (
-    <Section id="letture" heading="Letture">
+    <Section
+      id="letture"
+      heading="Letture"
+      className="scroll-mt-24 pt-56 pb-28 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:pt-44"
+    >
       <p className="mb-16 max-w-[36em] text-text-secondary">
         <Typography preset="intro" as="span">
           {LETTURE.intro}

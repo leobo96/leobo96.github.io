@@ -24,7 +24,7 @@ const STACK_LINE =
 const STACK_LINK =
   "grid min-h-44 grid-cols-stack-link items-start gap-12 text-inherit no-underline max-phone:grid-cols-stack-link-phone max-phone:gap-x-8 max-phone:gap-y-2 max-phone:areas-stack-phone";
 const STACK_MARK =
-  "inline-flex h-36 w-36 items-center justify-center rounded-9 ring-1 max-phone:h-30 max-phone:w-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
+  "inline-flex h-36 w-36 items-center justify-center rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:h-30 max-phone:w-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
 const MARK_IMG =
   "mark-size object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
 

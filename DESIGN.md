@@ -20,6 +20,8 @@ colors:
     vivid-once: "oklch(0.536 0.165 351.7)"         # Magenta scuro #B03A78
     accent-fill: "oklch(0.507 0.106 245.7)"        # Blu scuro #276A9E
     accent-text-small: "oklch(0.507 0.106 245.7)"  # Blu scuro, Carta only
+    mark-tile: "oklch(0 0 0 / 0.045)"
+    mark-ring: "oklch(0 0 0 / 0.06)"
     border-subtle: "oklch(0.174 0.013 300.3 / 0.16)"   # hairlines read
     border-on-dark: "oklch(0.854 0.017 79.3 / 0.24)"
     toggle-track: "oklch(0.554 0.018 67.4)"        # #7A7168, neutral
@@ -37,6 +39,8 @@ colors:
     accent-text-small: "oklch(0.675 0.102 208.5)"  # blue text remaps to turquoise
     vivid-once: "oklch(0.68 0.131 351)"            # magenta, desaturated ~20%
     accent-fill: "oklch(0.507 0.106 245.7)"        # unchanged from light
+    mark-tile: "oklch(1 0 0 / 0.06)"
+    mark-ring: "oklch(1 0 0 / 0.1)"
     border-subtle: "oklch(0.854 0.017 79.3 / 0.24)"
     toggle-track: "oklch(0.52 0.012 72)"           # neutral, edge survives on Carbone
     toggle-track-on: "oklch(0.52 0.012 72)"        # track stays neutral when on
@@ -559,6 +563,8 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `vivid-once` | `oklch(0.536 0.165 351.7)`<br>Magenta scuro #B03A78 | `oklch(0.68 0.131 351)`<br>magenta, desaturated ~20% |
 | `accent-fill` | `oklch(0.507 0.106 245.7)`<br>Blu scuro #276A9E | `oklch(0.507 0.106 245.7)`<br>unchanged from light |
 | `accent-text-small` | `oklch(0.507 0.106 245.7)`<br>Blu scuro, Carta only | `oklch(0.675 0.102 208.5)`<br>blue text remaps to turquoise |
+| `mark-tile` | `oklch(0 0 0 / 0.045)` | `oklch(1 0 0 / 0.06)` |
+| `mark-ring` | `oklch(0 0 0 / 0.06)` | `oklch(1 0 0 / 0.1)` |
 | `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
 | `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
 | `toggle-track` | `oklch(0.554 0.018 67.4)`<br>#7A7168, neutral | `oklch(0.52 0.012 72)`<br>neutral, edge survives on Carbone |

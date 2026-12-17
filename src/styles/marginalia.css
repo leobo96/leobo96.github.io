@@ -66,6 +66,8 @@
     0.174 0.013 300.3 / 0.16
   ); /* review87: hairlines must read */
   --color-border-on-dark: oklch(0.854 0.017 79.3 / 0.24);
+  --color-mark-tile: oklch(0 0 0 / 0.045);
+  --color-mark-ring: oklch(0 0 0 / 0.06);
   --color-focus-ring: var(--color-accent-primary);
   --color-focus-ring-on-dark: var(--color-accent-on-dark);
 
@@ -346,6 +348,8 @@
     var(--color-text-secondary) 36%,
     transparent
   );
+  --color-mark-tile: oklch(1 0 0 / 0.06);
+  --color-mark-ring: oklch(1 0 0 / 0.1);
   --color-focus-ring: var(--color-accent-on-dark);
 
   /* Toggle plate hairline lightens so its edge survives on Carbone;

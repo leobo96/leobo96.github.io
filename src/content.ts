@@ -13,62 +13,71 @@
    filters it out — Letture is an internal section, outside the sidebar
    (Leonardo, 12 Dec 2026). */
 export const NAV_ITEMS = [
-  { id: 'home', label: 'Home' },
-  { id: 'about', label: 'About' },
-  { id: 'projects', label: 'Projects' },
-  { id: 'notes', label: 'Notes' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'letture', label: 'Letture' },
-] as const
+  { id: "home", label: "Home" },
+  { id: "about", label: "About" },
+  { id: "projects", label: "Projects" },
+  { id: "notes", label: "Notes" },
+  { id: "stack", label: "Stack" },
+  { id: "letture", label: "Letture" },
+] as const;
 
 /** The LB signature (DESIGN.md, The LB Signature Rule): mark, magenta
  * rule, and the "notes, late" detail. One per screen: rail head on
  * desktop, hero frontispiece at ≤1024px where the rail is absent, footer. */
 export const SIGNATURE = {
-  mark: 'LB',
-  note: 'notes, late',
-} as const
+  mark: "LB",
+  note: "notes, late",
+} as const;
 
-export type NavId = (typeof NAV_ITEMS)[number]['id']
+export type NavId = (typeof NAV_ITEMS)[number]["id"];
 
 export const HOME = {
-  name: 'Leonardo Bonaventura',
+  name: "Leonardo Bonaventura",
   /* Rendered as two nowrap segments joined by a middot separator
      span (review87): on a phone the segments stack and the
      separator goes with the break, so no middot dangles at a line
      end or starts a line; joined, the text is the exact job title.
      One hero line only: the former second line previewed Projects,
      which the page itself then repeats. */
-  titleSegments: ['Product Engineer, AI-first', 'TypeScript, React, AWS'],
-  lines: ['Product work in fintech at Plannix.'],
-}
+  titleSegments: ["Product Engineer, AI-first", "TypeScript, React, AWS"],
+  lines: ["Product work in fintech at Plannix."],
+};
 
 /* Contact routes live in the rail (Elsewhere) and the footer only;
    About no longer repeats them (adversarial review 12 Dec 2026). */
 export const ABOUT = {
   paragraphs: [
-    'I’m a Product Engineer. I work mostly on software architecture and developer experience.',
-    'A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, and a certificate in product management. Moneyfarm before Plannix, where I now work on a fintech product. The Plannix work itself is below.',
-    'Travel, read, take notes late.',
+    "I’m a Product Engineer. I work mostly on software architecture and developer experience.",
+    "A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, and a certificate in product management. Moneyfarm before Plannix, where I now work on a fintech product. The Plannix work itself is below.",
+    "Travel, read, take notes late.",
   ],
   links: [
-    { label: 'LinkedIn', href: 'https://www.linkedin.com/in/leonardobonaventura/' },
-    { label: 'GitHub', href: 'https://github.com/leobo96' },
-    { label: 'Instagram @leobo96', href: 'https://www.instagram.com/leobo96/' },
+    {
+      label: "LinkedIn",
+      href: "https://www.linkedin.com/in/leonardobonaventura/",
+    },
+    { label: "GitHub", href: "https://github.com/leobo96" },
+    { label: "Instagram @leobo96", href: "https://www.instagram.com/leobo96/" },
   ],
-}
+};
 
-export type Segment = { text: string; href?: string }
+export type Segment = { text: string; href?: string };
 
 export type Entry = {
-  title: string
+  title: string;
   /** Role line under the title, for a real but unlinked entry (the
       current job): it declares what the entry is without faking a
       link affordance. */
-  meta?: string
+  meta?: string;
   /** Real-material proof image (a listing poster, not a UI screenshot),
       shown inside the entry beside its text. */
-  image?: { src: string; alt: string; caption: string; width: number; height: number }
+  image?: {
+    src: string;
+    alt: string;
+    caption: string;
+    width: number;
+    height: number;
+  };
   /** Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
       every product mark is the same squircle tile before the serif
       title. Third-party marks render grayscale (DESIGN.md, The
@@ -76,23 +85,29 @@ export type Entry = {
       palette; `colour` is only for the 96* family mark.
       'asterisk' is the text-only family lockup. */
   logo?:
-    | { src: string; alt: string; width: number; height: number; colour?: boolean }
-    | 'asterisk'
-  href: string | null
-  teaser: Segment[]
-}
+    | {
+        src: string;
+        alt: string;
+        width: number;
+        height: number;
+        colour?: boolean;
+      }
+    | "asterisk";
+  href: string | null;
+  teaser: Segment[];
+};
 
 export type EntryGroup = {
-  group: string
+  group: string;
   /** One intro line under the group heading (segments, may link). */
-  intro?: Segment[]
+  intro?: Segment[];
   /** Compact two-column rows instead of the full ledger. */
-  compact?: boolean
+  compact?: boolean;
   /** Full-ledger entry above the compact rows: the container the
       compact entries belong to (96 Toolkit above its plugins). */
-  lead?: Entry
-  entries: Entry[]
-}
+  lead?: Entry;
+  entries: Entry[];
+};
 
 /**
  * Projects, separated from notes (Leonardo, 12 Dec 2026): product
@@ -112,74 +127,86 @@ export type EntryGroup = {
  */
 export const PROJECT_GROUPS: EntryGroup[] = [
   {
-    group: 'Product projects',
+    group: "Product projects",
     entries: [
-  {
-    title: 'Plannix',
-    logo: { src: '/plannix-tile.webp', alt: '', width: 30, height: 30 },
-    meta: 'Product Engineer · fintech, current role',
-    href: 'https://plannix.co',
-    teaser: [
       {
-        text: 'Financial-planning product — Hono and event-driven backends on AWS, plus the Claude Code workflow I set up for the team.',
+        title: "Plannix",
+        logo: { src: "/plannix-tile.webp", alt: "", width: 30, height: 30 },
+        meta: "Product Engineer · fintech, current role",
+        href: "https://plannix.co",
+        teaser: [
+          {
+            text: "Financial-planning product — Hono and event-driven backends on AWS, plus the Claude Code workflow I set up for the team.",
+          },
+        ],
+      },
+      {
+        title: "Cinema Milano oggi",
+        logo: { src: "/cinema-tile.webp", alt: "", width: 30, height: 30 },
+        // Meta mirrors Plannix's role line (review94). No poster figure:
+        // every product entry has the same ledger form, logo lockup only
+        // (Leonardo, 16 Dec 2026).
+        meta: "Side project · live",
+        href: "https://cinema-milano-six.vercel.app",
+        teaser: [
+          {
+            text: "Today's showtimes for Milan's independent cinemas, listed by film or by cinema. No ticketing. ",
+          },
+          {
+            text: "Source on GitHub",
+            href: "https://github.com/leobo96/cinema-milano",
+          },
+          { text: "." },
+        ],
       },
     ],
   },
   {
-    title: 'Cinema Milano oggi',
-    logo: { src: '/cinema-tile.webp', alt: '', width: 30, height: 30 },
-    // Meta mirrors Plannix's role line (review94). No poster figure:
-    // every product entry has the same ledger form, logo lockup only
-    // (Leonardo, 16 Dec 2026).
-    meta: 'Side project · live',
-    href: 'https://cinema-milano-six.vercel.app',
-    teaser: [
-      {
-        text: "Today's showtimes for Milan's independent cinemas, listed by film or by cinema. No ticketing. ",
-      },
-      { text: 'Source on GitHub', href: 'https://github.com/leobo96/cinema-milano' },
-      { text: '.' },
-    ],
-  },
-    ],
-  },
-  {
-    group: 'AI project',
+    group: "AI project",
     compact: true,
     lead: {
-      title: '96 Toolkit',
-      logo: { src: '/96-toolkit-logo.svg', alt: '', width: 30, height: 30, colour: true },
-      meta: 'Agent plugins',
-      href: 'https://leobo96.github.io/96-toolkit/',
+      title: "96 Toolkit",
+      logo: {
+        src: "/96-toolkit-logo.svg",
+        alt: "",
+        width: 30,
+        height: 30,
+        colour: true,
+      },
+      meta: "Agent plugins",
+      href: "https://leobo96.github.io/96-toolkit/",
       teaser: [
         {
-          text: 'My working method, written down as agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. ',
+          text: "My working method, written down as agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. ",
         },
-        { text: '96 Toolkit on GitHub', href: 'https://github.com/leobo96/96-toolkit' },
-        { text: '.' },
+        {
+          text: "96 Toolkit on GitHub",
+          href: "https://github.com/leobo96/96-toolkit",
+        },
+        { text: "." },
       ],
     },
     entries: [],
   },
-]
+];
 
 /** No intro line: the teasers say what each note is, without a
     framing line over the section (Leonardo, 17 Dec 2026). */
-export const NOTES_INTRO = ''
+export const NOTES_INTRO = "";
 
 /** Notes: listed with teasers, unlinked until their bodies exist. */
 export const NOTES: Entry[] = [
   {
-    title: 'Consolidating Lambda into Hono at Plannix',
+    title: "Consolidating Lambda into Hono at Plannix",
     href: null,
     teaser: [
       {
-        text: 'My proposal; we moved many Lambda functions into a few well-organised Hono apps, domain by domain.',
+        text: "My proposal; we moved many Lambda functions into a few well-organised Hono apps, domain by domain.",
       },
     ],
   },
   {
-    title: 'What customer support taught me',
+    title: "What customer support taught me",
     href: null,
     teaser: [
       {
@@ -188,24 +215,24 @@ export const NOTES: Entry[] = [
     ],
   },
   {
-    title: 'How I work with AI, in practice',
+    title: "How I work with AI, in practice",
     href: null,
     teaser: [
       {
-        text: 'I decide structure and trade-offs; AI implements; tests and CI verify. What that split means day to day, and where the mechanisms live.',
+        text: "I decide structure and trade-offs; AI implements; tests and CI verify. What that split means day to day, and where the mechanisms live.",
       },
     ],
   },
   {
-    title: 'Track decisions, not clicks',
+    title: "Track decisions, not clicks",
     href: null,
     teaser: [
       {
-        text: 'A proposal, not built: name analytics events after the decision a person makes, not the click. The audit side exists; the scheme does not.',
+        text: "A proposal, not built: name analytics events after the decision a person makes, not the click. The audit side exists; the scheme does not.",
       },
     ],
   },
-]
+];
 
 /** Preferred stack (Leonardo, 12 Dec 2026), organised by category in
  * the spirit of a /uses page: complete within what is documented,
@@ -214,70 +241,164 @@ export const NOTES: Entry[] = [
  * of a brand mark and no external link. No hardware or apps categories
  * — those would be invented. */
 export const STACK_INTRO =
-  'What I reach for first, by task. The full inventory is underneath.'
+  "What I reach for first, by task. The full inventory is underneath.";
 
 export type StackTool = {
-  name: string
-  logo?: string
-  href?: string
-  line: string
-}
+  name: string;
+  logo?: string;
+  href?: string;
+  line: string;
+};
 
 export const STACK: { category: string; tools: StackTool[] }[] = [
   {
-    category: 'Build',
-    tools: [
-      { name: 'TypeScript', logo: '/stack/typescript.png', href: 'https://www.typescriptlang.org', line: 'The language the code here is written in.' },
-      { name: 'React', logo: '/stack/react.svg', href: 'https://react.dev', line: 'Product interfaces at Plannix and on this site.' },
-      { name: 'TanStack Start', logo: '/stack/tanstack.svg', href: 'https://tanstack.com/start', line: 'My default for my own projects — this site included.' },
-    ],
-  },
-  {
-    category: 'Architecture',
+    category: "Build",
     tools: [
       {
-        name: 'Modular monolith · DDD · CQRS · Event\u2011driven',
-        line: 'Domain boundaries first, events between modules, one deployable until splitting earns its keep.',
+        name: "TypeScript",
+        logo: "/stack/typescript.png",
+        href: "https://www.typescriptlang.org",
+        line: "The language the code here is written in.",
+      },
+      {
+        name: "React",
+        logo: "/stack/react.svg",
+        href: "https://react.dev",
+        line: "Product interfaces at Plannix and on this site.",
+      },
+      {
+        name: "TanStack Start",
+        logo: "/stack/tanstack.svg",
+        href: "https://tanstack.com/start",
+        line: "My default for my own projects — this site included.",
       },
     ],
   },
   {
-    category: 'Backend & infra',
+    category: "Architecture",
     tools: [
-      { name: 'Hono', logo: '/stack/hono.svg', href: 'https://hono.dev', line: 'One Hono app per domain instead of many Lambdas.' },
-      { name: 'SST', logo: '/stack/sst.svg', href: 'https://sst.dev', line: '' },
-      { name: 'AWS', logo: '/stack/aws.png', href: 'https://aws.amazon.com', line: 'Lambda, EventBridge, SQS, DynamoDB — event\u2011driven in production.' },
-      { name: 'Upstash Redis', logo: '/stack/upstash.png', href: 'https://upstash.com', line: 'Cache behind Cinema Milano, refreshed on a schedule.' },
-      { name: 'Vercel', logo: '/stack/vercel.svg', href: 'https://vercel.com', line: 'Where Cinema Milano ships, a preview per push.' },
+      {
+        name: "Modular monolith · DDD · CQRS · Event\u2011driven",
+        line: "Domain boundaries first, events between modules, one deployable until splitting earns its keep.",
+      },
     ],
   },
   {
-    category: 'Testing & tools',
+    category: "Backend & infra",
     tools: [
-      { name: 'Vitest', logo: '/stack/vitest.svg', href: 'https://vitest.dev', line: 'Fast tests close to the code — the wide base of the diamond.' },
-      { name: 'Playwright', logo: '/stack/playwright.svg', href: 'https://playwright.dev', line: 'Browser tests for the flows, kept few.' },
-      { name: 'Storybook', logo: '/stack/storybook.svg', href: 'https://storybook.js.org', line: 'Components in isolation, the states that matter, on record.' },
-      { name: 'Bruno', logo: '/stack/bruno.png', href: 'https://www.usebruno.com', line: 'API regression where the test diamond is widest.' },
-      { name: 'Oxlint + Oxfmt', logo: '/stack/oxc.svg', line: 'Migrated from Biome for speed.' },
-      { name: 'Turborepo', logo: '/stack/turborepo.png', href: 'https://turbo.build', line: 'Monorepo tasks cached; CI reruns only what changed.' },
+      {
+        name: "Hono",
+        logo: "/stack/hono.svg",
+        href: "https://hono.dev",
+        line: "One Hono app per domain instead of many Lambdas.",
+      },
+      {
+        name: "SST",
+        logo: "/stack/sst.svg",
+        href: "https://sst.dev",
+        line: "",
+      },
+      {
+        name: "AWS",
+        logo: "/stack/aws.png",
+        href: "https://aws.amazon.com",
+        line: "Lambda, EventBridge, SQS, DynamoDB — event\u2011driven in production.",
+      },
+      {
+        name: "Upstash Redis",
+        logo: "/stack/upstash.png",
+        href: "https://upstash.com",
+        line: "Cache behind Cinema Milano, refreshed on a schedule.",
+      },
+      {
+        name: "Vercel",
+        logo: "/stack/vercel.svg",
+        href: "https://vercel.com",
+        line: "Where Cinema Milano ships, a preview per push.",
+      },
     ],
   },
   {
-    category: 'Product & observability',
+    category: "Testing & tools",
     tools: [
-      { name: 'Sentry', logo: '/stack/sentry.png', href: 'https://sentry.io', line: '' },
-      { name: 'PostHog', logo: '/stack/posthog.svg', href: 'https://posthog.com', line: 'A proposal, not built: events named after decisions, not clicks.' },
-      { name: 'Intercom', logo: '/stack/intercom.svg', href: 'https://www.intercom.com', line: 'Customer support at Plannix; the questions feed the product.' },
+      {
+        name: "Vitest",
+        logo: "/stack/vitest.svg",
+        href: "https://vitest.dev",
+        line: "Fast tests close to the code — the wide base of the diamond.",
+      },
+      {
+        name: "Playwright",
+        logo: "/stack/playwright.svg",
+        href: "https://playwright.dev",
+        line: "Browser tests for the flows, kept few.",
+      },
+      {
+        name: "Storybook",
+        logo: "/stack/storybook.svg",
+        href: "https://storybook.js.org",
+        line: "Components in isolation, the states that matter, on record.",
+      },
+      {
+        name: "Bruno",
+        logo: "/stack/bruno.png",
+        href: "https://www.usebruno.com",
+        line: "API regression where the test diamond is widest.",
+      },
+      {
+        name: "Oxlint + Oxfmt",
+        logo: "/stack/oxc.svg",
+        line: "Migrated from Biome for speed.",
+      },
+      {
+        name: "Turborepo",
+        logo: "/stack/turborepo.png",
+        href: "https://turbo.build",
+        line: "Monorepo tasks cached; CI reruns only what changed.",
+      },
     ],
   },
   {
-    category: 'Working with AI',
+    category: "Product & observability",
     tools: [
-      { name: 'Claude Code', logo: '/stack/claude.svg', href: 'https://claude.ai/code', line: 'Agents implement; I decide; tests verify.' },
-      { name: 'GitHub', logo: '/stack/github.svg', href: 'https://github.com/leobo96', line: 'Code, reviews and the agent plugins live here.' },
+      {
+        name: "Sentry",
+        logo: "/stack/sentry.png",
+        href: "https://sentry.io",
+        line: "",
+      },
+      {
+        name: "PostHog",
+        logo: "/stack/posthog.svg",
+        href: "https://posthog.com",
+        line: "A proposal, not built: events named after decisions, not clicks.",
+      },
+      {
+        name: "Intercom",
+        logo: "/stack/intercom.svg",
+        href: "https://www.intercom.com",
+        line: "Customer support at Plannix; the questions feed the product.",
+      },
     ],
   },
-]
+  {
+    category: "Working with AI",
+    tools: [
+      {
+        name: "Claude Code",
+        logo: "/stack/claude.svg",
+        href: "https://claude.ai/code",
+        line: "Agents implement; I decide; tests verify.",
+      },
+      {
+        name: "GitHub",
+        logo: "/stack/github.svg",
+        href: "https://github.com/leobo96",
+        line: "Code, reviews and the agent plugins live here.",
+      },
+    ],
+  },
+];
 
 /** The rest of the inventory under the favourites: what is still in
  * use, compact by design, and text-only throughout (round-3 review:
@@ -288,73 +409,71 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
  * mobile-first) are gone — Leonardo, 12 Dec 2026. */
 export const STACK_INVENTORY = [
   {
-    category: 'Frontend',
+    category: "Frontend",
     tools: [
-      { name: 'Next.js' },
-      { name: 'TanStack Query' },
-      { name: 'React Hook Form' },
-      { name: 'Zod' },
-      { name: 'Tailwind' },
-      { name: 'D3.js' },
+      { name: "Next.js" },
+      { name: "TanStack Query" },
+      { name: "React Hook Form" },
+      { name: "Zod" },
+      { name: "Tailwind" },
+      { name: "D3.js" },
     ],
   },
   {
-    category: 'Backend',
+    category: "Backend",
     tools: [
-      { name: 'Node.js' },
-      { name: 'REST APIs' },
-      { name: 'Repository pattern' },
-      { name: 'Event sourcing' },
-      { name: 'AWS CDK' },
+      { name: "Node.js" },
+      { name: "REST APIs" },
+      { name: "Repository pattern" },
+      { name: "Event sourcing" },
+      { name: "AWS CDK" },
     ],
   },
   {
-    category: 'Payments & integrations',
+    category: "Payments & integrations",
     tools: [
-      { name: 'Stripe webhooks' },
-      { name: 'SaltEdge' },
-      { name: 'GoCardless' },
-      { name: 'Flanks' },
-      { name: 'ActiveCampaign' },
-      { name: 'Airtable' },
-      { name: 'Cal.com' },
-      { name: 'Zapier' },
-      { name: 'Slack' },
+      { name: "Stripe webhooks" },
+      { name: "SaltEdge" },
+      { name: "GoCardless" },
+      { name: "Flanks" },
+      { name: "ActiveCampaign" },
+      { name: "Airtable" },
+      { name: "Cal.com" },
+      { name: "Zapier" },
+      { name: "Slack" },
     ],
   },
   {
-    category: 'Testing & CI/CD',
+    category: "Testing & CI/CD",
     tools: [
-      { name: 'React Testing Library' },
-      { name: 'GitHub Actions' },
-      { name: 'pnpm' },
+      { name: "React Testing Library" },
+      { name: "GitHub Actions" },
+      { name: "pnpm" },
     ],
   },
   {
-    category: 'Observability',
+    category: "Observability",
     tools: [
-      { name: 'OpenTelemetry' },
-      { name: 'LaunchDarkly' },
-      { name: 'Mixpanel' },
+      { name: "OpenTelemetry" },
+      { name: "LaunchDarkly" },
+      { name: "Mixpanel" },
     ],
   },
   {
-    category: 'AI',
-    tools: [
-      { name: 'Anthropic SDK' },
-    ],
+    category: "AI",
+    tools: [{ name: "Anthropic SDK" }],
   },
   {
-    category: 'Side projects',
+    category: "Side projects",
     tools: [
-      { name: 'NestJS' },
-      { name: 'TypeORM' },
-      { name: 'Supabase / Postgres' },
-      { name: 'tRPC' },
-      { name: 'Remotion' },
+      { name: "NestJS" },
+      { name: "TypeORM" },
+      { name: "Supabase / Postgres" },
+      { name: "tRPC" },
+      { name: "Remotion" },
     ],
   },
-] as const
+] as const;
 
 /**
  * Letture is a section again (Leonardo, 12 Dec 2026): books he likes
@@ -370,17 +489,26 @@ export const LETTURE = {
   // "Nothing to click" (review94): the dotted leader reads like a
   // table of contents, so the intro declares the rows are not
   // links — Letture stays internal, no external routes.
-  intro: 'Books I like, or would hand to someone. No reviews, no ratings, nothing to click.',
+  intro:
+    "Books I like, or would hand to someone. No reviews, no ratings, nothing to click.",
   books: [
-    { primary: 'David Foster Wallace', secondary: 'pinned on Instagram', line: null },
-    { primary: 'Oriente Occidente', secondary: 'Federico Rampini', line: null },
-    { primary: 'La rivoluzione della compassione', secondary: 'on the e-reader, Prague', line: null },
+    {
+      primary: "David Foster Wallace",
+      secondary: "pinned on Instagram",
+      line: null,
+    },
+    { primary: "Oriente Occidente", secondary: "Federico Rampini", line: null },
+    {
+      primary: "La rivoluzione della compassione",
+      secondary: "on the e-reader, Prague",
+      line: null,
+    },
   ],
-} as const
+} as const;
 
 export const FOOTER = {
   // Colophon only: the hero already said the name and the title, and
   // "notes, late" travels with the LB signature itself (rail, hero,
   // footer slab) — never as a colophon fragment (review-90).
-  colophon: 'Set in Newsreader and system mono.',
-}
+  colophon: "Set in Newsreader and system mono.",
+};

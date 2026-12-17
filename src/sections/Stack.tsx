@@ -186,6 +186,7 @@ export function Stack() {
                           modules, a dotted event path with event
                           dots travelling between them. */}
                       <svg
+                        aria-hidden="true"
                         viewBox="0 0 24 24"
                         width="29"
                         height="29"

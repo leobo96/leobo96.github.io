@@ -146,7 +146,7 @@ function Home() {
       if (heading && heading.getBoundingClientRect().top <= band) current = id;
     }
     setActiveId(current);
-  }, []);
+  }, [NAV_ITEMS]);
 
   // Release + recompute from the real position: after a manual
   // takeover, a jump, or the anchor scroll settling, the marked
@@ -273,7 +273,7 @@ function Home() {
       window.removeEventListener("pointerdown", onGesture);
       window.removeEventListener("keydown", onGesture);
     };
-  }, [computeActive, releaseLock, armLockSettle]);
+  }, [computeActive, releaseLock, armLockSettle, NAV_ITEMS]);
 
   // Hairline scroll reveal, once only — visible by default
   // (adversarial review 12 Dec 2026: at rest in dark, below-fold rows
@@ -293,9 +293,9 @@ function Home() {
       (el) => el.getBoundingClientRect().top > window.innerHeight,
     );
     if (below.length === 0) return;
-    below.forEach((el) => el.classList.add("reveal"));
+    for (const el of below) el.classList.add("reveal");
     const revealAll = () => {
-      below.forEach((el) => el.classList.add("revealed"));
+      for (const el of below) el.classList.add("revealed");
       observer.disconnect();
     };
     const observer = new IntersectionObserver(
@@ -311,7 +311,7 @@ function Home() {
       // the dimmed state is a settle, never a wait (review-90).
       { threshold: 0, rootMargin: "0px 0px 12% 0px" },
     );
-    below.forEach((el) => observer.observe(el));
+    for (const el of below) observer.observe(el);
     const fallback = window.setTimeout(revealAll, 2000);
     window.addEventListener("hashchange", revealAll);
     return () => {

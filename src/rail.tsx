@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from "react";
 
-const STORAGE_KEY = 'leo-rail'
+const STORAGE_KEY = "leo-rail";
 
 /**
  * Marginalia rail collapse state (desktop). Expanded is the default —
@@ -10,41 +10,41 @@ const STORAGE_KEY = 'leo-rail'
  * this hook only syncs React state with what the script already applied.
  */
 export function useRail(): { railExpanded: boolean; toggleRail: () => void } {
-  const [railExpanded, setRailExpanded] = useState(true)
-  const hydratedRef = useRef(false)
+  const [railExpanded, setRailExpanded] = useState(true);
+  const hydratedRef = useRef(false);
 
   useEffect(() => {
-    let stored: string | null = null
+    let stored: string | null = null;
     try {
-      stored = window.localStorage.getItem(STORAGE_KEY)
+      stored = window.localStorage.getItem(STORAGE_KEY);
     } catch {
-      stored = null
+      stored = null;
     }
-    if (stored === 'collapsed') {
-      setRailExpanded(false)
+    if (stored === "collapsed") {
+      setRailExpanded(false);
     }
-    hydratedRef.current = true
-  }, [])
+    hydratedRef.current = true;
+  }, []);
 
   useEffect(() => {
-    if (!hydratedRef.current) return
+    if (!hydratedRef.current) return;
     document.documentElement.setAttribute(
-      'data-rail',
-      railExpanded ? 'expanded' : 'collapsed',
-    )
+      "data-rail",
+      railExpanded ? "expanded" : "collapsed",
+    );
     try {
       window.localStorage.setItem(
         STORAGE_KEY,
-        railExpanded ? 'expanded' : 'collapsed',
-      )
+        railExpanded ? "expanded" : "collapsed",
+      );
     } catch {
       // Storage unavailable (private mode): the state still applies.
     }
-  }, [railExpanded])
+  }, [railExpanded]);
 
   const toggleRail = useCallback(() => {
-    setRailExpanded((e) => !e)
-  }, [])
+    setRailExpanded((e) => !e);
+  }, []);
 
-  return { railExpanded, toggleRail }
+  return { railExpanded, toggleRail };
 }

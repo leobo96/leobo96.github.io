@@ -1,84 +1,82 @@
-import { HeadContent, Scripts, createRootRoute } from '@tanstack/react-router'
+import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
 
-import appCss from '../styles/tokens.css?url'
-import { THEME_BOOT_SCRIPT } from '../theme'
+import appCss from "../styles/tokens.css?url";
+import { THEME_BOOT_SCRIPT } from "../theme";
 
 export const Route = createRootRoute({
   head: () => ({
     meta: [
       {
-        charSet: 'utf-8',
+        charSet: "utf-8",
       },
       {
-        name: 'viewport',
-        content: 'width=device-width, initial-scale=1',
+        name: "viewport",
+        content: "width=device-width, initial-scale=1",
       },
       {
         title:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS',
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
-        name: 'description',
+        name: "description",
         content:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.',
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.",
       },
       {
-        property: 'og:title',
+        property: "og:title",
         content:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS',
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
-        property: 'og:description',
+        property: "og:description",
+        content: "Product work in fintech at Plannix.",
+      },
+      { property: "og:type", content: "website" },
+      { property: "og:url", content: "https://leobo96.github.io/" },
+      {
+        property: "og:image",
+        content: "https://leobo96.github.io/og.png",
+      },
+      { property: "og:image:width", content: "1200" },
+      { property: "og:image:height", content: "630" },
+      {
+        property: "og:image:alt",
         content:
-          'Product work in fintech at Plannix.',
+          "LB — notes, late. Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.",
       },
-      { property: 'og:type', content: 'website' },
-      { property: 'og:url', content: 'https://leobo96.github.io/' },
+      { name: "twitter:card", content: "summary_large_image" },
       {
-        property: 'og:image',
-        content: 'https://leobo96.github.io/og.png',
-      },
-      { property: 'og:image:width', content: '1200' },
-      { property: 'og:image:height', content: '630' },
-      {
-        property: 'og:image:alt',
+        name: "twitter:title",
         content:
-          'LB — notes, late. Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.',
-      },
-      { name: 'twitter:card', content: 'summary_large_image' },
-      {
-        name: 'twitter:title',
-        content:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS',
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
-        name: 'twitter:description',
-        content:
-          'Product work in fintech at Plannix.',
+        name: "twitter:description",
+        content: "Product work in fintech at Plannix.",
       },
       {
-        name: 'twitter:image',
-        content: 'https://leobo96.github.io/og.png',
+        name: "twitter:image",
+        content: "https://leobo96.github.io/og.png",
       },
     ],
     links: [
       // Canonical (review91 V05): one URL for the one page, matching
       // og:url — fragments and query strings never fork the index.
       {
-        rel: 'canonical',
-        href: 'https://leobo96.github.io/',
+        rel: "canonical",
+        href: "https://leobo96.github.io/",
       },
       {
-        rel: 'icon',
-        type: 'image/svg+xml',
-        href: '/favicon.svg',
+        rel: "icon",
+        type: "image/svg+xml",
+        href: "/favicon.svg",
       },
       {
-        rel: 'apple-touch-icon',
-        href: '/apple-touch-icon.png',
+        rel: "apple-touch-icon",
+        href: "/apple-touch-icon.png",
       },
       {
-        rel: 'stylesheet',
+        rel: "stylesheet",
         href: appCss,
       },
       // No font preloads: the WOFF2 fonts are inlined as base64 data URIs
@@ -87,7 +85,7 @@ export const Route = createRootRoute({
     ],
   }),
   shellComponent: RootDocument,
-})
+});
 
 function RootDocument({ children }: { children: React.ReactNode }) {
   return (
@@ -101,6 +99,7 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             so a stored dark theme recolours the browser chrome before
             first paint; the toggle keeps it in sync after that. */}
         <meta name="theme-color" content="#EDE6DA" />
+        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>
@@ -110,5 +109,5 @@ function RootDocument({ children }: { children: React.ReactNode }) {
         <Scripts />
       </body>
     </html>
-  )
+  );
 }

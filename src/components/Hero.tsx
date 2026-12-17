@@ -1,1 +1,1 @@
-export { Hero } from '../sections/Hero'
+export { Hero } from "../sections/Hero";

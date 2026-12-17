@@ -11,7 +11,9 @@
 @custom-variant rail-438 (@media (min-width: 1025px) and (max-height: 438px));
 /* Named width steps that the breakpoint variants cannot say. rail-compact is the
    1025-1100px range where the rail keeps its width and the page gap shrinks. */
-@custom-variant rail-compact (@media (min-width: 1025px) and (max-width: 1100px));
+@custom-variant rail-compact (
+  @media (min-width: 1025px) and (max-width: 1100px)
+);
 @custom-variant hero-stacked (@media (max-width: 522px));
 @custom-variant inventory-compact (@media (max-width: 819px));
 /* Structural variants: label spans, and direct children by position. */
@@ -71,13 +73,17 @@
      fixed at the column's right edge. */
   --spacing-page-margin: calc(
     (
-        100vw - var(--size-rail-width) - var(--spacing-page-gap) -
-          var(--size-content-max)
-      ) / 2
+      100vw -
+      var(--size-rail-width) -
+      var(--spacing-page-gap) -
+      var(--size-content-max)
+    ) /
+    2
   );
   --spacing-rail-left: calc(
-    var(--spacing-page-margin) + var(--size-content-max) +
-      var(--spacing-page-gap)
+    var(--spacing-page-margin) +
+    var(--size-content-max) +
+    var(--spacing-page-gap)
   );
 
   /* Size: width, height, min and max of components, grid tracks, gradient
@@ -374,8 +380,14 @@ html[data-rail="collapsed"] {
 /* Stack marks: --mark-h, --mark-w, --mark-scale, --mark-opacity(-dark) are set
    per mark on the element, so these read them where they are used. */
 @utility mark-size {
-  height: calc(var(--mark-h, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
-  width: calc(var(--mark-w, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
+  height: calc(
+    var(--mark-h, var(--size-mark)) *
+    var(--mark-scale, var(--scale-mark))
+  );
+  width: calc(
+    var(--mark-w, var(--size-mark)) *
+    var(--mark-scale, var(--scale-mark))
+  );
 }
 @utility mark-scale-compact {
   --mark-scale: var(--scale-mark-compact);
@@ -392,7 +404,10 @@ html[data-rail="collapsed"] {
 @utility opacity-mark-lit {
   opacity: min(
     1,
-    calc(var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift))
+    calc(
+      var(--mark-opacity, var(--opacity-mark-rest)) +
+      var(--opacity-mark-lift)
+    )
   );
 }
 @utility opacity-mark-dark {
@@ -402,7 +417,8 @@ html[data-rail="collapsed"] {
   opacity: min(
     1,
     calc(
-      var(--mark-opacity-dark, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
+      var(--mark-opacity-dark, var(--opacity-mark-rest)) +
+      var(--opacity-mark-lift)
     )
   );
 }

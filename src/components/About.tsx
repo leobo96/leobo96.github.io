@@ -1,1 +1,1 @@
-export { About } from '../sections/About'
+export { About } from "../sections/About";

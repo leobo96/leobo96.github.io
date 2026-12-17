@@ -38,10 +38,10 @@ const HALVES: LayoutProps = {
 function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
   return (
     <>
-      {segments.map((segment, i) =>
+      {segments.map((segment) =>
         segment.href ? (
           <ExternalLink
-            key={i}
+            key={`${segment.href}`}
             {...INLINE_LINK_LAYOUT}
             my={tall ? "-12" : "-8"}
             py={tall ? 12 : 8}
@@ -54,7 +54,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
             <ExtIcon entry />
           </ExternalLink>
         ) : (
-          <Typography preset="inlineLink" as="span">
+          <Typography key={segment.text} preset="inlineLink" as="span">
             {segment.text}
           </Typography>
         ),

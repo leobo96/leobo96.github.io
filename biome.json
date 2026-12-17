@@ -1,7 +1,12 @@
 {
 	"$schema": "https://biomejs.dev/schemas/2.6.11/schema.json",
 	"files": {
-		"includes": ["src/**", "scripts/**"]
+		"includes": [
+			"src/**",
+			"!src/routeTree.gen.ts",
+			"!src/assets/**",
+			"scripts/**"
+		]
 	},
 	"formatter": {
 		"indentStyle": "space",
@@ -11,6 +16,11 @@
 		"enabled": true,
 		"rules": {
 			"preset": "recommended"
+		}
+	},
+	"css": {
+		"parser": {
+			"tailwindDirectives": true
 		}
 	}
 }

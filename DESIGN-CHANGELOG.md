@@ -29,6 +29,7 @@ and pixel detail are in `DESIGN-ARCHIVE.md`.
 | 16 Dec 2026 | `DESIGN.md` cut to a table-first spec; prose archived | Leonardo |
 | 16 Dec 2026 | Projects restructured around 96 Toolkit (lead entry, magenta family asterisk, plugins renamed 96 *); Plannix and Cinema Milano logos added, grayscale per R-mono-marks; R-magenta-once and R-real-material amended | Leonardo |
 | 16 Dec 2026 | Spacing regulated: a 15-step `space-N` scale; every padding, margin and gap migrated (73 of 215 values moved 1-4px) | Leonardo |
+| 17 Dec 2026 | Layout spacing vars joined the `--spacing-*` namespace (`page-gap`, `section-y`, new `rail-stack`), so every `gap-*` and `p*-*` class resolves to a spacing token | Leonardo |
 
 ## reviewcento N-01
 - *Colors*: with **one signature per screen**   : on desktop the…

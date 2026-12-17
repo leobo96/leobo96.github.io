@@ -188,6 +188,7 @@ spacing:
   rail-width: 180px
   rail-width-collapsed: 64px
   page-gap: 64px
+  rail-stack: "clamp(32px, 5vh, 56px)"
   page-max: 1100px
   container-padding: 28px
   hero-padding: "72px top, 56px bottom"
@@ -499,6 +500,7 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `rail-width` | 180px |
 | `rail-width-collapsed` | 64px |
 | `page-gap` | 64px |
+| `rail-stack` | clamp(32px, 5vh, 56px) |
 | `page-max` | 1100px |
 | `container-padding` | 28px |
 | `hero-padding` | 72px top, 56px bottom |

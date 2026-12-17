@@ -75,7 +75,7 @@
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
   /* Spacing & layout */
-  --space-section-y: 72px;
+  --spacing-section-y: 72px;
   /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
   --spacing-0: 0px;
   --spacing-2: 2px;
@@ -93,10 +93,11 @@
   --spacing-56: 56px;
   --spacing-64: 64px;
   --spacing-72: 72px;
+  --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
   --content-max: 760px;
   --rail-width: 180px;
   --rail-width-collapsed: 64px;
-  --page-gap: 64px;
+  --spacing-page-gap: 64px;
   --radius-button: 8px;
   --radius-pill: 999px;
 
@@ -144,7 +145,7 @@
 @media (min-width: 1025px) and (max-width: 1100px) {
   :root {
     --rail-width: 180px;
-    --page-gap: 28px;
+    --spacing-page-gap: 28px;
   }
 }
 html[data-rail="collapsed"] {
@@ -152,6 +153,6 @@ html[data-rail="collapsed"] {
 }
 @media (max-width: 640px) {
   :root {
-    --space-section-y: 48px;
+    --spacing-section-y: 48px;
   }
 }

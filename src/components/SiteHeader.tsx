@@ -41,7 +41,7 @@ const LABEL_BAR =
    splits between head, body and foot. Steps tighten it as the viewport gets
    shorter (850, 760, 640, 479px), and the collapsed strip stacks from the top. */
 const RAIL =
-  "fixed top-0 left-[calc((100vw-var(--rail-width)-var(--page-gap)-var(--content-max))/2+var(--content-max)+var(--page-gap))] z-40 flex h-[calc(100dvh-63px)] w-[var(--rail-width)] flex-col justify-between gap-40 overflow-x-hidden overflow-y-auto overscroll-contain pt-56 pb-32 font-mono text-[14px] leading-[1.5] transition-[width,left] duration-[var(--duration-rail)] ease-out *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:scroll-pb-64 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12 rail-short:[scrollbar-color:color-mix(in_oklch,var(--color-text-secondary)_45%,transparent)_transparent] rail-short:[scrollbar-width:thin] rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail:[@media(max-width:1100px)]:text-[13px] max-rail:hidden print:hidden!";
+  "fixed top-0 left-[calc((100vw-var(--rail-width)-var(--spacing-page-gap)-var(--content-max))/2+var(--content-max)+var(--spacing-page-gap))] z-40 flex h-[calc(100dvh-63px)] w-[var(--rail-width)] flex-col justify-between gap-40 overflow-x-hidden overflow-y-auto overscroll-contain pt-56 pb-32 font-mono text-[14px] leading-[1.5] transition-[width,left] duration-[var(--duration-rail)] ease-out *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:scroll-pb-64 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12 rail-short:[scrollbar-color:color-mix(in_oklch,var(--color-text-secondary)_45%,transparent)_transparent] rail-short:[scrollbar-width:thin] rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail:[@media(max-width:1100px)]:text-[13px] max-rail:hidden print:hidden!";
 const RAIL_HEAD =
   "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
 const RAIL_MARK =
@@ -49,7 +49,7 @@ const RAIL_MARK =
 const RAIL_TOGGLE =
   "hidden h-44 min-w-44 flex-none cursor-pointer items-center justify-center gap-4 border-0 border-l border-dotted border-border-subtle bg-transparent py-0 pr-2 pl-12 font-mono text-[13px] leading-none tracking-[0.02em] whitespace-nowrap text-text-secondary transition-[color] duration-[180ms] ease-out hover:text-accent-text-small js:inline-flex rail-collapsed:min-w-56 rail-collapsed:flex-row rail-collapsed:justify-start rail-collapsed:border-t rail-collapsed:border-l-0 rail-collapsed:p-0 print:hidden!";
 const RAIL_BODY =
-  "flex flex-col gap-[clamp(var(--spacing-32),5vh,var(--spacing-56))] *:shrink-0 rail-collapsed:hidden rail-850:gap-24 rail-short:gap-16 rail-640:gap-8 rail-479:gap-8";
+  "flex flex-col gap-rail-stack *:shrink-0 rail-collapsed:hidden rail-850:gap-24 rail-short:gap-16 rail-640:gap-8 rail-479:gap-8";
 const RAIL_NAV =
   "grid justify-items-start rail-640:grid-cols-[1fr_1fr] rail-640:gap-x-12";
 const RAIL_BLOCK =

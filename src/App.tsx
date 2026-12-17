@@ -23,7 +23,7 @@ export default Home;
    itself (same left edge and measure as main, in both rail states), so the focus
    ring frames the column it skips to. Under the top bar it centres at the column width. */
 const SKIP_LINK =
-  "absolute h-[1px] w-[1px] overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-[var(--content-max)] focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-[calc((100vw-var(--rail-width)-var(--page-gap)-var(--content-max))/2)] focus:font-mono focus:text-[13px] focus:leading-[1.2] focus:tracking-[0.08em] focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:decoration-1 focus:underline-offset-[3px] focus:outline-offset-2 focus:[clip-path:none] focus:max-rail:mx-auto focus:max-rail:w-[min(var(--content-max),calc(100%-56px))] focus:max-phone:w-[calc(100%-40px)] print:hidden!";
+  "absolute h-[1px] w-[1px] overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-[var(--content-max)] focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-[calc((100vw-var(--rail-width)-var(--spacing-page-gap)-var(--content-max))/2)] focus:font-mono focus:text-[13px] focus:leading-[1.2] focus:tracking-[0.08em] focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:decoration-1 focus:underline-offset-[3px] focus:outline-offset-2 focus:[clip-path:none] focus:max-rail:mx-auto focus:max-rail:w-[min(var(--content-max),calc(100%-56px))] focus:max-phone:w-[calc(100%-40px)] print:hidden!";
 
 function Home() {
   const {
@@ -328,7 +328,7 @@ function Home() {
       <a className={SKIP_LINK} href="#main">
         Skip to main content
       </a>
-      <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 transition-[grid-template-columns] duration-[var(--duration-rail)] ease-out rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
+      <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-page-gap px-28 transition-[grid-template-columns] duration-[var(--duration-rail)] ease-out rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -375,7 +375,7 @@ function Home() {
             full LB signature (same stacked form as everywhere)
             above the contacts. Sits above the fixed rail, whose
             height reserves this footer (z-60). */}
-        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
+        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-page-gap px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
           <div className="col-start-1 min-w-0">
             <p
               className="mb-12 flex flex-col items-start rail:hidden print:flex"

@@ -40,6 +40,7 @@ def top_level_block(selector: str) -> dict[str, str]:
     for m in DECL.finditer(CSS[start:end]):
         key = re.sub(r"^color-", "", m[1])
         key = re.sub(r"^spacing-(\d+)$", r"space-\1", key)
+        key = re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", key)
         out[key] = normalise(m[2])
     return out
 

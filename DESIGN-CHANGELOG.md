@@ -34,6 +34,7 @@ and pixel detail are in `DESIGN-ARCHIVE.md`.
 | 17 Dec 2026 | Spacing split from sizing: `--spacing-*` is a 16-step scale (0-72) plus named offsets and layout gaps; width, height and track sizes moved to `--size-*` (`w-size-*`, `h-size-*`, `min-w-size-*`, `min-h-size-*`, `max-w-size-*`); `R-size-tokens` added and `design:check` fails when a spacing class reads a size token or the reverse | Leonardo |
 | 17 Dec 2026 | Off-scale offsets snapped to the spacing scale: underline offsets 3/5px to 4px, hover nudge 3px to 4px, chevron lift 1px to 2px, stack-name margin 1px to 2px, phone scroll margin 36px to 40px, tooltip offset as `bottom-full mb-2`; the 0.32em arrow gap moved to the type group (`--text-gap-icon`) | Leonardo |
 | 17 Dec 2026 | Layout and look split: `Box`/`Stack`/`Grid` take layout as typed responsive props, `className` is look only (`R-layout-look-split`); every textual element renders through `Typography` roles (`R-text-via-typography`); `scripts/check-layout-look-split.py` in `npm run lint`. No visual change | Leonardo |
+| 17 Dec 2026 | Components take no `className` (`R-no-component-classname`): `Box`, `Stack`, `Grid`, `Typography` and every component built on them take a named `look` from the closed table in `src/components/looks.ts` instead; native elements keep `className` for look only; `scripts/check-no-component-classname.py` in `npm run lint`. No visual change | Leonardo |
 
 ## reviewcento N-01
 - *Colors*: with **one signature per screen**   : on desktop the…

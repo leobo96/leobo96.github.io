@@ -10,12 +10,13 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "npm run design:check && npm run check:arbitrary && npm run check:layout && biome check src",
+    "lint": "npm run design:check && npm run check:arbitrary && npm run check:layout && npm run check:classname && biome check src",
     "preview": "vite preview",
     "design:sync": "python3 scripts/sync-design-tokens.py",
     "design:check": "python3 scripts/sync-design-tokens.py --check",
     "check:arbitrary": "python3 scripts/check-no-arbitrary-values.py",
-    "check:layout": "python3 scripts/check-layout-look-split.py"
+    "check:layout": "python3 scripts/check-layout-look-split.py",
+    "check:classname": "python3 scripts/check-no-component-classname.py"
   },
   "dependencies": {
     "@tanstack/react-router": "1.171.0",

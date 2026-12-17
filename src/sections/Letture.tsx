@@ -39,7 +39,7 @@ export function Letture() {
             gapY={{ "max-phone": 2 }}
             py={{ base: 12, "max-phone": 16 }}
             pt={{ first: 4, "max-phone:first": 4 }}
-            className="book-row border-0 border-t border-dotted border-border-subtle first:border-t-0"
+            look="bookRow"
           >
             <Typography as="h3" preset="bookTitleBlock">
               <Typography preset="bookTitle" as="span">
@@ -51,7 +51,7 @@ export function Letture() {
             <Box
               as="span"
               display={{ "max-phone": "none" }}
-              className="border-0 border-b border-dotted border-border-dots raise-dots"
+              look="bookLeader"
               aria-hidden="true"
             />
             <Typography as="p" preset="bookMetaBlock">

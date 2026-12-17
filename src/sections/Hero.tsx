@@ -22,7 +22,7 @@ export function Hero() {
       pt={{ base: 72, "max-rail": 48 }}
       pb={{ base: 56, "max-rail": 44 }}
       py={{ "max-phone": 40 }}
-      className="border-0 *:not-data-draw:animate-hero-rise child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
+      look="hero"
       aria-labelledby="home-heading"
     >
       <Stack

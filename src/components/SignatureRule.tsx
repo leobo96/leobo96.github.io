@@ -10,7 +10,7 @@ export function SignatureRule(props: Omit<ComponentProps<typeof Box>, "as">) {
       h={3}
       w={28}
       flex="none"
-      className="origin-left animate-rule-draw rounded-2 bg-vivid-once motion-reduce:animate-none print:animate-none"
+      look="signatureRule"
       {...props}
     />
   );

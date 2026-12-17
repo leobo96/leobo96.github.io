@@ -66,7 +66,7 @@ export function About() {
               as="span"
               position="relative"
               display="block"
-              className="aspect-portrait overflow-hidden rounded-4 border border-border-portrait"
+              look="portraitFrame"
             >
               <Box
                 as="img"
@@ -74,7 +74,7 @@ export function About() {
                 display="block"
                 h="auto"
                 w="full"
-                className="aspect-portrait object-contain dark:filter-portrait-dark"
+                look="portraitImage"
                 alt="Leonardo Bonaventura"
                 width={480}
                 height={640}

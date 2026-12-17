@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
 import type { LayoutProps } from "./layout/index";
+import type { LookProp } from "./looks";
 import { Typography } from "./Typography";
 
 /**
@@ -14,9 +15,9 @@ import { Typography } from "./Typography";
  */
 export function MilanTime({
   preset,
-  className,
+  look,
   ...layout
-}: LayoutProps & { preset: "clockRail" | "clockFooter"; className?: string }) {
+}: LayoutProps & { preset: "clockRail" | "clockFooter"; look?: LookProp }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -36,7 +37,7 @@ export function MilanTime({
     <Typography
       as="span"
       preset={preset}
-      className={className}
+      look={look}
       aria-label={time ? `Milan, ${time}` : undefined}
       {...layout}
     >

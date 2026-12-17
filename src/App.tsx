@@ -42,9 +42,6 @@ const SKIP_LINK_LAYOUT: LayoutProps = {
   ml: { focus: "page-margin" },
   mx: { "focus:max-rail": "auto" },
 };
-const SKIP_LINK_LOOK =
-  "overflow-hidden clip-hidden focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:outline-offset-focus focus:clip-none";
-
 /* The page and the footer's inner row share one grid: reading column plus rail. */
 const PAGE_GRID: LayoutProps = {
   mx: "auto",
@@ -364,15 +361,12 @@ function Home() {
         as="a"
         preset="skipLink"
         {...SKIP_LINK_LAYOUT}
-        className={SKIP_LINK_LOOK}
+        look="skipLink"
         href="#main"
       >
         Skip to main content
       </Typography>
-      <Grid
-        {...PAGE_GRID}
-        className="transition-grid-columns duration-rail ease-out"
-      >
+      <Grid {...PAGE_GRID} look="pageGrid">
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -426,7 +420,7 @@ function Home() {
         py={16}
         pt={{ "max-rail": 28 }}
         pb={{ "max-rail": 32 }}
-        className="z-footer border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent"
+        look="footer"
       >
         {/* Aligned to the reading column, not centred. Desktop
             (review-90): hairline + colophon on the page surface —

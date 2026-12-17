@@ -3,7 +3,7 @@ import type { NavId } from "../content";
 import type { Theme } from "../theme";
 import { ExternalLink } from "./ExternalLink";
 import { ExtIcon } from "./ExtIcon";
-import { Box, cx, Grid, type LayoutProps, Stack } from "./layout/index";
+import { Box, Grid, type LayoutProps, Stack } from "./layout/index";
 import { MilanTime } from "./MilanTime";
 import { SignatureRule } from "./SignatureRule";
 import { Typography } from "./Typography";
@@ -26,11 +26,10 @@ type SiteHeaderProps = {
   signature: { mark: string; note: string };
 };
 
-/* Layout is typed props, look is className, text is the Typography role. */
+/* Layout is typed props, look is a named `look`, text is the Typography role. */
 
 /* Theme toggle. Rail: stacks in the 64px collapsed strip, tightens on a short viewport.
    Top bar: a dotted divider from tablet down, the plate becomes a small square on phones. */
-const TOGGLE_LOOK = "group cursor-pointer border-0 bg-transparent";
 const TOGGLE_RAIL_LAYOUT: LayoutProps = {
   display: { base: "none", js: "inline-flex", print: "none!" },
   minH: 44,
@@ -56,16 +55,12 @@ const TOGGLE_BAR_LAYOUT: LayoutProps = {
   flex: { narrow: "none" },
   justify: { narrow: "end" },
 };
-const TOGGLE_BAR_LOOK =
-  "tablet:border-l tablet:border-dotted tablet:border-border-subtle max-phone:border-l max-phone:border-dotted max-phone:border-border-subtle";
 const LABEL_RAIL_LAYOUT: LayoutProps = {
   minW: { base: "toggle-label", "rail-collapsed": 0 },
 };
 const LABEL_BAR_LAYOUT: LayoutProps = {
   minW: { base: "toggle-label", narrow: 0 },
 };
-const LABEL_BAR_LOOK =
-  "max-phone:knob-lead tiny:knob-lead-tight max-phone:before:rounded-1 max-phone:before:bg-toggle-knob max-phone:before:align-knob max-phone:before:shadow-knob-edge max-phone:before:content-empty max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none";
 
 /* Rail: fixed to the page column's right edge, so it stays whole at the page
    foot; its height reserves the 63px desktop footer hairline. The spare height
@@ -105,8 +100,6 @@ const RAIL_LAYOUT: LayoutProps = {
   scrollPb: { "rail-short": 64 },
   flexShrink: { "*": 0 },
 };
-const RAIL_LOOK =
-  "z-rail overflow-x-hidden overflow-y-auto overscroll-contain transition-rail-box duration-rail ease-out rail-short:scrollbar-rail";
 const RAIL_HEAD_LAYOUT: LayoutProps = {
   display: "flex",
   align: { base: "start", "rail-collapsed": "start" },
@@ -136,8 +129,6 @@ const RAIL_TOGGLE_LAYOUT: LayoutProps = {
   pl: 12,
   p: { "rail-collapsed": 0 },
 };
-const RAIL_TOGGLE_LOOK =
-  "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-text-color duration-ledger ease-out rail-collapsed:border-t rail-collapsed:border-l-0";
 const RAIL_BODY_LAYOUT: LayoutProps = {
   gap: {
     base: "rail-stack",
@@ -184,7 +175,6 @@ const RAIL_LABEL_LAYOUT: LayoutProps = {
   pt: { base: 16, "rail-850": 12, "rail-short": 8, "rail-479": 4 },
   col: { "rail-640": "span-full" },
 };
-const RAIL_LABEL_LOOK = "border-0 border-t border-dotted border-border-subtle";
 const RAIL_FOOT_LAYOUT: LayoutProps = {
   display: "flex",
   direction: {
@@ -215,8 +205,6 @@ const RAIL_FOOT_LAYOUT: LayoutProps = {
   position: { "rail-short": "sticky" },
   bottom: { "rail-short": 0 },
 };
-const RAIL_FOOT_LOOK =
-  "border-0 border-t border-dotted border-border-subtle rail-short:z-rail-foot rail-short:bg-surface-page";
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
    overflows; only its bottom strip is plated so it never covers the link above. */
 const RAIL_CUE_LAYOUT: LayoutProps = {
@@ -232,8 +220,6 @@ const RAIL_CUE_LAYOUT: LayoutProps = {
   pb: 4,
   pl: 12,
 };
-const RAIL_CUE_LOOK =
-  "z-rail-cue cursor-pointer rounded-none border-0 bg-transparent bg-cue-plate transition-text-color duration-ledger ease-out";
 const RAIL_TIME_LAYOUT: LayoutProps = {
   alignSelf: { base: "start", "rail-short": "center" },
   pt: { base: 8, "rail-short": 0 },
@@ -242,8 +228,6 @@ const RAIL_TIME_LAYOUT: LayoutProps = {
   direction: { "rail-collapsed": "col" },
   align: { "rail-collapsed": "start" },
 };
-const RAIL_TIME_LOOK =
-  "border-0 border-t border-dotted border-border-subtle rail-short:border-t-0 rail-short:border-l";
 
 /* Top bar (<=1024px): sticky one-row nav plus the theme toggle. */
 const BAR_LAYOUT: LayoutProps = {
@@ -258,8 +242,6 @@ const BAR_LAYOUT: LayoutProps = {
   px: { base: 28, "max-phone": 20, narrow: 12, tiny: 12 },
   py: 8,
 };
-const BAR_LOOK =
-  "z-bar border-0 border-b border-solid border-border-subtle bg-surface-page";
 const BAR_NAV_LAYOUT: LayoutProps = {
   display: "flex",
   wrap: "nowrap",
@@ -297,7 +279,7 @@ function ThemeToggle({
       preset="toggle"
       type="button"
       {...(bar ? TOGGLE_BAR_LAYOUT : TOGGLE_RAIL_LAYOUT)}
-      className={cx(TOGGLE_LOOK, bar && TOGGLE_BAR_LOOK)}
+      look={["toggle", bar && "toggleBar"]}
       role="switch"
       aria-checked={dark}
       aria-label="Dark mode"
@@ -313,7 +295,7 @@ function ThemeToggle({
         h={18}
         flex="none"
         display={bar ? { "max-phone": "none" } : undefined}
-        className="rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on"
+        look="toggleTrack"
         aria-hidden="true"
       >
         <Box
@@ -323,7 +305,7 @@ function ThemeToggle({
           left={2}
           h={12}
           w={14}
-          className="rounded-1 bg-toggle-knob shadow-knob-edge transition-knob duration-hover ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none"
+          look="toggleKnob"
           aria-hidden="true"
         />
       </Box>
@@ -331,7 +313,7 @@ function ThemeToggle({
         as="span"
         preset={bar ? "toggleLabelBar" : "toggleLabelRail"}
         {...(bar ? LABEL_BAR_LAYOUT : LABEL_RAIL_LAYOUT)}
-        className={bar ? LABEL_BAR_LOOK : undefined}
+        look={bar ? "toggleLabelBar" : undefined}
         aria-hidden="true"
       >
         <Typography preset="controlLabel" as="span">
@@ -410,7 +392,7 @@ export function SiteHeader({
         as="aside"
         preset="railText"
         {...RAIL_LAYOUT}
-        className={RAIL_LOOK}
+        look="rail"
         aria-label="Sidebar"
         ref={railRef}
         onScroll={syncRailEnd}
@@ -436,7 +418,7 @@ export function SiteHeader({
             preset="railToggle"
             type="button"
             {...RAIL_TOGGLE_LAYOUT}
-            className={RAIL_TOGGLE_LOOK}
+            look="railToggle"
             aria-expanded={railExpanded}
             aria-controls="rail-body"
             // One wording everywhere: visible label, accessible
@@ -457,7 +439,7 @@ export function SiteHeader({
             <Typography
               as="span"
               preset="railChevron"
-              className="raise-chevron"
+              look="railChevron"
               aria-hidden="true"
             >
               {railExpanded ? "›" : "‹"}
@@ -501,7 +483,7 @@ export function SiteHeader({
           </Grid>
 
           <Grid {...RAIL_BLOCK_LAYOUT} id="rail-elsewhere">
-            <Box {...RAIL_LABEL_LAYOUT} className={RAIL_LABEL_LOOK}>
+            <Box {...RAIL_LABEL_LAYOUT} look="railLabel">
               <Typography preset="railHeading" as="span" aria-hidden="true">
                 Elsewhere
               </Typography>
@@ -524,7 +506,7 @@ export function SiteHeader({
 
         {/* Rail foot: toggle + Milan time as one unit, so a low
             viewport can pin it while the rail scrolls (review87). */}
-        <Stack {...RAIL_FOOT_LAYOUT} className={RAIL_FOOT_LOOK}>
+        <Stack {...RAIL_FOOT_LAYOUT} look="railFoot">
           {/* Real control in secondary ink (review90 V01/V02):
               no accent-ink tag, no fade over the Instagram link.
               Hidden unless the rail overflows; gone at its end. */}
@@ -542,7 +524,7 @@ export function SiteHeader({
                     "rail-collapsed": "none!",
                   }
             }
-            className={RAIL_CUE_LOOK}
+            look="railCue"
             aria-label="Show more in sidebar"
             onClick={showRailEnd}
           >
@@ -550,7 +532,7 @@ export function SiteHeader({
               as="span"
               preset="flow"
               pt={{ "rail-438": 4 }}
-              className="rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle"
+              look="railCueLabel"
               aria-hidden="true"
             >
               More ↓
@@ -561,15 +543,11 @@ export function SiteHeader({
             onToggleTheme={onToggleTheme}
             placement="rail"
           />
-          <MilanTime
-            preset="clockRail"
-            {...RAIL_TIME_LAYOUT}
-            className={RAIL_TIME_LOOK}
-          />
+          <MilanTime preset="clockRail" {...RAIL_TIME_LAYOUT} look="railTime" />
         </Stack>
       </Typography>
 
-      <Box as="header" {...BAR_LAYOUT} className={BAR_LOOK}>
+      <Box as="header" {...BAR_LAYOUT} look="bar">
         <Typography
           as="nav"
           preset="barNavText"

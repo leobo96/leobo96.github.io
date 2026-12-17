@@ -6,7 +6,13 @@
 /* ------------------------------------------------------------------ */
 
 import type { ElementType } from "react";
-import { Box, type BoxProps, cx } from "./layout/index";
+import {
+  type BoxProps,
+  cx,
+  type LayoutProps,
+  resolveLayout,
+} from "./layout/index";
+import { resolveLook } from "./looks";
 
 export const ROLES = [
   "name",
@@ -242,19 +248,20 @@ export type TypographyProps<T extends ElementType> = BoxProps<T> & {
 /**
  * Every textual element renders here: the role carries font, size, leading,
  * tracking, case, decoration and text colour. Layout comes in as the Box
- * layout props, `className` is look only (border, transition, states).
+ * layout props, `look` names a look (border, transition, states).
  */
 export function Typography<T extends ElementType = "p">({
   preset,
   as,
-  className,
+  look,
   ...props
 }: TypographyProps<T>) {
+  const Tag: ElementType = as ?? "p";
+  const { layout, rest } = resolveLayout(props as LayoutProps);
   return (
-    <Box
-      {...(props as BoxProps<ElementType>)}
-      as={(as ?? "p") as ElementType}
-      className={cx(ROLE_CLASS[preset], className)}
+    <Tag
+      {...rest}
+      className={cx(layout, ROLE_CLASS[preset], resolveLook(look))}
     />
   );
 }

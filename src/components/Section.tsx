@@ -2,10 +2,8 @@ import type { ReactNode } from "react";
 import { Box, type LayoutProps } from "../components/layout/index";
 import { Typography } from "../components/Typography";
 
-/* Hairline above every section but the first. `layout` replaces the default
-   spacing and anchor offsets whole, so two values never compete for one property. */
-const SECTION =
-  "border-0 border-t border-solid border-border-subtle first:border-t-0";
+/* `layout` replaces the default spacing and anchor offsets whole, so two values
+   never compete for one property. */
 const SECTION_LAYOUT: LayoutProps = {
   scrollMt: { base: 8, "max-rail": 16, "max-phone": 40 },
   py: { base: "section-y", print: 32 },
@@ -32,7 +30,7 @@ export function Section({ id, heading, layout, children }: SectionProps) {
       preset="sectionHeadingBlock"
       id={`${id}-heading`}
       mb={28}
-      className="section-heading"
+      look="sectionHeading"
     >
       <Typography preset="sectionHeading" as="span">
         {heading}
@@ -45,7 +43,7 @@ export function Section({ id, heading, layout, children }: SectionProps) {
       as="section"
       id={id}
       {...(layout ?? SECTION_LAYOUT)}
-      className={SECTION}
+      look="section"
       aria-labelledby={`${id}-heading`}
     >
       {typeof children === "function" ? (

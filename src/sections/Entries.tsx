@@ -1,13 +1,12 @@
 import { ExternalLink } from "../components/ExternalLink";
 import { ExtIcon } from "../components/ExtIcon";
-import { Box, cx, type LayoutProps, Stack } from "../components/layout/index";
+import { Box, type LayoutProps, Stack } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
 
 /* Inline links grow a >=44px hit box with padding; the negative margin
    keeps the line rhythm where it was. */
-const INLINE_LINK = "transition-link duration-ledger ease-out";
 const INLINE_LINK_LAYOUT: LayoutProps = {
   display: "inline-block",
   mx: "-4",
@@ -46,7 +45,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
             {...INLINE_LINK_LAYOUT}
             my={tall ? "-12" : "-8"}
             py={tall ? 12 : 8}
-            className={INLINE_LINK}
+            look="inlineLink"
             href={segment.href}
           >
             <Typography preset="inlineLink" as="span">
@@ -99,11 +98,7 @@ function EntryTitle({
       loading="lazy"
       display="block"
       flexShrink={0}
-      className={
-        entry.logo.colour
-          ? "rounded-7 object-contain ring-1"
-          : "rounded-7 object-contain ring-1 filter-logo-mono"
-      }
+      look={entry.logo.colour ? "logoColour" : "logoMono"}
       style={{ width: entry.logo.width, height: entry.logo.height }}
     />
   );
@@ -156,18 +151,14 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           as="a"
           preset="linkPlain"
           display="block"
-          className="entry-figure-link"
+          look="entryFigureLink"
           href={entry.href}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
         >
-          <Box
-            as="span"
-            display="block"
-            className="aspect-entry-figure overflow-hidden rounded-none border border-border-subtle"
-          >
+          <Box as="span" display="block" look="entryFigureFrame">
             <Box
               as="img"
               src={entry.image.src}
@@ -178,7 +169,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               display="block"
               h="full"
               w="full"
-              className="transform-scale-zoom object-cover filter-cover dark:filter-cover-dark"
+              look="entryFigureImage"
             />
           </Box>
         </Typography>
@@ -201,23 +192,18 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
       as="li"
       {...(figure ? FIGURE_ROW : undefined)}
       py={compact ? { base: 16, "max-phone": 8 } : 16}
-      className={cx(
-        "entry border-0 border-t border-dotted border-border-subtle transition-border-top-color duration-ledger ease-out first:border-t-0",
-        entry.href &&
-          "group/entry hover:border-t-border-hover focus-within:border-t-border-hover",
-        compact && "nth-2:border-t-0 max-phone:nth-2:border-t",
-      )}
+      look={[
+        "entry",
+        entry.href ? "entryLinked" : undefined,
+        compact && "entryCompact",
+      ]}
     >
       <Box {...(figure ? TEXT_COLUMN : undefined)}>
         <Typography
           as="h3"
           preset={titleRole}
           mb={compact ? { base: 8, "max-phone": 4 } : 8}
-          className={
-            entry.href
-              ? "transition-nudge duration-ledger ease-out group-hover/entry:nudge-entry group-focus-within/entry:nudge-entry motion-reduce:group-hover/entry:transform-none motion-reduce:group-focus-within/entry:transform-none"
-              : undefined
-          }
+          look={entry.href ? "entryTitleNudge" : undefined}
         >
           {entry.href ? (
             <ExternalLink
@@ -226,7 +212,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               display="inline-block"
               my={compact ? "-12" : "-8"}
               py={compact ? 12 : 8}
-              className="transition-link duration-ledger ease-out"
+              look="inlineLink"
             >
               <EntryTitle entry={entry} compact={compact} linked />
             </ExternalLink>

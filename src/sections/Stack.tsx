@@ -1,6 +1,6 @@
 import { ExternalLink } from "../components/ExternalLink";
 import { ExtIcon } from "../components/ExtIcon";
-import { Box, cx, Grid, type LayoutProps } from "../components/layout/index";
+import { Box, Grid, type LayoutProps } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -24,8 +24,6 @@ const listLayout = (count: number): LayoutProps => {
   return { columns: "halves", gapX: gapX(40) };
 };
 
-const STACK_NAME =
-  "transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none";
 const STACK_NAME_LAYOUT: LayoutProps = {
   display: "inline-block",
   alignSelf: { "max-phone": "center" },
@@ -58,11 +56,6 @@ const STACK_MARK_LAYOUT: LayoutProps = {
   justify: "center",
   area: { "max-phone": "mark" },
 };
-const STACK_MARK =
-  "rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:rounded-button max-phone:mark-scale-compact";
-const MARK_IMG =
-  "object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
-
 /**
  * Preferred stack by category on the page; the full inventory in
  * a native <details>, open by default (Leonardo, 15 Dec 2026:
@@ -92,17 +85,13 @@ export function Stack() {
             preset="stackGroupBlock"
             mb={2}
             pb={8}
-            className="border-0 border-b border-dotted border-border-subtle"
+            look="stackGroupRule"
           >
             <Typography preset="groupLabel" as="span">
               {group.category}
             </Typography>
           </Typography>
-          <Grid
-            as="ul"
-            {...listLayout(group.tools.length)}
-            className="list-none"
-          >
+          <Grid as="ul" {...listLayout(group.tools.length)} look="listNone">
             {group.tools.map((tool) => (
               <Box
                 as="li"
@@ -113,7 +102,7 @@ export function Stack() {
                     ? { "max-phone:last": "span-full" }
                     : undefined
                 }
-                className="stack-item group/stack"
+                look="stackItem"
               >
                 {tool.logo ? (
                   /* Only the name is the link (underlined, with ↗);
@@ -127,7 +116,7 @@ export function Stack() {
                     <Box
                       as="span"
                       {...STACK_MARK_LAYOUT}
-                      className={STACK_MARK}
+                      look="stackMark"
                       aria-hidden="true"
                     >
                       <Box
@@ -138,7 +127,7 @@ export function Stack() {
                         height={26}
                         loading="lazy"
                         size="mark"
-                        className={MARK_IMG}
+                        look="stackMarkImage"
                         style={markVars(tool.logo)}
                       />
                     </Box>
@@ -147,7 +136,7 @@ export function Stack() {
                         <ExternalLink
                           preset="stackNameLinkBlock"
                           {...STACK_NAME_LINK_LAYOUT}
-                          className={STACK_NAME}
+                          look="stackName"
                           href={tool.href}
                         >
                           <Typography preset="stackName" as="span">
@@ -162,7 +151,7 @@ export function Stack() {
                           {...STACK_NAME_LAYOUT}
                           mb={2}
                           pt={2}
-                          className={STACK_NAME}
+                          look="stackName"
                         >
                           <Typography preset="stackName" as="span">
                             {tool.name}
@@ -190,10 +179,7 @@ export function Stack() {
                       as="span"
                       preset="secondaryFlow"
                       {...STACK_MARK_LAYOUT}
-                      className={cx(
-                        STACK_MARK,
-                        "opacity-mark-muted mark-glyph",
-                      )}
+                      look={["stackMark", "stackMarkGlyph"]}
                       aria-hidden="true"
                     >
                       {/* Modules + events (review86): two bounded
@@ -244,7 +230,7 @@ export function Stack() {
                         {...STACK_NAME_LAYOUT}
                         mb={2}
                         pt={2}
-                        className={STACK_NAME}
+                        look="stackName"
                       >
                         {tool.name
                           .split(" · ")
@@ -292,12 +278,7 @@ export function Stack() {
         </Box>
       ))}
 
-      <Box
-        as="details"
-        mt={40}
-        className="group/details border-0 border-t border-dotted border-border-subtle"
-        open
-      >
+      <Box as="details" mt={40} look="inventory" open>
         <Typography
           as="summary"
           preset="flow"
@@ -307,7 +288,7 @@ export function Stack() {
           justify="between"
           gap={16}
           py={8}
-          className="group/sum cursor-pointer list-none details-marker-hidden"
+          look="inventorySummary"
         >
           <Typography preset="inventoryTitleBlock" as="span">
             <Typography preset="inventoryTitle" as="span">
@@ -346,7 +327,7 @@ export function Stack() {
               columns={{ base: "inventory", "max-phone": "fill" }}
               gap={{ base: 20, "max-phone": 8 }}
               py={{ base: 12, "max-phone": 16 }}
-              className="border-0 border-t border-dotted border-border-subtle"
+              look="inventoryRow"
             >
               <Typography
                 as="h4"

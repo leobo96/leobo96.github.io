@@ -5,7 +5,7 @@ Layout (display, flex, grid, gap, padding, margin, sizing, position, inset,
 scroll-margin, grid placement and areas, alignment) is declared through the
 `Box`, `Stack` and `Grid` primitives in src/components/layout/ as typed props.
 Look (colour, border, background, shadow, radius, opacity, transition, filter,
-hover/focus/dark states, animation, print) is a separate `className`.
+hover/focus/dark states, animation, print) is a separate look: `className` on a native element, `look` on a primitive.
 Text (size, font, leading, tracking, case, italic, decoration, text colour,
 alignment, wrapping) belongs to the Typography roles.
 
@@ -21,6 +21,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LAYOUT_DIR = ROOT / "src" / "components" / "layout"
 TYPOGRAPHY = ROOT / "src" / "components" / "Typography.tsx"
+# The closed table of looks: every string in it is a class string, even a lone token.
+LOOKS = ROOT / "src" / "components" / "looks.ts"
 
 LITERAL = re.compile(r'"([^"\n]*)"|`([^`]*)`')
 INTERPOLATION = re.compile(r"\$\{[^{}]*\}")
@@ -85,7 +87,7 @@ def attr_end(text: str, start: int) -> int:
     return len(text)
 
 
-def class_strings(text: str, base: int = 1):
+def class_strings(text: str, base: int = 1, every_literal: bool = False):
     """Yield (line, tokens) for each class string in a TSX/TS file.
 
     A literal is a class string inside a `className=` value, or anywhere else when it
@@ -106,7 +108,7 @@ def class_strings(text: str, base: int = 1):
             continue
         in_attr = any(s <= m.start() < e for s, e in attr_spans)
         looks_like_classes = len(tokens) > 1 or any(":" in t for t in tokens)
-        if in_attr or looks_like_classes:
+        if in_attr or looks_like_classes or every_literal:
             yield base - 1 + text.count("\n", 0, m.start()) + 1, tokens
 
 
@@ -115,7 +117,7 @@ def findings(path: Path) -> list[str]:
     in_layout = LAYOUT_DIR in path.parents
     is_typography = path == TYPOGRAPHY
     out = []
-    for line, tokens in class_strings(text):
+    for line, tokens in class_strings(text, every_literal=path == LOOKS):
         for token in tokens:
             name = utility(token)
             if not in_layout and LAYOUT.match(name):

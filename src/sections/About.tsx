@@ -16,13 +16,13 @@ export function About() {
       className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-36 max-phone:py-48"
     >
       {(heading) => (
-        <div className="grid grid-cols-[216px_minmax(0,1fr)] items-center gap-x-44 [grid-template-areas:'portrait_copy'] rail:[@media(max-width:1100px)]:grid-cols-[184px_minmax(0,1fr)] rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)] max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:[grid-template-areas:'heading'_'copy'_'portrait']">
-          <div className="[grid-area:copy] max-phone:contents max-phone:[&_.section-heading]:mb-0 max-phone:[&_.section-heading]:[grid-area:heading]">
+        <div className="grid grid-cols-about items-center gap-x-44 areas-about rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:areas-about-phone">
+          <div className="area-copy max-phone:contents max-phone:heading-inside:mb-0 max-phone:heading-inside:area-heading">
             {heading}
-            <div className="max-phone:pt-0 max-phone:[grid-area:copy]">
+            <div className="max-phone:pt-0 max-phone:area-copy">
               {ABOUT.paragraphs.map((paragraph) => (
                 <p
-                  className="mb-16 max-w-[36em] last:mb-0"
+                  className="mb-16 max-w-measure last:mb-0"
                   key={paragraph.slice(0, 24)}
                 >
                   <Typography preset="body" as="span">
@@ -32,11 +32,11 @@ export function About() {
               ))}
             </div>
           </div>
-          <figure className="relative m-0 w-[min(216px,100%)] justify-self-start [grid-area:portrait] max-phone:w-[min(240px,66vw)]">
-            <span className="relative block aspect-[3/4] overflow-hidden rounded-[4px] border border-[color-mix(in_oklch,var(--color-text-secondary)_24%,transparent)] dark:border-[color-mix(in_oklch,var(--color-text-secondary)_36%,transparent)]">
+          <figure className="relative m-0 w-portrait-fit justify-self-start area-portrait max-phone:w-portrait-fit-phone">
+            <span className="relative block aspect-portrait overflow-hidden rounded-4 border border-border-portrait">
               <img
                 src="/leonardo.jpg"
-                className="block aspect-[3/4] h-auto w-full object-contain dark:[filter:brightness(0.94)_saturate(1.04)_contrast(1.01)]"
+                className="block aspect-portrait h-auto w-full object-contain dark:filter-portrait-dark"
                 alt="Leonardo Bonaventura"
                 width={480}
                 height={640}

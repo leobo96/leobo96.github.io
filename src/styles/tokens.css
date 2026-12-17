@@ -6,4 +6,5 @@
 @import "./marginalia.css";
 @import "./type.css";
 @import "./motion.css";
+@import "./utilities.css";
 @import "./base.css" layer(base);

@@ -10,7 +10,7 @@ const cx = (...parts: (string | false | null | undefined)[]) =>
 /* Inline links grow a >=44px hit box with padding; the negative margin
    keeps the line rhythm where it was. */
 const INLINE_LINK =
-  "inline-block -mx-4 -my-8 px-4 py-8 transition-colors duration-[180ms] ease-out";
+  "inline-block -mx-4 -my-8 px-4 py-8 transition-link duration-ledger ease-out";
 const INLINE_LINK_TALL = "-my-12 py-12";
 
 function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
@@ -76,7 +76,7 @@ function EntryTitle({ entry, compact, linked }: { entry: Entry; compact?: boolea
       width={entry.logo.width}
       height={entry.logo.height}
       loading="lazy"
-      className={entry.logo.colour ? "block shrink-0 rounded-[7px] object-contain ring-1 ring-black/10 dark:ring-white/20" : "block shrink-0 rounded-[7px] object-contain ring-1 ring-black/10 dark:ring-white/20 [filter:grayscale(1)_contrast(1.05)]"}
+      className={entry.logo.colour ? "block shrink-0 rounded-7 object-contain ring-1" : "block shrink-0 rounded-7 object-contain ring-1 filter-logo-mono"}
       style={{ width: entry.logo.width, height: entry.logo.height }}
     />
   );
@@ -112,7 +112,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
          stays plain text outside the link. The poster sits left
          at its declared 104px, text top-aligned with it
          (review87). */
-      <figure className="col-1 row-1 m-0 w-[min(104px,100%)] max-phone:w-[min(92px,100%)]">
+      <figure className="col-1 row-1 m-0 w-entry-figure-fit max-phone:w-entry-figure-fit-phone">
         <a
           className="entry-figure-link block no-underline"
           href={entry.href}
@@ -121,18 +121,18 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           tabIndex={-1}
           aria-hidden="true"
         >
-          <span className="block aspect-[184/276] overflow-hidden rounded-none border border-border-subtle">
+          <span className="block aspect-entry-figure overflow-hidden rounded-none border border-border-subtle">
             <img
               src={entry.image.src}
               alt=""
               width={entry.image.width}
               height={entry.image.height}
               loading="lazy"
-              className="block h-full w-full [transform:scale(1.04)] object-cover [filter:saturate(0.55)_sepia(0.16)_contrast(0.97)_brightness(0.995)] dark:[filter:saturate(0.28)_sepia(0.02)_contrast(0.98)_brightness(0.78)]"
+              className="block h-full w-full transform-scale-zoom object-cover filter-cover dark:filter-cover-dark"
             />
           </span>
         </a>
-        <figcaption className="mt-8 font-mono text-[13px] leading-[1.45] text-text-secondary">
+        <figcaption className="mt-8 font-mono text-13 leading-145 text-text-secondary">
           {entry.image.caption}
         </figcaption>
       </figure>
@@ -141,12 +141,12 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
   return (
     <li
       className={cx(
-        "entry border-0 border-t border-dotted border-border-subtle py-16 transition-[border-top-color] duration-[180ms] ease-out first:border-t-0",
+        "entry border-0 border-t border-dotted border-border-subtle py-16 transition-border-top-color duration-ledger ease-out first:border-t-0",
         entry.href &&
-          "group/entry hover:border-t-[color-mix(in_oklch,var(--color-text-secondary)_42%,transparent)] focus-within:border-t-[color-mix(in_oklch,var(--color-text-secondary)_42%,transparent)]",
+          "group/entry hover:border-t-border-hover focus-within:border-t-border-hover",
         compact && "nth-2:border-t-0 max-phone:py-8 max-phone:nth-2:border-t",
         figure &&
-          "grid grid-cols-[104px_minmax(0,1fr)] items-stretch gap-x-32 max-phone:grid-cols-[92px_minmax(0,1fr)] max-phone:items-start max-phone:gap-x-16",
+          "grid grid-cols-entry-figure items-stretch gap-x-32 max-phone:grid-cols-entry-figure-phone max-phone:items-start max-phone:gap-x-16",
       )}
     >
       <div
@@ -156,13 +156,13 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
       >
         <h3
           className={cx(
-            "mb-8 font-serif leading-[1.25]",
-            compact ? "text-[20px] max-phone:mb-4" : "text-[24px]",
+            "mb-8 font-serif leading-125",
+            compact ? "text-20 max-phone:mb-4" : "text-24",
             entry.href ? "font-semibold" : "font-normal",
             compact &&
               (entry.href ? "text-text-primary" : "text-text-secondary italic"),
             entry.href &&
-              "transition-transform duration-[180ms] ease-out group-hover/entry:[transform:translateX(3px)] group-focus-within/entry:[transform:translateX(3px)] motion-reduce:group-hover/entry:[transform:none] motion-reduce:group-focus-within/entry:[transform:none]",
+              "transition-nudge duration-ledger ease-out group-hover/entry:nudge-entry group-focus-within/entry:nudge-entry motion-reduce:group-hover/entry:transform-none motion-reduce:group-focus-within/entry:transform-none",
           )}
         >
           {entry.href ? (
@@ -171,7 +171,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               target="_blank"
               rel="noopener noreferrer"
               className={cx(
-                "inline-block -my-8 py-8 text-text-primary decoration-accent-primary decoration-1 transition-colors duration-[180ms] ease-out hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
+                "inline-block -my-8 py-8 text-text-primary decoration-accent-primary underline-thickness-hairline transition-link duration-ledger ease-out hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
                 compact && "-my-12 py-12",
               )}
             >
@@ -182,7 +182,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           )}
         </h3>
         {entry.meta ? (
-          <p className="mb-8 font-mono text-[13px] tracking-[0.03em] text-text-secondary uppercase">
+          <p className="mb-8 font-mono text-13 tracking-30 text-text-secondary uppercase">
             {/* Segments stay whole (review87): Plannix's role line
                 fits 390px, and at 320px wraps between segments,
                 never after the comma. */}
@@ -198,8 +198,8 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
         ) : null}
         <p
           className={cx(
-            "max-w-[36em] text-text-secondary",
-            compact && "text-[17px] leading-[1.55]",
+            "max-w-measure text-text-secondary",
+            compact && "text-17 leading-155",
           )}
         >
           <Typography preset={compact ? "teaser" : "intro"} as="span">
@@ -207,7 +207,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           </Typography>
         </p>
         {figureLinkSegments.length > 0 ? (
-          <p className="pt-8 font-mono text-[13px] leading-[1.5]">
+          <p className="pt-8 font-mono text-13 leading-150">
             <Segments segments={figureLinkSegments} tall />
           </p>
         ) : null}
@@ -249,7 +249,7 @@ export function EntrySection({
   return (
     <Section id={id} heading={heading} className={className}>
       {intro ? (
-        <p className="mb-16 max-w-[36em] text-text-secondary">
+        <p className="mb-16 max-w-measure text-text-secondary">
           <Typography preset="intro" as="span">
             {intro}
           </Typography>
@@ -271,7 +271,7 @@ export function EntrySection({
                 </Typography>
               </h3>
               {groupIntro ? (
-                <p className="mb-8 max-w-[36em] text-text-secondary">
+                <p className="mb-8 max-w-measure text-text-secondary">
                   <Segments segments={groupIntro} />
                 </p>
               ) : null}
@@ -283,7 +283,7 @@ export function EntrySection({
               <ol
                 className={
                   groupCompact
-                    ? "grid grid-cols-[1fr_1fr] gap-x-44 rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)]"
+                    ? "grid grid-cols-halves gap-x-44 rail-compact:gap-x-32 max-phone:grid-cols-fill"
                     : undefined
                 }
               >
@@ -302,7 +302,7 @@ export function EntrySection({
         <ol
           className={
             compact
-              ? "grid grid-cols-[1fr_1fr] gap-x-44 rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)]"
+              ? "grid grid-cols-halves gap-x-44 rail-compact:gap-x-32 max-phone:grid-cols-fill"
               : undefined
           }
         >

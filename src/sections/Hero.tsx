@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="scroll-mt-8 border-0 pt-72 pb-56 *:not-data-draw:animate-hero-rise max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-36 max-phone:py-40 [&>:nth-child(2)]:[animation-delay:40ms] [&>:nth-child(3)]:[animation-delay:80ms] [&>:nth-child(4)]:[animation-delay:120ms] [&>:nth-child(5)]:[animation-delay:160ms] motion-reduce:*:animate-none print:*:animate-none"
+      className="scroll-mt-8 border-0 pt-72 pb-56 *:not-data-draw:animate-hero-rise max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-36 max-phone:py-40 child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
       aria-labelledby="home-heading"
     >
       <span
@@ -29,7 +29,7 @@ export function Hero() {
       </span>
       <span className={SIGNATURE_RULE} data-draw />
       <span
-        className="mt-4 font-serif text-[16px] leading-[1.3] text-text-secondary italic"
+        className="mt-4 font-serif text-16 leading-130 text-text-secondary italic"
         aria-hidden="true"
       >
         <Typography preset="signatureNote" as="span">
@@ -39,14 +39,12 @@ export function Hero() {
       <Typography preset="name" as="h1" id="home-heading">
         {HOME.name}
       </Typography>
-      <p className="mt-16 text-[clamp(21px,2.6vw,26px)] leading-[1.3] font-semibold text-text-primary">
+      <p className="mt-16 text-jobTitle text-text-primary">
         <span>
           {HOME.titleSegments.map((segment, i) => (
             <span key={segment}>
-              {i > 0 ? (
-                <span className="[@media(max-width:522px)]:hidden"> · </span>
-              ) : null}
-              <span className="whitespace-nowrap [@media(max-width:522px)]:block">
+              {i > 0 ? <span className="hero-stacked:hidden"> · </span> : null}
+              <span className="whitespace-nowrap hero-stacked:block">
                 <Typography preset="jobTitle" as="span">
                   {segment}
                 </Typography>
@@ -57,7 +55,7 @@ export function Hero() {
       </p>
       {HOME.lines.map((line) => (
         <p
-          className="mt-16 max-w-[34em] leading-[1.55] text-balance text-text-secondary max-phone:text-[19px] max-phone:tracking-[-0.005em]"
+          className="mt-16 max-w-measure-narrow leading-155 text-balance text-text-secondary max-phone:text-19 max-phone:tracking-neg-5"
           key={line}
         >
           <Typography preset="heroLine" as="span">

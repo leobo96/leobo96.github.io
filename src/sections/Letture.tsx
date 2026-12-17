@@ -18,7 +18,7 @@ export function Letture() {
       heading="Letture"
       className="scroll-mt-24 pt-56 pb-28 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:pt-44"
     >
-      <p className="mb-16 max-w-[36em] text-text-secondary">
+      <p className="mb-16 max-w-measure text-text-secondary">
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
@@ -27,9 +27,9 @@ export function Letture() {
         {LETTURE.books.map((book) => (
           <li
             key={book.primary}
-            className="book-row grid grid-cols-[auto_minmax(var(--spacing-24),1fr)_auto] items-baseline gap-x-16 border-0 border-t border-dotted border-border-subtle py-12 first:border-t-0 first:pt-4 max-phone:grid-cols-[minmax(0,1fr)] max-phone:gap-y-2 max-phone:py-16 max-phone:first:pt-4"
+            className="book-row grid grid-cols-book-row items-baseline gap-x-16 border-0 border-t border-dotted border-border-subtle py-12 first:border-t-0 first:pt-4 max-phone:grid-cols-fill max-phone:gap-y-2 max-phone:py-16 max-phone:first:pt-4"
           >
-            <h3 className="leading-[1.3]">
+            <h3 className="leading-130">
               <Typography preset="bookTitle" as="span">
                 {book.primary}
               </Typography>
@@ -37,7 +37,7 @@ export function Letture() {
             {/* Dotted leader joins title to its secondary (review86):
                 the margin note no longer floats across a void. */}
             <span
-              className="border-0 border-b border-dotted border-[color-mix(in_oklch,var(--color-text-secondary)_30%,transparent)] [transform:translateY(-5px)] max-phone:hidden"
+              className="border-0 border-b border-dotted border-border-dots raise-dots max-phone:hidden"
               aria-hidden="true"
             />
             <p className="text-right whitespace-nowrap text-text-secondary max-phone:text-left max-phone:whitespace-normal">

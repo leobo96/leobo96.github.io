@@ -10,23 +10,23 @@ const cx = (...parts: (string | false | null | undefined)[]) =>
 
 const GRID_BY_COUNT = (count: number) =>
   count === 1
-    ? "grid-cols-[minmax(0,1fr)] gap-x-40"
+    ? "grid-cols-fill gap-x-40"
     : count === 3
-      ? "grid-cols-[repeat(3,minmax(0,1fr))] gap-x-28 max-phone:grid-cols-[1fr_1fr]"
-      : "grid-cols-[1fr_1fr] gap-x-40";
+      ? "grid-cols-thirds gap-x-28 max-phone:grid-cols-halves"
+      : "grid-cols-halves gap-x-40";
 
 const STACK_NAME =
-  "inline-block font-mono underline-offset-[3px] text-[14px] tracking-[0.04em] text-text-primary transition-[transform,color] duration-[180ms] ease-out group-hover/stack:[transform:translateX(2px)] group-focus-within/stack:[transform:translateX(2px)] motion-reduce:group-hover/stack:[transform:none] motion-reduce:group-focus-within/stack:[transform:none] max-phone:self-center max-phone:text-[13px] max-phone:tracking-[0.01em] max-phone:[grid-area:name]";
-const STACK_NAME_STATIC = `${STACK_NAME} mb-[1px] pt-2 no-underline`;
-const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary decoration-1 hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-0 tiny:whitespace-normal`;
+  "inline-block font-mono underline-offset-link text-14 tracking-40 text-text-primary transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none max-phone:self-center max-phone:text-13 max-phone:tracking-10 max-phone:area-name";
+const STACK_NAME_STATIC = `${STACK_NAME} mb-1 pt-2 no-underline`;
+const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-0 tiny:whitespace-normal`;
 const STACK_LINE =
-  "leading-[1.4] text-pretty text-text-secondary max-phone:[grid-area:line]";
+  "leading-140 text-pretty text-text-secondary max-phone:area-line";
 const STACK_LINK =
-  "grid min-h-44 grid-cols-[36px_minmax(0,1fr)] items-start gap-12 text-inherit no-underline max-phone:grid-cols-[30px_minmax(0,1fr)] max-phone:gap-x-8 max-phone:gap-y-2 max-phone:[grid-template-areas:'mark_name'_'line_line']";
+  "grid min-h-44 grid-cols-stack-link items-start gap-12 text-inherit no-underline max-phone:grid-cols-stack-link-phone max-phone:gap-x-8 max-phone:gap-y-2 max-phone:areas-stack-phone";
 const STACK_MARK =
-  "inline-flex h-[36px] w-[36px] items-center justify-center rounded-[9px] bg-black/[0.045] ring-1 ring-black/[0.06] dark:bg-white/[0.06] dark:ring-white/10 max-phone:h-[30px] max-phone:w-[30px] max-phone:rounded-[8px] max-phone:[--mark-scale:0.72] max-phone:[grid-area:mark]";
+  "inline-flex h-36 w-36 items-center justify-center rounded-9 ring-1 max-phone:h-30 max-phone:w-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
 const MARK_IMG =
-  "h-[calc(var(--mark-h,26px)*var(--mark-scale,0.85))] w-[calc(var(--mark-w,26px)*var(--mark-scale,0.85))] object-contain opacity-[var(--mark-opacity,0.72)] [filter:grayscale(1)_contrast(1.08)_brightness(var(--mark-bright,0.85))] transition-[opacity,transform] duration-[180ms] ease-out group-hover/stack:[transform:scale(1.05)] group-hover/stack:opacity-[min(1,calc(var(--mark-opacity,0.72)+0.18))] group-focus-within/stack:[transform:scale(1.05)] group-focus-within/stack:opacity-[min(1,calc(var(--mark-opacity,0.72)+0.18))] motion-reduce:group-hover/stack:[transform:none] motion-reduce:group-focus-within/stack:[transform:none] dark:opacity-[var(--mark-opacity-dark,0.72)] dark:[filter:grayscale(1)_invert(var(--mark-invert,0.8))_brightness(var(--mark-bright-dark,0.95))] dark:group-hover/stack:opacity-[min(1,calc(var(--mark-opacity-dark,0.72)+0.18))] dark:group-focus-within/stack:opacity-[min(1,calc(var(--mark-opacity-dark,0.72)+0.18))]";
+  "mark-size object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
 
 /**
  * Preferred stack by category on the page; the full inventory in
@@ -45,21 +45,21 @@ export function Stack() {
   const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">
-      <p className="mb-16 max-w-[36em] text-text-secondary">
+      <p className="mb-16 max-w-measure text-text-secondary">
         <Typography preset="intro" as="span">
           {STACK_INTRO}
         </Typography>
       </p>
       {STACK.map((group) => (
         <div key={group.category} className="mt-28 max-phone:mt-16">
-          <h3 className="mb-2 border-0 border-b border-dotted border-border-subtle pb-8 font-mono text-[13px] font-normal tracking-[0.12em] text-text-secondary uppercase">
+          <h3 className="mb-2 border-0 border-b border-dotted border-border-subtle pb-8 font-mono text-13 font-normal tracking-120 text-text-secondary uppercase">
             <Typography preset="groupLabel" as="span">
               {group.category}
             </Typography>
           </h3>
           <ul
             className={cx(
-              "grid list-none rail:[@media(max-width:1100px)]:gap-x-32 max-phone:gap-x-20",
+              "grid list-none rail-compact:gap-x-32 max-phone:gap-x-20",
               GRID_BY_COUNT(group.tools.length),
             )}
           >
@@ -121,7 +121,7 @@ export function Stack() {
                     <span
                       className={cx(
                         STACK_MARK,
-                        "text-text-secondary opacity-[0.82] [&_svg]:h-[calc(29px*var(--mark-scale,1))] [&_svg]:w-[calc(29px*var(--mark-scale,1))]",
+                        "text-text-secondary opacity-mark-muted mark-glyph",
                       )}
                       aria-hidden="true"
                     >
@@ -204,14 +204,14 @@ export function Stack() {
         className="group/details mt-40 border-0 border-t border-dotted border-border-subtle"
         open
       >
-        <summary className="group/sum flex min-h-44 cursor-pointer list-none items-center justify-between gap-16 py-8 [&::-webkit-details-marker]:hidden">
+        <summary className="group/sum flex min-h-44 cursor-pointer list-none items-center justify-between gap-16 py-8 details-marker-hidden">
           <span className="text-text-secondary group-hover/sum:text-text-primary">
             <Typography preset="inventoryTitle" as="span">
               The rest of the inventory
             </Typography>
           </span>
           <span
-            className="inline-flex items-center gap-8 font-mono text-[13px] tracking-[0.08em] whitespace-nowrap text-accent-text-small uppercase print:hidden"
+            className="inline-flex items-center gap-8 font-mono text-13 tracking-80 whitespace-nowrap text-accent-text-small uppercase print:hidden"
             aria-hidden="true"
           >
             <span className="group-open/details:hidden">Show all</span>
@@ -223,7 +223,7 @@ export function Stack() {
           {STACK_INVENTORY.map((group) => (
             <div
               key={group.category}
-              className="grid grid-cols-[212px_minmax(0,1fr)] gap-20 border-0 border-t border-dotted border-border-subtle py-12 max-phone:grid-cols-[minmax(0,1fr)] max-phone:gap-8 max-phone:py-16"
+              className="grid grid-cols-inventory gap-20 border-0 border-t border-dotted border-border-subtle py-12 max-phone:grid-cols-fill max-phone:gap-8 max-phone:py-16"
             >
               <h4 className="mx-0 mt-4 mb-0 whitespace-nowrap text-text-secondary">
                 <Typography preset="groupLabel" as="span">
@@ -234,7 +234,7 @@ export function Stack() {
                 {group.tools.map((tool, i) => (
                   <li
                     key={tool.name}
-                    className="inline-flex items-center gap-8 font-mono text-[13px] leading-[1.35] whitespace-nowrap text-text-primary"
+                    className="inline-flex items-center gap-8 font-mono text-13 leading-135 whitespace-nowrap text-text-primary"
                   >
                     {/* Middot separator (review91 V04): the plain
                         list reads as one ledger line, not floating
@@ -243,7 +243,7 @@ export function Stack() {
                         wrap, so it never dangles at a line start. */}
                     {i > 0 ? (
                       <span
-                        className="text-text-secondary [@media(max-width:819px)]:hidden"
+                        className="text-text-secondary inventory-compact:hidden"
                         aria-hidden="true"
                       >
                         ·

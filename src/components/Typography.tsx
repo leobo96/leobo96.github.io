@@ -52,7 +52,7 @@ const ROLE_CLASS: Record<Role, string> = {
   body: "font-serif text-body text-text-primary",
   intro: "font-serif text-intro text-text-secondary",
   teaser: "font-serif text-teaser text-text-secondary",
-  inlineLink: "[font:inherit]",
+  inlineLink: "font-inherit",
   entryTitle: "font-serif text-entryTitle",
   entryTitleCompact: "font-serif text-entryTitleCompact",
   noteTitle: "font-serif text-noteTitle italic text-text-secondary",
@@ -66,9 +66,9 @@ const ROLE_CLASS: Record<Role, string> = {
   bookTitle: "font-serif text-bookTitle",
   bookMeta: "font-mono text-bookMeta text-text-secondary",
   navItem:
-    "font-mono font-normal text-[length:inherit] leading-[inherit] tracking-[inherit]",
+    "font-mono font-normal text-size-inherit leading-inherit tracking-inherit",
   elsewhereLink:
-    "font-mono font-normal text-[length:inherit] leading-[inherit] tracking-[inherit]",
+    "font-mono font-normal text-size-inherit leading-inherit tracking-inherit",
   // accent-text-small, not accent-primary: 13px bold is small text
   // (3.45:1 in light fails AA; accent-text-small is 4.65:1 on Carta
   // and remaps to the same turquoise in dark).

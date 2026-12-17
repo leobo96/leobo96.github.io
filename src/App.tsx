@@ -23,7 +23,7 @@ export default Home;
    itself (same left edge and measure as main, in both rail states), so the focus
    ring frames the column it skips to. Under the top bar it centres at the column width. */
 const SKIP_LINK =
-  "absolute h-[1px] w-[1px] overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-[calc((100vw-var(--spacing-rail-width)-var(--spacing-page-gap)-var(--spacing-content-max))/2)] focus:font-mono focus:text-[13px] focus:leading-[1.2] focus:tracking-[0.08em] focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:decoration-1 focus:underline-offset-[3px] focus:outline-offset-2 focus:[clip-path:none] focus:max-rail:mx-auto focus:max-rail:w-[min(var(--spacing-content-max),calc(100%-var(--spacing-56)))] focus:max-phone:w-[calc(100%-var(--spacing-40))] print:hidden!";
+  "absolute h-1 w-1 overflow-hidden whitespace-nowrap clip-hidden focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-page-margin focus:font-mono focus:text-13 focus:leading-120 focus:tracking-80 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-content-inset focus:max-phone:w-content-inset-phone print:hidden!";
 
 function Home() {
   const {
@@ -328,7 +328,7 @@ function Home() {
       <a className={SKIP_LINK} href="#main">
         Skip to main content
       </a>
-      <div className="mx-auto grid max-w-page-max grid-cols-[minmax(0,var(--spacing-content-max))_var(--spacing-rail-width)] justify-center gap-page-gap px-28 transition-[grid-template-columns] duration-[var(--duration-rail)] ease-out rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--spacing-content-max)+var(--spacing-56))] max-phone:max-w-[calc(var(--spacing-content-max)+var(--spacing-40))] max-phone:px-20 print:block">
+      <div className="mx-auto grid max-w-page-max grid-cols-page justify-center gap-page-gap px-28 transition-grid-columns duration-rail ease-out rail-compact:px-24 max-rail:block max-rail:max-w-page-bar-max max-phone:max-w-page-phone-max max-phone:px-20 print:block">
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -367,7 +367,7 @@ function Home() {
           <Letture />
         </main>
       </div>
-      <footer className="relative z-[60] border-t border-border-subtle bg-surface-page py-16 text-left text-text-secondary max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-[color-mix(in_oklch,var(--color-text-on-dark)_36%,transparent)] rail:dark:bg-surface-dark print:bg-transparent print:text-text-secondary">
+      <footer className="relative z-footer border-t border-border-subtle bg-surface-page py-16 text-left text-text-secondary max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent print:text-text-secondary">
         {/* Aligned to the reading column, not centred. Desktop
             (review-90): hairline + colophon on the page surface —
             no slab, no signature fragment, contacts stay in the
@@ -375,22 +375,22 @@ function Home() {
             full LB signature (same stacked form as everywhere)
             above the contacts. Sits above the fixed rail, whose
             height reserves this footer (z-60). */}
-        <div className="mx-auto grid max-w-page-max grid-cols-[minmax(0,var(--spacing-content-max))_var(--spacing-rail-width)] justify-center gap-page-gap px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--spacing-content-max)+var(--spacing-56))] max-phone:max-w-[calc(var(--spacing-content-max)+var(--spacing-40))] max-phone:px-20 print:block">
+        <div className="mx-auto grid max-w-page-max grid-cols-page justify-center gap-page-gap px-28 rail-compact:px-24 max-rail:block max-rail:max-w-page-bar-max max-phone:max-w-page-phone-max max-phone:px-20 print:block">
           <div className="col-start-1 min-w-0">
             <p
               className="mb-12 flex flex-col items-start rail:hidden print:flex"
               aria-hidden="true"
             >
-              <span className="font-serif text-[24px] leading-[1.1] font-semibold text-text-on-dark print:text-text-primary">
+              <span className="font-serif text-24 leading-110 font-semibold text-text-on-dark print:text-text-primary">
                 {SIGNATURE.mark}
               </span>
               <span className={`${SIGNATURE_RULE} mt-8`} />
-              <span className="mt-4 font-serif text-[16px] leading-[1.3] text-[color-mix(in_oklch,var(--color-text-on-dark)_78%,transparent)] italic print:text-text-secondary">
+              <span className="mt-4 font-serif text-16 leading-130 text-text-on-dark-muted italic print:text-text-secondary">
                 {SIGNATURE.note}
               </span>
             </p>
             <nav
-              className="hidden flex-wrap gap-x-28 gap-y-4 font-mono text-[14px] max-rail:flex max-phone:gap-x-16 max-phone:text-[13px] print:flex"
+              className="hidden flex-wrap gap-x-28 gap-y-4 font-mono text-14 max-rail:flex max-phone:gap-x-16 max-phone:text-13 print:flex"
               aria-label="Elsewhere"
             >
               {ABOUT.links.map((link) => (
@@ -408,9 +408,9 @@ function Home() {
                 </a>
               ))}
             </nav>
-            <p className="text-[17px] text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-[color-mix(in_oklch,var(--color-text-primary)_90%,var(--color-text-secondary))] print:text-text-secondary">
+            <p className="text-17 text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-text-footer-note print:text-text-secondary">
               {FOOTER.colophon}{" "}
-              <MilanTime onDark className="font-mono text-[13px] text-text-on-dark not-italic rail:hidden" />
+              <MilanTime onDark className="font-mono text-13 text-text-on-dark not-italic rail:hidden" />
             </p>
           </div>
         </div>

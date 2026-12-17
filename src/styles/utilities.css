@@ -1,0 +1,144 @@
+/* Named utilities for what the theme has no namespace for: grid areas, filters,
+   transforms, clip-path, scrollbars, component-local custom properties. They use
+   theme tokens where a value exists there. Named by meaning, never by value.
+   @utility output sits in the utilities layer, so it only ever declares through
+   a class; unlayered token-file CSS still declares variables only. */
+
+/* Same family as font:inherit; text-inherit is a colour in Tailwind. */
+@utility font-inherit {
+  font: inherit;
+}
+@utility text-size-inherit {
+  font-size: inherit;
+}
+@utility leading-inherit {
+  line-height: inherit;
+}
+@utility tracking-inherit {
+  letter-spacing: inherit;
+}
+
+/* Theme namespaces Tailwind has no utility for: the token name is the class suffix. */
+@utility area-* {
+  grid-area: --value("portrait", "copy", "heading", "line", "mark", "name");
+}
+@utility areas-* {
+  grid-template-areas: --value(--grid-areas-*);
+}
+@utility align-* {
+  vertical-align: --value(--vertical-align-*);
+}
+@utility underline-thickness-* {
+  text-decoration-thickness: --value(--underline-thickness-*);
+}
+@utility animation-delay-* {
+  animation-delay: --value(--animation-delay-*);
+}
+@utility transform-scale-* {
+  transform: scale(--value(--scale-*));
+}
+
+/* Hover and focus nudges (transform, so the transition stays on `transform`). */
+@utility nudge-entry {
+  transform: translateX(var(--spacing-3));
+}
+@utility nudge-stack {
+  transform: translateX(var(--spacing-2));
+}
+@utility raise-chevron {
+  transform: translateY(calc(var(--spacing-1) * -1));
+}
+@utility raise-dots {
+  transform: translateY(calc(var(--spacing-5) * -1));
+}
+
+/* Visually hidden until focused (skip link). */
+@utility clip-hidden {
+  clip-path: inset(50%);
+}
+@utility clip-none {
+  clip-path: none;
+}
+
+@utility content-empty {
+  --tw-content: "";
+  content: var(--tw-content);
+}
+@utility details-marker-hidden {
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+
+/* Rail scrollbar on a short viewport. */
+@utility scrollbar-rail {
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+
+/* Rail overflow cue: a page-coloured plate under the label, clear above it. */
+@utility bg-cue-plate {
+  background-image: linear-gradient(
+    to top,
+    var(--color-surface-page) 0,
+    var(--color-surface-page) var(--spacing-cue-plate),
+    transparent var(--spacing-cue-plate)
+  );
+}
+
+/* Photographs and marks: monochrome or toned by filter, per theme. */
+@utility filter-logo-mono {
+  filter: grayscale(1) contrast(1.05);
+}
+@utility filter-cover {
+  filter: saturate(0.55) sepia(0.16) contrast(0.97) brightness(0.995);
+}
+@utility filter-cover-dark {
+  filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
+}
+@utility filter-portrait-dark {
+  filter: brightness(0.94) saturate(1.04) contrast(1.01);
+}
+@utility filter-mark {
+  filter: grayscale(1) contrast(1.08) brightness(var(--mark-bright, 0.85));
+}
+@utility filter-mark-dark {
+  filter: grayscale(1) invert(var(--mark-invert, 0.8))
+    brightness(var(--mark-bright-dark, 0.95));
+}
+
+/* Stack marks: --mark-h, --mark-w, --mark-scale, --mark-opacity(-dark) are set
+   per mark on the element, so these read them where they are used. */
+@utility mark-size {
+  height: calc(var(--mark-h, var(--spacing-mark)) * var(--mark-scale, var(--scale-mark)));
+  width: calc(var(--mark-w, var(--spacing-mark)) * var(--mark-scale, var(--scale-mark)));
+}
+@utility mark-scale-compact {
+  --mark-scale: var(--scale-mark-compact);
+}
+@utility mark-glyph {
+  & svg {
+    height: calc(var(--spacing-mark-glyph) * var(--mark-scale, 1));
+    width: calc(var(--spacing-mark-glyph) * var(--mark-scale, 1));
+  }
+}
+@utility opacity-mark {
+  opacity: var(--mark-opacity, var(--opacity-mark-rest));
+}
+@utility opacity-mark-lit {
+  opacity: min(
+    1,
+    calc(var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift))
+  );
+}
+@utility opacity-mark-dark {
+  opacity: var(--mark-opacity-dark, var(--opacity-mark-rest));
+}
+@utility opacity-mark-dark-lit {
+  opacity: min(
+    1,
+    calc(
+      var(--mark-opacity-dark, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
+    )
+  );
+}

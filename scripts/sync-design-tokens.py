@@ -4,8 +4,11 @@
 marginalia.css is the source of truth. This rewrites the value of each
 `colors.light.*`, `colors.dark.*` and `spacing.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
-leaves comments and every other line alone. It also rebuilds the palette,
-spacing, rules and responsive tables between the `<!-- design:... -->` markers in the prose.
+leaves comments and every other line alone. It also rebuilds the `scales:`
+frontmatter block (type sizes, leading, tracking, radius, z-index, grid tracks
+and the other theme namespaces) from the theme, fails when a `--spacing-*` token
+has no `spacing:` line, and rebuilds the palette, spacing, scales, rules and
+responsive tables between the `<!-- design:... -->` markers in the prose.
 
   python3 scripts/sync-design-tokens.py          # rewrite DESIGN.md
   python3 scripts/sync-design-tokens.py --check  # exit 1 on drift, no write
@@ -50,6 +53,94 @@ dark = top_level_block('[data-theme="dark"]')
 # Dark inherits whatever it does not redeclare.
 dark_effective = {**light, **dark}
 
+
+# --- Scales: every non-colour, non-spacing theme namespace, generated ---------
+# (group, token prefix or None, explicit keys or None)
+SCALE_GROUPS = [
+    ("text", "text-", None),
+    ("leading", "leading-", None),
+    ("tracking", "tracking-", None),
+    ("font-weight", "font-weight-", None),
+    ("radius", "radius-", None),
+    ("container", "container-", None),
+    ("aspect", "aspect-", None),
+    ("shadow", "shadow-", None),
+    ("z-index", "z-index-", None),
+    ("opacity", "opacity-", None),
+    ("scale", "scale-", None),
+    ("outline-offset", "outline-offset-", None),
+    ("underline-offset", "text-underline-offset-", None),
+    ("underline-thickness", "underline-thickness-", None),
+    ("vertical-align", "vertical-align-", None),
+    ("duration", "transition-duration-", None),
+    ("transition-property", "transition-property-", None),
+    ("animation-delay", "animation-delay-", None),
+    ("grid-columns", "grid-template-columns-", None),
+    ("grid-areas", "grid-areas-", None),
+    (
+        "mixed-colours",
+        None,
+        [
+            "color-border-portrait", "color-border-dots", "color-border-hover",
+            "color-border-on-dark-strong", "color-text-on-dark-muted",
+            "color-text-on-dark-soft", "color-text-footer-note", "color-scrollbar-thumb",
+        ],
+    ),
+]
+_theme = CSS[CSS.index("@theme static {") :]
+_theme = _theme[: _theme.index("\n}")]
+RAW = {m[1]: normalise(m[2]) for m in DECL.finditer(_theme)}
+
+
+def scale_groups() -> list[tuple[str, list[tuple[str, str]]]]:
+    out = []
+    for group, prefix, keys in SCALE_GROUPS:
+        rows = []
+        for name, value in RAW.items():
+            if keys is not None:
+                if name in keys:
+                    rows.append((name.removeprefix("color-"), value))
+            elif name.startswith(prefix):
+                key = name[len(prefix):]
+                if group == "text" and not key.isdigit():
+                    continue
+                rows.append((key, value))
+        out.append((group, rows))
+    return out
+
+
+def scales_block() -> str:
+    lines = ["scales:"]
+    for group, rows in scale_groups():
+        lines.append(f"  {group}:")
+        for key, value in rows:
+            lines.append(f"    {key}: {json.dumps(value)}")
+    return "\n".join(lines)
+
+
+def scales_table() -> str:
+    rows = ["| Group | Token | Value |", "|---|---|---|"]
+    for group, items in scale_groups():
+        for key, value in items:
+            rows.append(f"| {group} | `{key}` | `{value}` |")
+    return "\n".join(rows)
+
+
+def with_scales(front: str) -> str:
+    block = scales_block()
+    lines = front.split("\n")
+    if "scales:" in lines:
+        a = lines.index("scales:")
+        b = a + 1
+        while b < len(lines) and (not lines[b] or lines[b].startswith(" ")):
+            b += 1
+        lines[a:b] = block.split("\n")
+    else:
+        i = lines.index("breakpoints:")
+        lines[i:i] = block.split("\n")
+    return "\n".join(lines)
+
+
 fm_end = MD.index("\n---", 4)
 front, rest = MD[:fm_end], MD[fm_end:]
 
@@ -87,7 +178,7 @@ for line in front.split("\n"):
             line = f"{indent}{key}:{gap}{q1}{want}{q2}{tail}"
     out.append(line)
 
-new = "\n".join(out) + rest
+new = with_scales("\n".join(out)) + rest
 
 
 # --- Generated tables -------------------------------------------------------
@@ -184,6 +275,7 @@ _fm_end = new.index("\n---", 4)
 _front = new[:_fm_end]
 new = fill(new, "palette", palette_table(_front))
 new = fill(new, "spacing", spacing_table(_front))
+new = fill(new, "scales", scales_table())
 new = fill(new, "rules", rules_table(_front))
 new = fill(new, "responsive", responsive_table(_front))
 if new != MD and not changes:
@@ -222,7 +314,28 @@ def type_overrides() -> list[str]:
     return bad
 
 
-_literals = spacing_literals() + type_overrides()
+def undocumented_spacing() -> list[str]:
+    """`--spacing-*` tokens in the theme with no `spacing:` line in DESIGN.md."""
+    documented = set(section_rows(_front, "spacing:", 2))
+    return [
+        f"spacing.{key}: in marginalia.css, missing from DESIGN.md spacing"
+        for key in light
+        if key not in documented and _is_spacing(key)
+    ]
+
+
+_SPACING_KEYS = {
+    re.sub(r"^spacing-(\d+)$", r"space-\1", re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", n))
+    for n in RAW
+    if n.startswith("spacing-")
+}
+
+
+def _is_spacing(key: str) -> bool:
+    return key in _SPACING_KEYS
+
+
+_literals = spacing_literals() + type_overrides() + undocumented_spacing()
 
 if changes:
     print("\n".join(changes))

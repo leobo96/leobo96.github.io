@@ -194,14 +194,22 @@ spacing:
   hero-padding: "72px top, 56px bottom"
   about-portrait: 216px
   about-gap: 44px
+  space-0: 0px
+  space-1: 1px
   space-2: 2px
+  space-3: 3px
   space-4: 4px
+  space-5: 5px
   space-8: 8px
+  space-9: 9px
   space-12: 12px
+  space-14: 14px
   space-16: 16px
+  space-18: 18px
   space-20: 20px
   space-24: 24px
   space-28: 28px
+  space-30: 30px
   space-32: 32px
   space-36: 36px
   space-40: 40px
@@ -210,6 +218,155 @@ spacing:
   space-56: 56px
   space-64: 64px
   space-72: 72px
+  portrait: 216px
+  portrait-compact: 184px
+  portrait-phone: 240px
+  entry-figure: 104px
+  entry-figure-phone: 92px
+  inventory-label: 212px
+  icon-gap: 0.32em                      # gap before the external-link arrow
+  toggle-label: 5ch
+  cue-plate: 26px
+  mark: 26px                            # stack mark default size
+  mark-glyph: 29px
+  above: "calc(100% + 2px)"
+  portrait-fit: "min(216px, 100%)"
+  portrait-fit-phone: "min(240px, 66vw)"
+  entry-figure-fit: "min(104px, 100%)"
+  entry-figure-fit-phone: "min(92px, 100%)"
+  page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
+  rail-left: "page-margin + content-max + page-gap"
+  rail-height: "calc(100dvh - 63px)"
+  page-bar-max: "content-max + 56px"
+  page-phone-max: "content-max + 40px"
+  content-inset: "min(content-max, 100% - 56px)"
+  content-inset-phone: "calc(100% - 40px)"
+scales:
+  text:
+    12: "12px"
+    13: "13px"
+    14: "14px"
+    15: "15px"
+    16: "16px"
+    17: "17px"
+    19: "19px"
+    20: "20px"
+    24: "24px"
+    28: "28px"
+  leading:
+    70: "0.7"
+    110: "1.1"
+    120: "1.2"
+    125: "1.25"
+    130: "1.3"
+    135: "1.35"
+    140: "1.4"
+    145: "1.45"
+    150: "1.5"
+    155: "1.55"
+  tracking:
+    0: "0em"
+    10: "0.01em"
+    20: "0.02em"
+    30: "0.03em"
+    40: "0.04em"
+    80: "0.08em"
+    120: "0.12em"
+    140: "0.14em"
+    neg-5: "-0.005em"
+    neg-50: "-0.05em"
+    neg-110: "-0.11em"
+  font-weight:
+    normal: "400"
+    semibold: "600"
+  radius:
+    1: "1px"
+    2: "2px"
+    4: "4px"
+    7: "7px"
+    9: "9px"
+    button: "8px"
+    pill: "999px"
+  container:
+    measure: "36em"
+    measure-narrow: "34em"
+  aspect:
+    portrait: "3 / 4"
+    entry-figure: "184 / 276"
+  shadow:
+    knob-edge: "inset 0 0 0 1.5px var(--color-toggle-knob-edge)"
+  z-index:
+    rail-foot: "2"
+    rail-cue: "3"
+    rail: "40"
+    bar: "50"
+    footer: "60"
+  opacity:
+    mark-muted: "0.82"
+    mark-rest: "0.72"
+    mark-lift: "0.18"
+  scale:
+    mark: "0.85"
+    mark-compact: "0.72"
+    lift: "1.05"
+    zoom: "1.04"
+  outline-offset:
+    focus: "2px"
+  underline-offset:
+    link: "var(--spacing-3)"
+    current: "var(--spacing-5)"
+  underline-thickness:
+    hairline: "1px"
+    current: "2px"
+  vertical-align:
+    icon: "0.12em"
+    knob: "-1px"
+  duration:
+    hover: "150ms"
+    ledger: "180ms"
+    rail: "280ms"
+  transition-property:
+    link: "color, background-color, border-color, text-decoration-color"
+    nudge: "transform"
+    border-color: "border-color"
+    border-top-color: "border-top-color"
+    text-color: "color"
+    grid-columns: "grid-template-columns"
+    fade-move: "opacity, transform"
+    move-color: "transform, color"
+    knob: "translate, background-color, box-shadow"
+    rail-box: "width, left"
+  animation-delay:
+    step-1: "40ms"
+    step-2: "80ms"
+    step-3: "120ms"
+    step-4: "160ms"
+  grid-columns:
+    fill: "minmax(0, 1fr)"
+    halves: "1fr 1fr"
+    thirds: "repeat(3, minmax(0, 1fr))"
+    page: "minmax(0, var(--spacing-content-max)) var(--spacing-rail-width)"
+    about: "var(--spacing-portrait) minmax(0, 1fr)"
+    about-compact: "var(--spacing-portrait-compact) minmax(0, 1fr)"
+    entry-figure: "var(--spacing-entry-figure) minmax(0, 1fr)"
+    entry-figure-phone: "var(--spacing-entry-figure-phone) minmax(0, 1fr)"
+    stack-link: "var(--spacing-36) minmax(0, 1fr)"
+    stack-link-phone: "var(--spacing-30) minmax(0, 1fr)"
+    inventory: "var(--spacing-inventory-label) minmax(0, 1fr)"
+    book-row: "auto minmax(var(--spacing-24), 1fr) auto"
+  grid-areas:
+    about: "\"portrait copy\""
+    about-phone: "\"heading\" \"copy\" \"portrait\""
+    stack-phone: "\"mark name\" \"line line\""
+  mixed-colours:
+    border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
+    border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
+    border-hover: "color-mix(in oklch, var(--color-text-secondary) 42%, transparent)"
+    border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
+    text-on-dark-muted: "color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)"
+    text-on-dark-soft: "color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)"
+    text-footer-note: "color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))"
+    scrollbar-thumb: "color-mix(in oklch, var(--color-text-secondary) 45%, transparent)"
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
   height: [850, 760, 640]
@@ -314,6 +471,7 @@ rules:
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
   - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
   - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
   - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
@@ -374,6 +532,7 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
 | `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
 | `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
 | `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
@@ -507,14 +666,22 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `hero-padding` | 72px top, 56px bottom |
 | `about-portrait` | 216px |
 | `about-gap` | 44px |
+| `space-0` | 0px |
+| `space-1` | 1px |
 | `space-2` | 2px |
+| `space-3` | 3px |
 | `space-4` | 4px |
+| `space-5` | 5px |
 | `space-8` | 8px |
+| `space-9` | 9px |
 | `space-12` | 12px |
+| `space-14` | 14px |
 | `space-16` | 16px |
+| `space-18` | 18px |
 | `space-20` | 20px |
 | `space-24` | 24px |
 | `space-28` | 28px |
+| `space-30` | 30px |
 | `space-32` | 32px |
 | `space-36` | 36px |
 | `space-40` | 40px |
@@ -523,11 +690,147 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `space-56` | 56px |
 | `space-64` | 64px |
 | `space-72` | 72px |
+| `portrait` | 216px |
+| `portrait-compact` | 184px |
+| `portrait-phone` | 240px |
+| `entry-figure` | 104px |
+| `entry-figure-phone` | 92px |
+| `inventory-label` | 212px |
+| `icon-gap` | 0.32em |
+| `toggle-label` | 5ch |
+| `cue-plate` | 26px |
+| `mark` | 26px |
+| `mark-glyph` | 29px |
+| `above` | calc(100% + 2px) |
+| `portrait-fit` | min(216px, 100%) |
+| `portrait-fit-phone` | min(240px, 66vw) |
+| `entry-figure-fit` | min(104px, 100%) |
+| `entry-figure-fit-phone` | min(92px, 100%) |
+| `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
+| `rail-left` | page-margin + content-max + page-gap |
+| `rail-height` | calc(100dvh - 63px) |
+| `page-bar-max` | content-max + 56px |
+| `page-phone-max` | content-max + 40px |
+| `content-inset` | min(content-max, 100% - 56px) |
+| `content-inset-phone` | calc(100% - 40px) |
 <!-- /design:spacing -->
 
 *Generated.* Breakpoint lists are in the frontmatter.
 
-The `space-N` steps are the scale (2-72px). Off-scale values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. Hairlines (0, 1px) stay literal.
+The `space-N` steps are the scale (1-72px). The steps 1, 3, 5, 9, 14, 18 and 30 exist for fixed component geometry (hairlines, the theme toggle plate, the stack mark tile, underline offsets); padding, margin and gap between blocks stay on the 2-72px steps. Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
+
+### Token scales and named utilities
+
+Every other class resolves to a theme token below or to a named `@utility` in `src/styles/utilities.css` (grid areas, filters, transforms, clip-path, scrollbar, stack-mark custom properties). Tailwind's default theme is reset (`--*: initial`), so a class with no token produces nothing. Type sizes are `text-<px>`, line height `leading-<hundredths>`, tracking `tracking-<thousandths of an em>` (`neg-` for negative).
+
+<!-- design:scales -->
+| Group | Token | Value |
+|---|---|---|
+| text | `12` | `12px` |
+| text | `13` | `13px` |
+| text | `14` | `14px` |
+| text | `15` | `15px` |
+| text | `16` | `16px` |
+| text | `17` | `17px` |
+| text | `19` | `19px` |
+| text | `20` | `20px` |
+| text | `24` | `24px` |
+| text | `28` | `28px` |
+| leading | `70` | `0.7` |
+| leading | `110` | `1.1` |
+| leading | `120` | `1.2` |
+| leading | `125` | `1.25` |
+| leading | `130` | `1.3` |
+| leading | `135` | `1.35` |
+| leading | `140` | `1.4` |
+| leading | `145` | `1.45` |
+| leading | `150` | `1.5` |
+| leading | `155` | `1.55` |
+| tracking | `0` | `0em` |
+| tracking | `10` | `0.01em` |
+| tracking | `20` | `0.02em` |
+| tracking | `30` | `0.03em` |
+| tracking | `40` | `0.04em` |
+| tracking | `80` | `0.08em` |
+| tracking | `120` | `0.12em` |
+| tracking | `140` | `0.14em` |
+| tracking | `neg-5` | `-0.005em` |
+| tracking | `neg-50` | `-0.05em` |
+| tracking | `neg-110` | `-0.11em` |
+| font-weight | `normal` | `400` |
+| font-weight | `semibold` | `600` |
+| radius | `1` | `1px` |
+| radius | `2` | `2px` |
+| radius | `4` | `4px` |
+| radius | `7` | `7px` |
+| radius | `9` | `9px` |
+| radius | `button` | `8px` |
+| radius | `pill` | `999px` |
+| container | `measure` | `36em` |
+| container | `measure-narrow` | `34em` |
+| aspect | `portrait` | `3 / 4` |
+| aspect | `entry-figure` | `184 / 276` |
+| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-toggle-knob-edge)` |
+| z-index | `rail-foot` | `2` |
+| z-index | `rail-cue` | `3` |
+| z-index | `rail` | `40` |
+| z-index | `bar` | `50` |
+| z-index | `footer` | `60` |
+| opacity | `mark-muted` | `0.82` |
+| opacity | `mark-rest` | `0.72` |
+| opacity | `mark-lift` | `0.18` |
+| scale | `mark` | `0.85` |
+| scale | `mark-compact` | `0.72` |
+| scale | `lift` | `1.05` |
+| scale | `zoom` | `1.04` |
+| outline-offset | `focus` | `2px` |
+| underline-offset | `link` | `var(--spacing-3)` |
+| underline-offset | `current` | `var(--spacing-5)` |
+| underline-thickness | `hairline` | `1px` |
+| underline-thickness | `current` | `2px` |
+| vertical-align | `icon` | `0.12em` |
+| vertical-align | `knob` | `-1px` |
+| duration | `hover` | `150ms` |
+| duration | `ledger` | `180ms` |
+| duration | `rail` | `280ms` |
+| transition-property | `link` | `color, background-color, border-color, text-decoration-color` |
+| transition-property | `nudge` | `transform` |
+| transition-property | `border-color` | `border-color` |
+| transition-property | `border-top-color` | `border-top-color` |
+| transition-property | `text-color` | `color` |
+| transition-property | `grid-columns` | `grid-template-columns` |
+| transition-property | `fade-move` | `opacity, transform` |
+| transition-property | `move-color` | `transform, color` |
+| transition-property | `knob` | `translate, background-color, box-shadow` |
+| transition-property | `rail-box` | `width, left` |
+| animation-delay | `step-1` | `40ms` |
+| animation-delay | `step-2` | `80ms` |
+| animation-delay | `step-3` | `120ms` |
+| animation-delay | `step-4` | `160ms` |
+| grid-columns | `fill` | `minmax(0, 1fr)` |
+| grid-columns | `halves` | `1fr 1fr` |
+| grid-columns | `thirds` | `repeat(3, minmax(0, 1fr))` |
+| grid-columns | `page` | `minmax(0, var(--spacing-content-max)) var(--spacing-rail-width)` |
+| grid-columns | `about` | `var(--spacing-portrait) minmax(0, 1fr)` |
+| grid-columns | `about-compact` | `var(--spacing-portrait-compact) minmax(0, 1fr)` |
+| grid-columns | `entry-figure` | `var(--spacing-entry-figure) minmax(0, 1fr)` |
+| grid-columns | `entry-figure-phone` | `var(--spacing-entry-figure-phone) minmax(0, 1fr)` |
+| grid-columns | `stack-link` | `var(--spacing-36) minmax(0, 1fr)` |
+| grid-columns | `stack-link-phone` | `var(--spacing-30) minmax(0, 1fr)` |
+| grid-columns | `inventory` | `var(--spacing-inventory-label) minmax(0, 1fr)` |
+| grid-columns | `book-row` | `auto minmax(var(--spacing-24), 1fr) auto` |
+| grid-areas | `about` | `"portrait copy"` |
+| grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
+| grid-areas | `stack-phone` | `"mark name" "line line"` |
+| mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
+| mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
+| mixed-colours | `border-hover` | `color-mix(in oklch, var(--color-text-secondary) 42%, transparent)` |
+| mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
+| mixed-colours | `text-on-dark-muted` | `color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)` |
+| mixed-colours | `text-on-dark-soft` | `color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)` |
+| mixed-colours | `text-footer-note` | `color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))` |
+| mixed-colours | `scrollbar-thumb` | `color-mix(in oklch, var(--color-text-secondary) 45%, transparent)` |
+<!-- /design:scales -->
 
 ### Responsive behaviour
 

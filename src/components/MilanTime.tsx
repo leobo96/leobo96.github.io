@@ -31,7 +31,7 @@ export function MilanTime({ className, onDark }: { className?: string; onDark?: 
     <span
       className={
         onDark
-          ? `${className ?? ""} [&>span:first-child]:text-[color-mix(in_oklch,var(--color-text-on-dark)_82%,transparent)]! [&>span:last-child]:text-text-on-dark!`
+          ? `${className ?? ""} first-span:text-text-on-dark-soft! last-span:text-text-on-dark!`
           : className
       }
       aria-label={time ? `Milan, ${time}` : undefined}

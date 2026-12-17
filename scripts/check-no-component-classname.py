@@ -2,12 +2,14 @@
 """R-no-component-classname: components take no `className`.
 
 Container styling goes on a wrapper element around the component, or on a closed
-variant prop (`look`, a name from src/components/looks.ts). Native elements
-(div, li, a, span...) keep `className` for look only. Fails, in src/**/*.tsx, on:
+variant prop (`look`, the result of a `tv()` recipe call in `<Component>.looks.ts`).
+Native elements (div, li, a, span...) keep `className` for look only. Fails, in
+src/**/*.tsx, on:
 
   1. a `className` key in a props type or interface (`className?: string`),
   2. `className=` on a capitalised JSX tag (`<Box className="x">`),
-  3. `className` destructured in a component's params (`({ className, ...rest })`).
+  3. `className` destructured in a component's params (`({ className, ...rest })`),
+  4. a `look=` given a string, template or array literal: a look is a recipe call.
 
   python3 scripts/check-no-component-classname.py
 """
@@ -24,6 +26,8 @@ NATIVE_TAG = {ROOT / "src/components/layout/Box.tsx", ROOT / "src/components/Typ
 COMMENT = re.compile(r"/\*.*?\*/|(?<![:\"'`\w])//[^\n]*", re.S)
 CAP_TAG = re.compile(r"<([A-Z][\w.]*)(?=[\s/>])")
 KEY = re.compile(r"\bclassName\s*\??\s*:")
+# `look=` followed by a string, a template, an array or a `{"..."}` literal.
+LOOK_LITERAL = re.compile(r"\blook=(?:\{\s*)?[\"`'\[]")
 DESTRUCTURED = re.compile(r"[{,]\s*className\s*(?:[,}=:]|\s*$)", re.M)
 
 
@@ -75,6 +79,8 @@ def findings(path: Path) -> list[str]:
             out.append(f"{rel}:{line(m.start())} className= on component <{m[1]}>")
     for m in DESTRUCTURED.finditer(text):
         out.append(f"{rel}:{line(m.start())} className destructured in a component's params")
+    for m in LOOK_LITERAL.finditer(text):
+        out.append(f"{rel}:{line(m.start())} look given a literal; call a recipe from <Component>.looks.ts")
     return out
 
 
@@ -87,7 +93,7 @@ if bad:
     print("\n".join(bad))
     print(
         f"R-no-component-classname: {len(bad)} finding(s); put the look on a wrapper element "
-        "or name it with a closed `look` variant"
+        "or give `look` a recipe call"
     )
     sys.exit(1)
 print("Components take no className")

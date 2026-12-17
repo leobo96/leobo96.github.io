@@ -1,12 +1,12 @@
 import type { ComponentPropsWithRef, ElementType } from "react";
-import { type LookProp, resolveLook } from "../looks";
-import { cx, type LayoutProps, resolveLayout } from "./resolveLayout";
+import { cx } from "tailwind-variants/lite";
+import { type LayoutProps, resolveLayout } from "./resolveLayout";
 
 export type BoxProps<T extends ElementType> = LayoutProps & {
   /** The element to render: a semantic tag (ul, li, header, nav, section, details...). */
   as?: T;
-  /** A named look from the closed table in looks.ts. */
-  look?: LookProp;
+  /** The look: the result of a `*.looks.ts` recipe call, never a class string. */
+  look?: string;
 } & Omit<
     ComponentPropsWithRef<T>,
     keyof LayoutProps | "as" | "className" | "look"
@@ -23,7 +23,5 @@ export function Box<T extends ElementType = "div">({
 }: BoxProps<T>) {
   const Tag: ElementType = as ?? "div";
   const { layout, rest } = resolveLayout(props as LayoutProps);
-  return (
-    <Tag {...rest} className={cx(layout, resolveLook(look)) || undefined} />
-  );
+  return <Tag {...rest} className={cx(layout, look) || undefined} />;
 }

@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { shellLook } from "./App.looks";
 import { ExternalLink } from "./components/ExternalLink";
 import { ExtIcon } from "./components/ExtIcon";
 import { Box, Grid, type LayoutProps } from "./components/layout/index";
@@ -361,12 +362,12 @@ function Home() {
         as="a"
         preset="skipLink"
         {...SKIP_LINK_LAYOUT}
-        look="skipLink"
+        look={shellLook().skipLink()}
         href="#main"
       >
         Skip to main content
       </Typography>
-      <Grid {...PAGE_GRID} look="pageGrid">
+      <Grid {...PAGE_GRID} look={shellLook().pageGrid()}>
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -420,7 +421,7 @@ function Home() {
         py={16}
         pt={{ "max-rail": 28 }}
         pb={{ "max-rail": 32 }}
-        look="footer"
+        look={shellLook().footer()}
       >
         {/* Aligned to the reading column, not centred. Desktop
             (review-90): hairline + colophon on the page surface —

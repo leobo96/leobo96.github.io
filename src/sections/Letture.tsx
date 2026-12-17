@@ -2,6 +2,7 @@ import { Box, Grid } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
+import { lettureLook } from "./Letture.looks";
 
 /**
  * Letture: full-column primary/secondary rows of books Leonardo
@@ -39,7 +40,7 @@ export function Letture() {
             gapY={{ "max-phone": 2 }}
             py={{ base: 12, "max-phone": 16 }}
             pt={{ first: 4, "max-phone:first": 4 }}
-            look="bookRow"
+            look={lettureLook().row()}
           >
             <Typography as="h3" preset="bookTitleBlock">
               <Typography preset="bookTitle" as="span">
@@ -51,7 +52,7 @@ export function Letture() {
             <Box
               as="span"
               display={{ "max-phone": "none" }}
-              look="bookLeader"
+              look={lettureLook().leader()}
               aria-hidden="true"
             />
             <Typography as="p" preset="bookMetaBlock">

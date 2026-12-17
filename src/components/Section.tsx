@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Box, type LayoutProps } from "../components/layout/index";
 import { Typography } from "../components/Typography";
+import { sectionLook } from "./Section.looks";
 
 /* `layout` replaces the default spacing and anchor offsets whole, so two values
    never compete for one property. */
@@ -30,7 +31,7 @@ export function Section({ id, heading, layout, children }: SectionProps) {
       preset="sectionHeadingBlock"
       id={`${id}-heading`}
       mb={28}
-      look="sectionHeading"
+      look={sectionLook().heading()}
     >
       <Typography preset="sectionHeading" as="span">
         {heading}
@@ -43,7 +44,7 @@ export function Section({ id, heading, layout, children }: SectionProps) {
       as="section"
       id={id}
       {...(layout ?? SECTION_LAYOUT)}
-      look="section"
+      look={sectionLook().base()}
       aria-labelledby={`${id}-heading`}
     >
       {typeof children === "function" ? (

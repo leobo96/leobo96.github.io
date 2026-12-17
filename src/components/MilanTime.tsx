@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 
 import type { LayoutProps } from "./layout/index";
-import type { LookProp } from "./looks";
 import { Typography } from "./Typography";
 
 /**
@@ -17,7 +16,7 @@ export function MilanTime({
   preset,
   look,
   ...layout
-}: LayoutProps & { preset: "clockRail" | "clockFooter"; look?: LookProp }) {
+}: LayoutProps & { preset: "clockRail" | "clockFooter"; look?: string }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {

@@ -1,60 +1,62 @@
-import { type Condition, LAYOUT_TABLES } from "./layoutTables";
+import { LAYOUT_VARIANTS, layout } from "./layoutRecipe";
 
-type Tables = typeof LAYOUT_TABLES;
+type Variants = typeof LAYOUT_VARIANTS;
+type VariantKey = keyof Variants & string;
 
-/* The values a table accepts for one condition: those that have a class for it. */
-type ValuesFor<T, C extends Condition> = {
-  [V in keyof T]: C extends keyof T[V] ? V : never;
-}[keyof T];
+/* A variant key is a prop ("p") or a prop and a condition ("p@max-phone"). */
+type PropOf<K extends string> = K extends `${infer P}@${string}` ? P : K;
+type ConditionOf<
+  K extends string,
+  P extends string,
+> = K extends `${P}@${infer C}` ? C : never;
+
+type Prop = PropOf<VariantKey>;
+type BaseValues<P extends Prop> = P extends VariantKey
+  ? keyof Variants[P]
+  : never;
+type ValuesAt<P extends Prop, C extends string> = `${P}@${C}` extends VariantKey
+  ? keyof Variants[`${P}@${C}`]
+  : never;
 
 /** A plain value is the base; an object maps conditions (breakpoints, states) to values. */
-export type Responsive<T> =
-  ValuesFor<T, "base"> | { [C in Condition]?: ValuesFor<T, C> };
+export type Responsive<P extends Prop> =
+  | BaseValues<P>
+  | ({
+      base?: BaseValues<P>;
+    } & {
+      [C in ConditionOf<VariantKey, P>]?: ValuesAt<P, C>;
+    });
 
-/** Layout as typed props: one per entry of LAYOUT_TABLES. */
-export type LayoutProps = {
-  [P in keyof Tables]?: Responsive<Tables[P]>;
-};
+/** Layout as typed props: one per prop of the layout recipe. */
+export type LayoutProps = { [P in Prop]?: Responsive<P> };
 
-const LAYOUT_KEYS = Object.keys(LAYOUT_TABLES) as (keyof Tables)[];
-
-type Entry = Partial<Record<Condition, string>>;
-
-function classesFor(table: Record<string, Entry>, value: unknown): string[] {
-  if (typeof value === "object" && value !== null) {
-    return Object.entries(value).map(
-      ([condition, v]) => table[String(v)][condition as Condition] ?? "",
-    );
-  }
-  return [table[String(value)].base ?? ""];
-}
+const LAYOUT_PROPS = new Set<string>(
+  (Object.keys(LAYOUT_VARIANTS) as VariantKey[]).map((k) => k.split("@")[0]),
+);
 
 /** Layout classes for the layout props in `props`, and everything else untouched. */
 export function resolveLayout<P extends LayoutProps>(
   props: P,
 ): { layout: string; rest: Omit<P, keyof LayoutProps> } {
-  const classes: string[] = [];
-  const rest: Record<string, unknown> = { ...props };
-  for (const key of LAYOUT_KEYS) {
-    if (!(key in rest)) continue;
-    const value = rest[key];
-    delete rest[key];
-    if (value === undefined) continue;
-    classes.push(
-      ...classesFor(
-        LAYOUT_TABLES[key] as unknown as Record<string, Entry>,
-        value,
-      ),
-    );
+  const variants: Record<string, string> = {};
+  const rest: Record<string, unknown> = {};
+  for (const [key, value] of Object.entries(props)) {
+    if (!LAYOUT_PROPS.has(key)) {
+      rest[key] = value;
+    } else if (typeof value === "object" && value !== null) {
+      for (const [condition, v] of Object.entries(value)) {
+        variants[condition === "base" ? key : `${key}@${condition}`] =
+          String(v);
+      }
+    } else if (value !== undefined) {
+      variants[key] = String(value);
+    }
   }
   return {
-    layout: classes.join(" "),
+    layout: layout(variants),
     rest: rest as Omit<P, keyof LayoutProps>,
   };
 }
-
-export const cx = (...parts: (string | false | null | undefined)[]) =>
-  parts.filter(Boolean).join(" ");
 
 /** A primitive's own display, kept as the base when a caller passes only breakpoints. */
 export function withBaseDisplay(

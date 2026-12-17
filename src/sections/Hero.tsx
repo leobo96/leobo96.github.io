@@ -2,6 +2,7 @@ import { Box, Stack } from "../components/layout/index";
 import { SignatureRule } from "../components/SignatureRule";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
+import { heroLook } from "./Hero.looks";
 
 /**
  * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
@@ -22,7 +23,7 @@ export function Hero() {
       pt={{ base: 72, "max-rail": 48 }}
       pb={{ base: 56, "max-rail": 44 }}
       py={{ "max-phone": 40 }}
-      look="hero"
+      look={heroLook()}
       aria-labelledby="home-heading"
     >
       <Stack

@@ -6,6 +6,7 @@ import { ExtIcon } from "./ExtIcon";
 import { Box, Grid, type LayoutProps, Stack } from "./layout/index";
 import { MilanTime } from "./MilanTime";
 import { SignatureRule } from "./SignatureRule";
+import { barLook, railLook, toggleLook } from "./SiteHeader.looks";
 import { Typography } from "./Typography";
 
 type SiteHeaderProps = {
@@ -279,7 +280,7 @@ function ThemeToggle({
       preset="toggle"
       type="button"
       {...(bar ? TOGGLE_BAR_LAYOUT : TOGGLE_RAIL_LAYOUT)}
-      look={["toggle", bar && "toggleBar"]}
+      look={toggleLook({ bar }).base()}
       role="switch"
       aria-checked={dark}
       aria-label="Dark mode"
@@ -295,7 +296,7 @@ function ThemeToggle({
         h={18}
         flex="none"
         display={bar ? { "max-phone": "none" } : undefined}
-        look="toggleTrack"
+        look={toggleLook().track()}
         aria-hidden="true"
       >
         <Box
@@ -305,7 +306,7 @@ function ThemeToggle({
           left={2}
           h={12}
           w={14}
-          look="toggleKnob"
+          look={toggleLook().knob()}
           aria-hidden="true"
         />
       </Box>
@@ -313,7 +314,7 @@ function ThemeToggle({
         as="span"
         preset={bar ? "toggleLabelBar" : "toggleLabelRail"}
         {...(bar ? LABEL_BAR_LAYOUT : LABEL_RAIL_LAYOUT)}
-        look={bar ? "toggleLabelBar" : undefined}
+        look={toggleLook({ bar }).label()}
         aria-hidden="true"
       >
         <Typography preset="controlLabel" as="span">
@@ -393,7 +394,7 @@ export function SiteHeader({
         as="aside"
         preset="railText"
         {...RAIL_LAYOUT}
-        look="rail"
+        look={railLook().base()}
         aria-label="Sidebar"
         ref={railRef}
         onScroll={syncRailEnd}
@@ -419,7 +420,7 @@ export function SiteHeader({
             preset="railToggle"
             type="button"
             {...RAIL_TOGGLE_LAYOUT}
-            look="railToggle"
+            look={railLook().toggle()}
             aria-expanded={railExpanded}
             aria-controls="rail-body"
             // One wording everywhere: visible label, accessible
@@ -440,7 +441,7 @@ export function SiteHeader({
             <Typography
               as="span"
               preset="railChevron"
-              look="railChevron"
+              look={railLook().chevron()}
               aria-hidden="true"
             >
               {railExpanded ? "›" : "‹"}
@@ -484,7 +485,7 @@ export function SiteHeader({
           </Grid>
 
           <Grid {...RAIL_BLOCK_LAYOUT} id="rail-elsewhere">
-            <Box {...RAIL_LABEL_LAYOUT} look="railLabel">
+            <Box {...RAIL_LABEL_LAYOUT} look={railLook().label()}>
               <Typography preset="railHeading" as="span" aria-hidden="true">
                 Elsewhere
               </Typography>
@@ -507,7 +508,7 @@ export function SiteHeader({
 
         {/* Rail foot: toggle + Milan time as one unit, so a low
             viewport can pin it while the rail scrolls (review87). */}
-        <Stack {...RAIL_FOOT_LAYOUT} look="railFoot">
+        <Stack {...RAIL_FOOT_LAYOUT} look={railLook().foot()}>
           {/* Real control in secondary ink (review90 V01/V02):
               no accent-ink tag, no fade over the Instagram link.
               Hidden unless the rail overflows; gone at its end. */}
@@ -525,7 +526,7 @@ export function SiteHeader({
                     "rail-collapsed": "none!",
                   }
             }
-            look="railCue"
+            look={railLook().cue()}
             aria-label="Show more in sidebar"
             onClick={showRailEnd}
           >
@@ -533,7 +534,7 @@ export function SiteHeader({
               as="span"
               preset="flow"
               pt={{ "rail-438": 4 }}
-              look="railCueLabel"
+              look={railLook().cueLabel()}
               aria-hidden="true"
             >
               More ↓
@@ -544,11 +545,15 @@ export function SiteHeader({
             onToggleTheme={onToggleTheme}
             placement="rail"
           />
-          <MilanTime preset="clockRail" {...RAIL_TIME_LAYOUT} look="railTime" />
+          <MilanTime
+            preset="clockRail"
+            {...RAIL_TIME_LAYOUT}
+            look={railLook().time()}
+          />
         </Stack>
       </Typography>
 
-      <Box as="header" {...BAR_LAYOUT} look="bar">
+      <Box as="header" {...BAR_LAYOUT} look={barLook()}>
         <Typography
           as="nav"
           preset="barNavText"

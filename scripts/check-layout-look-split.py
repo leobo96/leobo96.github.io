@@ -21,8 +21,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LAYOUT_DIR = ROOT / "src" / "components" / "layout"
 TYPOGRAPHY = ROOT / "src" / "components" / "Typography.tsx"
-# The closed table of looks: every string in it is a class string, even a lone token.
-LOOKS = ROOT / "src" / "components" / "looks.ts"
+# Look recipes (`<Component>.looks.ts`, tailwind-variants `tv({...})`): every string
+# value in them is a class string, even a lone token; an object key is not.
+def is_looks(path: Path) -> bool:
+    return path.name.endswith(".looks.ts")
+
 
 LITERAL = re.compile(r'"([^"\n]*)"|`([^`]*)`')
 INTERPOLATION = re.compile(r"\$\{[^{}]*\}")
@@ -106,6 +109,8 @@ def class_strings(text: str, base: int = 1, every_literal: bool = False):
         tokens = body.split()
         if not tokens or not all(CLASSISH.match(t) for t in tokens):
             continue
+        if every_literal and text[m.end():].lstrip().startswith(":"):
+            continue  # an object key (a slot or variant name), not a class string
         in_attr = any(s <= m.start() < e for s, e in attr_spans)
         looks_like_classes = len(tokens) > 1 or any(":" in t for t in tokens)
         if in_attr or looks_like_classes or every_literal:
@@ -117,7 +122,7 @@ def findings(path: Path) -> list[str]:
     in_layout = LAYOUT_DIR in path.parents
     is_typography = path == TYPOGRAPHY
     out = []
-    for line, tokens in class_strings(text, every_literal=path == LOOKS):
+    for line, tokens in class_strings(text, every_literal=is_looks(path)):
         for token in tokens:
             name = utility(token)
             if not in_layout and LAYOUT.match(name):

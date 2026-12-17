@@ -4,6 +4,7 @@ import { Box, type LayoutProps, Stack } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
+import { entryLook } from "./Entries.looks";
 
 /* Inline links grow a >=44px hit box with padding; the negative margin
    keeps the line rhythm where it was. */
@@ -45,7 +46,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
             {...INLINE_LINK_LAYOUT}
             my={tall ? "-12" : "-8"}
             py={tall ? 12 : 8}
-            look="inlineLink"
+            look={entryLook().link()}
             href={segment.href}
           >
             <Typography preset="inlineLink" as="span">
@@ -98,7 +99,7 @@ function EntryTitle({
       loading="lazy"
       display="block"
       flexShrink={0}
-      look={entry.logo.colour ? "logoColour" : "logoMono"}
+      look={entryLook({ mono: !entry.logo.colour }).logo()}
       style={{ width: entry.logo.width, height: entry.logo.height }}
     />
   );
@@ -151,14 +152,14 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           as="a"
           preset="linkPlain"
           display="block"
-          look="entryFigureLink"
+          look={entryLook().figureLink()}
           href={entry.href}
           target="_blank"
           rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
         >
-          <Box as="span" display="block" look="entryFigureFrame">
+          <Box as="span" display="block" look={entryLook().figureFrame()}>
             <Box
               as="img"
               src={entry.image.src}
@@ -169,7 +170,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               display="block"
               h="full"
               w="full"
-              look="entryFigureImage"
+              look={entryLook().figureImage()}
             />
           </Box>
         </Typography>
@@ -192,18 +193,14 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
       as="li"
       {...(figure ? FIGURE_ROW : undefined)}
       py={compact ? { base: 16, "max-phone": 8 } : 16}
-      look={[
-        "entry",
-        entry.href ? "entryLinked" : undefined,
-        compact && "entryCompact",
-      ]}
+      look={entryLook({ linked: Boolean(entry.href), compact }).base()}
     >
       <Box {...(figure ? TEXT_COLUMN : undefined)}>
         <Typography
           as="h3"
           preset={titleRole}
           mb={compact ? { base: 8, "max-phone": 4 } : 8}
-          look={entry.href ? "entryTitleNudge" : undefined}
+          look={entryLook({ linked: Boolean(entry.href) }).title()}
         >
           {entry.href ? (
             <ExternalLink
@@ -212,7 +209,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               display="inline-block"
               my={compact ? "-12" : "-8"}
               py={compact ? 12 : 8}
-              look="inlineLink"
+              look={entryLook().link()}
             >
               <EntryTitle entry={entry} compact={compact} linked />
             </ExternalLink>

@@ -2,6 +2,7 @@ import { Box, Grid } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
+import { aboutLook } from "./About.looks";
 
 /**
  * About: short identity card, portrait as marginal plate. Contact
@@ -66,7 +67,7 @@ export function About() {
               as="span"
               position="relative"
               display="block"
-              look="portraitFrame"
+              look={aboutLook().portraitFrame()}
             >
               <Box
                 as="img"
@@ -74,7 +75,7 @@ export function About() {
                 display="block"
                 h="auto"
                 w="full"
-                look="portraitImage"
+                look={aboutLook().portraitImage()}
                 alt="Leonardo Bonaventura"
                 width={480}
                 height={640}

@@ -5,6 +5,7 @@ import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 import { markVars } from "../stackMarks";
+import { stackLook } from "./Stack.looks";
 
 /* Tool columns by count: one wide, three thirds (halves on a phone), else halves. */
 const listLayout = (count: number): LayoutProps => {
@@ -85,13 +86,17 @@ export function Stack() {
             preset="stackGroupBlock"
             mb={2}
             pb={8}
-            look="stackGroupRule"
+            look={stackLook().groupRule()}
           >
             <Typography preset="groupLabel" as="span">
               {group.category}
             </Typography>
           </Typography>
-          <Grid as="ul" {...listLayout(group.tools.length)} look="listNone">
+          <Grid
+            as="ul"
+            {...listLayout(group.tools.length)}
+            look={stackLook().list()}
+          >
             {group.tools.map((tool) => (
               <Box
                 as="li"
@@ -102,7 +107,7 @@ export function Stack() {
                     ? { "max-phone:last": "span-full" }
                     : undefined
                 }
-                look="stackItem"
+                look={stackLook().item()}
               >
                 {tool.logo ? (
                   /* Only the name is the link (underlined, with ↗);
@@ -116,7 +121,7 @@ export function Stack() {
                     <Box
                       as="span"
                       {...STACK_MARK_LAYOUT}
-                      look="stackMark"
+                      look={stackLook().mark()}
                       aria-hidden="true"
                     >
                       <Box
@@ -127,7 +132,7 @@ export function Stack() {
                         height={26}
                         loading="lazy"
                         size="mark"
-                        look="stackMarkImage"
+                        look={stackLook().markImage()}
                         style={markVars(tool.logo)}
                       />
                     </Box>
@@ -136,7 +141,7 @@ export function Stack() {
                         <ExternalLink
                           preset="stackNameLinkBlock"
                           {...STACK_NAME_LINK_LAYOUT}
-                          look="stackName"
+                          look={stackLook().name()}
                           href={tool.href}
                         >
                           <Typography preset="stackName" as="span">
@@ -151,7 +156,7 @@ export function Stack() {
                           {...STACK_NAME_LAYOUT}
                           mb={2}
                           pt={2}
-                          look="stackName"
+                          look={stackLook().name()}
                         >
                           <Typography preset="stackName" as="span">
                             {tool.name}
@@ -179,7 +184,7 @@ export function Stack() {
                       as="span"
                       preset="secondaryFlow"
                       {...STACK_MARK_LAYOUT}
-                      look={["stackMark", "stackMarkGlyph"]}
+                      look={stackLook({ glyph: true }).mark()}
                       aria-hidden="true"
                     >
                       {/* Modules + events (review86): two bounded
@@ -231,7 +236,7 @@ export function Stack() {
                         {...STACK_NAME_LAYOUT}
                         mb={2}
                         pt={2}
-                        look="stackName"
+                        look={stackLook().name()}
                       >
                         {tool.name
                           .split(" · ")
@@ -279,7 +284,7 @@ export function Stack() {
         </Box>
       ))}
 
-      <Box as="details" mt={40} look="inventory" open>
+      <Box as="details" mt={40} look={stackLook().inventory()} open>
         <Typography
           as="summary"
           preset="flow"
@@ -289,7 +294,7 @@ export function Stack() {
           justify="between"
           gap={16}
           py={8}
-          look="inventorySummary"
+          look={stackLook().inventorySummary()}
         >
           <Typography preset="inventoryTitleBlock" as="span">
             <Typography preset="inventoryTitle" as="span">
@@ -328,7 +333,7 @@ export function Stack() {
               columns={{ base: "inventory", "max-phone": "fill" }}
               gap={{ base: 20, "max-phone": 8 }}
               py={{ base: 12, "max-phone": 16 }}
-              look="inventoryRow"
+              look={stackLook().inventoryRow()}
             >
               <Typography
                 as="h4"

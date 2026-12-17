@@ -28,7 +28,8 @@
 /* --- Tokens: light (base) ------------------------------------------------- */
 @theme static {
   /* Nothing from Tailwind's default theme survives: every class resolves to a
-     token below (or in type.css, motion.css) or to a named @utility in utilities.css. */
+     token below, in the shared @leobo96/design-system theme, or to a named @utility
+     (here or in the shared package). */
 
   /* Breakpoints: max-rail is the top-bar layout (<=1024px), max-phone <=640px. */
   --breakpoint-rail: 1025px;
@@ -86,7 +87,7 @@
 
   /* Size: width, height, min and max of components, grid tracks, gradient
      stops. Classes are w-size-<name>, h-size-<name>, min-w-size-<name>,
-     min-h-size-<name>, max-w-size-<name> (utilities.css). The numeric steps are
+     min-h-size-<name>, max-w-size-<name> (the @utility rules below). The numeric steps are
      only the fixed geometry in use (touch targets, toggle plate, stack tile). */
   --size-content-max: 760px;
   --size-rail-width: 180px;
@@ -116,7 +117,7 @@
   );
   --size-content-inset-phone: calc(100% - var(--size-40));
 
-  /* Type scale (size only; roles are --text-<role> in type.css), line height in
+  /* Type scale (size only; roles are --text-<role> below), line height in
      hundredths, tracking in thousandths of an em ("neg" is negative). */
 
   /* Shape and depth */
@@ -186,7 +187,8 @@ html[data-rail="collapsed"] {
   --size-rail-width: var(--size-rail-width-collapsed);
 }
 /* Typography role tokens: size, line-height, tracking and weight per role.
-   Family and colour come from the font-* and text-* tokens in marginalia.css;
+   Family and colour come from the font-* and text-* tokens of the shared
+   @leobo96/design-system theme;
    src/components/Typography.tsx maps each role to its utilities. */
 @theme static {
   --text-name: clamp(44px, 6vw, 64px);

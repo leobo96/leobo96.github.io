@@ -87,6 +87,7 @@
   --spacing-24: 24px;
   --spacing-28: 28px;
   --spacing-32: 32px;
+  --spacing-36: 36px;
   --spacing-40: 40px;
   --spacing-44: 44px;
   --spacing-48: 48px;
@@ -94,10 +95,11 @@
   --spacing-64: 64px;
   --spacing-72: 72px;
   --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
-  --content-max: 760px;
-  --rail-width: 180px;
-  --rail-width-collapsed: 64px;
+  --spacing-content-max: 760px;
+  --spacing-rail-width: 180px;
+  --spacing-rail-width-collapsed: 64px;
   --spacing-page-gap: 64px;
+  --spacing-page-max: 1100px;
   --radius-button: 8px;
   --radius-pill: 999px;
 
@@ -144,12 +146,12 @@
 /* Full 180px rail even at 1025px: the gap absorbs the compression. */
 @media (min-width: 1025px) and (max-width: 1100px) {
   :root {
-    --rail-width: 180px;
+    --spacing-rail-width: 180px;
     --spacing-page-gap: 28px;
   }
 }
 html[data-rail="collapsed"] {
-  --rail-width: var(--rail-width-collapsed);
+  --spacing-rail-width: var(--spacing-rail-width-collapsed);
 }
 @media (max-width: 640px) {
   :root {

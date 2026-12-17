@@ -13,7 +13,7 @@ export function About() {
     <Section
       id="about"
       heading="About"
-      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-[36px] max-phone:py-48"
+      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-36 max-phone:py-48"
     >
       {(heading) => (
         <div className="grid grid-cols-[216px_minmax(0,1fr)] items-center gap-x-44 [grid-template-areas:'portrait_copy'] rail:[@media(max-width:1100px)]:grid-cols-[184px_minmax(0,1fr)] rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)] max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:[grid-template-areas:'heading'_'copy'_'portrait']">

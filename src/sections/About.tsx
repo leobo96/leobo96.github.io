@@ -1,3 +1,4 @@
+import { Box, Grid } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -13,38 +14,75 @@ export function About() {
     <Section
       id="about"
       heading="About"
-      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-40 max-phone:py-48"
+      layout={{
+        scrollMt: { base: 16, "max-rail": 24, "max-phone": 40 },
+        py: { base: 64, "max-phone": 48 },
+      }}
     >
       {(heading) => (
-        <div className="grid grid-cols-about items-center gap-x-44 areas-about rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:areas-about-phone">
-          <div className="area-copy max-phone:contents max-phone:heading-inside:mb-0 max-phone:heading-inside:area-heading">
+        <Grid
+          columns={{
+            base: "about",
+            "rail-compact": "about-compact",
+            "max-phone": "fill",
+          }}
+          areas={{ base: "about", "max-phone": "about-phone" }}
+          align={{ base: "center", "max-phone": "start" }}
+          gapX={{ base: 44, "rail-compact": 32 }}
+          gapY={{ "max-phone": 20 }}
+          pb={{ "max-phone": 0 }}
+        >
+          <Box
+            display={{ "max-phone": "contents" }}
+            area={{ base: "copy", "max-phone:heading-inside": "heading" }}
+            mb={{ "max-phone:heading-inside": 0 }}
+          >
             {heading}
-            <div className="max-phone:pt-0 max-phone:area-copy">
+            <Box pt={{ "max-phone": 0 }} area={{ "max-phone": "copy" }}>
               {ABOUT.paragraphs.map((paragraph) => (
-                <p
-                  className="mb-16 max-w-measure last:mb-0"
+                <Typography
+                  as="p"
+                  preset="flow"
+                  mb={{ base: 16, last: 0 }}
+                  maxW="measure"
                   key={paragraph.slice(0, 24)}
                 >
                   <Typography preset="body" as="span">
                     {paragraph}
                   </Typography>
-                </p>
+                </Typography>
               ))}
-            </div>
-          </div>
-          <figure className="relative m-0 w-size-portrait-fit justify-self-start area-portrait max-phone:w-size-portrait-fit-phone">
-            <span className="relative block aspect-portrait overflow-hidden rounded-4 border border-border-portrait">
-              <img
+            </Box>
+          </Box>
+          <Box
+            as="figure"
+            position="relative"
+            m={0}
+            w={{ base: "portrait-fit", "max-phone": "portrait-fit-phone" }}
+            justifySelf="start"
+            area="portrait"
+          >
+            <Box
+              as="span"
+              position="relative"
+              display="block"
+              className="aspect-portrait overflow-hidden rounded-4 border border-border-portrait"
+            >
+              <Box
+                as="img"
                 src="/leonardo.jpg"
-                className="block aspect-portrait h-auto w-full object-contain dark:filter-portrait-dark"
+                display="block"
+                h="auto"
+                w="full"
+                className="aspect-portrait object-contain dark:filter-portrait-dark"
                 alt="Leonardo Bonaventura"
                 width={480}
                 height={640}
                 fetchPriority="high"
               />
-            </span>
-          </figure>
-        </div>
+            </Box>
+          </Box>
+        </Grid>
       )}
     </Section>
   );

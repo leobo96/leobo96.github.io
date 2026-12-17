@@ -95,6 +95,22 @@
   }
 }
 
+/* The toggle's phone knob: a small square before the label. Its box and gap are
+   layout of a pseudo-element, which no prop reaches; its colour is look. */
+@utility knob-lead {
+  &::before {
+    display: inline-block;
+    height: var(--size-9);
+    margin-right: var(--spacing-8);
+    width: var(--size-9);
+  }
+}
+@utility knob-lead-tight {
+  &::before {
+    margin-right: var(--spacing-4);
+  }
+}
+
 /* Rail scrollbar on a short viewport. */
 @utility scrollbar-rail {
   scrollbar-color: var(--color-scrollbar-thumb) transparent;

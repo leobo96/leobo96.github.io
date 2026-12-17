@@ -1,32 +1,67 @@
 import { ExternalLink } from "../components/ExternalLink";
-import { EXT_ICON } from "../components/extIcon";
+import { ExtIcon } from "../components/ExtIcon";
+import { Box, cx, Grid, type LayoutProps } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 import { markVars } from "../stackMarks";
 
-const cx = (...parts: (string | false | null | undefined)[]) =>
-  parts.filter(Boolean).join(" ");
-
-const GRID_BY_COUNT = (count: number) =>
-  count === 1
-    ? "grid-cols-fill gap-x-40"
-    : count === 3
-      ? "grid-cols-thirds gap-x-28 max-phone:grid-cols-halves"
-      : "grid-cols-halves gap-x-40";
+/* Tool columns by count: one wide, three thirds (halves on a phone), else halves. */
+const listLayout = (count: number): LayoutProps => {
+  const gapX = (base: 28 | 40) =>
+    ({
+      base,
+      "rail-compact": 32,
+      "max-phone": 20,
+    }) as const;
+  if (count === 1) return { columns: "fill", gapX: gapX(40) };
+  if (count === 3) {
+    return {
+      columns: { base: "thirds", "max-phone": "halves" },
+      gapX: gapX(28),
+    };
+  }
+  return { columns: "halves", gapX: gapX(40) };
+};
 
 const STACK_NAME =
-  "inline-block font-mono underline-offset-link text-14 tracking-40 text-text-primary transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none max-phone:self-center max-phone:text-13 max-phone:tracking-10 max-phone:area-name";
-const STACK_NAME_STATIC = `${STACK_NAME} mb-2 pt-2 no-underline`;
-const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-size-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-size-0 tiny:whitespace-normal`;
-const STACK_LINE =
-  "leading-140 text-pretty text-text-secondary max-phone:area-line";
-const STACK_LINK =
-  "grid min-h-size-44 grid-cols-stack-link items-start gap-12 text-inherit no-underline max-phone:grid-cols-stack-link-phone max-phone:gap-x-8 max-phone:gap-y-2 max-phone:areas-stack-phone";
+  "transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none";
+const STACK_NAME_LAYOUT: LayoutProps = {
+  display: "inline-block",
+  alignSelf: { "max-phone": "center" },
+  area: { "max-phone": "name" },
+};
+const STACK_NAME_LINK_LAYOUT: LayoutProps = {
+  ...STACK_NAME_LAYOUT,
+  my: "-12",
+  minW: { base: 44, tiny: 0 },
+  justifySelf: "start",
+  py: 12,
+  pr: 8,
+  pl: 0,
+};
+const STACK_LINK_LAYOUT: LayoutProps = {
+  display: "grid",
+  minH: 44,
+  columns: { base: "stack-link", "max-phone": "stack-link-phone" },
+  align: "start",
+  gap: 12,
+  gapX: { "max-phone": 8 },
+  gapY: { "max-phone": 2 },
+  areas: { "max-phone": "stack-phone" },
+};
+const STACK_MARK_LAYOUT: LayoutProps = {
+  display: "inline-flex",
+  h: { base: 36, "max-phone": 30 },
+  w: { base: 36, "max-phone": 30 },
+  align: "center",
+  justify: "center",
+  area: { "max-phone": "mark" },
+};
 const STACK_MARK =
-  "inline-flex h-size-36 w-size-36 items-center justify-center rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:h-size-30 max-phone:w-size-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
+  "rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:rounded-button max-phone:mark-scale-compact";
 const MARK_IMG =
-  "mark-size object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
+  "object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
 
 /**
  * Preferred stack by category on the page; the full inventory in
@@ -45,83 +80,119 @@ export function Stack() {
   const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">
-      <p className="mb-16 max-w-measure text-text-secondary">
+      <Typography as="p" preset="secondaryFlow" mb={16} maxW="measure">
         <Typography preset="intro" as="span">
           {STACK_INTRO}
         </Typography>
-      </p>
+      </Typography>
       {STACK.map((group) => (
-        <div key={group.category} className="mt-28 max-phone:mt-16">
-          <h3 className="mb-2 border-0 border-b border-dotted border-border-subtle pb-8 font-mono text-13 font-normal tracking-120 text-text-secondary uppercase">
+        <Box key={group.category} mt={{ base: 28, "max-phone": 16 }}>
+          <Typography
+            as="h3"
+            preset="stackGroupBlock"
+            mb={2}
+            pb={8}
+            className="border-0 border-b border-dotted border-border-subtle"
+          >
             <Typography preset="groupLabel" as="span">
               {group.category}
             </Typography>
-          </h3>
-          <ul
-            className={cx(
-              "grid list-none rail-compact:gap-x-32 max-phone:gap-x-20",
-              GRID_BY_COUNT(group.tools.length),
-            )}
+          </Typography>
+          <Grid
+            as="ul"
+            {...listLayout(group.tools.length)}
+            className="list-none"
           >
             {group.tools.map((tool) => (
-              <li
+              <Box
+                as="li"
                 key={tool.name}
-                className={cx(
-                  "stack-item group/stack py-12 max-phone:py-8",
-                  group.tools.length === 3 && "max-phone:last:col-span-full",
-                )}
+                py={{ base: 12, "max-phone": 8 }}
+                col={
+                  group.tools.length === 3
+                    ? { "max-phone:last": "span-full" }
+                    : undefined
+                }
+                className="stack-item group/stack"
               >
                 {tool.logo ? (
                   /* Only the name is the link (underlined, with ↗);
                      the mark is not a silent second target. The name
                      link keeps a >=44px hit box via padding. */
-                  <div className={STACK_LINK}>
-                    <span className={STACK_MARK} aria-hidden="true">
-                      <img
+                  <Typography
+                    as="div"
+                    preset="linkBlock"
+                    {...STACK_LINK_LAYOUT}
+                  >
+                    <Box
+                      as="span"
+                      {...STACK_MARK_LAYOUT}
+                      className={STACK_MARK}
+                      aria-hidden="true"
+                    >
+                      <Box
+                        as="img"
                         src={tool.logo}
                         alt=""
                         width={26}
                         height={26}
                         loading="lazy"
+                        size="mark"
                         className={MARK_IMG}
                         style={markVars(tool.logo)}
                       />
-                    </span>
-                    <span className="grid max-phone:contents">
+                    </Box>
+                    <Grid as="span" display={{ "max-phone": "contents" }}>
                       {tool.href ? (
                         <ExternalLink
-                          className={STACK_NAME_LINK}
+                          preset="stackNameLinkBlock"
+                          {...STACK_NAME_LINK_LAYOUT}
+                          className={STACK_NAME}
                           href={tool.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
                         >
                           <Typography preset="stackName" as="span">
                             {tool.name}
                           </Typography>
-                          <span className={EXT_ICON} aria-hidden="true">
-                            ↗
-                          </span>
+                          <ExtIcon />
                         </ExternalLink>
                       ) : (
-                        <span className={STACK_NAME_STATIC}>
+                        <Typography
+                          as="span"
+                          preset="stackNameStaticBlock"
+                          {...STACK_NAME_LAYOUT}
+                          mb={2}
+                          pt={2}
+                          className={STACK_NAME}
+                        >
                           <Typography preset="stackName" as="span">
                             {tool.name}
                           </Typography>
-                        </span>
+                        </Typography>
                       )}
-                      <span className={STACK_LINE}>
+                      <Typography
+                        as="span"
+                        preset="stackLineBlock"
+                        area={{ "max-phone": "line" }}
+                      >
                         <Typography preset="caption" as="span">
                           {tool.line}
                         </Typography>
-                      </span>
-                    </span>
-                  </div>
+                      </Typography>
+                    </Grid>
+                  </Typography>
                 ) : (
-                  <div className={STACK_LINK}>
-                    <span
+                  <Typography
+                    as="div"
+                    preset="linkBlock"
+                    {...STACK_LINK_LAYOUT}
+                  >
+                    <Typography
+                      as="span"
+                      preset="secondaryFlow"
+                      {...STACK_MARK_LAYOUT}
                       className={cx(
                         STACK_MARK,
-                        "text-text-secondary opacity-mark-muted mark-glyph",
+                        "opacity-mark-muted mark-glyph",
                       )}
                       aria-hidden="true"
                     >
@@ -161,13 +232,20 @@ export function Stack() {
                           stroke="none"
                         />
                       </svg>
-                    </span>
-                    <span className="grid max-phone:contents">
+                    </Typography>
+                    <Grid as="span" display={{ "max-phone": "contents" }}>
                       {/* Middot segment pairs stay whole; the
                           inter-pair middot is its own span so mobile
                           can drop it when pairs stack — no middot
                           dangling at a line end (review86). */}
-                      <span className={STACK_NAME_STATIC}>
+                      <Typography
+                        as="span"
+                        preset="stackNameStaticBlock"
+                        {...STACK_NAME_LAYOUT}
+                        mb={2}
+                        pt={2}
+                        className={STACK_NAME}
+                      >
                         {tool.name
                           .split(" · ")
                           .reduce<string[][]>((pairs, segment, i) => {
@@ -176,65 +254,120 @@ export function Stack() {
                             return pairs;
                           }, [])
                           .map((pair, i) => (
-                            <span key={pair.join("-")} className="max-phone:block">
+                            <Box
+                              as="span"
+                              key={pair.join("-")}
+                              display={{ "max-phone": "block" }}
+                            >
                               {i > 0 ? (
-                                <span className="max-phone:hidden"> · </span>
+                                <Typography
+                                  as="span"
+                                  preset="flow"
+                                  display={{ "max-phone": "none" }}
+                                >
+                                  {" · "}
+                                </Typography>
                               ) : null}
                               <Typography preset="stackName" as="span">
                                 {pair.join(" · ")}
                               </Typography>
-                            </span>
+                            </Box>
                           ))}
-                      </span>
-                      <span className={STACK_LINE}>
+                      </Typography>
+                      <Typography
+                        as="span"
+                        preset="stackLineBlock"
+                        area={{ "max-phone": "line" }}
+                      >
                         <Typography preset="caption" as="span">
                           {tool.line}
                         </Typography>
-                      </span>
-                    </span>
-                  </div>
+                      </Typography>
+                    </Grid>
+                  </Typography>
                 )}
-              </li>
+              </Box>
             ))}
-          </ul>
-        </div>
+          </Grid>
+        </Box>
       ))}
 
-      <details
-        className="group/details mt-40 border-0 border-t border-dotted border-border-subtle"
+      <Box
+        as="details"
+        mt={40}
+        className="group/details border-0 border-t border-dotted border-border-subtle"
         open
       >
-        <summary className="group/sum flex min-h-size-44 cursor-pointer list-none items-center justify-between gap-16 py-8 details-marker-hidden">
-          <span className="text-text-secondary group-hover/sum:text-text-primary">
+        <Typography
+          as="summary"
+          preset="flow"
+          display="flex"
+          minH={44}
+          align="center"
+          justify="between"
+          gap={16}
+          py={8}
+          className="group/sum cursor-pointer list-none details-marker-hidden"
+        >
+          <Typography preset="inventoryTitleBlock" as="span">
             <Typography preset="inventoryTitle" as="span">
               The rest of the inventory
             </Typography>
-          </span>
-          <span
-            className="inline-flex items-center gap-8 font-mono text-13 tracking-80 whitespace-nowrap text-accent-text-small uppercase print:hidden"
+          </Typography>
+          <Typography
+            as="span"
+            preset="inventoryToggleBlock"
+            display={{ base: "inline-flex", print: "none" }}
+            align="center"
+            gap={8}
             aria-hidden="true"
           >
-            <span className="group-open/details:hidden">Show all</span>
-            <span className="hidden group-open/details:inline">Hide</span>
+            <Typography
+              as="span"
+              preset="flow"
+              display={{ "group-open/details": "none" }}
+            >
+              Show all
+            </Typography>
+            <Typography
+              as="span"
+              preset="flow"
+              display={{ base: "none", "group-open/details": "inline" }}
+            >
+              Hide
+            </Typography>
             {/* One signal (review86 V06): the word alone, no chevron. */}
-          </span>
-        </summary>
+          </Typography>
+        </Typography>
         <div className="stack-inventory">
           {STACK_INVENTORY.map((group) => (
-            <div
+            <Grid
               key={group.category}
-              className="grid grid-cols-inventory gap-20 border-0 border-t border-dotted border-border-subtle py-12 max-phone:grid-cols-fill max-phone:gap-8 max-phone:py-16"
+              columns={{ base: "inventory", "max-phone": "fill" }}
+              gap={{ base: 20, "max-phone": 8 }}
+              py={{ base: 12, "max-phone": 16 }}
+              className="border-0 border-t border-dotted border-border-subtle"
             >
-              <h4 className="mx-0 mt-4 mb-0 whitespace-nowrap text-text-secondary">
+              <Typography
+                as="h4"
+                preset="inventoryLabelBlock"
+                mx={0}
+                mt={4}
+                mb={0}
+              >
                 <Typography preset="groupLabel" as="span">
                   {group.category}
                 </Typography>
-              </h4>
-              <ul className="flex flex-wrap items-center gap-8">
+              </Typography>
+              <Box as="ul" display="flex" wrap="wrap" align="center" gap={8}>
                 {group.tools.map((tool, i) => (
-                  <li
+                  <Typography
+                    as="li"
+                    preset="inventoryItemBlock"
                     key={tool.name}
-                    className="inline-flex items-center gap-8 font-mono text-13 leading-135 whitespace-nowrap text-text-primary"
+                    display="inline-flex"
+                    align="center"
+                    gap={8}
                   >
                     {/* Middot separator (review91 V04): the plain
                         list reads as one ledger line, not floating
@@ -242,25 +375,27 @@ export function Stack() {
                         already says it); CSS drops it where rows
                         wrap, so it never dangles at a line start. */}
                     {i > 0 ? (
-                      <span
-                        className="text-text-secondary inventory-compact:hidden"
+                      <Typography
+                        as="span"
+                        preset="secondaryFlow"
+                        display={{ "inventory-compact": "none" }}
                         aria-hidden="true"
                       >
                         ·
-                      </span>
+                      </Typography>
                     ) : null}
                     <span>
                       <Typography preset="inventoryTool" as="span">
                         {tool.name}
                       </Typography>
                     </span>
-                  </li>
+                  </Typography>
                 ))}
-              </ul>
-            </div>
+              </Box>
+            </Grid>
           ))}
         </div>
-      </details>
+      </Box>
     </Section>
   );
 }

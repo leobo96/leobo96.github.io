@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EXT_ICON } from "./components/extIcon";
+import { ExternalLink } from "./components/ExternalLink";
+import { ExtIcon } from "./components/ExtIcon";
+import { Box, Grid, type LayoutProps } from "./components/layout/index";
 import { MilanTime } from "./components/MilanTime";
+import { SignatureRule } from "./components/SignatureRule";
 import { SiteHeader } from "./components/SiteHeader";
-import { SIGNATURE_RULE } from "./components/signatureRule";
+import { Typography } from "./components/Typography";
 import type { NavId } from "./hooks/useContent";
 import { useContent } from "./hooks/useContent";
 import { useRail } from "./rail";
@@ -22,8 +25,40 @@ export default Home;
 /* Visually hidden until focus; then an in-flow strip whose box is the reading column
    itself (same left edge and measure as main, in both rail states), so the focus
    ring frames the column it skips to. Under the top bar it centres at the column width. */
-const SKIP_LINK =
-  "absolute h-size-1 w-size-1 overflow-hidden whitespace-nowrap clip-hidden focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-size-44 focus:w-size-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-page-margin focus:font-mono focus:text-13 focus:leading-120 focus:tracking-80 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-size-content-inset focus:max-phone:w-size-content-inset-phone print:hidden!";
+const SKIP_LINK_LAYOUT: LayoutProps = {
+  position: { base: "absolute", focus: "relative" },
+  h: { base: 1, focus: "auto" },
+  w: {
+    base: 1,
+    focus: "content-max",
+    "focus:max-rail": "content-inset",
+    "focus:max-phone": "content-inset-phone",
+  },
+  mt: { focus: 8 },
+  display: { focus: "flex", print: "none!" },
+  minH: { focus: 44 },
+  align: { focus: "center" },
+  px: { focus: 8 },
+  ml: { focus: "page-margin" },
+  mx: { "focus:max-rail": "auto" },
+};
+const SKIP_LINK_LOOK =
+  "overflow-hidden clip-hidden focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:outline-offset-focus focus:clip-none";
+
+/* The page and the footer's inner row share one grid: reading column plus rail. */
+const PAGE_GRID: LayoutProps = {
+  mx: "auto",
+  maxW: {
+    base: "page-max",
+    "max-rail": "page-bar-max",
+    "max-phone": "page-phone-max",
+  },
+  columns: "page",
+  justify: "center",
+  gap: "page-gap",
+  px: { base: 28, "rail-compact": 24, "max-phone": 20 },
+  display: { "max-rail": "block", print: "block" },
+};
 
 function Home() {
   const {
@@ -325,10 +360,19 @@ function Home() {
 
   return (
     <>
-      <a className={SKIP_LINK} href="#main">
+      <Typography
+        as="a"
+        preset="skipLink"
+        {...SKIP_LINK_LAYOUT}
+        className={SKIP_LINK_LOOK}
+        href="#main"
+      >
         Skip to main content
-      </a>
-      <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 transition-grid-columns duration-rail ease-out rail-compact:px-24 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 print:block">
+      </Typography>
+      <Grid
+        {...PAGE_GRID}
+        className="transition-grid-columns duration-rail ease-out"
+      >
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -343,10 +387,15 @@ function Home() {
         />
         {/* tabIndex -1 (review94): the skip link actually moves
             focus here, not just the scroll position. */}
-        <main
+        <Box
+          as="main"
           id="main"
           tabIndex={-1}
-          className="col-start-1 min-w-size-0 pb-16 max-rail:mx-auto max-rail:max-w-size-content-max"
+          col="start"
+          minW={0}
+          pb={16}
+          mx={{ "max-rail": "auto" }}
+          maxW={{ "max-rail": "content-max" }}
         >
           <Hero />
           <About />
@@ -361,13 +410,24 @@ function Home() {
             intro={NOTES_INTRO}
             entries={NOTES}
             compact
-            className="scroll-mt-24 py-56 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:py-44"
+            layout={{
+              scrollMt: { base: 24, "max-rail": 32, "max-phone": 40 },
+              py: { base: 56, "max-phone": 44 },
+            }}
           />
           <Stack />
           <Letture />
-        </main>
-      </div>
-      <footer className="relative z-footer border-t border-border-subtle bg-surface-page py-16 text-left text-text-secondary max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent print:text-text-secondary">
+        </Box>
+      </Grid>
+      <Typography
+        as="footer"
+        preset="footerText"
+        position="relative"
+        py={16}
+        pt={{ "max-rail": 28 }}
+        pb={{ "max-rail": 32 }}
+        className="z-footer border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent"
+      >
         {/* Aligned to the reading column, not centred. Desktop
             (review-90): hairline + colophon on the page surface —
             no slab, no signature fragment, contacts stay in the
@@ -375,46 +435,55 @@ function Home() {
             full LB signature (same stacked form as everywhere)
             above the contacts. Sits above the fixed rail, whose
             height reserves this footer (z-60). */}
-        <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 rail-compact:px-24 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 print:block">
-          <div className="col-start-1 min-w-size-0">
-            <p
-              className="mb-12 flex flex-col items-start rail:hidden print:flex"
+        <Grid {...PAGE_GRID}>
+          <Box col="start" minW={0}>
+            <Typography
+              as="p"
+              preset="flow"
+              display={{ base: "flex", rail: "none", print: "flex" }}
+              direction="col"
+              align="start"
+              mb={12}
               aria-hidden="true"
             >
-              <span className="font-serif text-24 leading-110 font-semibold text-text-on-dark print:text-text-primary">
+              <Typography as="span" preset="footerSignatureMark">
                 {SIGNATURE.mark}
-              </span>
-              <span className={`${SIGNATURE_RULE} mt-8`} />
-              <span className="mt-4 font-serif text-16 leading-130 text-text-on-dark-muted italic print:text-text-secondary">
+              </Typography>
+              <SignatureRule mt={8} />
+              <Typography as="span" preset="footerSignatureNote" mt={4}>
                 {SIGNATURE.note}
-              </span>
-            </p>
-            <nav
-              className="hidden flex-wrap gap-x-28 gap-y-4 font-mono text-14 max-rail:flex max-phone:gap-x-16 max-phone:text-13 print:flex"
+              </Typography>
+            </Typography>
+            <Typography
+              as="nav"
+              preset="footerNav"
+              display={{ base: "none", "max-rail": "flex", print: "flex" }}
+              wrap="wrap"
+              gapX={{ base: 28, "max-phone": 16 }}
+              gapY={4}
               aria-label="Elsewhere"
             >
               {ABOUT.links.map((link) => (
-                <a
+                <ExternalLink
                   key={link.href}
+                  preset="footerLink"
+                  display="inline-flex"
+                  minH={44}
+                  align="center"
                   href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-size-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                 >
                   {link.label}
-                  <span className={EXT_ICON} aria-hidden="true">
-                    ↗
-                  </span>
-                </a>
+                  <ExtIcon />
+                </ExternalLink>
               ))}
-            </nav>
-            <p className="text-17 text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-text-footer-note print:text-text-secondary">
+            </Typography>
+            <Typography as="p" preset="footerColophon" mt={{ "max-rail": 8 }}>
               {FOOTER.colophon}{" "}
-              <MilanTime onDark className="font-mono text-13 text-text-on-dark not-italic rail:hidden" />
-            </p>
-          </div>
-        </div>
-      </footer>
+              <MilanTime preset="clockFooter" display={{ rail: "none" }} />
+            </Typography>
+          </Box>
+        </Grid>
+      </Typography>
     </>
   );
 }

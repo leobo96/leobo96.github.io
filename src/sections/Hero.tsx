@@ -1,4 +1,5 @@
-import { SIGNATURE_RULE } from "../components/signatureRule";
+import { Box, Stack } from "../components/layout/index";
+import { SignatureRule } from "../components/SignatureRule";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 
@@ -14,55 +15,80 @@ import { useContent } from "../hooks/useContent";
 export function Hero() {
   const { HOME, SIGNATURE } = useContent();
   return (
-    <section
+    <Box
+      as="section"
       id="home"
-      className="scroll-mt-8 border-0 pt-72 pb-56 *:not-data-draw:animate-hero-rise max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-40 max-phone:py-40 child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
+      scrollMt={{ base: 8, "max-rail": 16, "max-phone": 40 }}
+      pt={{ base: 72, "max-rail": 48 }}
+      pb={{ base: 56, "max-rail": 44 }}
+      py={{ "max-phone": 40 }}
+      className="border-0 *:not-data-draw:animate-hero-rise child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
       aria-labelledby="home-heading"
     >
-      <span
-        className="mb-24 flex flex-col items-start max-phone:mb-16 rail:hidden print:flex"
+      <Stack
+        as="span"
+        align="start"
+        mb={{ base: 24, "max-phone": 16 }}
+        display={{ rail: "none", print: "flex" }}
         aria-hidden="true"
       >
         <Typography preset="signatureMark" as="span">
           {SIGNATURE.mark}
         </Typography>
-      </span>
-      <span className={SIGNATURE_RULE} data-draw />
-      <span
-        className="mt-4 font-serif text-16 leading-130 text-text-secondary italic"
+      </Stack>
+      <SignatureRule data-draw />
+      <Typography
+        preset="signatureNoteBlock"
+        as="span"
+        mt={4}
         aria-hidden="true"
       >
         <Typography preset="signatureNote" as="span">
           {SIGNATURE.note}
         </Typography>
-      </span>
+      </Typography>
       <Typography preset="name" as="h1" id="home-heading">
         {HOME.name}
       </Typography>
-      <p className="mt-16 text-jobTitle text-text-primary">
+      <Typography preset="jobTitleBlock" as="p" mt={16}>
         <span>
           {HOME.titleSegments.map((segment, i) => (
             <span key={segment}>
-              {i > 0 ? <span className="hero-stacked:hidden"> · </span> : null}
-              <span className="whitespace-nowrap hero-stacked:block">
+              {i > 0 ? (
+                <Typography
+                  as="span"
+                  preset="flow"
+                  display={{ "hero-stacked": "none" }}
+                >
+                  {" · "}
+                </Typography>
+              ) : null}
+              <Typography
+                preset="jobTitleSegment"
+                as="span"
+                display={{ "hero-stacked": "block" }}
+              >
                 <Typography preset="jobTitle" as="span">
                   {segment}
                 </Typography>
-              </span>
+              </Typography>
             </span>
           ))}
         </span>
-      </p>
+      </Typography>
       {HOME.lines.map((line) => (
-        <p
-          className="mt-16 max-w-measure-narrow leading-155 text-balance text-text-secondary max-phone:text-19 max-phone:tracking-neg-5"
+        <Typography
           key={line}
+          preset="heroLineBlock"
+          as="p"
+          mt={16}
+          maxW="measure-narrow"
         >
           <Typography preset="heroLine" as="span">
             {line}
           </Typography>
-        </p>
+        </Typography>
       ))}
-    </section>
+    </Box>
   );
 }

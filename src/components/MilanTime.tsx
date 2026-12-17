@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 
+import type { LayoutProps } from "./layout/index";
 import { Typography } from "./Typography";
 
 /**
@@ -11,7 +12,11 @@ import { Typography } from "./Typography";
  * after hydration, so there is no mismatch and no stale time is
  * ever presented as live.
  */
-export function MilanTime({ className, onDark }: { className?: string; onDark?: boolean }) {
+export function MilanTime({
+  preset,
+  className,
+  ...layout
+}: LayoutProps & { preset: "clockRail" | "clockFooter"; className?: string }) {
   const [time, setTime] = useState<string | null>(null);
 
   useEffect(() => {
@@ -28,13 +33,12 @@ export function MilanTime({ className, onDark }: { className?: string; onDark?: 
   }, []);
 
   return (
-    <span
-      className={
-        onDark
-          ? `${className ?? ""} first-span:text-text-on-dark-soft! last-span:text-text-on-dark!`
-          : className
-      }
+    <Typography
+      as="span"
+      preset={preset}
+      className={className}
       aria-label={time ? `Milan, ${time}` : undefined}
+      {...layout}
     >
       <Typography preset="clockLabel" as="span">
         Milan{" "}
@@ -42,6 +46,6 @@ export function MilanTime({ className, onDark }: { className?: string; onDark?: 
       <Typography preset="clockTime" as="span">
         {time ?? "--:--"}
       </Typography>
-    </span>
+    </Typography>
   );
 }

@@ -1,3 +1,4 @@
+import { Box, Grid } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -16,43 +17,56 @@ export function Letture() {
     <Section
       id="letture"
       heading="Letture"
-      className="scroll-mt-24 pt-56 pb-28 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:pt-44"
+      layout={{
+        scrollMt: { base: 24, "max-rail": 32, "max-phone": 40 },
+        pt: { base: 56, "max-phone": 44 },
+        pb: 28,
+      }}
     >
-      <p className="mb-16 max-w-measure text-text-secondary">
+      <Typography as="p" preset="secondaryFlow" mb={16} maxW="measure">
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
-      </p>
+      </Typography>
       <ol>
         {LETTURE.books.map((book) => (
-          <li
+          <Grid
+            as="li"
             key={book.primary}
-            className="book-row grid grid-cols-book-row items-baseline gap-x-16 border-0 border-t border-dotted border-border-subtle py-12 first:border-t-0 first:pt-4 max-phone:grid-cols-fill max-phone:gap-y-2 max-phone:py-16 max-phone:first:pt-4"
+            columns={{ base: "book-row", "max-phone": "fill" }}
+            align="baseline"
+            gapX={16}
+            gapY={{ "max-phone": 2 }}
+            py={{ base: 12, "max-phone": 16 }}
+            pt={{ first: 4, "max-phone:first": 4 }}
+            className="book-row border-0 border-t border-dotted border-border-subtle first:border-t-0"
           >
-            <h3 className="leading-130">
+            <Typography as="h3" preset="bookTitleBlock">
               <Typography preset="bookTitle" as="span">
                 {book.primary}
               </Typography>
-            </h3>
+            </Typography>
             {/* Dotted leader joins title to its secondary (review86):
                 the margin note no longer floats across a void. */}
-            <span
-              className="border-0 border-b border-dotted border-border-dots raise-dots max-phone:hidden"
+            <Box
+              as="span"
+              display={{ "max-phone": "none" }}
+              className="border-0 border-b border-dotted border-border-dots raise-dots"
               aria-hidden="true"
             />
-            <p className="text-right whitespace-nowrap text-text-secondary max-phone:text-left max-phone:whitespace-normal">
+            <Typography as="p" preset="bookMetaBlock">
               <Typography preset="bookMeta" as="span">
                 {book.secondary}
               </Typography>
-            </p>
+            </Typography>
             {book.line ? (
-              <p className="mt-2 text-text-secondary">
+              <Typography as="p" preset="secondaryFlow" mt={2}>
                 <Typography preset="caption" as="span">
                   {book.line}
                 </Typography>
-              </p>
+              </Typography>
             ) : null}
-          </li>
+          </Grid>
         ))}
       </ol>
       {/* Page end (review86 V05): no end-mark — the trimmed

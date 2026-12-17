@@ -1,17 +1,20 @@
 import type { ReactNode } from "react";
+import { Box, type LayoutProps } from "../components/layout/index";
 import { Typography } from "../components/Typography";
 
-/* Hairline above every section but the first. `className` replaces the default
-   spacing and anchor offsets whole, so two utilities never compete for one property. */
+/* Hairline above every section but the first. `layout` replaces the default
+   spacing and anchor offsets whole, so two values never compete for one property. */
 const SECTION =
   "border-0 border-t border-solid border-border-subtle first:border-t-0";
-const SECTION_SPACING =
-  "scroll-mt-8 py-section-y max-rail:scroll-mt-16 max-phone:scroll-mt-40 print:py-32";
+const SECTION_LAYOUT: LayoutProps = {
+  scrollMt: { base: 8, "max-rail": 16, "max-phone": 40 },
+  py: { base: "section-y", print: 32 },
+};
 
 type SectionProps = {
   id: string;
   heading: string;
-  className?: string;
+  layout?: LayoutProps;
   children: ReactNode | ((heading: ReactNode) => ReactNode);
 };
 
@@ -22,22 +25,27 @@ type SectionProps = {
  * numbering was decoration. Group/category labels inside stay mono
  * and secondary; entry titles sit below the heading at 24px.
  */
-export function Section({ id, heading, className, children }: SectionProps) {
+export function Section({ id, heading, layout, children }: SectionProps) {
   const headingNode = (
-    <h2
+    <Typography
+      as="h2"
+      preset="sectionHeadingBlock"
       id={`${id}-heading`}
-      className="section-heading mb-28 font-serif text-sectionHeading text-text-primary"
+      mb={28}
+      className="section-heading"
     >
       <Typography preset="sectionHeading" as="span">
         {heading}
       </Typography>
-    </h2>
+    </Typography>
   );
 
   return (
-    <section
+    <Box
+      as="section"
       id={id}
-      className={`${SECTION} ${className ?? SECTION_SPACING}`}
+      {...(layout ?? SECTION_LAYOUT)}
+      className={SECTION}
       aria-labelledby={`${id}-heading`}
     >
       {typeof children === "function" ? (
@@ -48,6 +56,6 @@ export function Section({ id, heading, className, children }: SectionProps) {
           {children}
         </>
       )}
-    </section>
+    </Box>
   );
 }

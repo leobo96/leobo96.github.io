@@ -35,9 +35,9 @@ type SiteHeaderProps = {
    `wrap` is the 44px hit box, `button` the look (divider, cursor), `inner` the padded row. */
 const toggle = tv({
   slots: {
-    wrap: "hidden js:inline-grid print:hidden! min-h-size-44 min-w-size-44",
+    wrap: "hidden js:inline-grid grid-cols-fill print:hidden! min-h-size-44 min-w-size-44",
     button: "group cursor-pointer border-0 bg-transparent",
-    inner: "flex items-center gap-8 px-4 py-0",
+    inner: "flex h-full items-center gap-8 px-4 py-0",
     trackBox: "relative grid h-size-18 w-size-36 flex-none",
     track:
       "rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on",
@@ -75,7 +75,7 @@ const RAIL_TOGGLE_WRAP =
 const RAIL_TOGGLE_LOOK =
   "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-text-color duration-ledger ease-out rail-collapsed:border-t rail-collapsed:border-l-0";
 const RAIL_TOGGLE_INNER =
-  "flex items-center justify-center rail-collapsed:justify-start gap-4 py-0 pr-2 pl-12 rail-collapsed:p-0";
+  "flex h-full items-center justify-center rail-collapsed:justify-start gap-4 py-0 pr-2 pl-12 rail-collapsed:p-0";
 
 /* Rail: fixed to the page column's right edge, so it stays whole at the page
    foot; its height reserves the 63px desktop footer hairline. The fixed box owns
@@ -114,7 +114,7 @@ const RAIL_LABEL_PAD = "pt-16 rail-479:pt-4 rail-850:pt-12 rail-short:pt-8";
    it while the rail scrolls (review87). `PLACE` is the flex item (sticky), then the
    look, then the row. */
 const RAIL_FOOT_PLACE =
-  "rail-collapsed:mt-auto rail-short:sticky rail-short:bottom-0 rail-short:z-rail-foot";
+  "rail-collapsed:mt-auto rail-short:sticky rail-short:bottom-12 rail-short:z-rail-foot rail-640:bottom-8 rail-479:bottom-4";
 const RAIL_FOOT_LOOK =
   "border-0 border-t border-dotted border-border-subtle rail-short:bg-surface-page";
 const RAIL_FOOT_ROW =
@@ -125,7 +125,7 @@ const RAIL_CUE_PLACE =
   "absolute right-0 bottom-full z-rail-cue mb-2 min-h-size-44 min-w-size-44";
 const RAIL_CUE_LOOK =
   "cursor-pointer rounded-none border-0 bg-transparent bg-cue-plate transition-text-color duration-ledger ease-out";
-const RAIL_CUE_INNER = "flex items-end pt-0 pr-0 pb-4 pl-12";
+const RAIL_CUE_INNER = "flex h-full items-end pt-0 pr-0 pb-4 pl-12";
 const RAIL_CUE_LABEL_LOOK =
   "rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle";
 const RAIL_CUE_LABEL_PAD = "block rail-438:pt-4";

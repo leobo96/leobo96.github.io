@@ -68,6 +68,7 @@
   /* Semantic spacing: one recurring layout decision, or an exact offset the
      scale has no step for (hairline nudge, underline offsets, anchor offset). */
   --spacing-page-gap: 64px;
+  --spacing-section-y: 72px;
   --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
   /* Page frame: the reading column plus the rail sit centred; the rail is
      fixed at the column's right edge. */
@@ -306,6 +307,17 @@ html[data-rail="collapsed"] {
 /* Gap before the external-link arrow: em-relative, so it belongs to type. */
 @utility icon-lead {
   margin-left: var(--text-gap-icon);
+}
+
+/* Gap and padding classes driven by spacing tokens (see --spacing-* tokens above). */
+@utility gap-page-gap {
+  gap: var(--spacing-page-gap);
+}
+@utility py-section-y {
+  padding-block: var(--spacing-section-y);
+}
+@utility gap-rail-stack {
+  gap: var(--spacing-rail-stack);
 }
 /* Hover and focus nudges (transform, so the transition stays on `transform`). */
 @utility nudge-entry {

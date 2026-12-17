@@ -185,7 +185,6 @@ rounded:
   focus-outline: 4px
   proof-figure: 0
 spacing:
-  section-y: 72px
   section-y-about: 64px
   section-y-compact: 56px
   page-gap: 64px
@@ -193,22 +192,6 @@ spacing:
   container-padding: 28px
   hero-padding: "72px top, 56px bottom"
   about-gap: 44px
-  space-0: 0px
-  space-2: 2px
-  space-4: 4px
-  space-8: 8px
-  space-12: 12px
-  space-16: 16px
-  space-20: 20px
-  space-24: 24px
-  space-28: 28px
-  space-32: 32px
-  space-40: 40px
-  space-44: 44px
-  space-48: 48px
-  space-56: 56px
-  space-64: 64px
-  space-72: 72px
   page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
   rail-left: "page-margin + content-max + page-gap"
 size:
@@ -216,21 +199,6 @@ size:
   rail-width: 180px
   rail-width-collapsed: 64px
   page-max: 1100px
-  size-0: 0px
-  size-1: 1px
-  size-3: 3px
-  size-9: 9px
-  size-12: 12px
-  size-14: 14px
-  size-18: 18px
-  size-24: 24px
-  size-28: 28px
-  size-30: 30px
-  size-36: 36px
-  size-40: 40px
-  size-44: 44px
-  size-48: 48px
-  size-56: 56px
   portrait: 216px
   portrait-compact: 184px
   portrait-phone: 240px
@@ -252,58 +220,15 @@ size:
   content-inset-phone: "calc(100% - 40px)"
 scales:
   text:
-    12: "12px"
-    13: "13px"
-    14: "14px"
-    15: "15px"
-    16: "16px"
-    17: "17px"
-    19: "19px"
-    20: "20px"
-    24: "24px"
-    28: "28px"
   leading:
-    70: "0.7"
-    110: "1.1"
-    120: "1.2"
-    125: "1.25"
-    130: "1.3"
-    135: "1.35"
-    140: "1.4"
-    145: "1.45"
-    150: "1.5"
-    155: "1.55"
   tracking:
-    0: "0em"
-    10: "0.01em"
-    20: "0.02em"
-    30: "0.03em"
-    40: "0.04em"
-    80: "0.08em"
-    120: "0.12em"
-    140: "0.14em"
-    neg-5: "-0.005em"
-    neg-50: "-0.05em"
-    neg-110: "-0.11em"
   font-weight:
-    normal: "400"
-    semibold: "600"
   radius:
-    1: "1px"
-    2: "2px"
-    4: "4px"
-    7: "7px"
-    9: "9px"
-    button: "8px"
-    pill: "999px"
   container:
-    measure: "36em"
-    measure-narrow: "34em"
   aspect:
     portrait: "3 / 4"
     entry-figure: "184 / 276"
   shadow:
-    knob-edge: "inset 0 0 0 1.5px var(--color-toggle-knob-edge)"
   z-index:
     rail-foot: "2"
     rail-cue: "3"
@@ -315,45 +240,19 @@ scales:
     mark-rest: "0.72"
     mark-lift: "0.18"
   scale:
-    lift: "1.05"
-    zoom: "1.04"
     mark: "0.85"
     mark-compact: "0.72"
   outline-offset:
-    focus: "2px"
   underline-offset:
-    link: "var(--spacing-4)"
-    current: "var(--spacing-4)"
   underline-thickness:
-    hairline: "1px"
-    current: "2px"
   vertical-align:
-    icon: "0.12em"
-    knob: "-1px"
   duration:
-    hover: "150ms"
-    ledger: "180ms"
     rail: "280ms"
   transition-property:
-    link: "color, background-color, border-color, text-decoration-color"
-    border-color: "border-color"
-    border-top-color: "border-top-color"
-    text-color: "color"
-    grid-columns: "grid-template-columns"
-    fade-move: "opacity, transform"
-    move-color: "transform, color"
-    knob: "translate, background-color, box-shadow"
     nudge: "transform"
     rail-box: "width, left"
   animation-delay:
-    step-1: "40ms"
-    step-2: "80ms"
-    step-3: "120ms"
-    step-4: "160ms"
   grid-columns:
-    fill: "minmax(0, 1fr)"
-    halves: "1fr 1fr"
-    thirds: "repeat(3, minmax(0, 1fr))"
     page: "minmax(0, var(--size-content-max)) var(--size-rail-width)"
     about: "var(--size-portrait) minmax(0, 1fr)"
     about-compact: "var(--size-portrait-compact) minmax(0, 1fr)"
@@ -368,11 +267,6 @@ scales:
     about-phone: "\"heading\" \"copy\" \"portrait\""
     stack-phone: "\"mark name\" \"line line\""
   mixed-colours:
-    border-hover: "color-mix(in oklch, var(--color-text-secondary) 42%, transparent)"
-    border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
-    text-on-dark-muted: "color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)"
-    text-on-dark-soft: "color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)"
-    text-footer-note: "color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))"
     border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
     border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
     scrollbar-thumb: "color-mix(in oklch, var(--color-text-secondary) 45%, transparent)"
@@ -478,17 +372,17 @@ rules:
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
-  - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
+  - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `@leobo96/design-system` and `src/styles/site.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
   - {"id": "R-spacing-scale", "rule": "Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
   - {"id": "R-size-tokens", "rule": "Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either.", "applies": "All markup and CSS"}
-  - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `src/styles/site.css` (or the shared package) or an `@utility` there first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
   - {"id": "R-layout-look-split", "rule": "Layout and look are declared apart. Display, flex, grid, gap, padding, margin, width and height, min and max sizes, position and inset, scroll-margin, columns, areas, placement and alignment go through the `Box`, `Stack` and `Grid` primitives (`src/components/layout/`) as typed props, responsive per breakpoint (`gap={{ base: 16, rail: 24 }}`); they render only layout classes. Colour, border, background, shadow, radius, opacity, transition, filter, hover, focus and dark states, animation and print are the separate look: a `className` on a native element, or a named `look` on a primitive. A layout class inside a look is a violation. `scripts/check-layout-look-split.py` enforces it.", "applies": "All TSX"}
   - {"id": "R-no-component-classname", "rule": "Components take no `className`. Container styling goes on a wrapper element around the component, or on a closed variant prop (`look`, a name from `src/components/looks.ts`); no class string crosses a component boundary. Native elements keep `className` for look only. `scripts/check-no-component-classname.py` enforces it.", "applies": "All TSX"}
-  - {"id": "R-text-via-typography", "rule": "Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `type.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it.", "applies": "All TSX"}
-  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
+  - {"id": "R-text-via-typography", "rule": "Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `site.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `site.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
-  - {"id": "R-source-of-truth", "rule": "`src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there.", "applies": "Tokens"}
+  - {"id": "R-source-of-truth", "rule": "`src/styles/site.css` wins over this file for the site's own tokens; the shared package wins for core tokens. Run `npm run design:sync` after changing a site token.", "applies": "Tokens"}
 responsive:
   - {"at": ">1100px", "change": "Full layout: 180px rail, 64px gap, 28px container padding."}
   - {"at": "1025-1100px", "change": "Page gap 28px, container padding 24px, portrait 184px, about gap 32px."}
@@ -497,7 +391,7 @@ responsive:
   - {"at": "≤640px", "change": "Section spacing 48/48/44px, container padding 20px, body 18px, one-column Notes, portrait min(240px, 66vw) flush left."}
   - {"at": "≤522px", "change": "Job-title segments stack and the middot drops."}
   - {"at": "≤480px", "change": "Hero title stacks."}
-  - {"at": "≤430px and ≤340px", "change": "Further narrow-phone adjustments in `marginalia.css`. At 320px the bar uses 14px edges and 13px type."}
+  - {"at": "≤430px and ≤340px", "change": "Further narrow-phone adjustments in `site.css`. At 320px the bar uses 14px edges and 13px type."}
   - {"at": "Height <850px", "change": "Rail air compresses so toggle and time stay whole at 720-800px."}
   - {"at": "Height <760px", "change": "Rail foot becomes one sticky row."}
   - {"at": "Height <640px", "change": "Nav and Elsewhere pair into two columns."}
@@ -510,8 +404,12 @@ a measured reading column, a sticky marginalia rail, entries as plain
 rows. Warm paper, near-black text, one blue accent. Light is the base;
 dark is an optional remap.
 
-`src/styles/marginalia.css` is the source of truth for values. This file
-records them and the rules around them. Audience and anti-goals are in
+This site extends the shared Marginalia theme, `@leobo96/design-system`
+(its `DESIGN.md` documents the core palette, type, spacing and size
+scales, motion and base rules). The core tokens are not repeated here:
+`src/styles/site.css` holds this site's own tokens and is the source of
+truth for them. This file records those extensions, the colour roles and
+the rules around them. Audience and anti-goals are in
 `PRODUCT.md`. History is in `DESIGN-CHANGELOG.md`; the earlier full prose
 is in `DESIGN-ARCHIVE.md`.
 
@@ -543,17 +441,17 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
-| `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
+| `R-no-tailwind` | Tailwind v4 reads its theme from `@leobo96/design-system` and `src/styles/site.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
 | `R-spacing-scale` | Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
 | `R-size-tokens` | Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either. | All markup and CSS |
-| `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
+| `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `src/styles/site.css` (or the shared package) or an `@utility` there first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
 | `R-layout-look-split` | Layout and look are declared apart. Display, flex, grid, gap, padding, margin, width and height, min and max sizes, position and inset, scroll-margin, columns, areas, placement and alignment go through the `Box`, `Stack` and `Grid` primitives (`src/components/layout/`) as typed props, responsive per breakpoint (`gap={{ base: 16, rail: 24 }}`); they render only layout classes. Colour, border, background, shadow, radius, opacity, transition, filter, hover, focus and dark states, animation and print are the separate look: a `className` on a native element, or a named `look` on a primitive. A layout class inside a look is a violation. `scripts/check-layout-look-split.py` enforces it. | All TSX |
 | `R-no-component-classname` | Components take no `className`. Container styling goes on a wrapper element around the component, or on a closed variant prop (`look`, a name from `src/components/looks.ts`); no class string crosses a component boundary. Native elements keep `className` for look only. `scripts/check-no-component-classname.py` enforces it. | All TSX |
-| `R-text-via-typography` | Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `type.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it. | All TSX |
-| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
+| `R-text-via-typography` | Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `site.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it. | All TSX |
+| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `site.css` and a line in `Typography.tsx`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
-| `R-source-of-truth` | `src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there. | Tokens |
+| `R-source-of-truth` | `src/styles/site.css` wins over this file for the site's own tokens; the shared package wins for core tokens. Run `npm run design:sync` after changing a site token. | Tokens |
 <!-- /design:rules -->
 
 *Generated.*
@@ -647,7 +545,7 @@ The system mono stack carries the marginalia.
 ### Typography roles
 
 Every piece of text takes one role: `<Typography preset="entryTitle" as="h3">`.
-A role is a set of utilities over a `--text-<role>` token in `type.css`, and it
+A role is a set of utilities over a `--text-<role>` token in `site.css`, and it
 owns family, size, weight, style, line height, tracking, case and colour. Call sites pass
 `preset` and the tag, never size, weight or colour. A new look is a new role.
 
@@ -672,7 +570,6 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 <!-- design:spacing -->
 | Token | Value |
 |---|---|
-| `section-y` | 72px |
 | `section-y-about` | 64px |
 | `section-y-compact` | 56px |
 | `page-gap` | 64px |
@@ -680,22 +577,6 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `container-padding` | 28px |
 | `hero-padding` | 72px top, 56px bottom |
 | `about-gap` | 44px |
-| `space-0` | 0px |
-| `space-2` | 2px |
-| `space-4` | 4px |
-| `space-8` | 8px |
-| `space-12` | 12px |
-| `space-16` | 16px |
-| `space-20` | 20px |
-| `space-24` | 24px |
-| `space-28` | 28px |
-| `space-32` | 32px |
-| `space-40` | 40px |
-| `space-44` | 44px |
-| `space-48` | 48px |
-| `space-56` | 56px |
-| `space-64` | 64px |
-| `space-72` | 72px |
 | `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
 | `rail-left` | page-margin + content-max + page-gap |
 <!-- /design:spacing -->
@@ -709,21 +590,6 @@ Size (width, height, min, max, tracks), generated:
 | `rail-width` | 180px |
 | `rail-width-collapsed` | 64px |
 | `page-max` | 1100px |
-| `size-0` | 0px |
-| `size-1` | 1px |
-| `size-3` | 3px |
-| `size-9` | 9px |
-| `size-12` | 12px |
-| `size-14` | 14px |
-| `size-18` | 18px |
-| `size-24` | 24px |
-| `size-28` | 28px |
-| `size-30` | 30px |
-| `size-36` | 36px |
-| `size-40` | 40px |
-| `size-44` | 44px |
-| `size-48` | 48px |
-| `size-56` | 56px |
 | `portrait` | 216px |
 | `portrait-compact` | 184px |
 | `portrait-phone` | 240px |
@@ -751,56 +617,13 @@ The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m
 
 ### Token scales and named utilities
 
-Every other class resolves to a theme token below or to a named `@utility` in `src/styles/utilities.css` (grid areas, filters, transforms, clip-path, scrollbar, stack-mark custom properties). Tailwind's default theme is reset (`--*: initial`), so a class with no token produces nothing. Type sizes are `text-<px>`, line height `leading-<hundredths>`, tracking `tracking-<thousandths of an em>` (`neg-` for negative).
+Every other class resolves to a theme token below or to a named `@utility` in `src/styles/site.css` or the shared package (grid areas, filters, transforms, clip-path, scrollbar, stack-mark custom properties). Tailwind's default theme is reset (`--*: initial`), so a class with no token produces nothing. Type sizes are `text-<px>`, line height `leading-<hundredths>`, tracking `tracking-<thousandths of an em>` (`neg-` for negative).
 
 <!-- design:scales -->
 | Group | Token | Value |
 |---|---|---|
-| text | `12` | `12px` |
-| text | `13` | `13px` |
-| text | `14` | `14px` |
-| text | `15` | `15px` |
-| text | `16` | `16px` |
-| text | `17` | `17px` |
-| text | `19` | `19px` |
-| text | `20` | `20px` |
-| text | `24` | `24px` |
-| text | `28` | `28px` |
-| leading | `70` | `0.7` |
-| leading | `110` | `1.1` |
-| leading | `120` | `1.2` |
-| leading | `125` | `1.25` |
-| leading | `130` | `1.3` |
-| leading | `135` | `1.35` |
-| leading | `140` | `1.4` |
-| leading | `145` | `1.45` |
-| leading | `150` | `1.5` |
-| leading | `155` | `1.55` |
-| tracking | `0` | `0em` |
-| tracking | `10` | `0.01em` |
-| tracking | `20` | `0.02em` |
-| tracking | `30` | `0.03em` |
-| tracking | `40` | `0.04em` |
-| tracking | `80` | `0.08em` |
-| tracking | `120` | `0.12em` |
-| tracking | `140` | `0.14em` |
-| tracking | `neg-5` | `-0.005em` |
-| tracking | `neg-50` | `-0.05em` |
-| tracking | `neg-110` | `-0.11em` |
-| font-weight | `normal` | `400` |
-| font-weight | `semibold` | `600` |
-| radius | `1` | `1px` |
-| radius | `2` | `2px` |
-| radius | `4` | `4px` |
-| radius | `7` | `7px` |
-| radius | `9` | `9px` |
-| radius | `button` | `8px` |
-| radius | `pill` | `999px` |
-| container | `measure` | `36em` |
-| container | `measure-narrow` | `34em` |
 | aspect | `portrait` | `3 / 4` |
 | aspect | `entry-figure` | `184 / 276` |
-| shadow | `knob-edge` | `inset 0 0 0 1.5px var(--color-toggle-knob-edge)` |
 | z-index | `rail-foot` | `2` |
 | z-index | `rail-cue` | `3` |
 | z-index | `rail` | `40` |
@@ -809,37 +632,11 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | opacity | `mark-muted` | `0.82` |
 | opacity | `mark-rest` | `0.72` |
 | opacity | `mark-lift` | `0.18` |
-| scale | `lift` | `1.05` |
-| scale | `zoom` | `1.04` |
 | scale | `mark` | `0.85` |
 | scale | `mark-compact` | `0.72` |
-| outline-offset | `focus` | `2px` |
-| underline-offset | `link` | `var(--spacing-4)` |
-| underline-offset | `current` | `var(--spacing-4)` |
-| underline-thickness | `hairline` | `1px` |
-| underline-thickness | `current` | `2px` |
-| vertical-align | `icon` | `0.12em` |
-| vertical-align | `knob` | `-1px` |
-| duration | `hover` | `150ms` |
-| duration | `ledger` | `180ms` |
 | duration | `rail` | `280ms` |
-| transition-property | `link` | `color, background-color, border-color, text-decoration-color` |
-| transition-property | `border-color` | `border-color` |
-| transition-property | `border-top-color` | `border-top-color` |
-| transition-property | `text-color` | `color` |
-| transition-property | `grid-columns` | `grid-template-columns` |
-| transition-property | `fade-move` | `opacity, transform` |
-| transition-property | `move-color` | `transform, color` |
-| transition-property | `knob` | `translate, background-color, box-shadow` |
 | transition-property | `nudge` | `transform` |
 | transition-property | `rail-box` | `width, left` |
-| animation-delay | `step-1` | `40ms` |
-| animation-delay | `step-2` | `80ms` |
-| animation-delay | `step-3` | `120ms` |
-| animation-delay | `step-4` | `160ms` |
-| grid-columns | `fill` | `minmax(0, 1fr)` |
-| grid-columns | `halves` | `1fr 1fr` |
-| grid-columns | `thirds` | `repeat(3, minmax(0, 1fr))` |
 | grid-columns | `page` | `minmax(0, var(--size-content-max)) var(--size-rail-width)` |
 | grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
 | grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |
@@ -852,11 +649,6 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | grid-areas | `about` | `"portrait copy"` |
 | grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
 | grid-areas | `stack-phone` | `"mark name" "line line"` |
-| mixed-colours | `border-hover` | `color-mix(in oklch, var(--color-text-secondary) 42%, transparent)` |
-| mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
-| mixed-colours | `text-on-dark-muted` | `color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)` |
-| mixed-colours | `text-on-dark-soft` | `color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)` |
-| mixed-colours | `text-footer-note` | `color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))` |
 | mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
 | mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
 | mixed-colours | `scrollbar-thumb` | `color-mix(in oklch, var(--color-text-secondary) 45%, transparent)` |
@@ -874,7 +666,7 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | ≤640px | Section spacing 48/48/44px, container padding 20px, body 18px, one-column Notes, portrait min(240px, 66vw) flush left. |
 | ≤522px | Job-title segments stack and the middot drops. |
 | ≤480px | Hero title stacks. |
-| ≤430px and ≤340px | Further narrow-phone adjustments in `marginalia.css`. At 320px the bar uses 14px edges and 13px type. |
+| ≤430px and ≤340px | Further narrow-phone adjustments in `site.css`. At 320px the bar uses 14px edges and 13px type. |
 | Height <850px | Rail air compresses so toggle and time stay whole at 720-800px. |
 | Height <760px | Rail foot becomes one sticky row. |
 | Height <640px | Nav and Elsewhere pair into two columns. |

@@ -22,7 +22,11 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 # The theme is the shared package plus this site's own tokens; a later value wins.
-CSS = (ROOT / "node_modules/@leobo96/design-system/theme.css").read_text() + "\n" + (ROOT / "src/styles/site.css").read_text()
+# DESIGN.md documents only this site's extensions (src/styles/site.css); the
+# shared theme is documented in @leobo96/design-system. THEME_NAMES is the whole
+# theme (package plus site), used only to tell which group a class reads.
+CORE_CSS = (ROOT / "node_modules/@leobo96/design-system/theme.css").read_text()
+CSS = (ROOT / "src/styles/site.css").read_text()
 LEGACY = (ROOT / "src/styles/base.css").read_text()
 MD_PATH = ROOT / "DESIGN.md"
 MD = MD_PATH.read_text()
@@ -345,8 +349,9 @@ def undocumented_tokens() -> list[str]:
 
 
 # --- R-size-tokens: spacing classes read spacing tokens, size classes size tokens ---
-SPACING_NAMES = {n[len("spacing-"):] for n in RAW if n.startswith("spacing-")}
-SIZE_NAMES = {n[len("size-"):] for n in RAW if n.startswith("size-")}
+THEME_NAMES = set(RAW) | {m[1] for m in DECL.finditer(CORE_CSS)}
+SPACING_NAMES = {n[len("spacing-"):] for n in THEME_NAMES if n.startswith("spacing-")}
+SIZE_NAMES = {n[len("size-"):] for n in THEME_NAMES if n.startswith("size-")}
 SIZING_UTIL = r"(?:w|h|min-w|min-h|max-w|max-h|size)"
 SPACING_UTIL = (
     r"(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end"

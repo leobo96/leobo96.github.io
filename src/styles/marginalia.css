@@ -154,12 +154,6 @@
   --spacing-section-y: 72px;
   --spacing-page-gap: 64px;
   --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
-  --spacing-hairline-nudge: 1px;
-  --spacing-link-offset: 3px;
-  --spacing-current-offset: 5px;
-  --spacing-anchor-offset: 36px;
-  --spacing-icon-gap: 0.32em;
-  --spacing-above: calc(100% + var(--spacing-2));
   /* Page frame: the reading column plus the rail sit centred; the rail is
      fixed at the column's right edge. */
   --spacing-page-margin: calc(
@@ -282,8 +276,9 @@
   --opacity-mark-rest: 0.72;
   --opacity-mark-lift: 0.18;
   --outline-offset-focus: 2px;
-  --text-underline-offset-link: var(--spacing-link-offset);
-  --text-underline-offset-current: var(--spacing-current-offset);
+  --text-underline-offset-link: var(--spacing-4);
+  --text-gap-icon: 0.32em;
+  --text-underline-offset-current: var(--spacing-4);
   --underline-thickness-hairline: 1px;
   --underline-thickness-current: 2px;
   --vertical-align-icon: 0.12em;

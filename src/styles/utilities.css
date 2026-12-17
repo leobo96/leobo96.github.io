@@ -38,18 +38,23 @@
   transform: scale(--value(--scale-*));
 }
 
+/* Gap before the external-link arrow: em-relative, so it belongs to type. */
+@utility icon-lead {
+  margin-left: var(--text-gap-icon);
+}
+
 /* Hover and focus nudges (transform, so the transition stays on `transform`). */
 @utility nudge-entry {
-  transform: translateX(var(--spacing-link-offset));
+  transform: translateX(var(--spacing-4));
 }
 @utility nudge-stack {
   transform: translateX(var(--spacing-2));
 }
 @utility raise-chevron {
-  transform: translateY(calc(var(--spacing-hairline-nudge) * -1));
+  transform: translateY(calc(var(--spacing-2) * -1));
 }
 @utility raise-dots {
-  transform: translateY(calc(var(--spacing-current-offset) * -1));
+  transform: translateY(calc(var(--spacing-4) * -1));
 }
 
 /* Sizing: the --size-* group. Tailwind has no --size namespace, so these root

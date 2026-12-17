@@ -209,12 +209,6 @@ spacing:
   space-56: 56px
   space-64: 64px
   space-72: 72px
-  hairline-nudge: 1px                          # 1px nudge: stack name margin, chevron raise
-  link-offset: 3px                             # underline offset of links
-  current-offset: 5px                          # underline offset of the current item
-  anchor-offset: 36px                        # scroll margin under the phone bar
-  icon-gap: 0.32em                      # gap before the external-link arrow
-  above: "calc(100% + 2px)"
   page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
   rail-left: "page-margin + content-max + page-gap"
 size:
@@ -328,8 +322,8 @@ scales:
   outline-offset:
     focus: "2px"
   underline-offset:
-    link: "var(--spacing-link-offset)"
-    current: "var(--spacing-current-offset)"
+    link: "var(--spacing-4)"
+    current: "var(--spacing-4)"
   underline-thickness:
     hairline: "1px"
     current: "2px"
@@ -485,7 +479,7 @@ rules:
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
   - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
-  - {"id": "R-spacing-scale", "rule": "Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-anchor-offset`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-spacing-scale", "rule": "Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
   - {"id": "R-size-tokens", "rule": "Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either.", "applies": "All markup and CSS"}
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
   - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
@@ -547,7 +541,7 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
 | `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
-| `R-spacing-scale` | Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-anchor-offset`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-spacing-scale` | Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
 | `R-size-tokens` | Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either. | All markup and CSS |
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
 | `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
@@ -696,12 +690,6 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `space-56` | 56px |
 | `space-64` | 64px |
 | `space-72` | 72px |
-| `hairline-nudge` | 1px |
-| `link-offset` | 3px |
-| `current-offset` | 5px |
-| `anchor-offset` | 36px |
-| `icon-gap` | 0.32em |
-| `above` | calc(100% + 2px) |
 | `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
 | `rail-left` | page-margin + content-max + page-gap |
 <!-- /design:spacing -->
@@ -753,7 +741,7 @@ Size (width, height, min, max, tracks), generated:
 
 *Generated.* Breakpoint lists are in the frontmatter.
 
-The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. The four named offsets (`hairline-nudge` 1px, `link-offset` 3px, `current-offset` 5px, `anchor-offset` 36px) keep an exact distance the scale has no step for. Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
+The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. Offsets snap to the scale too (underline offsets 4px, phone scroll margin 40px, chevron lift 2px); the em-relative gap before the external-link arrow is a type token (`--text-gap-icon`, class `icon-lead`). Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
 
 ### Token scales and named utilities
 
@@ -820,8 +808,8 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
 | outline-offset | `focus` | `2px` |
-| underline-offset | `link` | `var(--spacing-link-offset)` |
-| underline-offset | `current` | `var(--spacing-current-offset)` |
+| underline-offset | `link` | `var(--spacing-4)` |
+| underline-offset | `current` | `var(--spacing-4)` |
 | underline-thickness | `hairline` | `1px` |
 | underline-thickness | `current` | `2px` |
 | vertical-align | `icon` | `0.12em` |

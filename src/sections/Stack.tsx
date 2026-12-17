@@ -17,7 +17,7 @@ const GRID_BY_COUNT = (count: number) =>
 
 const STACK_NAME =
   "inline-block font-mono underline-offset-link text-14 tracking-40 text-text-primary transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none max-phone:self-center max-phone:text-13 max-phone:tracking-10 max-phone:area-name";
-const STACK_NAME_STATIC = `${STACK_NAME} mb-hairline-nudge pt-2 no-underline`;
+const STACK_NAME_STATIC = `${STACK_NAME} mb-2 pt-2 no-underline`;
 const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-size-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-size-0 tiny:whitespace-normal`;
 const STACK_LINE =
   "leading-140 text-pretty text-text-secondary max-phone:area-line";

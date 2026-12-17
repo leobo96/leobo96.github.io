@@ -73,7 +73,7 @@ const RAIL_FOOT =
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
    overflows; only its bottom strip is plated so it never covers the link above. */
 const RAIL_CUE =
-  "absolute right-0 bottom-above z-rail-cue min-h-size-44 min-w-size-44 cursor-pointer items-end rounded-none border-0 bg-transparent bg-cue-plate pt-0 pr-0 pb-4 pl-12 font-mono text-13 leading-none tracking-140 whitespace-nowrap text-text-secondary uppercase transition-text-color duration-ledger ease-out hover:text-accent-text-small rail-collapsed:hidden!";
+  "absolute right-0 bottom-full mb-2 z-rail-cue min-h-size-44 min-w-size-44 cursor-pointer items-end rounded-none border-0 bg-transparent bg-cue-plate pt-0 pr-0 pb-4 pl-12 font-mono text-13 leading-none tracking-140 whitespace-nowrap text-text-secondary uppercase transition-text-color duration-ledger ease-out hover:text-accent-text-small rail-collapsed:hidden!";
 const RAIL_TIME =
   "self-start border-0 border-t border-dotted border-border-subtle pt-8 font-mono text-13 text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:leading-135 rail-short:self-center rail-short:border-t-0 rail-short:border-l rail-short:pt-0 rail-short:pl-8 rail-short:leading-none rail-short:whitespace-nowrap rail-short:rail-collapsed:leading-135";
 

@@ -60,7 +60,6 @@ export const Route = createRootRoute({
         name: 'twitter:image',
         content: 'https://leobo96.github.io/og.png',
       },
-      { name: 'theme-color', content: '#EDE6DA' },
     ],
     links: [
       // Canonical (review91 V05): one URL for the one page, matching
@@ -98,6 +97,10 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             auto-inverted by force-dark; the boot script (below, first in
             head) updates it before first paint when a theme is stored. */}
         <meta name="color-scheme" content="light" />
+        {/* theme-color sits before the boot script (not in HeadContent)
+            so a stored dark theme recolours the browser chrome before
+            first paint; the toggle keeps it in sync after that. */}
+        <meta name="theme-color" content="#EDE6DA" />
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>

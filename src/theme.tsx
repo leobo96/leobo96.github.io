@@ -1,8 +1,14 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 export type Theme = 'light' | 'dark'
 
 const STORAGE_KEY = 'leo-theme'
+
+/** Browser chrome follows the page surface (Carta / Carbone). */
+const THEME_COLOR: Record<Theme, string> = {
+  light: '#EDE6DA',
+  dark: '#2D292E',
+}
 
 /**
  * Theme state. Light is always the default — never prefers-color-scheme.
@@ -25,11 +31,23 @@ export function useTheme(): { theme: Theme; toggleTheme: () => void } {
     }
   }, [])
 
+  const synced = useRef(false)
   useEffect(() => {
+    // First run: the boot script already applied the stored theme
+    // before paint, and the server HTML is the light default.
+    // Re-applying the initial 'light' state here would flash light
+    // for stored-dark visitors and persist a default never chosen.
+    if (!synced.current) {
+      synced.current = true
+      return
+    }
     document.documentElement.setAttribute('data-theme', theme)
     document
       .querySelector('meta[name="color-scheme"]')
       ?.setAttribute('content', theme)
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', THEME_COLOR[theme])
     try {
       window.localStorage.setItem(STORAGE_KEY, theme)
     } catch {
@@ -50,4 +68,4 @@ export function useTheme(): { theme: Theme; toggleTheme: () => void } {
  * toggle and the mobile menu are JS controls and stay hidden without it)
  * and applies the stored theme before first paint.
  */
-export const THEME_BOOT_SCRIPT = `(function(){try{document.documentElement.classList.add('js');if(location.hash)document.documentElement.classList.add('anchor-load');var t=localStorage.getItem('${STORAGE_KEY}');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);}var r=localStorage.getItem('leo-rail');if(r==='collapsed'||r==='expanded'){document.documentElement.setAttribute('data-rail',r);}}catch(e){}})();`
+export const THEME_BOOT_SCRIPT = `(function(){try{document.documentElement.classList.add('js');if(location.hash)document.documentElement.classList.add('anchor-load');var t=localStorage.getItem('${STORAGE_KEY}');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}');}var r=localStorage.getItem('leo-rail');if(r==='collapsed'||r==='expanded'){document.documentElement.setAttribute('data-rail',r);}}catch(e){}})();`

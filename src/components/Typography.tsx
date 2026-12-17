@@ -69,7 +69,10 @@ const ROLE_CLASS: Record<Role, string> = {
     "font-mono font-normal text-[length:inherit] leading-[inherit] tracking-[inherit]",
   elsewhereLink:
     "font-mono font-normal text-[length:inherit] leading-[inherit] tracking-[inherit]",
-  railHeading: "font-mono text-railHeading uppercase text-accent-primary",
+  // accent-text-small, not accent-primary: 13px bold is small text
+  // (3.45:1 in light fails AA; accent-text-small is 4.65:1 on Carta
+  // and remaps to the same turquoise in dark).
+  railHeading: "font-mono text-railHeading uppercase text-accent-text-small",
   controlLabel: "font-mono text-controlLabel text-text-secondary",
   clockLabel: "font-mono text-clockLabel text-text-secondary",
   clockTime: "font-mono text-clockTime text-text-primary",

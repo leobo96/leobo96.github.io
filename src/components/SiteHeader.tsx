@@ -79,9 +79,9 @@ const RAIL_TIME =
 
 /* Top bar (<=1024px): sticky one-row nav plus the theme toggle. */
 const BAR =
-  "hidden sticky top-0 z-50 -mx-28 flex-nowrap items-center justify-between gap-8 border-0 border-b border-solid border-border-subtle bg-surface-page px-28 py-8 max-rail:flex tablet:gap-24 max-phone:-mx-20 max-phone:px-20 narrow:px-12 tiny:gap-8 tiny:px-16 print:hidden!";
+  "hidden sticky top-0 z-50 -mx-28 flex-nowrap items-center justify-between gap-8 border-0 border-b border-solid border-border-subtle bg-surface-page px-28 py-8 max-rail:flex tablet:gap-24 max-phone:-mx-20 max-phone:px-20 narrow:px-12 tiny:gap-4 tiny:px-12 print:hidden!";
 const BAR_NAV =
-  "flex flex-nowrap gap-x-16 gap-y-2 font-mono text-[13px] whitespace-nowrap tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 narrow:gap-x-8 narrow:tracking-[-0.05em] tiny:gap-x-8 tiny:tracking-[-0.11em]";
+  "flex flex-nowrap gap-x-16 gap-y-2 font-mono text-[13px] whitespace-nowrap tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 narrow:gap-x-8 narrow:tracking-[-0.05em] tiny:gap-x-4 tiny:text-[12px] tiny:tracking-[-0.11em]";
 const BAR_LINK =
   "-mr-12 inline-flex min-h-44 min-w-44 items-center gap-4 py-8 pr-12 no-underline tiny:gap-2";
 

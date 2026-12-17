@@ -18,7 +18,7 @@ const GRID_BY_COUNT = (count: number) =>
 const STACK_NAME =
   "inline-block font-mono underline-offset-[3px] text-[14px] tracking-[0.04em] text-text-primary transition-[transform,color] duration-[180ms] ease-out group-hover/stack:[transform:translateX(2px)] group-focus-within/stack:[transform:translateX(2px)] motion-reduce:group-hover/stack:[transform:none] motion-reduce:group-focus-within/stack:[transform:none] max-phone:self-center max-phone:text-[13px] max-phone:tracking-[0.01em] max-phone:[grid-area:name]";
 const STACK_NAME_STATIC = `${STACK_NAME} mb-[1px] pt-2 no-underline`;
-const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary decoration-1 hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap`;
+const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary decoration-1 hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-0 tiny:whitespace-normal`;
 const STACK_LINE =
   "leading-[1.4] text-pretty text-text-secondary max-phone:[grid-area:line]";
 const STACK_LINK =
@@ -176,7 +176,7 @@ export function Stack() {
                             return pairs;
                           }, [])
                           .map((pair, i) => (
-                            <span key={pair.join("-")}>
+                            <span key={pair.join("-")} className="max-phone:block">
                               {i > 0 ? (
                                 <span className="max-phone:hidden"> · </span>
                               ) : null}

@@ -20,7 +20,7 @@ export const Route = createRootRoute({
       {
         name: 'description',
         content:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Full-stack product work in fintech at Plannix.',
+          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.',
       },
       {
         property: 'og:title',
@@ -30,7 +30,7 @@ export const Route = createRootRoute({
       {
         property: 'og:description',
         content:
-          'Full-stack product work in fintech at Plannix.',
+          'Product work in fintech at Plannix.',
       },
       { property: 'og:type', content: 'website' },
       { property: 'og:url', content: 'https://leobo96.github.io/' },
@@ -43,7 +43,7 @@ export const Route = createRootRoute({
       {
         property: 'og:image:alt',
         content:
-          'Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS.',
+          'LB — notes, late. Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.',
       },
       { name: 'twitter:card', content: 'summary_large_image' },
       {
@@ -54,7 +54,7 @@ export const Route = createRootRoute({
       {
         name: 'twitter:description',
         content:
-          'Full-stack product work in fintech at Plannix.',
+          'Product work in fintech at Plannix.',
       },
       {
         name: 'twitter:image',

@@ -223,9 +223,8 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
  * Projects, the mono group heading (product / AI) already say what
  * each entry is — the triple label was decoration. Linked entries
  * carry the ↗ signal to their specific artifact. Notes render
- * compact (smaller titles, two-column grid, no link affordance):
- * the intro declares the draft state once for the whole section
- * and no per-entry draft marker repeats it (round-4 review); the
+ * compact (smaller titles, two-column grid, no link affordance),
+ * with no intro line over the section (Leonardo, 17 Dec 2026); the
  * italic secondary titles still never read like linked titles.
  * The AI group is the single 96 Toolkit entry, title linking to
  * the wiki, GitHub linked in the body (Leonardo, 16 Dec 2026).

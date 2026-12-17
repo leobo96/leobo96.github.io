@@ -221,19 +221,19 @@ export function SiteHeader({
             className={RAIL_TOGGLE}
             aria-expanded={railExpanded}
             aria-controls="rail-body"
-            // One wording everywhere (review94): visible label,
-            // accessible name and tooltip all say Fold/Open rail —
-            // no Collapse/Expand/sidebar synonyms, and the visible
-            // text stays inside the accessible name.
-            aria-label={railExpanded ? "Fold rail" : "Open rail"}
-            title={railExpanded ? "Fold rail" : "Open rail"}
+            // One wording everywhere: visible label, accessible
+            // name and tooltip all say Collapse/Expand sidebar,
+            // and the visible text stays inside the accessible name.
+            aria-label={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
+            title={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
             onClick={onToggleRail}
           >
-            {/* Context in the label itself (review-90): "Fold rail"
-                expanded; the 64px strip keeps the short "Open". */}
+            {/* Visible label stays short enough for the rail
+                ("Collapse" / "Expand"); the accessible name and
+                tooltip carry the full "Collapse/Expand sidebar". */}
             <span aria-hidden="true">
               <Typography preset="controlLabel" as="span">
-                {railExpanded ? "Fold rail" : "Open"}
+                {railExpanded ? "Collapse" : "Expand"}
               </Typography>
             </span>
             <span

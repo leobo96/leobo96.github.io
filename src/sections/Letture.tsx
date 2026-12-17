@@ -1,8 +1,16 @@
-import { Box, Grid } from "../components/layout/index";
+import { cx } from "tailwind-variants/lite";
 import { Section } from "../components/Section";
-import { Typography } from "../components/Typography";
+import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
-import { lettureLook } from "./Letture.looks";
+
+/* A row is the look (hairline, hook class) and the grid inside it the layout; the
+   first row drops its top padding through the row's `group` marker. */
+const ROW_LOOK =
+  "group/row book-row border-0 border-t border-dotted border-border-subtle first:border-t-0";
+const ROW_GRID =
+  "grid grid-cols-book-row items-baseline gap-x-16 py-12 group-first/row:pt-4 max-phone:grid-cols-fill max-phone:gap-y-2 max-phone:py-16 max-phone:group-first/row:pt-4";
+const LEADER_LOOK =
+  "border-0 border-b border-dotted border-border-dots raise-dots";
 
 /**
  * Letture: full-column primary/secondary rows of books Leonardo
@@ -15,59 +23,40 @@ import { lettureLook } from "./Letture.looks";
 export function Letture() {
   const { LETTURE } = useContent();
   return (
-    <Section
-      id="letture"
-      heading="Letture"
-      layout={{
-        scrollMt: { base: 24, "max-rail": 32, "max-phone": 40 },
-        pt: { base: 56, "max-phone": 44 },
-        pb: 28,
-      }}
-    >
-      <Typography as="p" preset="secondaryFlow" mb={16} maxW="measure">
+    <Section id="letture" heading="Letture" rhythm="letture">
+      <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
-      </Typography>
+      </p>
       <ol>
         {LETTURE.books.map((book) => (
-          <Grid
-            as="li"
-            key={book.primary}
-            columns={{ base: "book-row", "max-phone": "fill" }}
-            align="baseline"
-            gapX={16}
-            gapY={{ "max-phone": 2 }}
-            py={{ base: 12, "max-phone": 16 }}
-            pt={{ first: 4, "max-phone:first": 4 }}
-            look={lettureLook().row()}
-          >
-            <Typography as="h3" preset="bookTitleBlock">
-              <Typography preset="bookTitle" as="span">
-                {book.primary}
-              </Typography>
-            </Typography>
-            {/* Dotted leader joins title to its secondary (review86):
-                the margin note no longer floats across a void. */}
-            <Box
-              as="span"
-              display={{ "max-phone": "none" }}
-              look={lettureLook().leader()}
-              aria-hidden="true"
-            />
-            <Typography as="p" preset="bookMetaBlock">
-              <Typography preset="bookMeta" as="span">
-                {book.secondary}
-              </Typography>
-            </Typography>
-            {book.line ? (
-              <Typography as="p" preset="secondaryFlow" mt={2}>
-                <Typography preset="caption" as="span">
-                  {book.line}
+          <li key={book.primary} className={ROW_LOOK}>
+            <div className={ROW_GRID}>
+              <Typography as="h3" preset="bookTitleBlock">
+                <Typography preset="bookTitle" as="span">
+                  {book.primary}
                 </Typography>
               </Typography>
-            ) : null}
-          </Grid>
+              {/* Dotted leader joins title to its secondary (review86):
+                  the margin note no longer floats across a void. */}
+              <div className="max-phone:hidden" aria-hidden="true">
+                <div className={LEADER_LOOK} />
+              </div>
+              <Typography as="p" preset="bookMetaBlock">
+                <Typography preset="bookMeta" as="span">
+                  {book.secondary}
+                </Typography>
+              </Typography>
+              {book.line ? (
+                <p className={cx("mt-2", typeRole("secondaryFlow"))}>
+                  <Typography preset="caption" as="span">
+                    {book.line}
+                  </Typography>
+                </p>
+              ) : null}
+            </div>
+          </li>
         ))}
       </ol>
       {/* Page end (review86 V05): no end-mark — the trimmed

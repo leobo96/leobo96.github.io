@@ -1,59 +1,68 @@
-import { ExternalLink } from "../components/ExternalLink";
+import { cx, tv } from "tailwind-variants/lite";
+import { EXTERNAL_LINK } from "../components/ExternalLink";
 import { ExtIcon } from "../components/ExtIcon";
-import { Box, type LayoutProps, Stack } from "../components/layout/index";
-import { Section } from "../components/Section";
-import { Typography } from "../components/Typography";
+import { Section, type SectionRhythm } from "../components/Section";
+import { Typography, typeRole } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
-import { entryLook } from "./Entries.looks";
 
-/* Inline links grow a >=44px hit box with padding; the negative margin
-   keeps the line rhythm where it was. */
-const INLINE_LINK_LAYOUT: LayoutProps = {
-  display: "inline-block",
-  mx: "-4",
-  px: 4,
-};
-
+/* An entry row is the look (hairline, hook class, linked state); the div inside it
+   is the layout (padding, and the figure grid when there is a poster). `linked` is an
+   entry with an href (group hover), `compact` the dense list row. */
+const entryRow = tv({
+  base: "entry border-0 border-t border-dotted border-border-subtle transition-border-top-color duration-ledger ease-out first:border-t-0",
+  variants: {
+    linked: {
+      true: "group/entry hover:border-t-border-hover focus-within:border-t-border-hover",
+    },
+    compact: {
+      true: "nth-2:border-t-0 max-phone:nth-2:border-t",
+    },
+  },
+});
+const entryBody = tv({
+  base: "py-16",
+  variants: { compact: { true: "max-phone:py-8" } },
+});
 /* A product entry with a figure: text column beside the poster. */
-const FIGURE_ROW: LayoutProps = {
-  display: "grid",
-  columns: { base: "entry-figure", "max-phone": "entry-figure-phone" },
-  align: { base: "stretch", "max-phone": "start" },
-  gapX: { base: 32, "max-phone": 16 },
-};
-const TEXT_COLUMN: LayoutProps = {
-  col: 2,
-  row: 1,
-  display: "flex",
-  minW: 0,
-  direction: "col",
-  justify: "between",
-};
+const FIGURE_ROW =
+  "grid grid-cols-entry-figure items-stretch gap-x-32 max-phone:grid-cols-entry-figure-phone max-phone:items-start max-phone:gap-x-16";
+const TEXT_COLUMN = "col-2 row-1 flex min-w-size-0 flex-col justify-between";
+/* The linked title nudges right with the entry's hover. */
+const TITLE_NUDGE =
+  "transition-nudge duration-ledger ease-out group-hover/entry:nudge-entry group-focus-within/entry:nudge-entry motion-reduce:group-hover/entry:transform-none motion-reduce:group-focus-within/entry:transform-none";
+/* The poster, outside in: the aspect box, the frame, the fill, the grade, the image. */
+const POSTER_FRAME = "overflow-hidden rounded-none border border-border-subtle";
+const POSTER_GRADE = "transform-scale-zoom filter-cover dark:filter-cover-dark";
+/* Product logo: a box that keeps its size, the corners and ring (greyscale unless
+   the mark keeps its palette), then the image. */
+const logoMark = tv({
+  base: "overflow-hidden rounded-7 ring-1",
+  variants: { mono: { true: "filter-logo-mono" } },
+});
 /* Notes and compact groups: two columns. */
-const HALVES: LayoutProps = {
-  display: "grid",
-  columns: { base: "halves", "max-phone": "fill" },
-  gapX: { base: 44, "rail-compact": 32 },
-};
+const HALVES =
+  "grid grid-cols-halves gap-x-44 max-phone:grid-cols-fill rail-compact:gap-x-32";
 
 function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
   return (
     <>
       {segments.map((segment) =>
         segment.href ? (
-          <ExternalLink
+          <a
             key={`${segment.href}`}
-            {...INLINE_LINK_LAYOUT}
-            my={tall ? "-12" : "-8"}
-            py={tall ? 12 : 8}
-            look={entryLook().link()}
+            className={cx(
+              "inline-block -mx-4 px-4",
+              tall ? "-my-12 py-12" : "-my-8 py-8",
+              typeRole("segmentLink"),
+            )}
+            {...EXTERNAL_LINK}
             href={segment.href}
           >
             <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
             <ExtIcon entry />
-          </ExternalLink>
+          </a>
         ) : (
           <Typography key={segment.text} preset="inlineLink" as="span">
             {segment.text}
@@ -90,30 +99,25 @@ function EntryTitle({
   );
   if (!entry.logo || entry.logo === "asterisk") return title;
   const img = (
-    <Box
-      as="img"
-      src={entry.logo.src}
-      alt={entry.logo.alt}
-      width={entry.logo.width}
-      height={entry.logo.height}
-      loading="lazy"
-      display="block"
-      flexShrink={0}
-      look={entryLook({ mono: !entry.logo.colour }).logo()}
-      style={{ width: entry.logo.width, height: entry.logo.height }}
-    />
+    <span className="grid shrink-0">
+      <span className={logoMark({ mono: !entry.logo.colour })}>
+        <img
+          className="block object-contain"
+          src={entry.logo.src}
+          alt={entry.logo.alt}
+          width={entry.logo.width}
+          height={entry.logo.height}
+          loading="lazy"
+          style={{ width: entry.logo.width, height: entry.logo.height }}
+        />
+      </span>
+    </span>
   );
   return (
-    <Stack
-      as="span"
-      display="inline-flex"
-      direction={{ "max-phone": "col" }}
-      align={{ base: "center", "max-phone": "start" }}
-      gap={{ base: 12, "max-phone": 8 }}
-    >
+    <span className="inline-flex items-center gap-12 max-phone:flex-col max-phone:items-start max-phone:gap-8">
       {img}
       {title}
-    </Stack>
+    </span>
   );
 }
 
@@ -141,43 +145,35 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
          stays plain text outside the link. The poster sits left
          at its declared 104px, text top-aligned with it
          (review87). */
-      <Box
-        as="figure"
-        col={1}
-        row={1}
-        m={0}
-        w={{ base: "entry-figure-fit", "max-phone": "entry-figure-fit-phone" }}
-      >
-        <Typography
-          as="a"
-          preset="linkPlain"
-          display="block"
-          look={entryLook().figureLink()}
+      <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
+        <a
+          className={cx("block entry-figure-link", typeRole("linkPlain"))}
+          {...EXTERNAL_LINK}
           href={entry.href}
-          target="_blank"
-          rel="noopener noreferrer"
           tabIndex={-1}
           aria-hidden="true"
         >
-          <Box as="span" display="block" look={entryLook().figureFrame()}>
-            <Box
-              as="img"
-              src={entry.image.src}
-              alt=""
-              width={entry.image.width}
-              height={entry.image.height}
-              loading="lazy"
-              display="block"
-              h="full"
-              w="full"
-              look={entryLook().figureImage()}
-            />
-          </Box>
-        </Typography>
-        <Typography as="figcaption" preset="figureCaption" mt={8}>
+          <span className="grid aspect-entry-figure">
+            <span className={POSTER_FRAME}>
+              <span className="grid h-full w-full">
+                <span className={POSTER_GRADE}>
+                  <img
+                    className="block h-full w-full object-cover"
+                    src={entry.image.src}
+                    alt=""
+                    width={entry.image.width}
+                    height={entry.image.height}
+                    loading="lazy"
+                  />
+                </span>
+              </span>
+            </span>
+          </span>
+        </a>
+        <figcaption className={cx("mt-8", typeRole("figureCaption"))}>
           {entry.image.caption}
-        </Typography>
-      </Box>
+        </figcaption>
+      </figure>
     ) : null;
 
   const titleRole = compact
@@ -189,66 +185,62 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
       : "entryTitleBlock";
 
   return (
-    <Box
-      as="li"
-      {...(figure ? FIGURE_ROW : undefined)}
-      py={compact ? { base: 16, "max-phone": 8 } : 16}
-      look={entryLook({ linked: Boolean(entry.href), compact }).base()}
-    >
-      <Box {...(figure ? TEXT_COLUMN : undefined)}>
-        <Typography
-          as="h3"
-          preset={titleRole}
-          mb={compact ? { base: 8, "max-phone": 4 } : 8}
-          look={entryLook({ linked: Boolean(entry.href) }).title()}
-        >
-          {entry.href ? (
-            <ExternalLink
-              preset="entryLink"
-              href={entry.href}
-              display="inline-block"
-              my={compact ? "-12" : "-8"}
-              py={compact ? 12 : 8}
-              look={entryLook().link()}
-            >
-              <EntryTitle entry={entry} compact={compact} linked />
-            </ExternalLink>
-          ) : (
-            <EntryTitle entry={entry} compact={compact} />
-          )}
-        </Typography>
-        {entry.meta ? (
-          <Typography as="p" preset="metaBlock" mb={8}>
-            {/* Segments stay whole (review87): Plannix's role line
-                fits 390px, and at 320px wraps between segments,
-                never after the comma. */}
-            {entry.meta.split(" · ").map((segment, i) => (
-              <span key={segment}>
-                {i > 0 ? " · " : null}
-                <Typography preset="metaLabel" as="span">
-                  {segment}
-                </Typography>
-              </span>
-            ))}
-          </Typography>
-        ) : null}
-        <Typography
-          as="p"
-          preset={compact ? "teaserBlock" : "secondaryFlow"}
-          maxW="measure"
-        >
-          <Typography preset={compact ? "teaser" : "intro"} as="span">
-            <Segments segments={teaserSegments} />
-          </Typography>
-        </Typography>
-        {figureLinkSegments.length > 0 ? (
-          <Typography as="p" preset="figureLinkBlock" pt={8}>
-            <Segments segments={figureLinkSegments} tall />
-          </Typography>
-        ) : null}
-      </Box>
-      {figure}
-    </Box>
+    <li className={entryRow({ linked: Boolean(entry.href), compact })}>
+      <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
+        <div className={figure ? TEXT_COLUMN : undefined}>
+          <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
+            <h3 className={cx(typeRole(titleRole), entry.href && TITLE_NUDGE)}>
+              {entry.href ? (
+                <a
+                  className={cx(
+                    "inline-block",
+                    compact ? "-my-12 py-12" : "-my-8 py-8",
+                    typeRole("entryLink"),
+                  )}
+                  {...EXTERNAL_LINK}
+                  href={entry.href}
+                >
+                  <EntryTitle entry={entry} compact={compact} linked />
+                </a>
+              ) : (
+                <EntryTitle entry={entry} compact={compact} />
+              )}
+            </h3>
+          </div>
+          {entry.meta ? (
+            <p className={cx("mb-8", typeRole("metaBlock"))}>
+              {/* Segments stay whole (review87): Plannix's role line
+                  fits 390px, and at 320px wraps between segments,
+                  never after the comma. */}
+              {entry.meta.split(" · ").map((segment, i) => (
+                <span key={segment}>
+                  {i > 0 ? " · " : null}
+                  <Typography preset="metaLabel" as="span">
+                    {segment}
+                  </Typography>
+                </span>
+              ))}
+            </p>
+          ) : null}
+          <p
+            className={cx(
+              "max-w-measure",
+              typeRole(compact ? "teaserBlock" : "secondaryFlow"),
+            )}
+          >
+            <Typography preset={compact ? "teaser" : "intro"} as="span">
+              <Segments segments={teaserSegments} />
+            </Typography>
+          </p>
+          {figureLinkSegments.length > 0 ? (
+            <p className={cx("pt-8", typeRole("figureLinkBlock"))}>
+              <Segments segments={figureLinkSegments} tall />
+            </p>
+          ) : null}
+        </div>
+        {figure}
+      </div>
+    </li>
   );
 }
 
@@ -271,7 +263,7 @@ export function EntrySection({
   entries,
   groups,
   compact = false,
-  layout,
+  rhythm,
 }: {
   id: string;
   heading: string;
@@ -279,16 +271,16 @@ export function EntrySection({
   entries?: Entry[];
   groups?: EntryGroup[];
   compact?: boolean;
-  layout?: LayoutProps;
+  rhythm?: SectionRhythm;
 }) {
   return (
-    <Section id={id} heading={heading} layout={layout}>
+    <Section id={id} heading={heading} rhythm={rhythm}>
       {intro ? (
-        <Typography as="p" preset="secondaryFlow" mb={16} maxW="measure">
+        <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
           <Typography preset="intro" as="span">
             {intro}
           </Typography>
-        </Typography>
+        </p>
       ) : null}
       {groups ? (
         groups.map(
@@ -299,23 +291,28 @@ export function EntrySection({
             lead: groupLead,
             entries: groupEntries,
           }) => (
-            <Box key={group} mt={{ base: 28, "first-of-type": 8 }}>
-              <Typography as="h3" preset="secondaryFlow" mb={2}>
+            <div key={group} className="mt-28 first-of-type:mt-8">
+              <h3 className={cx("mb-2", typeRole("secondaryFlow"))}>
                 <Typography preset="groupLabel" as="span">
                   {group}
                 </Typography>
-              </Typography>
+              </h3>
               {groupIntro ? (
-                <Typography as="p" preset="secondaryFlow" mb={8} maxW="measure">
+                <p
+                  className={cx(
+                    "mb-8 max-w-measure",
+                    typeRole("secondaryFlow"),
+                  )}
+                >
                   <Segments segments={groupIntro} />
-                </Typography>
+                </p>
               ) : null}
               {groupLead ? (
                 <ol>
                   <EntryItem entry={groupLead} />
                 </ol>
               ) : null}
-              <Box as="ol" {...(groupCompact ? HALVES : undefined)}>
+              <ol className={groupCompact ? HALVES : undefined}>
                 {groupEntries.map((entry) => (
                   <EntryItem
                     key={entry.title}
@@ -323,16 +320,16 @@ export function EntrySection({
                     compact={groupCompact}
                   />
                 ))}
-              </Box>
-            </Box>
+              </ol>
+            </div>
           ),
         )
       ) : (
-        <Box as="ol" {...(compact ? HALVES : undefined)}>
+        <ol className={compact ? HALVES : undefined}>
           {(entries ?? []).map((entry) => (
             <EntryItem key={entry.title} entry={entry} compact={compact} />
           ))}
-        </Box>
+        </ol>
       )}
     </Section>
   );

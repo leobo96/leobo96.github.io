@@ -5,9 +5,8 @@
 /*  size, weight or colour. A new look is a new role, not an override. */
 /* ------------------------------------------------------------------ */
 
-import type { ElementType } from "react";
-import { cx, tv, type VariantProps } from "tailwind-variants/lite";
-import { type BoxProps, type LayoutProps, resolveLayout } from "./layout/index";
+import type { ComponentPropsWithRef, ElementType } from "react";
+import { tv, type VariantProps } from "tailwind-variants/lite";
 
 /* Roles that sit inside a link (entryTitle, stackName, bookTitle, navItem,
    elsewhereLink, inlineLink) set no colour: the link state owns it. */
@@ -83,7 +82,7 @@ const typography = tv({
       bookTitleBlock: "leading-130",
       bookMetaBlock:
         "text-right whitespace-nowrap text-text-secondary max-phone:text-left max-phone:whitespace-normal",
-      // The external-link arrow (display inline-block comes from the ExtIcon layout props).
+      // The external-link arrow (ExtIcon adds the inline-block box).
       extIcon:
         "align-icon font-mono text-15 leading-none tracking-0 icon-lead no-underline",
       extIconEntry:
@@ -101,7 +100,9 @@ const typography = tv({
       entryTitleCompactLinkedBlock:
         "font-serif leading-125 text-20 font-semibold text-text-primary",
       entryLink:
-        "text-text-primary decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
+        "text-text-primary decoration-accent-primary underline-thickness-hairline transition-link duration-ledger ease-out hover:text-accent-text-small group-focus-within/entry:text-accent-text-small",
+      // An inline link inside a sentence: only its colour moves.
+      segmentLink: "transition-link duration-ledger ease-out",
       stackGroupBlock:
         "font-mono text-13 font-normal tracking-120 text-text-secondary uppercase",
       linkBlock: "text-inherit no-underline",
@@ -156,24 +157,27 @@ const typography = tv({
 });
 
 export type Role = NonNullable<VariantProps<typeof typography>["role"]>;
-export type TypographyProps<T extends ElementType> = BoxProps<T> & {
+
+/** The role's classes, for an element that also needs its own box (a link's hit
+ *  area, a flex container): `className={cx(layout, typeRole("navItem"))}`. */
+export const typeRole = (role: Role) => typography({ role });
+
+export type TypographyProps<T extends ElementType> = {
   preset: Role;
-};
+  /** The element to render: a semantic tag (p, h1-h6, span, a, li, nav...). */
+  as?: T;
+} & Omit<ComponentPropsWithRef<T>, "as" | "className" | "preset">;
 
 /**
- * Every textual element renders here: the role carries font, size, leading,
- * tracking, case, decoration and text colour. Layout comes in as the Box
- * layout props, `look` names a look (border, transition, states).
+ * Every textual element without a box of its own renders here: the role carries
+ * font, size, leading, tracking, case, decoration and text colour. It takes no
+ * className and no layout: wrap it in an element that carries the layout.
  */
 export function Typography<T extends ElementType = "p">({
   preset,
   as,
-  look,
   ...props
 }: TypographyProps<T>) {
   const Tag: ElementType = as ?? "p";
-  const { layout, rest } = resolveLayout(props as LayoutProps);
-  return (
-    <Tag {...rest} className={cx(layout, typography({ role: preset }), look)} />
-  );
+  return <Tag {...props} className={typeRole(preset)} />;
 }

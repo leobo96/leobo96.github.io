@@ -133,7 +133,7 @@
   --scale-mark: 0.85;
   --scale-mark-compact: 0.72;
 
-  /* Grid tracks and areas */
+  /* Column tracks and areas */
   --grid-template-columns-page: minmax(0, var(--size-content-max))
     var(--size-rail-width);
   --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);

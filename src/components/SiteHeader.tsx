@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { NavId } from "../content";
 import type { Theme } from "../theme";
-import { ExternalLink } from "./ExternalLink";
+import { cx, tv } from "tailwind-variants/lite";
+import { EXTERNAL_LINK } from "./ExternalLink";
 import { ExtIcon } from "./ExtIcon";
-import { Box, Grid, type LayoutProps, Stack } from "./layout/index";
 import { MilanTime } from "./MilanTime";
 import { SignatureRule } from "./SignatureRule";
-import { barLook, railLook, toggleLook } from "./SiteHeader.looks";
-import { Typography } from "./Typography";
+import { Typography, typeRole } from "./Typography";
 
 type SiteHeaderProps = {
   activeId: NavId;
@@ -27,241 +26,126 @@ type SiteHeaderProps = {
   signature: { mark: string; note: string };
 };
 
-/* Layout is typed props, look is a named `look`, text is the Typography role. */
+/* Layout, look and text sit on different elements: a wrapper carries the layout, the
+   element inside it the look. Where an element needs its own box and a role (a link's
+   hit area), the role's classes join its layout through `typeRole`. */
 
 /* Theme toggle. Rail: stacks in the 64px collapsed strip, tightens on a short viewport.
-   Top bar: a dotted divider from tablet down, the plate becomes a small square on phones. */
-const TOGGLE_RAIL_LAYOUT: LayoutProps = {
-  display: { base: "none", js: "inline-flex", print: "none!" },
-  minH: 44,
-  minW: 44,
-  align: { base: "center", "rail-collapsed": "start" },
-  gap: 8,
-  px: 4,
-  py: 0,
-  direction: { "rail-collapsed": "col" },
-  p: { "rail-collapsed": 0, "rail-short": 0 },
-};
-const TOGGLE_BAR_LAYOUT: LayoutProps = {
-  display: { base: "none", js: "inline-flex", print: "none!" },
-  minH: 44,
-  minW: 44,
-  align: "center",
-  gap: { base: 8, tiny: 4 },
-  px: 4,
-  py: 0,
-  p: { "max-rail": 0 },
-  ml: { tablet: "auto" },
-  pl: { tablet: 20, "max-phone": 16, narrow: 8, tiny: 8 },
-  flex: { narrow: "none" },
-  justify: { narrow: "end" },
-};
-const LABEL_RAIL_LAYOUT: LayoutProps = {
-  minW: { base: "toggle-label", "rail-collapsed": 0 },
-};
-const LABEL_BAR_LAYOUT: LayoutProps = {
-  minW: { base: "toggle-label", narrow: 0 },
-};
+   Top bar: a dotted divider from tablet down, the plate becomes a small square on phones.
+   `wrap` is the 44px hit box, `button` the look (divider, cursor), `inner` the padded row. */
+const toggle = tv({
+  slots: {
+    wrap: "hidden js:inline-grid print:hidden! min-h-size-44 min-w-size-44",
+    button: "group cursor-pointer border-0 bg-transparent",
+    inner: "flex items-center gap-8 px-4 py-0",
+    trackBox: "relative grid h-size-18 w-size-36 flex-none",
+    track:
+      "rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on",
+    trackInner: "relative block h-full w-full",
+    knobBox: "absolute top-2 left-2 grid h-size-12 w-size-14",
+    knob: "rounded-1 bg-toggle-knob shadow-knob-edge transition-knob duration-hover ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none",
+    label: "min-w-size-toggle-label",
+    labelLook: "",
+  },
+  variants: {
+    bar: {
+      true: {
+        wrap: "narrow:flex-none tablet:ml-auto",
+        button:
+          "tablet:border-l tablet:border-dotted tablet:border-border-subtle max-phone:border-l max-phone:border-dotted max-phone:border-border-subtle",
+        inner:
+          "tiny:gap-4 max-rail:p-0 max-phone:pl-16 narrow:justify-end narrow:pl-8 tablet:pl-20 tiny:pl-8",
+        trackBox: "max-phone:hidden",
+        label: "narrow:min-w-size-0",
+        labelLook:
+          "max-phone:knob-lead tiny:knob-lead-tight max-phone:before:rounded-1 max-phone:before:bg-toggle-knob max-phone:before:align-knob max-phone:before:shadow-knob-edge max-phone:before:content-empty max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none",
+      },
+      false: {
+        inner:
+          "rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:p-0 rail-short:p-0",
+        label: "rail-collapsed:min-w-size-0",
+      },
+    },
+  },
+});
+
+/* Rail, collapse toggle and Milan time: the same wrapper, look, inner row layering. */
+const RAIL_TOGGLE_WRAP =
+  "hidden js:inline-grid print:hidden! h-size-44 min-w-size-44 flex-none rail-collapsed:min-w-size-56";
+const RAIL_TOGGLE_LOOK =
+  "cursor-pointer border-0 border-l border-dotted border-border-subtle bg-transparent transition-text-color duration-ledger ease-out rail-collapsed:border-t rail-collapsed:border-l-0";
+const RAIL_TOGGLE_INNER =
+  "flex items-center justify-center rail-collapsed:justify-start gap-4 py-0 pr-2 pl-12 rail-collapsed:p-0";
 
 /* Rail: fixed to the page column's right edge, so it stays whole at the page
-   foot; its height reserves the 63px desktop footer hairline. The spare height
-   splits between head, body and foot. Steps tighten it as the viewport gets
-   shorter (850, 760, 640, 479px), and the collapsed strip stacks from the top. */
-const RAIL_LAYOUT: LayoutProps = {
-  position: "fixed",
-  top: 0,
-  left: "rail-left",
-  h: "rail-height",
-  w: "rail-width",
-  display: { base: "flex", "max-rail": "none", print: "none!" },
-  direction: "col",
-  justify: { base: "between", "rail-collapsed": "start" },
-  align: { "rail-collapsed": "start" },
-  gap: {
-    base: 40,
-    "rail-850": 28,
-    "rail-short": 16,
-    "rail-640": 8,
-    "rail-479": 8,
-  },
-  pt: {
-    base: 56,
-    "rail-850": 32,
-    "rail-short": 16,
-    "rail-640": 12,
-    "rail-479": 8,
-  },
-  pb: {
-    base: 32,
-    "rail-850": 20,
-    "rail-short": 12,
-    "rail-640": 8,
-    "rail-479": 4,
-  },
-  scrollPb: { "rail-short": 64 },
-  flexShrink: { "*": 0 },
-};
-const RAIL_HEAD_LAYOUT: LayoutProps = {
-  display: "flex",
-  align: { base: "start", "rail-collapsed": "start" },
-  direction: { "rail-collapsed": "col" },
-  justify: "between",
-  gap: { base: 8, "rail-collapsed": 12, "rail-short:rail-collapsed": 8 },
-};
-const RAIL_MARK_LAYOUT: LayoutProps = {
-  display: "flex",
-  direction: "col",
-  minH: 44,
-  minW: 44,
-  align: "start",
-  justify: "center",
-};
-const RAIL_TOGGLE_LAYOUT: LayoutProps = {
-  display: { base: "none", js: "inline-flex", print: "none!" },
-  h: 44,
-  minW: { base: 44, "rail-collapsed": 56 },
-  flex: "none",
-  align: "center",
-  justify: { base: "center", "rail-collapsed": "start" },
-  direction: { "rail-collapsed": "row" },
-  gap: 4,
-  py: 0,
-  pr: 2,
-  pl: 12,
-  p: { "rail-collapsed": 0 },
-};
-const RAIL_BODY_LAYOUT: LayoutProps = {
-  gap: {
-    base: "rail-stack",
-    "rail-850": 24,
-    "rail-short": 16,
-    "rail-640": 8,
-    "rail-479": 8,
-  },
-  display: { "rail-collapsed": "none" },
-  flexShrink: { "*": 0 },
-};
-const RAIL_NAV_LAYOUT: LayoutProps = {
-  justifyItems: "start",
-  columns: { "rail-640": "halves" },
-  gapX: { "rail-640": 12 },
-};
-const RAIL_BLOCK_LAYOUT: LayoutProps = {
-  w: { base: "fit", "rail-640": "auto" },
-  justifyItems: "start",
-  columns: { "rail-640": "halves" },
-  gapX: { "rail-640": 12 },
-};
+   foot; its height reserves the 63px desktop footer hairline. The fixed box owns
+   the width and left transition of the collapse; the aside inside it is the
+   scroller; the row inside that spreads the spare height between head, body and
+   foot. Steps tighten it as the viewport gets shorter (850, 760, 640, 479px), and
+   the collapsed strip stacks from the top. */
+const RAIL_BOX =
+  "fixed top-0 left-rail-left z-rail grid h-size-rail-height w-size-rail-width max-rail:hidden print:hidden!";
+const RAIL_BOX_TRANSITION = "transition-rail-box duration-rail ease-out";
+const RAIL_SCROLLER =
+  "overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-rail";
+const RAIL_ROW =
+  "flex min-h-full flex-col justify-between gap-40 pt-56 pb-32 *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12";
+const RAIL_HEAD =
+  "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
+const RAIL_MARK =
+  "flex min-h-size-44 min-w-size-44 flex-col items-start justify-center";
+const RAIL_BODY =
+  "flex flex-col gap-rail-stack *:shrink-0 rail-collapsed:hidden rail-479:gap-8 rail-640:gap-8 rail-850:gap-24 rail-short:gap-16";
+const RAIL_NAV =
+  "grid justify-items-start rail-640:grid-cols-halves rail-640:gap-x-12";
+const RAIL_BLOCK =
+  "grid w-fit justify-items-start rail-640:w-auto rail-640:grid-cols-halves rail-640:gap-x-12";
 /* Rail links: the hit box is 44-48px tall, wider by padding that a negative margin takes back. */
-const RAIL_LINK_LAYOUT: LayoutProps = {
-  display: "inline-flex",
-  minH: { base: 48, "rail-850": 44, "rail-short": 44 },
-  align: "center",
-  py: 12,
-};
-const RAIL_NAV_LINK_LAYOUT: LayoutProps = {
-  ...RAIL_LINK_LAYOUT,
-  mr: "-12",
-  minW: 44,
-  pr: 12,
-};
-const RAIL_ELSEWHERE_LINK_LAYOUT: LayoutProps = {
-  ...RAIL_LINK_LAYOUT,
-  col: { "rail-640:last": "span-full" },
-};
+const RAIL_LINK =
+  "inline-flex min-h-size-48 items-center py-12 rail-850:min-h-size-44 rail-short:min-h-size-44";
+const RAIL_NAV_LINK = cx(RAIL_LINK, "-mr-12 min-w-size-44 pr-12");
+const RAIL_ELSEWHERE_LINK = cx(RAIL_LINK, "rail-640:last:col-span-full");
 /* Elsewhere label: a dotted rule spans the block, so it ends at the widest link. */
-const RAIL_LABEL_LAYOUT: LayoutProps = {
-  mb: { base: 8, "rail-850": 4, "rail-short": 2, "rail-640": 0 },
-  justifySelf: "stretch",
-  pt: { base: 16, "rail-850": 12, "rail-short": 8, "rail-479": 4 },
-  col: { "rail-640": "span-full" },
-};
-const RAIL_FOOT_LAYOUT: LayoutProps = {
-  display: "flex",
-  direction: {
-    base: "col",
-    "rail-short": "row",
-    "rail-short:rail-collapsed": "col",
-  },
-  align: {
-    "rail-collapsed": "start",
-    "rail-short": "center",
-    "rail-short:rail-collapsed": "start",
-  },
-  gap: {
-    base: 8,
-    "rail-850": 12,
-    "rail-short": 8,
-    "rail-short:rail-collapsed": 8,
-  },
-  pt: {
-    base: 16,
-    "rail-850": 12,
-    "rail-short": 8,
-    "rail-640": 8,
-    "rail-479": 4,
-  },
-  pb: { "rail-short": 2, "rail-640": 0 },
-  mt: { "rail-collapsed": "auto" },
-  position: { "rail-short": "sticky" },
-  bottom: { "rail-short": 0 },
-};
+const RAIL_LABEL_PLACE =
+  "mb-8 justify-self-stretch rail-640:col-span-full rail-640:mb-0 rail-850:mb-4 rail-short:mb-2";
+const RAIL_LABEL_LOOK = "border-0 border-t border-dotted border-border-subtle";
+const RAIL_LABEL_PAD = "pt-16 rail-479:pt-4 rail-850:pt-12 rail-short:pt-8";
+/* Rail foot: the toggle and the Milan time as one unit, so a low viewport can pin
+   it while the rail scrolls (review87). `PLACE` is the flex item (sticky), then the
+   look, then the row. */
+const RAIL_FOOT_PLACE =
+  "rail-collapsed:mt-auto rail-short:sticky rail-short:bottom-0 rail-short:z-rail-foot";
+const RAIL_FOOT_LOOK =
+  "border-0 border-t border-dotted border-border-subtle rail-short:bg-surface-page";
+const RAIL_FOOT_ROW =
+  "relative flex flex-col gap-8 pt-16 rail-collapsed:items-start rail-479:pt-4 rail-640:pt-8 rail-640:pb-0 rail-850:gap-12 rail-850:pt-12 rail-short:flex-row rail-short:items-center rail-short:gap-8 rail-short:pt-8 rail-short:pb-2 rail-short:rail-collapsed:flex-col rail-short:rail-collapsed:items-start rail-short:rail-collapsed:gap-8";
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
    overflows; only its bottom strip is plated so it never covers the link above. */
-const RAIL_CUE_LAYOUT: LayoutProps = {
-  position: "absolute",
-  right: 0,
-  bottom: "full",
-  mb: 2,
-  minH: 44,
-  minW: 44,
-  align: "end",
-  pt: 0,
-  pr: 0,
-  pb: 4,
-  pl: 12,
-};
-const RAIL_TIME_LAYOUT: LayoutProps = {
-  alignSelf: { base: "start", "rail-short": "center" },
-  pt: { base: 8, "rail-short": 0 },
-  pl: { "rail-short": 8 },
-  display: { "rail-collapsed": "flex" },
-  direction: { "rail-collapsed": "col" },
-  align: { "rail-collapsed": "start" },
-};
+const RAIL_CUE_PLACE =
+  "absolute right-0 bottom-full z-rail-cue mb-2 min-h-size-44 min-w-size-44";
+const RAIL_CUE_LOOK =
+  "cursor-pointer rounded-none border-0 bg-transparent bg-cue-plate transition-text-color duration-ledger ease-out";
+const RAIL_CUE_INNER = "flex items-end pt-0 pr-0 pb-4 pl-12";
+const RAIL_CUE_LABEL_LOOK =
+  "rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle";
+const RAIL_CUE_LABEL_PAD = "block rail-438:pt-4";
+const RAIL_TIME_PLACE = "self-start rail-short:self-center";
+const RAIL_TIME_LOOK =
+  "border-0 border-t border-dotted border-border-subtle rail-short:border-t-0 rail-short:border-l";
+const RAIL_TIME_PAD = "pt-8 rail-short:pt-0 rail-short:pl-8";
 
-/* Top bar (<=1024px): sticky one-row nav plus the theme toggle. */
-const BAR_LAYOUT: LayoutProps = {
-  display: { base: "none", "max-rail": "flex", print: "none!" },
-  position: "sticky",
-  top: 0,
-  mx: { base: "-28", "max-phone": "-20" },
-  wrap: "nowrap",
-  align: "center",
-  justify: "between",
-  gap: { base: 8, tablet: 24, tiny: 4 },
-  px: { base: 28, "max-phone": 20, narrow: 12, tiny: 12 },
-  py: 8,
-};
-const BAR_NAV_LAYOUT: LayoutProps = {
-  display: "flex",
-  wrap: "nowrap",
-  gapX: { base: 16, tablet: 28, narrow: 8, tiny: 4 },
-  gapY: 2,
-  flex: { tablet: "none" },
-  justify: { tablet: "start" },
-  pr: { tablet: 0 },
-};
-const BAR_LINK_LAYOUT: LayoutProps = {
-  mr: "-12",
-  display: "inline-flex",
-  minH: 44,
-  minW: 44,
-  align: "center",
-  gap: { base: 4, tiny: 2 },
-  py: 8,
-  pr: 12,
-};
+/* Top bar (<=1024px): sticky one-row nav plus the theme toggle. `BAR_PLACE` is the
+   full-bleed sticky strip, `BAR_LOOK` its plate and hairline, `BAR_ROW` the padded row. */
+const BAR_PLACE =
+  "sticky top-0 z-bar -mx-28 hidden max-rail:block max-phone:-mx-20 print:hidden!";
+const BAR_LOOK =
+  "border-0 border-b border-solid border-border-subtle bg-surface-page";
+const BAR_ROW =
+  "flex flex-nowrap items-center justify-between gap-8 px-28 py-8 max-phone:px-20 narrow:px-12 tablet:gap-24 tiny:gap-4 tiny:px-12";
+const BAR_NAV =
+  "flex flex-nowrap gap-x-16 gap-y-2 narrow:gap-x-8 tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 tiny:gap-x-4";
+const BAR_LINK =
+  "-mr-12 inline-flex min-h-size-44 min-w-size-44 items-center gap-4 py-8 pr-12 tiny:gap-2";
 
 function ThemeToggle({
   theme,
@@ -274,54 +158,46 @@ function ThemeToggle({
 }) {
   const bar = placement === "bar";
   const dark = theme === "dark";
+  const t = toggle({ bar });
   return (
-    <Typography
-      as="button"
-      preset="toggle"
-      type="button"
-      {...(bar ? TOGGLE_BAR_LAYOUT : TOGGLE_RAIL_LAYOUT)}
-      look={toggleLook({ bar }).base()}
-      role="switch"
-      aria-checked={dark}
-      aria-label="Dark mode"
-      title={
-        dark ? "Dark theme — switch to light" : "Light theme — switch to dark"
-      }
-      onClick={onToggleTheme}
-    >
-      <Box
-        as="span"
-        position="relative"
-        w={36}
-        h={18}
-        flex="none"
-        display={bar ? { "max-phone": "none" } : undefined}
-        look={toggleLook().track()}
-        aria-hidden="true"
+    <span className={t.wrap()}>
+      <button
+        type="button"
+        className={cx(t.button(), typeRole("toggle"))}
+        role="switch"
+        aria-checked={dark}
+        aria-label="Dark mode"
+        title={
+          dark ? "Dark theme — switch to light" : "Light theme — switch to dark"
+        }
+        onClick={onToggleTheme}
       >
-        <Box
-          as="span"
-          position="absolute"
-          top={2}
-          left={2}
-          h={12}
-          w={14}
-          look={toggleLook().knob()}
-          aria-hidden="true"
-        />
-      </Box>
-      <Typography
-        as="span"
-        preset={bar ? "toggleLabelBar" : "toggleLabelRail"}
-        {...(bar ? LABEL_BAR_LAYOUT : LABEL_RAIL_LAYOUT)}
-        look={toggleLook({ bar }).label()}
-        aria-hidden="true"
-      >
-        <Typography preset="controlLabel" as="span">
-          {dark ? "Dark" : "Light"}
-        </Typography>
-      </Typography>
-    </Typography>
+        <span className={t.inner()}>
+          <span className={t.trackBox()} aria-hidden="true">
+            <span className={t.track()}>
+              <span className={t.trackInner()}>
+                <span className={t.knobBox()}>
+                  <span className={t.knob()} />
+                </span>
+              </span>
+            </span>
+          </span>
+          <span
+            className={cx(
+              t.label(),
+              typeRole(bar ? "toggleLabelBar" : "toggleLabelRail"),
+            )}
+            aria-hidden="true"
+          >
+            <span className={t.labelLook()}>
+              <Typography preset="controlLabel" as="span">
+                {dark ? "Dark" : "Light"}
+              </Typography>
+            </span>
+          </span>
+        </span>
+      </button>
+    </span>
   );
 }
 
@@ -390,207 +266,227 @@ export function SiteHeader({
           folded rail still announces what it is, and the body
           below is inert + aria-hidden while folded — display:none
           alone left the state implicit for AT. */}
-      <Typography
-        as="aside"
-        preset="railText"
-        {...RAIL_LAYOUT}
-        look={railLook().base()}
-        aria-label="Sidebar"
-        ref={railRef}
-        onScroll={syncRailEnd}
-      >
-        <Box {...RAIL_HEAD_LAYOUT}>
-          <Typography
-            as="a"
-            preset="railMarkLink"
-            {...RAIL_MARK_LAYOUT}
-            href="#home"
-            onClick={() => onNavigate("home")}
-          >
-            <Typography preset="railMark" as="span">
-              {signature.mark}
-            </Typography>
-            <SignatureRule mt={{ base: 8, "rail-479": 4 }} aria-hidden="true" />
-            <Typography preset="railNote" as="span">
-              {signature.note}
-            </Typography>
-          </Typography>
-          <Typography
-            as="button"
-            preset="railToggle"
-            type="button"
-            {...RAIL_TOGGLE_LAYOUT}
-            look={railLook().toggle()}
-            aria-expanded={railExpanded}
-            aria-controls="rail-body"
-            // One wording everywhere: visible label, accessible
-            // name and tooltip all say Collapse/Expand sidebar,
-            // and the visible text stays inside the accessible name.
-            aria-label={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
-            title={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
-            onClick={onToggleRail}
-          >
-            {/* Visible label stays short enough for the rail
-                ("Collapse" / "Expand"); the accessible name and
-                tooltip carry the full "Collapse/Expand sidebar". */}
-            <span aria-hidden="true">
-              <Typography preset="controlLabel" as="span">
-                {railExpanded ? "Collapse" : "Expand"}
-              </Typography>
-            </span>
-            <Typography
-              as="span"
-              preset="railChevron"
-              look={railLook().chevron()}
-              aria-hidden="true"
-            >
-              {railExpanded ? "›" : "‹"}
-            </Typography>
-          </Typography>
-        </Box>
-
-        <Stack
-          {...RAIL_BODY_LAYOUT}
-          id="rail-body"
-          inert={!railExpanded}
-          aria-hidden={!railExpanded || undefined}
+      {/* layout-look-exception: rail-box-transition */}
+      <div className={cx(RAIL_BOX, RAIL_BOX_TRANSITION)}>
+        <aside
+          className={cx(RAIL_SCROLLER, typeRole("railText"))}
+          aria-label="Sidebar"
+          ref={railRef}
+          onScroll={syncRailEnd}
         >
-          <Grid as="nav" {...RAIL_NAV_LAYOUT} aria-label="Sections">
-            {navItems
-              .filter((item) => item.id !== "letture")
-              .map((item) => (
-                <Typography
-                  as="a"
-                  key={item.id}
-                  preset={
-                    !topbar && activeId === item.id
-                      ? "railNavLinkCurrent"
-                      : "railNavLink"
+          <div className={RAIL_ROW}>
+            <div className={RAIL_HEAD}>
+              <a
+                className={cx(RAIL_MARK, typeRole("railMarkLink"))}
+                href="#home"
+                onClick={() => onNavigate("home")}
+              >
+                <Typography preset="railMark" as="span">
+                  {signature.mark}
+                </Typography>
+                <span className="mt-8 rail-479:mt-4">
+                  <SignatureRule />
+                </span>
+                <Typography preset="railNote" as="span">
+                  {signature.note}
+                </Typography>
+              </a>
+              <span className={RAIL_TOGGLE_WRAP}>
+                <button
+                  type="button"
+                  className={cx(RAIL_TOGGLE_LOOK, typeRole("railToggle"))}
+                  aria-expanded={railExpanded}
+                  aria-controls="rail-body"
+                  // One wording everywhere: visible label, accessible
+                  // name and tooltip all say Collapse/Expand sidebar,
+                  // and the visible text stays inside the accessible name.
+                  aria-label={
+                    railExpanded ? "Collapse sidebar" : "Expand sidebar"
                   }
-                  {...RAIL_NAV_LINK_LAYOUT}
-                  href={`#${item.id}`}
-                  aria-current={
-                    !topbar && activeId === item.id ? "true" : undefined
-                  }
-                  onClick={() => onNavigate(item.id)}
+                  title={railExpanded ? "Collapse sidebar" : "Expand sidebar"}
+                  onClick={onToggleRail}
                 >
-                  {/* Label span (review91 V01): the >=44px hit box grows
+                  <span className={RAIL_TOGGLE_INNER}>
+                    {/* Visible label stays short enough for the rail
+                        ("Collapse" / "Expand"); the accessible name and
+                        tooltip carry the full "Collapse/Expand sidebar". */}
+                    <span aria-hidden="true">
+                      <Typography preset="controlLabel" as="span">
+                        {railExpanded ? "Collapse" : "Expand"}
+                      </Typography>
+                    </span>
+                    <span
+                      className={cx("raise-chevron", typeRole("railChevron"))}
+                      aria-hidden="true"
+                    >
+                      {railExpanded ? "›" : "‹"}
+                    </span>
+                  </span>
+                </button>
+              </span>
+            </div>
+
+            <div
+              className={RAIL_BODY}
+              id="rail-body"
+              inert={!railExpanded}
+              aria-hidden={!railExpanded || undefined}
+            >
+              <nav className={RAIL_NAV} aria-label="Sections">
+                {navItems
+                  .filter((item) => item.id !== "letture")
+                  .map((item) => (
+                    <a
+                      key={item.id}
+                      className={cx(
+                        RAIL_NAV_LINK,
+                        typeRole(
+                          !topbar && activeId === item.id
+                            ? "railNavLinkCurrent"
+                            : "railNavLink",
+                        ),
+                      )}
+                      href={`#${item.id}`}
+                      aria-current={
+                        !topbar && activeId === item.id ? "true" : undefined
+                      }
+                      onClick={() => onNavigate(item.id)}
+                    >
+                      {/* Label span (review91 V01): the >=44px hit box grows
                   by compensated padding; hover/current underlines
                   stay on the text, never across the padding. */}
-                  <Typography preset="navItem" as="span">
-                    {item.label}
-                  </Typography>
-                </Typography>
-              ))}
-          </Grid>
+                      <Typography preset="navItem" as="span">
+                        {item.label}
+                      </Typography>
+                    </a>
+                  ))}
+              </nav>
 
-          <Grid {...RAIL_BLOCK_LAYOUT} id="rail-elsewhere">
-            <Box {...RAIL_LABEL_LAYOUT} look={railLook().label()}>
-              <Typography preset="railHeading" as="span" aria-hidden="true">
-                Elsewhere
-              </Typography>
-            </Box>
-            {aboutLinks.map((link) => (
-              <ExternalLink
-                key={link.href}
-                preset="railElsewhereLink"
-                {...RAIL_ELSEWHERE_LINK_LAYOUT}
-                href={link.href}
-              >
-                <Typography preset="elsewhereLink" as="span">
-                  {link.label}
-                </Typography>
-                <ExtIcon />
-              </ExternalLink>
-            ))}
-          </Grid>
-        </Stack>
+              <div className={RAIL_BLOCK} id="rail-elsewhere">
+                <div className={RAIL_LABEL_PLACE}>
+                  <div className={RAIL_LABEL_LOOK}>
+                    <div className={RAIL_LABEL_PAD}>
+                      <Typography
+                        preset="railHeading"
+                        as="span"
+                        aria-hidden="true"
+                      >
+                        Elsewhere
+                      </Typography>
+                    </div>
+                  </div>
+                </div>
+                {aboutLinks.map((link) => (
+                  <a
+                    key={link.href}
+                    className={cx(
+                      RAIL_ELSEWHERE_LINK,
+                      typeRole("railElsewhereLink"),
+                    )}
+                    {...EXTERNAL_LINK}
+                    href={link.href}
+                  >
+                    <Typography preset="elsewhereLink" as="span">
+                      {link.label}
+                    </Typography>
+                    <ExtIcon />
+                  </a>
+                ))}
+              </div>
+            </div>
 
-        {/* Rail foot: toggle + Milan time as one unit, so a low
-            viewport can pin it while the rail scrolls (review87). */}
-        <Stack {...RAIL_FOOT_LAYOUT} look={railLook().foot()}>
-          {/* Real control in secondary ink (review90 V01/V02):
-              no accent-ink tag, no fade over the Instagram link.
-              Hidden unless the rail overflows; gone at its end. */}
-          <Typography
-            as="button"
-            preset="railCue"
-            type="button"
-            {...RAIL_CUE_LAYOUT}
-            display={
-              railAtEnd
-                ? { base: "none", "rail-collapsed": "none!" }
-                : {
-                    base: "none",
-                    "rail-438:js": "inline-flex",
-                    "rail-collapsed": "none!",
-                  }
-            }
-            look={railLook().cue()}
-            aria-label="Show more in sidebar"
-            onClick={showRailEnd}
-          >
-            <Typography
-              as="span"
-              preset="flow"
-              pt={{ "rail-438": 4 }}
-              look={railLook().cueLabel()}
-              aria-hidden="true"
+            <div className={RAIL_FOOT_PLACE}>
+              <div className={RAIL_FOOT_LOOK}>
+                <div className={RAIL_FOOT_ROW}>
+                  {/* Real control in secondary ink (review90 V01/V02):
+                      no accent-ink tag, no fade over the Instagram link.
+                      Hidden unless the rail overflows; gone at its end. */}
+                  <span
+                    className={cx(
+                      RAIL_CUE_PLACE,
+                      railAtEnd
+                        ? "hidden rail-collapsed:hidden!"
+                        : "hidden rail-438:js:inline-grid rail-collapsed:hidden!",
+                    )}
+                  >
+                    <button
+                      type="button"
+                      className={cx(RAIL_CUE_LOOK, typeRole("railCue"))}
+                      aria-label="Show more in sidebar"
+                      onClick={showRailEnd}
+                    >
+                      <span className={RAIL_CUE_INNER}>
+                        <span
+                          className={RAIL_CUE_LABEL_LOOK}
+                          aria-hidden="true"
+                        >
+                          <span className={RAIL_CUE_LABEL_PAD}>More ↓</span>
+                        </span>
+                      </span>
+                    </button>
+                  </span>
+                  <ThemeToggle
+                    theme={theme}
+                    onToggleTheme={onToggleTheme}
+                    placement="rail"
+                  />
+                  <div className={RAIL_TIME_PLACE}>
+                    <div className={RAIL_TIME_LOOK}>
+                      <div className={RAIL_TIME_PAD}>
+                        <MilanTime place="rail" />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <header className={BAR_PLACE}>
+        <div className={BAR_LOOK}>
+          <div className={BAR_ROW}>
+            <nav
+              className={cx(BAR_NAV, typeRole("barNavText"))}
+              aria-label="Sections"
             >
-              More ↓
-            </Typography>
-          </Typography>
-          <ThemeToggle
-            theme={theme}
-            onToggleTheme={onToggleTheme}
-            placement="rail"
-          />
-          <MilanTime
-            preset="clockRail"
-            {...RAIL_TIME_LAYOUT}
-            look={railLook().time()}
-          />
-        </Stack>
-      </Typography>
-
-      <Box as="header" {...BAR_LAYOUT} look={barLook()}>
-        <Typography
-          as="nav"
-          preset="barNavText"
-          {...BAR_NAV_LAYOUT}
-          aria-label="Sections"
-        >
-          {/* No Home in the top bar (round-3 review): the hero is the
-              top of the page and the bar's five labels stay >=13px
-              even at 320px. */}
-          {navItems
-            .filter((item) => item.id !== "home")
-            .map((item) => (
-              <Typography
-                as="a"
-                key={item.id}
-                preset={
-                  topbar && activeId === item.id ? "barLinkCurrent" : "barLink"
-                }
-                {...BAR_LINK_LAYOUT}
-                href={`#${item.id}`}
-                aria-current={
-                  topbar && activeId === item.id ? "true" : undefined
-                }
-                onClick={() => onNavigate(item.id)}
-              >
-                <Typography preset="navItem" as="span">
-                  {item.label}
-                </Typography>
-              </Typography>
-            ))}
-        </Typography>
-        <ThemeToggle
-          theme={theme}
-          onToggleTheme={onToggleTheme}
-          placement="bar"
-        />
-      </Box>
+              {/* No Home in the top bar (round-3 review): the hero is the
+                  top of the page and the bar's five labels stay >=13px
+                  even at 320px. */}
+              {navItems
+                .filter((item) => item.id !== "home")
+                .map((item) => (
+                  <a
+                    key={item.id}
+                    className={cx(
+                      BAR_LINK,
+                      typeRole(
+                        topbar && activeId === item.id
+                          ? "barLinkCurrent"
+                          : "barLink",
+                      ),
+                    )}
+                    href={`#${item.id}`}
+                    aria-current={
+                      topbar && activeId === item.id ? "true" : undefined
+                    }
+                    onClick={() => onNavigate(item.id)}
+                  >
+                    <Typography preset="navItem" as="span">
+                      {item.label}
+                    </Typography>
+                  </a>
+                ))}
+            </nav>
+            <ThemeToggle
+              theme={theme}
+              onToggleTheme={onToggleTheme}
+              placement="bar"
+            />
+          </div>
+        </div>
+      </header>
     </>
   );
 }

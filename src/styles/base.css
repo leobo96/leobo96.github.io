@@ -11,6 +11,12 @@ html.anchor-load {
   scroll-behavior: auto;
 }
 
+/* Buttons carry no padding of their own: the row inside a button holds it, so the
+   user-agent padding is reset here once instead of by a layout class on the button. */
+button {
+  padding: 0;
+}
+
 @media print {
   /* The inventory prints in full where the engine allows forcing
      closed <details> content visible. */

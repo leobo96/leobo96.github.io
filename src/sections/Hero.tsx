@@ -1,8 +1,12 @@
-import { Box, Stack } from "../components/layout/index";
+import { cx } from "tailwind-variants/lite";
 import { SignatureRule } from "../components/SignatureRule";
-import { Typography } from "../components/Typography";
+import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
-import { heroLook } from "./Hero.looks";
+
+/* The section is the anchor (scroll margin and padding); the div inside it is the
+   look: the hero's entrance animates each of its direct children, one beat apart. */
+const HERO_ENTRANCE =
+  "border-0 *:not-data-draw:animate-hero-rise child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none";
 
 /**
  * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
@@ -16,80 +20,67 @@ import { heroLook } from "./Hero.looks";
 export function Hero() {
   const { HOME, SIGNATURE } = useContent();
   return (
-    <Box
-      as="section"
+    <section
       id="home"
-      scrollMt={{ base: 8, "max-rail": 16, "max-phone": 40 }}
-      pt={{ base: 72, "max-rail": 48 }}
-      pb={{ base: 56, "max-rail": 44 }}
-      py={{ "max-phone": 40 }}
-      look={heroLook()}
+      className="scroll-mt-8 pt-72 pb-56 max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-40 max-phone:py-40"
       aria-labelledby="home-heading"
     >
-      <Stack
-        as="span"
-        align="start"
-        mb={{ base: 24, "max-phone": 16 }}
-        display={{ rail: "none", print: "flex" }}
-        aria-hidden="true"
-      >
-        <Typography preset="signatureMark" as="span">
-          {SIGNATURE.mark}
-        </Typography>
-      </Stack>
-      <SignatureRule data-draw />
-      <Typography
-        preset="signatureNoteBlock"
-        as="span"
-        mt={4}
-        aria-hidden="true"
-      >
-        <Typography preset="signatureNote" as="span">
-          {SIGNATURE.note}
-        </Typography>
-      </Typography>
-      <Typography preset="name" as="h1" id="home-heading">
-        {HOME.name}
-      </Typography>
-      <Typography preset="jobTitleBlock" as="p" mt={16}>
-        <span>
-          {HOME.titleSegments.map((segment, i) => (
-            <span key={segment}>
-              {i > 0 ? (
-                <Typography
-                  as="span"
-                  preset="flow"
-                  display={{ "hero-stacked": "none" }}
-                >
-                  {" · "}
-                </Typography>
-              ) : null}
-              <Typography
-                preset="jobTitleSegment"
-                as="span"
-                display={{ "hero-stacked": "block" }}
-              >
-                <Typography preset="jobTitle" as="span">
-                  {segment}
-                </Typography>
-              </Typography>
-            </span>
-          ))}
-        </span>
-      </Typography>
-      {HOME.lines.map((line) => (
-        <Typography
-          key={line}
-          preset="heroLineBlock"
-          as="p"
-          mt={16}
-          maxW="measure-narrow"
+      <div className={HERO_ENTRANCE}>
+        <span
+          className="mb-24 flex flex-col items-start rail:hidden max-phone:mb-16 print:flex"
+          aria-hidden="true"
         >
-          <Typography preset="heroLine" as="span">
-            {line}
+          <Typography preset="signatureMark" as="span">
+            {SIGNATURE.mark}
           </Typography>
+        </span>
+        <SignatureRule intro />
+        <span
+          className={cx("mt-4", typeRole("signatureNoteBlock"))}
+          aria-hidden="true"
+        >
+          <Typography preset="signatureNote" as="span">
+            {SIGNATURE.note}
+          </Typography>
+        </span>
+        <Typography preset="name" as="h1" id="home-heading">
+          {HOME.name}
         </Typography>
-      ))}
-    </Box>
+        <p className={cx("mt-16", typeRole("jobTitleBlock"))}>
+          <span>
+            {HOME.titleSegments.map((segment, i) => (
+              <span key={segment}>
+                {i > 0 ? (
+                  <span className="hero-stacked:hidden">{" · "}</span>
+                ) : null}
+                <span
+                  className={cx(
+                    "hero-stacked:block",
+                    typeRole("jobTitleSegment"),
+                  )}
+                >
+                  <Typography preset="jobTitle" as="span">
+                    {segment}
+                  </Typography>
+                </span>
+              </span>
+            ))}
+          </span>
+        </p>
+        {HOME.lines.map((line) => (
+          <p
+            key={line}
+            className={cx(
+              "mt-16 max-w-measure-narrow",
+              typeRole("heroLineBlock"),
+            )}
+          >
+            <Typography preset="heroLine" as="span">
+              {line}
+            </Typography>
+          </p>
+        ))}
+      </div>
+    </section>
   );
 }

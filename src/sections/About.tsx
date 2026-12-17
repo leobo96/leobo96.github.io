@@ -1,8 +1,10 @@
-import { Box, Grid } from "../components/layout/index";
 import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
-import { aboutLook } from "./About.looks";
+
+const PORTRAIT_FRAME =
+  "overflow-hidden rounded-4 border border-border-portrait";
+const PORTRAIT_GRADE = "dark:filter-portrait-dark";
 
 /**
  * About: short identity card, portrait as marginal plate. Contact
@@ -12,78 +14,44 @@ import { aboutLook } from "./About.looks";
 export function About() {
   const { ABOUT } = useContent();
   return (
-    <Section
-      id="about"
-      heading="About"
-      layout={{
-        scrollMt: { base: 16, "max-rail": 24, "max-phone": 40 },
-        py: { base: 64, "max-phone": 48 },
-      }}
-    >
+    <Section id="about" heading="About" rhythm="about">
       {(heading) => (
-        <Grid
-          columns={{
-            base: "about",
-            "rail-compact": "about-compact",
-            "max-phone": "fill",
-          }}
-          areas={{ base: "about", "max-phone": "about-phone" }}
-          align={{ base: "center", "max-phone": "start" }}
-          gapX={{ base: 44, "rail-compact": 32 }}
-          gapY={{ "max-phone": 20 }}
-          pb={{ "max-phone": 0 }}
-        >
-          <Box
-            display={{ "max-phone": "contents" }}
-            area={{ base: "copy", "max-phone:heading-inside": "heading" }}
-            mb={{ "max-phone:heading-inside": 0 }}
-          >
+        <div className="grid grid-cols-about areas-about items-center gap-x-44 rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:areas-about-phone max-phone:items-start max-phone:gap-y-20 max-phone:pb-0">
+          <div className="area-copy max-phone:contents max-phone:heading-inside:area-heading max-phone:heading-inside:mb-0">
             {heading}
-            <Box pt={{ "max-phone": 0 }} area={{ "max-phone": "copy" }}>
+            <div className="max-phone:area-copy max-phone:pt-0">
               {ABOUT.paragraphs.map((paragraph) => (
-                <Typography
-                  as="p"
-                  preset="flow"
-                  mb={{ base: 16, last: 0 }}
-                  maxW="measure"
+                <p
+                  className="mb-16 max-w-measure last:mb-0"
                   key={paragraph.slice(0, 24)}
                 >
                   <Typography preset="body" as="span">
                     {paragraph}
                   </Typography>
-                </Typography>
+                </p>
               ))}
-            </Box>
-          </Box>
-          <Box
-            as="figure"
-            position="relative"
-            m={0}
-            w={{ base: "portrait-fit", "max-phone": "portrait-fit-phone" }}
-            justifySelf="start"
-            area="portrait"
-          >
-            <Box
-              as="span"
-              position="relative"
-              display="block"
-              look={aboutLook().portraitFrame()}
-            >
-              <Box
-                as="img"
-                src="/leonardo.jpg"
-                display="block"
-                h="auto"
-                w="full"
-                look={aboutLook().portraitImage()}
-                alt="Leonardo Bonaventura"
-                width={480}
-                height={640}
-                fetchPriority="high"
-              />
-            </Box>
-          </Box>
-        </Grid>
+            </div>
+          </div>
+          {/* The portrait: the figure places it, the aspect box holds its ratio,
+              the frame is its border and corners, the plate its dark-theme
+              grade, the image only its size. */}
+          <figure className="relative m-0 area-portrait w-size-portrait-fit justify-self-start max-phone:w-size-portrait-fit-phone">
+            <div className="relative grid aspect-portrait">
+              <div className={PORTRAIT_FRAME}>
+                <div className={PORTRAIT_GRADE}>
+                  <img
+                    className="block aspect-portrait h-auto w-full object-contain"
+                    src="/leonardo.jpg"
+                    alt="Leonardo Bonaventura"
+                    width={480}
+                    height={640}
+                    fetchPriority="high"
+                  />
+                </div>
+              </div>
+            </div>
+          </figure>
+        </div>
       )}
     </Section>
   );

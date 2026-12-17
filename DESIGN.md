@@ -185,6 +185,7 @@ rounded:
   focus-outline: 4px
   proof-figure: 0
 spacing:
+  section-y: 72px
   section-y-about: 64px
   section-y-compact: 56px
   page-gap: 64px
@@ -572,6 +573,7 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 <!-- design:spacing -->
 | Token | Value |
 |---|---|
+| `section-y` | 72px |
 | `section-y-about` | 64px |
 | `section-y-compact` | 56px |
 | `page-gap` | 64px |

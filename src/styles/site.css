@@ -73,17 +73,14 @@
      fixed at the column's right edge. */
   --spacing-page-margin: calc(
     (
-      100vw -
-      var(--size-rail-width) -
-      var(--spacing-page-gap) -
-      var(--size-content-max)
-    ) /
-    2
+        100vw - var(--size-rail-width) - var(--spacing-page-gap) -
+          var(--size-content-max)
+      ) /
+      2
   );
   --spacing-rail-left: calc(
-    var(--spacing-page-margin) +
-    var(--size-content-max) +
-    var(--spacing-page-gap)
+    var(--spacing-page-margin) + var(--size-content-max) +
+      var(--spacing-page-gap)
   );
 
   /* Size: width, height, min and max of components, grid tracks, gradient
@@ -381,12 +378,10 @@ html[data-rail="collapsed"] {
    per mark on the element, so these read them where they are used. */
 @utility mark-size {
   height: calc(
-    var(--mark-h, var(--size-mark)) *
-    var(--mark-scale, var(--scale-mark))
+    var(--mark-h, var(--size-mark)) * var(--mark-scale, var(--scale-mark))
   );
   width: calc(
-    var(--mark-w, var(--size-mark)) *
-    var(--mark-scale, var(--scale-mark))
+    var(--mark-w, var(--size-mark)) * var(--mark-scale, var(--scale-mark))
   );
 }
 @utility mark-scale-compact {
@@ -405,8 +400,7 @@ html[data-rail="collapsed"] {
   opacity: min(
     1,
     calc(
-      var(--mark-opacity, var(--opacity-mark-rest)) +
-      var(--opacity-mark-lift)
+      var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
     )
   );
 }
@@ -418,7 +412,7 @@ html[data-rail="collapsed"] {
     1,
     calc(
       var(--mark-opacity-dark, var(--opacity-mark-rest)) +
-      var(--opacity-mark-lift)
+        var(--opacity-mark-lift)
     )
   );
 }

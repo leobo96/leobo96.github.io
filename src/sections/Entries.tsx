@@ -112,7 +112,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
          stays plain text outside the link. The poster sits left
          at its declared 104px, text top-aligned with it
          (review87). */
-      <figure className="col-1 row-1 m-0 w-entry-figure-fit max-phone:w-entry-figure-fit-phone">
+      <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
         <a
           className="entry-figure-link block no-underline"
           href={entry.href}
@@ -151,7 +151,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
     >
       <div
         className={cx(
-          figure && "col-2 row-1 flex min-w-0 flex-col justify-between",
+          figure && "col-2 row-1 flex min-w-size-0 flex-col justify-between",
         )}
       >
         <h3

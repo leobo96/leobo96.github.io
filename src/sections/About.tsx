@@ -13,7 +13,7 @@ export function About() {
     <Section
       id="about"
       heading="About"
-      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-36 max-phone:py-48"
+      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-anchor-offset max-phone:py-48"
     >
       {(heading) => (
         <div className="grid grid-cols-about items-center gap-x-44 areas-about rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:areas-about-phone">
@@ -32,7 +32,7 @@ export function About() {
               ))}
             </div>
           </div>
-          <figure className="relative m-0 w-portrait-fit justify-self-start area-portrait max-phone:w-portrait-fit-phone">
+          <figure className="relative m-0 w-size-portrait-fit justify-self-start area-portrait max-phone:w-size-portrait-fit-phone">
             <span className="relative block aspect-portrait overflow-hidden rounded-4 border border-border-portrait">
               <img
                 src="/leonardo.jpg"

@@ -188,58 +188,69 @@ spacing:
   section-y: 72px
   section-y-about: 64px
   section-y-compact: 56px
-  content-max: 760px
-  rail-width: 180px
-  rail-width-collapsed: 64px
   page-gap: 64px
   rail-stack: "clamp(32px, 5vh, 56px)"
-  page-max: 1100px
   container-padding: 28px
   hero-padding: "72px top, 56px bottom"
-  about-portrait: 216px
   about-gap: 44px
   space-0: 0px
-  space-1: 1px
   space-2: 2px
-  space-3: 3px
   space-4: 4px
-  space-5: 5px
   space-8: 8px
-  space-9: 9px
   space-12: 12px
-  space-14: 14px
   space-16: 16px
-  space-18: 18px
   space-20: 20px
   space-24: 24px
   space-28: 28px
-  space-30: 30px
   space-32: 32px
-  space-36: 36px
   space-40: 40px
   space-44: 44px
   space-48: 48px
   space-56: 56px
   space-64: 64px
   space-72: 72px
+  hairline-nudge: 1px                          # 1px nudge: stack name margin, chevron raise
+  link-offset: 3px                             # underline offset of links
+  current-offset: 5px                          # underline offset of the current item
+  anchor-offset: 36px                        # scroll margin under the phone bar
+  icon-gap: 0.32em                      # gap before the external-link arrow
+  above: "calc(100% + 2px)"
+  page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
+  rail-left: "page-margin + content-max + page-gap"
+size:
+  content-max: 760px
+  rail-width: 180px
+  rail-width-collapsed: 64px
+  page-max: 1100px
+  size-0: 0px
+  size-1: 1px
+  size-3: 3px
+  size-9: 9px
+  size-12: 12px
+  size-14: 14px
+  size-18: 18px
+  size-24: 24px
+  size-28: 28px
+  size-30: 30px
+  size-36: 36px
+  size-40: 40px
+  size-44: 44px
+  size-48: 48px
+  size-56: 56px
   portrait: 216px
   portrait-compact: 184px
   portrait-phone: 240px
   entry-figure: 104px
   entry-figure-phone: 92px
   inventory-label: 212px
-  icon-gap: 0.32em                      # gap before the external-link arrow
   toggle-label: 5ch
   cue-plate: 26px
   mark: 26px                            # stack mark default size
   mark-glyph: 29px
-  above: "calc(100% + 2px)"
   portrait-fit: "min(216px, 100%)"
   portrait-fit-phone: "min(240px, 66vw)"
   entry-figure-fit: "min(104px, 100%)"
   entry-figure-fit-phone: "min(92px, 100%)"
-  page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
-  rail-left: "page-margin + content-max + page-gap"
   rail-height: "calc(100dvh - 63px)"
   page-bar-max: "content-max + 56px"
   page-phone-max: "content-max + 40px"
@@ -317,8 +328,8 @@ scales:
   outline-offset:
     focus: "2px"
   underline-offset:
-    link: "var(--spacing-3)"
-    current: "var(--spacing-5)"
+    link: "var(--spacing-link-offset)"
+    current: "var(--spacing-current-offset)"
   underline-thickness:
     hairline: "1px"
     current: "2px"
@@ -349,15 +360,15 @@ scales:
     fill: "minmax(0, 1fr)"
     halves: "1fr 1fr"
     thirds: "repeat(3, minmax(0, 1fr))"
-    page: "minmax(0, var(--spacing-content-max)) var(--spacing-rail-width)"
-    about: "var(--spacing-portrait) minmax(0, 1fr)"
-    about-compact: "var(--spacing-portrait-compact) minmax(0, 1fr)"
-    entry-figure: "var(--spacing-entry-figure) minmax(0, 1fr)"
-    entry-figure-phone: "var(--spacing-entry-figure-phone) minmax(0, 1fr)"
-    stack-link: "var(--spacing-36) minmax(0, 1fr)"
-    stack-link-phone: "var(--spacing-30) minmax(0, 1fr)"
-    inventory: "var(--spacing-inventory-label) minmax(0, 1fr)"
-    book-row: "auto minmax(var(--spacing-24), 1fr) auto"
+    page: "minmax(0, var(--size-content-max)) var(--size-rail-width)"
+    about: "var(--size-portrait) minmax(0, 1fr)"
+    about-compact: "var(--size-portrait-compact) minmax(0, 1fr)"
+    entry-figure: "var(--size-entry-figure) minmax(0, 1fr)"
+    entry-figure-phone: "var(--size-entry-figure-phone) minmax(0, 1fr)"
+    stack-link: "var(--size-36) minmax(0, 1fr)"
+    stack-link-phone: "var(--size-30) minmax(0, 1fr)"
+    inventory: "var(--size-inventory-label) minmax(0, 1fr)"
+    book-row: "auto minmax(var(--size-24), 1fr) auto"
   grid-areas:
     about: "\"portrait copy\""
     about-phone: "\"heading\" \"copy\" \"portrait\""
@@ -394,8 +405,8 @@ iconography:
   stack-mark-size: "22-29px"
 components:
   rail:
-    width: "{spacing.rail-width}"
-    width-collapsed: "{spacing.rail-width-collapsed}"
+    width: "{size.rail-width}"
+    width-collapsed: "{size.rail-width-collapsed}"
     position: fixed
     collapsible: true
     nav-items: 5
@@ -435,7 +446,7 @@ components:
     note: "notes, late"
   portrait:
     source: public/leonardo.jpg
-    width: "{spacing.about-portrait}"
+    width: "{size.portrait}"
     radius: "{rounded.portrait}"
     border: "{borders.portrait}"
   proof-figure:
@@ -474,7 +485,8 @@ rules:
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
   - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
-  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-spacing-scale", "rule": "Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-anchor-offset`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-size-tokens", "rule": "Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either.", "applies": "All markup and CSS"}
   - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
   - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
@@ -535,7 +547,8 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
 | `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
-| `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-spacing-scale` | Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-anchor-offset`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-size-tokens` | Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either. | All markup and CSS |
 | `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `marginalia.css` or an `@utility` in `utilities.css` first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
 | `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
@@ -654,7 +667,7 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 
 ## Layout
 
-### Spacing
+### Spacing and size
 
 <!-- design:spacing -->
 | Token | Value |
@@ -662,68 +675,85 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | `section-y` | 72px |
 | `section-y-about` | 64px |
 | `section-y-compact` | 56px |
-| `content-max` | 760px |
-| `rail-width` | 180px |
-| `rail-width-collapsed` | 64px |
 | `page-gap` | 64px |
 | `rail-stack` | clamp(32px, 5vh, 56px) |
-| `page-max` | 1100px |
 | `container-padding` | 28px |
 | `hero-padding` | 72px top, 56px bottom |
-| `about-portrait` | 216px |
 | `about-gap` | 44px |
 | `space-0` | 0px |
-| `space-1` | 1px |
 | `space-2` | 2px |
-| `space-3` | 3px |
 | `space-4` | 4px |
-| `space-5` | 5px |
 | `space-8` | 8px |
-| `space-9` | 9px |
 | `space-12` | 12px |
-| `space-14` | 14px |
 | `space-16` | 16px |
-| `space-18` | 18px |
 | `space-20` | 20px |
 | `space-24` | 24px |
 | `space-28` | 28px |
-| `space-30` | 30px |
 | `space-32` | 32px |
-| `space-36` | 36px |
 | `space-40` | 40px |
 | `space-44` | 44px |
 | `space-48` | 48px |
 | `space-56` | 56px |
 | `space-64` | 64px |
 | `space-72` | 72px |
+| `hairline-nudge` | 1px |
+| `link-offset` | 3px |
+| `current-offset` | 5px |
+| `anchor-offset` | 36px |
+| `icon-gap` | 0.32em |
+| `above` | calc(100% + 2px) |
+| `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
+| `rail-left` | page-margin + content-max + page-gap |
+<!-- /design:spacing -->
+
+Size (width, height, min, max, tracks), generated:
+
+<!-- design:size -->
+| Token | Value |
+|---|---|
+| `content-max` | 760px |
+| `rail-width` | 180px |
+| `rail-width-collapsed` | 64px |
+| `page-max` | 1100px |
+| `size-0` | 0px |
+| `size-1` | 1px |
+| `size-3` | 3px |
+| `size-9` | 9px |
+| `size-12` | 12px |
+| `size-14` | 14px |
+| `size-18` | 18px |
+| `size-24` | 24px |
+| `size-28` | 28px |
+| `size-30` | 30px |
+| `size-36` | 36px |
+| `size-40` | 40px |
+| `size-44` | 44px |
+| `size-48` | 48px |
+| `size-56` | 56px |
 | `portrait` | 216px |
 | `portrait-compact` | 184px |
 | `portrait-phone` | 240px |
 | `entry-figure` | 104px |
 | `entry-figure-phone` | 92px |
 | `inventory-label` | 212px |
-| `icon-gap` | 0.32em |
 | `toggle-label` | 5ch |
 | `cue-plate` | 26px |
 | `mark` | 26px |
 | `mark-glyph` | 29px |
-| `above` | calc(100% + 2px) |
 | `portrait-fit` | min(216px, 100%) |
 | `portrait-fit-phone` | min(240px, 66vw) |
 | `entry-figure-fit` | min(104px, 100%) |
 | `entry-figure-fit-phone` | min(92px, 100%) |
-| `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
-| `rail-left` | page-margin + content-max + page-gap |
 | `rail-height` | calc(100dvh - 63px) |
 | `page-bar-max` | content-max + 56px |
 | `page-phone-max` | content-max + 40px |
 | `content-inset` | min(content-max, 100% - 56px) |
 | `content-inset-phone` | calc(100% - 40px) |
-<!-- /design:spacing -->
+<!-- /design:size -->
 
 *Generated.* Breakpoint lists are in the frontmatter.
 
-The `space-N` steps are the scale (1-72px). The steps 1, 3, 5, 9, 14, 18 and 30 exist for fixed component geometry (hairlines, the theme toggle plate, the stack mark tile, underline offsets); padding, margin and gap between blocks stay on the 2-72px steps. Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
+The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. The four named offsets (`hairline-nudge` 1px, `link-offset` 3px, `current-offset` 5px, `anchor-offset` 36px) keep an exact distance the scale has no step for. Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
 
 ### Token scales and named utilities
 
@@ -790,8 +820,8 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
 | outline-offset | `focus` | `2px` |
-| underline-offset | `link` | `var(--spacing-3)` |
-| underline-offset | `current` | `var(--spacing-5)` |
+| underline-offset | `link` | `var(--spacing-link-offset)` |
+| underline-offset | `current` | `var(--spacing-current-offset)` |
 | underline-thickness | `hairline` | `1px` |
 | underline-thickness | `current` | `2px` |
 | vertical-align | `icon` | `0.12em` |
@@ -816,15 +846,15 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | grid-columns | `fill` | `minmax(0, 1fr)` |
 | grid-columns | `halves` | `1fr 1fr` |
 | grid-columns | `thirds` | `repeat(3, minmax(0, 1fr))` |
-| grid-columns | `page` | `minmax(0, var(--spacing-content-max)) var(--spacing-rail-width)` |
-| grid-columns | `about` | `var(--spacing-portrait) minmax(0, 1fr)` |
-| grid-columns | `about-compact` | `var(--spacing-portrait-compact) minmax(0, 1fr)` |
-| grid-columns | `entry-figure` | `var(--spacing-entry-figure) minmax(0, 1fr)` |
-| grid-columns | `entry-figure-phone` | `var(--spacing-entry-figure-phone) minmax(0, 1fr)` |
-| grid-columns | `stack-link` | `var(--spacing-36) minmax(0, 1fr)` |
-| grid-columns | `stack-link-phone` | `var(--spacing-30) minmax(0, 1fr)` |
-| grid-columns | `inventory` | `var(--spacing-inventory-label) minmax(0, 1fr)` |
-| grid-columns | `book-row` | `auto minmax(var(--spacing-24), 1fr) auto` |
+| grid-columns | `page` | `minmax(0, var(--size-content-max)) var(--size-rail-width)` |
+| grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
+| grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |
+| grid-columns | `entry-figure` | `var(--size-entry-figure) minmax(0, 1fr)` |
+| grid-columns | `entry-figure-phone` | `var(--size-entry-figure-phone) minmax(0, 1fr)` |
+| grid-columns | `stack-link` | `var(--size-36) minmax(0, 1fr)` |
+| grid-columns | `stack-link-phone` | `var(--size-30) minmax(0, 1fr)` |
+| grid-columns | `inventory` | `var(--size-inventory-label) minmax(0, 1fr)` |
+| grid-columns | `book-row` | `auto minmax(var(--size-24), 1fr) auto` |
 | grid-areas | `about` | `"portrait copy"` |
 | grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
 | grid-areas | `stack-phone` | `"mark name" "line line"` |

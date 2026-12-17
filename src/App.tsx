@@ -23,7 +23,7 @@ export default Home;
    itself (same left edge and measure as main, in both rail states), so the focus
    ring frames the column it skips to. Under the top bar it centres at the column width. */
 const SKIP_LINK =
-  "absolute h-1 w-1 overflow-hidden whitespace-nowrap clip-hidden focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-page-margin focus:font-mono focus:text-13 focus:leading-120 focus:tracking-80 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-content-inset focus:max-phone:w-content-inset-phone print:hidden!";
+  "absolute h-size-1 w-size-1 overflow-hidden whitespace-nowrap clip-hidden focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-size-44 focus:w-size-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-page-margin focus:font-mono focus:text-13 focus:leading-120 focus:tracking-80 focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:underline-thickness-hairline focus:underline-offset-link focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-size-content-inset focus:max-phone:w-size-content-inset-phone print:hidden!";
 
 function Home() {
   const {
@@ -328,7 +328,7 @@ function Home() {
       <a className={SKIP_LINK} href="#main">
         Skip to main content
       </a>
-      <div className="mx-auto grid max-w-page-max grid-cols-page justify-center gap-page-gap px-28 transition-grid-columns duration-rail ease-out rail-compact:px-24 max-rail:block max-rail:max-w-page-bar-max max-phone:max-w-page-phone-max max-phone:px-20 print:block">
+      <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 transition-grid-columns duration-rail ease-out rail-compact:px-24 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 print:block">
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -346,7 +346,7 @@ function Home() {
         <main
           id="main"
           tabIndex={-1}
-          className="col-start-1 min-w-0 pb-16 max-rail:mx-auto max-rail:max-w-content-max"
+          className="col-start-1 min-w-size-0 pb-16 max-rail:mx-auto max-rail:max-w-size-content-max"
         >
           <Hero />
           <About />
@@ -375,8 +375,8 @@ function Home() {
             full LB signature (same stacked form as everywhere)
             above the contacts. Sits above the fixed rail, whose
             height reserves this footer (z-60). */}
-        <div className="mx-auto grid max-w-page-max grid-cols-page justify-center gap-page-gap px-28 rail-compact:px-24 max-rail:block max-rail:max-w-page-bar-max max-phone:max-w-page-phone-max max-phone:px-20 print:block">
-          <div className="col-start-1 min-w-0">
+        <div className="mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 rail-compact:px-24 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 print:block">
+          <div className="col-start-1 min-w-size-0">
             <p
               className="mb-12 flex flex-col items-start rail:hidden print:flex"
               aria-hidden="true"
@@ -399,7 +399,7 @@ function Home() {
                   href={link.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
+                  className="inline-flex min-h-size-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
                 >
                   {link.label}
                   <span className={EXT_ICON} aria-hidden="true">

@@ -31,6 +31,7 @@ and pixel detail are in `DESIGN-ARCHIVE.md`.
 | 16 Dec 2026 | Spacing regulated: a 15-step `space-N` scale; every padding, margin and gap migrated (73 of 215 values moved 1-4px) | Leonardo |
 | 17 Dec 2026 | Layout spacing vars joined the `--spacing-*` namespace (`page-gap`, `section-y`, new `rail-stack`), so every `gap-*` and `p*-*` class resolves to a spacing token | Leonardo |
 | 17 Dec 2026 | Markup uses no arbitrary values and no Tailwind default tokens: the theme is reset (`--*: initial`), every class resolves to a token in `marginalia.css` or a named `@utility` in `utilities.css`; `check-no-arbitrary-values.py` added to `npm run lint` (rule `R-no-arbitrary-values`) | Leonardo |
+| 17 Dec 2026 | Spacing split from sizing: `--spacing-*` is a 16-step scale (0-72) plus named offsets and layout gaps; width, height and track sizes moved to `--size-*` (`w-size-*`, `h-size-*`, `min-w-size-*`, `min-h-size-*`, `max-w-size-*`); `R-size-tokens` added and `design:check` fails when a spacing class reads a size token or the reverse | Leonardo |
 
 ## reviewcento N-01
 - *Colors*: with **one signature per screen**   : on desktop the…

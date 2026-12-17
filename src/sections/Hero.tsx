@@ -16,7 +16,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="scroll-mt-8 border-0 pt-72 pb-56 *:not-data-draw:animate-hero-rise max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-36 max-phone:py-40 child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
+      className="scroll-mt-8 border-0 pt-72 pb-56 *:not-data-draw:animate-hero-rise max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-anchor-offset max-phone:py-40 child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none"
       aria-labelledby="home-heading"
     >
       <span

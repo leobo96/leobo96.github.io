@@ -17,14 +17,14 @@ const GRID_BY_COUNT = (count: number) =>
 
 const STACK_NAME =
   "inline-block font-mono underline-offset-link text-14 tracking-40 text-text-primary transition-move-color duration-ledger ease-out group-hover/stack:nudge-stack group-focus-within/stack:nudge-stack motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none max-phone:self-center max-phone:text-13 max-phone:tracking-10 max-phone:area-name";
-const STACK_NAME_STATIC = `${STACK_NAME} mb-1 pt-2 no-underline`;
-const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-0 tiny:whitespace-normal`;
+const STACK_NAME_STATIC = `${STACK_NAME} mb-hairline-nudge pt-2 no-underline`;
+const STACK_NAME_LINK = `${STACK_NAME} -my-12 min-w-size-44 justify-self-start py-12 pr-8 pl-0 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:min-w-size-0 tiny:whitespace-normal`;
 const STACK_LINE =
   "leading-140 text-pretty text-text-secondary max-phone:area-line";
 const STACK_LINK =
-  "grid min-h-44 grid-cols-stack-link items-start gap-12 text-inherit no-underline max-phone:grid-cols-stack-link-phone max-phone:gap-x-8 max-phone:gap-y-2 max-phone:areas-stack-phone";
+  "grid min-h-size-44 grid-cols-stack-link items-start gap-12 text-inherit no-underline max-phone:grid-cols-stack-link-phone max-phone:gap-x-8 max-phone:gap-y-2 max-phone:areas-stack-phone";
 const STACK_MARK =
-  "inline-flex h-36 w-36 items-center justify-center rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:h-30 max-phone:w-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
+  "inline-flex h-size-36 w-size-36 items-center justify-center rounded-9 bg-mark-tile ring-1 ring-mark-ring max-phone:h-size-30 max-phone:w-size-30 max-phone:rounded-button max-phone:mark-scale-compact max-phone:area-mark";
 const MARK_IMG =
   "mark-size object-contain opacity-mark filter-mark transition-fade-move duration-ledger ease-out group-hover/stack:transform-scale-lift group-hover/stack:opacity-mark-lit group-focus-within/stack:transform-scale-lift group-focus-within/stack:opacity-mark-lit motion-reduce:group-hover/stack:transform-none motion-reduce:group-focus-within/stack:transform-none dark:opacity-mark-dark dark:filter-mark-dark dark:group-hover/stack:opacity-mark-dark-lit dark:group-focus-within/stack:opacity-mark-dark-lit";
 
@@ -204,7 +204,7 @@ export function Stack() {
         className="group/details mt-40 border-0 border-t border-dotted border-border-subtle"
         open
       >
-        <summary className="group/sum flex min-h-44 cursor-pointer list-none items-center justify-between gap-16 py-8 details-marker-hidden">
+        <summary className="group/sum flex min-h-size-44 cursor-pointer list-none items-center justify-between gap-16 py-8 details-marker-hidden">
           <span className="text-text-secondary group-hover/sum:text-text-primary">
             <Typography preset="inventoryTitle" as="span">
               The rest of the inventory

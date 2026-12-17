@@ -40,16 +40,36 @@
 
 /* Hover and focus nudges (transform, so the transition stays on `transform`). */
 @utility nudge-entry {
-  transform: translateX(var(--spacing-3));
+  transform: translateX(var(--spacing-link-offset));
 }
 @utility nudge-stack {
   transform: translateX(var(--spacing-2));
 }
 @utility raise-chevron {
-  transform: translateY(calc(var(--spacing-1) * -1));
+  transform: translateY(calc(var(--spacing-hairline-nudge) * -1));
 }
 @utility raise-dots {
-  transform: translateY(calc(var(--spacing-5) * -1));
+  transform: translateY(calc(var(--spacing-current-offset) * -1));
+}
+
+/* Sizing: the --size-* group. Tailwind has no --size namespace, so these root
+   names are distinct from the built-in w-*, h-* and friends (which read
+   --spacing-*): w-size-portrait-fit, min-h-size-44. A spacing class cannot
+   resolve a size token and the reverse; scripts/sync-design-tokens.py checks it. */
+@utility w-size-* {
+  width: --value(--size-*);
+}
+@utility h-size-* {
+  height: --value(--size-*);
+}
+@utility min-w-size-* {
+  min-width: --value(--size-*);
+}
+@utility min-h-size-* {
+  min-height: --value(--size-*);
+}
+@utility max-w-size-* {
+  max-width: --value(--size-*);
 }
 
 /* Visually hidden until focused (skip link). */
@@ -81,8 +101,8 @@
   background-image: linear-gradient(
     to top,
     var(--color-surface-page) 0,
-    var(--color-surface-page) var(--spacing-cue-plate),
-    transparent var(--spacing-cue-plate)
+    var(--color-surface-page) var(--size-cue-plate),
+    transparent var(--size-cue-plate)
   );
 }
 
@@ -110,16 +130,16 @@
 /* Stack marks: --mark-h, --mark-w, --mark-scale, --mark-opacity(-dark) are set
    per mark on the element, so these read them where they are used. */
 @utility mark-size {
-  height: calc(var(--mark-h, var(--spacing-mark)) * var(--mark-scale, var(--scale-mark)));
-  width: calc(var(--mark-w, var(--spacing-mark)) * var(--mark-scale, var(--scale-mark)));
+  height: calc(var(--mark-h, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
+  width: calc(var(--mark-w, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
 }
 @utility mark-scale-compact {
   --mark-scale: var(--scale-mark-compact);
 }
 @utility mark-glyph {
   & svg {
-    height: calc(var(--spacing-mark-glyph) * var(--mark-scale, 1));
-    width: calc(var(--spacing-mark-glyph) * var(--mark-scale, 1));
+    height: calc(var(--size-mark-glyph) * var(--mark-scale, 1));
+    width: calc(var(--size-mark-glyph) * var(--mark-scale, 1));
   }
 }
 @utility opacity-mark {

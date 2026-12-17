@@ -2,12 +2,14 @@
 """Keep DESIGN.md frontmatter tokens in step with src/styles/marginalia.css.
 
 marginalia.css is the source of truth. This rewrites the value of each
-`colors.light.*`, `colors.dark.*` and `spacing.*` line in the DESIGN.md
+`colors.light.*`, `colors.dark.*`, `spacing.*` and `size.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
 leaves comments and every other line alone. It also rebuilds the `scales:`
 frontmatter block (type sizes, leading, tracking, radius, z-index, grid tracks
-and the other theme namespaces) from the theme, fails when a `--spacing-*` token
-has no `spacing:` line, and rebuilds the palette, spacing, scales, rules and
+and the other theme namespaces) from the theme, fails when a `--spacing-*` or
+`--size-*` token has no `spacing:` or `size:` line, fails when a class reads the
+wrong group (R-size-tokens: a spacing class on a size token or a w-/h- class on
+a spacing token), and rebuilds the palette, spacing, size, scales, rules and
 responsive tables between the `<!-- design:... -->` markers in the prose.
 
   python3 scripts/sync-design-tokens.py          # rewrite DESIGN.md
@@ -44,6 +46,8 @@ def top_level_block(selector: str) -> dict[str, str]:
         key = re.sub(r"^color-", "", m[1])
         key = re.sub(r"^spacing-(\d+)$", r"space-\1", key)
         key = re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", key)
+        key = re.sub(r"^size-(\d+)$", r"size-\1", key)
+        key = re.sub(r"^size-([a-z][a-z0-9-]*)$", r"\1", key)
         out[key] = normalise(m[2])
     return out
 
@@ -152,6 +156,8 @@ for line in front.split("\n"):
         section = ("colors", None)
     elif re.match(r"^spacing:", line):
         section = ("spacing", None)
+    elif re.match(r"^size:", line):
+        section = ("size", None)
     elif re.match(r"^[a-z]", line):
         section = None
     elif section and section[0] == "colors" and re.match(r"^  (light|dark):", line):
@@ -166,7 +172,7 @@ for line in front.split("\n"):
         source = None
         if section[0] == "colors" and deep:
             source = light if section[1] == "light" else dark_effective
-        elif section[0] == "spacing" and deep:
+        elif section[0] in ("spacing", "size") and deep:
             source = light
         want = source.get(key) if source else None
         # Only sync plain literal values (oklch colours, lengths), not refs.
@@ -225,8 +231,8 @@ def palette_table(text: str) -> str:
     return "\n".join(rows)
 
 
-def spacing_table(text: str) -> str:
-    sp = section_rows(text, "spacing:", 2)
+def spacing_table(text: str, header: str = "spacing:") -> str:
+    sp = section_rows(text, header, 2)
     rows = ["| Token | Value |", "|---|---|"]
     for key, (value, _comment) in sp.items():
         rows.append(f"| `{key}` | {value} |")
@@ -275,6 +281,7 @@ _fm_end = new.index("\n---", 4)
 _front = new[:_fm_end]
 new = fill(new, "palette", palette_table(_front))
 new = fill(new, "spacing", spacing_table(_front))
+new = fill(new, "size", spacing_table(_front, "size:"))
 new = fill(new, "scales", scales_table())
 new = fill(new, "rules", rules_table(_front))
 new = fill(new, "responsive", responsive_table(_front))
@@ -314,28 +321,80 @@ def type_overrides() -> list[str]:
     return bad
 
 
-def undocumented_spacing() -> list[str]:
-    """`--spacing-*` tokens in the theme with no `spacing:` line in DESIGN.md."""
-    documented = set(section_rows(_front, "spacing:", 2))
-    return [
-        f"spacing.{key}: in marginalia.css, missing from DESIGN.md spacing"
-        for key in light
-        if key not in documented and _is_spacing(key)
-    ]
+def _doc_key(name: str) -> str:
+    key = re.sub(r"^spacing-(\d+)$", r"space-\1", name)
+    key = re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", key)
+    key = re.sub(r"^size-(\d+)$", r"size-\1", key)
+    return re.sub(r"^size-([a-z][a-z0-9-]*)$", r"\1", key)
 
 
-_SPACING_KEYS = {
-    re.sub(r"^spacing-(\d+)$", r"space-\1", re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", n))
-    for n in RAW
-    if n.startswith("spacing-")
-}
+def undocumented_tokens() -> list[str]:
+    """`--spacing-*` / `--size-*` tokens in the theme with no line in DESIGN.md."""
+    out = []
+    for group in ("spacing", "size"):
+        documented = set(section_rows(_front, f"{group}:", 2))
+        for name in RAW:
+            if name.startswith(group + "-") and _doc_key(name) not in documented:
+                out.append(f"{group}.{_doc_key(name)}: in marginalia.css, missing from DESIGN.md {group}")
+    return out
 
 
-def _is_spacing(key: str) -> bool:
-    return key in _SPACING_KEYS
+# --- R-size-tokens: spacing classes read spacing tokens, size classes size tokens ---
+SPACING_NAMES = {n[len("spacing-"):] for n in RAW if n.startswith("spacing-")}
+SIZE_NAMES = {n[len("size-"):] for n in RAW if n.startswith("size-")}
+SIZING_UTIL = r"(?:w|h|min-w|min-h|max-w|max-h|size)"
+SPACING_UTIL = (
+    r"(?:p[xytrblse]?|m[xytrblse]?|gap(?:-[xy])?|space-[xy]|inset(?:-[xy])?|top|right|bottom|left|start|end"
+    r"|scroll-(?:m|p)[xytrblse]?|translate-[xy])"
+)
+SIZING_CLASS = re.compile(rf"^-?{SIZING_UTIL}-(.+?)!?$")
+SPACING_CLASS = re.compile(rf"^-?{SPACING_UTIL}-(.+?)!?$")
+SIZING_PROP = re.compile(r"(?<![-\w])(?:min-|max-)?(?:width|height)\s*:\s*([^;{}]+);")
+SPACING_PROP = re.compile(
+    r"(?<![-\w])(?:padding|margin|gap|row-gap|column-gap|inset|top|right|bottom|left)(?:-[a-z-]+)?\s*:\s*([^;{}]+);"
+)
 
 
-_literals = spacing_literals() + type_overrides() + undocumented_spacing()
+def size_token_mixups() -> list[str]:
+    """A size class on a spacing token, a spacing class on a size token (R-size-tokens)."""
+    bad = []
+    literal = re.compile(r'"([^"\n]*)"|`([^`]*)`')
+    for f in sorted(Path("src").rglob("*.ts*")):
+        if f.name == "routeTree.gen.ts":
+            continue
+        text = f.read_text()
+        for m in literal.finditer(text):
+            body = re.sub(r"\$\{[^{}]*\}", " ", m[1] if m[1] is not None else m[2])
+            for word in body.split():
+                cls = word.split(":")[-1]
+                line = text.count("\n", 0, m.start()) + 1
+                sizing = SIZING_CLASS.match(cls)
+                if sizing:
+                    value = sizing[1]
+                    if value.startswith("size-"):
+                        if value[5:] not in SIZE_NAMES:
+                            bad.append(f"{f}:{line} {word}: no --size-{value[5:]} token")
+                    elif value in SPACING_NAMES:
+                        bad.append(f"{f}:{line} {word}: size class reads --spacing-{value}; use {cls.rsplit('-' + value, 1)[0]}-size-<name>")
+                    continue
+                spacing = SPACING_CLASS.match(cls)
+                if spacing:
+                    value = spacing[1]
+                    if value.startswith("size-") or (value in SIZE_NAMES and value not in SPACING_NAMES):
+                        bad.append(f"{f}:{line} {word}: spacing class on a size token")
+    for name in ("marginalia.css", "utilities.css", "base.css"):
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / "src/styles" / name).read_text(), flags=re.S)
+        for m in SIZING_PROP.finditer(css):
+            if "var(--spacing-" in m[1]:
+                bad.append(f"{name}: width or height reads a spacing token: {m[0].strip()}")
+        for m in SPACING_PROP.finditer(css):
+            if "var(--size-" in m[1]:
+                bad.append(f"{name}: spacing property reads a size token: {m[0].strip()}")
+    return bad
+
+
+_literals = spacing_literals() + type_overrides() + undocumented_tokens()
+_mixups = size_token_mixups()
 
 if changes:
     print("\n".join(changes))
@@ -343,7 +402,10 @@ if "--check" in sys.argv:
     if _literals:
         print("\n".join(_literals))
         print(f"R-spacing-scale / R-type-roles: {len(_literals)} finding(s); use var(--spacing-N) and Typography roles")
-    if changes or _literals:
+    if _mixups:
+        print("\n".join(_mixups))
+        print(f"R-size-tokens: {len(_mixups)} finding(s); sizing classes take --size-*, spacing classes take --spacing-*")
+    if changes or _literals or _mixups:
         if changes:
             print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")
         sys.exit(1)

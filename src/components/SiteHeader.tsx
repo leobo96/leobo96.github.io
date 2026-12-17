@@ -25,29 +25,29 @@ type SiteHeaderProps = {
 };
 
 const TOGGLE_BASE =
-  "group hidden min-h-44 min-w-44 cursor-pointer items-center gap-8 border-0 bg-transparent px-4 py-0 font-mono text-13 tracking-40 text-text-primary js:inline-flex print:hidden!";
+  "group hidden min-h-size-44 min-w-size-44 cursor-pointer items-center gap-8 border-0 bg-transparent px-4 py-0 font-mono text-13 tracking-40 text-text-primary js:inline-flex print:hidden!";
 /* Rail: stacks in the 64px collapsed strip, tightens on a short viewport. */
 const TOGGLE_RAIL =
   "rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:p-0 rail-short:p-0";
 /* Top bar: a dotted divider from tablet down, the plate becomes a small square on phones. */
 const TOGGLE_BAR =
   "max-rail:p-0 tablet:ml-auto tablet:border-l tablet:border-dotted tablet:border-border-subtle tablet:pl-20 max-phone:border-l max-phone:border-dotted max-phone:border-border-subtle max-phone:pl-16 narrow:flex-none narrow:justify-end narrow:pl-8 tiny:gap-4 tiny:pl-8";
-const LABEL_RAIL = "rail-collapsed:min-w-0 rail-short:leading-none";
+const LABEL_RAIL = "rail-collapsed:min-w-size-0 rail-short:leading-none";
 const LABEL_BAR =
-  "narrow:min-w-0 narrow:whitespace-nowrap max-phone:before:mr-8 max-phone:before:inline-block max-phone:before:h-9 max-phone:before:w-9 max-phone:before:rounded-1 max-phone:before:bg-toggle-knob max-phone:before:align-knob max-phone:before:shadow-knob-edge max-phone:before:content-empty max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none tiny:before:mr-4";
+  "narrow:min-w-size-0 narrow:whitespace-nowrap max-phone:before:mr-8 max-phone:before:inline-block max-phone:before:h-size-9 max-phone:before:w-size-9 max-phone:before:rounded-1 max-phone:before:bg-toggle-knob max-phone:before:align-knob max-phone:before:shadow-knob-edge max-phone:before:content-empty max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none tiny:before:mr-4";
 
 /* Rail: fixed to the page column's right edge, so it stays whole at the page
    foot; its height reserves the 63px desktop footer hairline. The spare height
    splits between head, body and foot. Steps tighten it as the viewport gets
    shorter (850, 760, 640, 479px), and the collapsed strip stacks from the top. */
 const RAIL =
-  "fixed top-0 left-rail-left z-rail flex h-rail-height w-rail-width flex-col justify-between gap-40 overflow-x-hidden overflow-y-auto overscroll-contain pt-56 pb-32 font-mono text-14 leading-150 transition-rail-box duration-rail ease-out *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:scroll-pb-64 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12 rail-short:scrollbar-rail rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-compact:text-13 max-rail:hidden print:hidden!";
+  "fixed top-0 left-rail-left z-rail flex h-size-rail-height w-size-rail-width flex-col justify-between gap-40 overflow-x-hidden overflow-y-auto overscroll-contain pt-56 pb-32 font-mono text-14 leading-150 transition-rail-box duration-rail ease-out *:shrink-0 rail-collapsed:items-start rail-collapsed:justify-start rail-850:gap-28 rail-850:pt-32 rail-850:pb-20 rail-short:scroll-pb-64 rail-short:gap-16 rail-short:pt-16 rail-short:pb-12 rail-short:scrollbar-rail rail-640:gap-8 rail-640:pt-12 rail-640:pb-8 rail-479:gap-8 rail-479:pt-8 rail-479:pb-4 rail-compact:text-13 max-rail:hidden print:hidden!";
 const RAIL_HEAD =
   "flex items-start justify-between gap-8 rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:gap-12 rail-short:rail-collapsed:gap-8";
 const RAIL_MARK =
-  "flex min-h-44 min-w-44 flex-col items-start justify-center font-serif text-28 leading-110 font-semibold text-text-primary no-underline rail-collapsed:text-24 rail-collapsed:whitespace-nowrap rail-479:text-24";
+  "flex min-h-size-44 min-w-size-44 flex-col items-start justify-center font-serif text-28 leading-110 font-semibold text-text-primary no-underline rail-collapsed:text-24 rail-collapsed:whitespace-nowrap rail-479:text-24";
 const RAIL_TOGGLE =
-  "hidden h-44 min-w-44 flex-none cursor-pointer items-center justify-center gap-4 border-0 border-l border-dotted border-border-subtle bg-transparent py-0 pr-2 pl-12 font-mono text-13 leading-none tracking-20 whitespace-nowrap text-text-secondary transition-text-color duration-ledger ease-out hover:text-accent-text-small js:inline-flex rail-collapsed:min-w-56 rail-collapsed:flex-row rail-collapsed:justify-start rail-collapsed:border-t rail-collapsed:border-l-0 rail-collapsed:p-0 print:hidden!";
+  "hidden h-size-44 min-w-size-44 flex-none cursor-pointer items-center justify-center gap-4 border-0 border-l border-dotted border-border-subtle bg-transparent py-0 pr-2 pl-12 font-mono text-13 leading-none tracking-20 whitespace-nowrap text-text-secondary transition-text-color duration-ledger ease-out hover:text-accent-text-small js:inline-flex rail-collapsed:min-w-size-56 rail-collapsed:flex-row rail-collapsed:justify-start rail-collapsed:border-t rail-collapsed:border-l-0 rail-collapsed:p-0 print:hidden!";
 const RAIL_BODY =
   "flex flex-col gap-rail-stack *:shrink-0 rail-collapsed:hidden rail-850:gap-24 rail-short:gap-16 rail-640:gap-8 rail-479:gap-8";
 const RAIL_NAV =
@@ -56,8 +56,8 @@ const RAIL_BLOCK =
   "grid w-fit justify-items-start rail-640:w-auto rail-640:grid-cols-halves rail-640:gap-x-12";
 /* Rail links: the hit box is 44-48px tall, wider by padding that a negative margin takes back. */
 const RAIL_LINK_BASE =
-  "inline-flex min-h-48 items-center py-12 rail-850:min-h-44 rail-short:min-h-44 rail-640:whitespace-nowrap rail-compact:whitespace-nowrap";
-const RAIL_NAV_LINK = `${RAIL_LINK_BASE} -mr-12 min-w-44 pr-12 no-underline`;
+  "inline-flex min-h-size-48 items-center py-12 rail-850:min-h-size-44 rail-short:min-h-size-44 rail-640:whitespace-nowrap rail-compact:whitespace-nowrap";
+const RAIL_NAV_LINK = `${RAIL_LINK_BASE} -mr-12 min-w-size-44 pr-12 no-underline`;
 const RAIL_ELSEWHERE_LINK = `${RAIL_LINK_BASE} underline decoration-accent-primary underline-thickness-hairline underline-offset-link text-text-secondary hover:text-accent-text-small rail-640:last:col-span-full`;
 /* Elsewhere label: a dotted rule spans the block, so it ends at the widest link. */
 const RAIL_LABEL =
@@ -73,7 +73,7 @@ const RAIL_FOOT =
 /* Rail overflow cue: only on a viewport <=438px tall, where the expanded rail
    overflows; only its bottom strip is plated so it never covers the link above. */
 const RAIL_CUE =
-  "absolute right-0 bottom-above z-rail-cue min-h-44 min-w-44 cursor-pointer items-end rounded-none border-0 bg-transparent bg-cue-plate pt-0 pr-0 pb-4 pl-12 font-mono text-13 leading-none tracking-140 whitespace-nowrap text-text-secondary uppercase transition-text-color duration-ledger ease-out hover:text-accent-text-small rail-collapsed:hidden!";
+  "absolute right-0 bottom-above z-rail-cue min-h-size-44 min-w-size-44 cursor-pointer items-end rounded-none border-0 bg-transparent bg-cue-plate pt-0 pr-0 pb-4 pl-12 font-mono text-13 leading-none tracking-140 whitespace-nowrap text-text-secondary uppercase transition-text-color duration-ledger ease-out hover:text-accent-text-small rail-collapsed:hidden!";
 const RAIL_TIME =
   "self-start border-0 border-t border-dotted border-border-subtle pt-8 font-mono text-13 text-text-secondary rail-collapsed:flex rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:leading-135 rail-short:self-center rail-short:border-t-0 rail-short:border-l rail-short:pt-0 rail-short:pl-8 rail-short:leading-none rail-short:whitespace-nowrap rail-short:rail-collapsed:leading-135";
 
@@ -83,7 +83,7 @@ const BAR =
 const BAR_NAV =
   "flex flex-nowrap gap-x-16 gap-y-2 font-mono text-13 whitespace-nowrap tablet:flex-none tablet:justify-start tablet:gap-x-28 tablet:pr-0 narrow:gap-x-8 narrow:tracking-neg-50 tiny:gap-x-4 tiny:text-12 tiny:tracking-neg-110";
 const BAR_LINK =
-  "-mr-12 inline-flex min-h-44 min-w-44 items-center gap-4 py-8 pr-12 no-underline tiny:gap-2";
+  "-mr-12 inline-flex min-h-size-44 min-w-size-44 items-center gap-4 py-8 pr-12 no-underline tiny:gap-2";
 
 function ThemeToggle({
   theme,
@@ -109,16 +109,16 @@ function ThemeToggle({
       onClick={onToggleTheme}
     >
       <span
-        className={`relative w-36 h-18 flex-none rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on${bar ? " max-phone:hidden" : ""}`}
+        className={`relative w-size-36 h-size-18 flex-none rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on${bar ? " max-phone:hidden" : ""}`}
         aria-hidden="true"
       >
         <span
-          className="absolute top-2 left-2 h-12 w-14 rounded-1 bg-toggle-knob shadow-knob-edge transition-knob duration-hover ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none"
+          className="absolute top-2 left-2 h-size-12 w-size-14 rounded-1 bg-toggle-knob shadow-knob-edge transition-knob duration-hover ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none"
           aria-hidden="true"
         />
       </span>
       <span
-        className={`min-w-toggle-label text-left ${bar ? LABEL_BAR : LABEL_RAIL}`}
+        className={`min-w-size-toggle-label text-left ${bar ? LABEL_BAR : LABEL_RAIL}`}
         aria-hidden="true"
       >
         <Typography preset="controlLabel" as="span">

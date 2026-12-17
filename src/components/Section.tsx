@@ -6,7 +6,7 @@ import { Typography } from "../components/Typography";
 const SECTION =
   "border-0 border-t border-solid border-border-subtle first:border-t-0";
 const SECTION_SPACING =
-  "scroll-mt-8 py-section-y max-rail:scroll-mt-16 max-phone:scroll-mt-36 print:py-32";
+  "scroll-mt-8 py-section-y max-rail:scroll-mt-16 max-phone:scroll-mt-anchor-offset print:py-32";
 
 type SectionProps = {
   id: string;

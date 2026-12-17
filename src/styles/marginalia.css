@@ -130,76 +130,95 @@
   --font-serif: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
 
-  /* Spacing & layout */
-  --spacing-section-y: 72px;
-  /* Spacing scale (px steps). DESIGN.md frontmatter mirrors it. */
+  /* Spacing: padding, margin, gap and offsets only (p-8, gap-12, left-2).
+     Width, height and track sizes are --size-* below; a spacing class never
+     reads a size token and a size class never reads a spacing token. */
   --spacing-0: 0px;
-  --spacing-1: 1px;
   --spacing-2: 2px;
-  --spacing-3: 3px;
   --spacing-4: 4px;
-  --spacing-5: 5px;
   --spacing-8: 8px;
-  --spacing-9: 9px;
   --spacing-12: 12px;
-  --spacing-14: 14px;
   --spacing-16: 16px;
-  --spacing-18: 18px;
   --spacing-20: 20px;
   --spacing-24: 24px;
   --spacing-28: 28px;
-  --spacing-30: 30px;
   --spacing-32: 32px;
-  --spacing-36: 36px;
   --spacing-40: 40px;
   --spacing-44: 44px;
   --spacing-48: 48px;
   --spacing-56: 56px;
   --spacing-64: 64px;
   --spacing-72: 72px;
-  --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
-  --spacing-content-max: 760px;
-  --spacing-rail-width: 180px;
-  --spacing-rail-width-collapsed: 64px;
+  /* Semantic spacing: one recurring layout decision, or an exact offset the
+     scale has no step for (hairline nudge, underline offsets, anchor offset). */
+  --spacing-section-y: 72px;
   --spacing-page-gap: 64px;
-  --spacing-page-max: 1100px;
-  /* Named sizes: one meaning each, built from the scale where it has the step. */
-  --spacing-portrait: 216px;
-  --spacing-portrait-compact: 184px;
-  --spacing-portrait-phone: 240px;
-  --spacing-entry-figure: 104px;
-  --spacing-entry-figure-phone: 92px;
-  --spacing-inventory-label: 212px;
+  --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
+  --spacing-hairline-nudge: 1px;
+  --spacing-link-offset: 3px;
+  --spacing-current-offset: 5px;
+  --spacing-anchor-offset: 36px;
   --spacing-icon-gap: 0.32em;
-  --spacing-toggle-label: 5ch;
-  --spacing-cue-plate: 26px;
-  --spacing-mark: 26px;
-  --spacing-mark-glyph: 29px;
   --spacing-above: calc(100% + var(--spacing-2));
-  --spacing-portrait-fit: min(var(--spacing-portrait), 100%);
-  --spacing-portrait-fit-phone: min(var(--spacing-portrait-phone), 66vw);
-  --spacing-entry-figure-fit: min(var(--spacing-entry-figure), 100%);
-  --spacing-entry-figure-fit-phone: min(var(--spacing-entry-figure-phone), 100%);
   /* Page frame: the reading column plus the rail sit centred; the rail is
-     fixed at the column's right edge. 63px is the desktop footer hairline. */
+     fixed at the column's right edge. */
   --spacing-page-margin: calc(
     (
-        100vw - var(--spacing-rail-width) - var(--spacing-page-gap) -
-          var(--spacing-content-max)
+        100vw - var(--size-rail-width) - var(--spacing-page-gap) -
+          var(--size-content-max)
       ) / 2
   );
   --spacing-rail-left: calc(
-    var(--spacing-page-margin) + var(--spacing-content-max) +
+    var(--spacing-page-margin) + var(--size-content-max) +
       var(--spacing-page-gap)
   );
-  --spacing-rail-height: calc(100dvh - 63px);
-  --spacing-page-bar-max: calc(var(--spacing-content-max) + var(--spacing-56));
-  --spacing-page-phone-max: calc(var(--spacing-content-max) + var(--spacing-40));
-  --spacing-content-inset: min(
-    var(--spacing-content-max),
-    calc(100% - var(--spacing-56))
+
+  /* Size: width, height, min and max of components, grid tracks, gradient
+     stops. Classes are w-size-<name>, h-size-<name>, min-w-size-<name>,
+     min-h-size-<name>, max-w-size-<name> (utilities.css). The numeric steps are
+     only the fixed geometry in use (touch targets, toggle plate, stack tile). */
+  --size-0: 0px;
+  --size-1: 1px;
+  --size-3: 3px;
+  --size-9: 9px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-18: 18px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-44: 44px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --size-content-max: 760px;
+  --size-rail-width: 180px;
+  --size-rail-width-collapsed: 64px;
+  --size-page-max: 1100px;
+  --size-portrait: 216px;
+  --size-portrait-compact: 184px;
+  --size-portrait-phone: 240px;
+  --size-entry-figure: 104px;
+  --size-entry-figure-phone: 92px;
+  --size-inventory-label: 212px;
+  --size-toggle-label: 5ch;
+  --size-cue-plate: 26px;
+  --size-mark: 26px;
+  --size-mark-glyph: 29px;
+  --size-portrait-fit: min(var(--size-portrait), 100%);
+  --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
+  --size-entry-figure-fit: min(var(--size-entry-figure), 100%);
+  --size-entry-figure-fit-phone: min(var(--size-entry-figure-phone), 100%);
+  /* 63px is the desktop footer hairline. */
+  --size-rail-height: calc(100dvh - 63px);
+  --size-page-bar-max: calc(var(--size-content-max) + var(--size-56));
+  --size-page-phone-max: calc(var(--size-content-max) + var(--size-40));
+  --size-content-inset: min(
+    var(--size-content-max),
+    calc(100% - var(--size-56))
   );
-  --spacing-content-inset-phone: calc(100% - var(--spacing-40));
+  --size-content-inset-phone: calc(100% - var(--size-40));
 
   /* Measure of running text */
   --container-measure: 36em;
@@ -263,8 +282,8 @@
   --opacity-mark-rest: 0.72;
   --opacity-mark-lift: 0.18;
   --outline-offset-focus: 2px;
-  --text-underline-offset-link: var(--spacing-3);
-  --text-underline-offset-current: var(--spacing-5);
+  --text-underline-offset-link: var(--spacing-link-offset);
+  --text-underline-offset-current: var(--spacing-current-offset);
   --underline-thickness-hairline: 1px;
   --underline-thickness-current: 2px;
   --vertical-align-icon: 0.12em;
@@ -278,18 +297,18 @@
   --grid-template-columns-fill: minmax(0, 1fr);
   --grid-template-columns-halves: 1fr 1fr;
   --grid-template-columns-thirds: repeat(3, minmax(0, 1fr));
-  --grid-template-columns-page: minmax(0, var(--spacing-content-max))
-    var(--spacing-rail-width);
-  --grid-template-columns-about: var(--spacing-portrait) minmax(0, 1fr);
-  --grid-template-columns-about-compact: var(--spacing-portrait-compact)
+  --grid-template-columns-page: minmax(0, var(--size-content-max))
+    var(--size-rail-width);
+  --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);
+  --grid-template-columns-about-compact: var(--size-portrait-compact)
     minmax(0, 1fr);
-  --grid-template-columns-entry-figure: var(--spacing-entry-figure) minmax(0, 1fr);
-  --grid-template-columns-entry-figure-phone: var(--spacing-entry-figure-phone)
+  --grid-template-columns-entry-figure: var(--size-entry-figure) minmax(0, 1fr);
+  --grid-template-columns-entry-figure-phone: var(--size-entry-figure-phone)
     minmax(0, 1fr);
-  --grid-template-columns-stack-link: var(--spacing-36) minmax(0, 1fr);
-  --grid-template-columns-stack-link-phone: var(--spacing-30) minmax(0, 1fr);
-  --grid-template-columns-inventory: var(--spacing-inventory-label) minmax(0, 1fr);
-  --grid-template-columns-book-row: auto minmax(var(--spacing-24), 1fr) auto;
+  --grid-template-columns-stack-link: var(--size-36) minmax(0, 1fr);
+  --grid-template-columns-stack-link-phone: var(--size-30) minmax(0, 1fr);
+  --grid-template-columns-inventory: var(--size-inventory-label) minmax(0, 1fr);
+  --grid-template-columns-book-row: auto minmax(var(--size-24), 1fr) auto;
   --grid-areas-about: "portrait copy";
   --grid-areas-about-phone: "heading" "copy" "portrait";
   --grid-areas-stack-phone: "mark name" "line line";
@@ -362,12 +381,12 @@
 /* Full 180px rail even at 1025px: the gap absorbs the compression. */
 @media (min-width: 1025px) and (max-width: 1100px) {
   :root {
-    --spacing-rail-width: 180px;
+    --size-rail-width: 180px;
     --spacing-page-gap: 28px;
   }
 }
 html[data-rail="collapsed"] {
-  --spacing-rail-width: var(--spacing-rail-width-collapsed);
+  --size-rail-width: var(--size-rail-width-collapsed);
 }
 @media (max-width: 640px) {
   :root {

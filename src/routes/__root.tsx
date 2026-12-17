@@ -99,7 +99,8 @@ function RootDocument({ children }: { children: React.ReactNode }) {
             so a stored dark theme recolours the browser chrome before
             first paint; the toggle keeps it in sync after that. */}
         <meta name="theme-color" content="#EDE6DA" />
-        {/* biome-ignore lint/security/noDangerouslySetInnerHtml: THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
+        {/* THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
+        {/* oxlint-disable-next-line react/no-danger */}
         <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
         <HeadContent />
       </head>

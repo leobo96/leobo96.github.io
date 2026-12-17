@@ -364,7 +364,7 @@ export function SiteHeader({
       setRailAtEnd(rail.scrollTop + rail.clientHeight >= rail.scrollHeight - 2);
     }
   };
-  // biome-ignore lint/correctness/useExhaustiveDependencies: syncRailEnd reads a ref and only sets state; the rail overflow must be re-measured whenever it expands or collapses.
+  // syncRailEnd reads a ref and only sets state; the rail overflow must be re-measured whenever it expands or collapses.
   useEffect(() => {
     syncRailEnd();
     window.addEventListener("resize", syncRailEnd);

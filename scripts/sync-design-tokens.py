@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Keep DESIGN.md frontmatter tokens in step with src/styles/marginalia.css.
+"""Keep DESIGN.md frontmatter tokens in step with the theme (package theme.css + src/styles/site.css).
 
-marginalia.css is the source of truth. This rewrites the value of each
+the theme is the source of truth. This rewrites the value of each
 `colors.light.*`, `colors.dark.*`, `spacing.*` and `size.*` line in the DESIGN.md
 frontmatter when the CSS custom property of the same name differs, and
 leaves comments and every other line alone. It also rebuilds the `scales:`
@@ -21,7 +21,8 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CSS = (ROOT / "src/styles/marginalia.css").read_text()
+# The theme is the shared package plus this site's own tokens; a later value wins.
+CSS = (ROOT / "node_modules/@leobo96/design-system/theme.css").read_text() + "\n" + (ROOT / "src/styles/site.css").read_text()
 LEGACY = (ROOT / "src/styles/base.css").read_text()
 MD_PATH = ROOT / "DESIGN.md"
 MD = MD_PATH.read_text()
@@ -39,10 +40,14 @@ def normalise(value: str) -> str:
 
 def top_level_block(selector: str) -> dict[str, str]:
     """Custom properties declared directly in the first `selector { ... }` block."""
-    start = CSS.index(selector + " {")
-    end = CSS.index("\n}", start)
     out = {}
-    for m in DECL.finditer(CSS[start:end]):
+    spans = []
+    pos = 0
+    while (start := CSS.find(selector + " {", pos)) != -1:
+        end = CSS.index("\n}", start)
+        spans.append(CSS[start:end])
+        pos = end
+    for m in (m for span in spans for m in DECL.finditer(span)):
         key = re.sub(r"^color-", "", m[1])
         key = re.sub(r"^spacing-(\d+)$", r"space-\1", key)
         key = re.sub(r"^spacing-([a-z][a-z0-9-]*)$", r"\1", key)
@@ -91,9 +96,9 @@ SCALE_GROUPS = [
         ],
     ),
 ]
-_theme = CSS[CSS.index("@theme static {") :]
-_theme = _theme[: _theme.index("\n}")]
-RAW = {m[1]: normalise(m[2]) for m in DECL.finditer(_theme)}
+RAW = {}
+for _blk in re.finditer(r"@theme static \{(.*?)\n\}", CSS, flags=re.S):
+    RAW.update({m[1]: normalise(m[2]) for m in DECL.finditer(_blk[1])})
 
 
 def scale_groups() -> list[tuple[str, list[tuple[str, str]]]]:
@@ -335,7 +340,7 @@ def undocumented_tokens() -> list[str]:
         documented = set(section_rows(_front, f"{group}:", 2))
         for name in RAW:
             if name.startswith(group + "-") and _doc_key(name) not in documented:
-                out.append(f"{group}.{_doc_key(name)}: in marginalia.css, missing from DESIGN.md {group}")
+                out.append(f"{group}.{_doc_key(name)}: in the theme, missing from DESIGN.md {group}")
     return out
 
 
@@ -382,7 +387,7 @@ def size_token_mixups() -> list[str]:
                     value = spacing[1]
                     if value.startswith("size-") or (value in SIZE_NAMES and value not in SPACING_NAMES):
                         bad.append(f"{f}:{line} {word}: spacing class on a size token")
-    for name in ("marginalia.css", "utilities.css", "base.css"):
+    for name in ("site.css", "base.css"):
         css = re.sub(r"/\*.*?\*/", "", (ROOT / "src/styles" / name).read_text(), flags=re.S)
         for m in SIZING_PROP.finditer(css):
             if "var(--spacing-" in m[1]:
@@ -407,9 +412,9 @@ if "--check" in sys.argv:
         print(f"R-size-tokens: {len(_mixups)} finding(s); sizing classes take --size-*, spacing classes take --spacing-*")
     if changes or _literals or _mixups:
         if changes:
-            print(f"DRIFT: {len(changes)} token(s) differ from marginalia.css")
+            print(f"DRIFT: {len(changes)} token(s) differ from the theme")
         sys.exit(1)
-    print("DESIGN.md tokens match marginalia.css")
+    print("DESIGN.md tokens match the theme")
 elif changes:
     MD_PATH.write_text(new)
     print(f"updated {len(changes)} token(s)")

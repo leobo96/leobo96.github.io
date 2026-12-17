@@ -1,0 +1,408 @@
+/* Site-only extensions to the shared Marginalia theme (@leobo96/design-system):
+   rail, hero, stack marks, page frame, type roles, grid tracks. Everything the
+   core defines is not repeated here; a later value here wins. */
+@custom-variant rail-collapsed (&:where([data-rail="collapsed"] *));
+/* Rail height steps on desktop, registered tall to short so a shorter step wins.
+   rail-short is the 760px step; tablet is the top bar between phone and rail. */
+@custom-variant rail-850 (@media (min-width: 1025px) and (max-height: 850px));
+@custom-variant rail-short (@media (min-width: 1025px) and (max-height: 760px));
+@custom-variant rail-640 (@media (min-width: 1025px) and (max-height: 640px));
+@custom-variant rail-479 (@media (min-width: 1025px) and (max-height: 479px));
+@custom-variant rail-438 (@media (min-width: 1025px) and (max-height: 438px));
+/* Named width steps that the breakpoint variants cannot say. rail-compact is the
+   1025-1100px range where the rail keeps its width and the page gap shrinks. */
+@custom-variant rail-compact (@media (min-width: 1025px) and (max-width: 1100px));
+@custom-variant hero-stacked (@media (max-width: 522px));
+@custom-variant inventory-compact (@media (max-width: 819px));
+/* Structural variants: label spans, and direct children by position. */
+@custom-variant heading-inside (& .section-heading);
+@custom-variant child-span (& > span);
+@custom-variant first-span (& > span:first-child);
+@custom-variant last-span (& > span:last-child);
+@custom-variant child-2 (& > :nth-child(2));
+@custom-variant child-3 (& > :nth-child(3));
+@custom-variant child-4 (& > :nth-child(4));
+@custom-variant child-5 (& > :nth-child(5));
+/* --- Tokens: light (base) ------------------------------------------------- */
+@theme static {
+  /* Nothing from Tailwind's default theme survives: every class resolves to a
+     token below (or in type.css, motion.css) or to a named @utility in utilities.css. */
+
+  /* Breakpoints: max-rail is the top-bar layout (<=1024px), max-phone <=640px. */
+  --breakpoint-rail: 1025px;
+
+  /* Borders & focus */
+  --color-mark-tile: oklch(0 0 0 / 0.045);
+  --color-mark-ring: oklch(0 0 0 / 0.06);
+
+  /* Mixed tones: secondary or on-dark ink thinned toward the page. Dark remaps
+     the underlying ink, so only the portrait hairline needs its own dark step. */
+  --color-border-portrait: color-mix(
+    in oklch,
+    var(--color-text-secondary) 24%,
+    transparent
+  );
+  --color-border-dots: color-mix(
+    in oklch,
+    var(--color-text-secondary) 30%,
+    transparent
+  );
+  --color-scrollbar-thumb: color-mix(
+    in oklch,
+    var(--color-text-secondary) 45%,
+    transparent
+  );
+
+  /* Theme toggle (review-90, state review85 V07): a marginalia
+     plate, not an iOS pill — hairline rectangle, square knob, the
+     state word always beside it. The knob itself now says the
+     state: hollow paper square in light (an ink-filled square
+     read as "dark"), Turchese Vivo filled in dark; the plate
+     itself never fills with accent. */
+
+  /* Spacing: padding, margin, gap and offsets only (p-8, gap-12, left-2).
+     Width, height and track sizes are --size-* below; a spacing class never
+     reads a size token and a size class never reads a spacing token. */
+  /* Semantic spacing: one recurring layout decision, or an exact offset the
+     scale has no step for (hairline nudge, underline offsets, anchor offset). */
+  --spacing-page-gap: 64px;
+  --spacing-rail-stack: clamp(var(--spacing-32), 5vh, var(--spacing-56));
+  /* Page frame: the reading column plus the rail sit centred; the rail is
+     fixed at the column's right edge. */
+  --spacing-page-margin: calc(
+    (
+        100vw - var(--size-rail-width) - var(--spacing-page-gap) -
+          var(--size-content-max)
+      ) / 2
+  );
+  --spacing-rail-left: calc(
+    var(--spacing-page-margin) + var(--size-content-max) +
+      var(--spacing-page-gap)
+  );
+
+  /* Size: width, height, min and max of components, grid tracks, gradient
+     stops. Classes are w-size-<name>, h-size-<name>, min-w-size-<name>,
+     min-h-size-<name>, max-w-size-<name> (utilities.css). The numeric steps are
+     only the fixed geometry in use (touch targets, toggle plate, stack tile). */
+  --size-content-max: 760px;
+  --size-rail-width: 180px;
+  --size-rail-width-collapsed: 64px;
+  --size-page-max: 1100px;
+  --size-portrait: 216px;
+  --size-portrait-compact: 184px;
+  --size-portrait-phone: 240px;
+  --size-entry-figure: 104px;
+  --size-entry-figure-phone: 92px;
+  --size-inventory-label: 212px;
+  --size-toggle-label: 5ch;
+  --size-cue-plate: 26px;
+  --size-mark: 26px;
+  --size-mark-glyph: 29px;
+  --size-portrait-fit: min(var(--size-portrait), 100%);
+  --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
+  --size-entry-figure-fit: min(var(--size-entry-figure), 100%);
+  --size-entry-figure-fit-phone: min(var(--size-entry-figure-phone), 100%);
+  /* 63px is the desktop footer hairline. */
+  --size-rail-height: calc(100dvh - 63px);
+  --size-page-bar-max: calc(var(--size-content-max) + var(--size-56));
+  --size-page-phone-max: calc(var(--size-content-max) + var(--size-40));
+  --size-content-inset: min(
+    var(--size-content-max),
+    calc(100% - var(--size-56))
+  );
+  --size-content-inset-phone: calc(100% - var(--size-40));
+
+  /* Type scale (size only; roles are --text-<role> in type.css), line height in
+     hundredths, tracking in thousandths of an em ("neg" is negative). */
+
+  /* Shape and depth */
+  --aspect-portrait: 3 / 4;
+  --aspect-entry-figure: 184 / 276;
+  --z-index-rail-foot: 2;
+  --z-index-rail-cue: 3;
+  --z-index-rail: 40;
+  --z-index-bar: 50;
+  --z-index-footer: 60;
+  --opacity-mark-muted: 0.82;
+  --opacity-mark-rest: 0.72;
+  --opacity-mark-lift: 0.18;
+  --text-gap-icon: 0.32em;
+  --scale-mark: 0.85;
+  --scale-mark-compact: 0.72;
+
+  /* Grid tracks and areas */
+  --grid-template-columns-page: minmax(0, var(--size-content-max))
+    var(--size-rail-width);
+  --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);
+  --grid-template-columns-about-compact: var(--size-portrait-compact)
+    minmax(0, 1fr);
+  --grid-template-columns-entry-figure: var(--size-entry-figure) minmax(0, 1fr);
+  --grid-template-columns-entry-figure-phone: var(--size-entry-figure-phone)
+    minmax(0, 1fr);
+  --grid-template-columns-stack-link: var(--size-36) minmax(0, 1fr);
+  --grid-template-columns-stack-link-phone: var(--size-30) minmax(0, 1fr);
+  --grid-template-columns-inventory: var(--size-inventory-label) minmax(0, 1fr);
+  --grid-template-columns-book-row: auto minmax(var(--size-24), 1fr) auto;
+  --grid-areas-about: "portrait copy";
+  --grid-areas-about-phone: "heading" "copy" "portrait";
+  --grid-areas-stack-phone: "mark name" "line line";
+
+  /* Motion */
+  --transition-duration-rail: 280ms;
+  --transition-property-nudge: transform;
+  --transition-property-rail-box: width, left;
+}
+/* --- Tokens: dark (full remap, accents desaturated ~20%) ------------------ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* On dark the accent is turquoise (5.07:1 on Carbone); blue #276A9E as
+     small text on dark fails, so every blue-text role remaps to turquoise. */
+
+  --color-border-portrait: color-mix(
+    in oklch,
+    var(--color-text-secondary) 36%,
+    transparent
+  );
+  --color-mark-tile: oklch(1 0 0 / 0.06);
+  --color-mark-ring: oklch(1 0 0 / 0.1);
+
+  /* Toggle plate hairline lightens so its edge survives on Carbone;
+     the turquoise knob is inherited from light. */
+}
+/* --- Layout variables that follow the viewport and the rail state --------- */
+/* Full 180px rail even at 1025px: the gap absorbs the compression. */
+@media (min-width: 1025px) and (max-width: 1100px) {
+  :root {
+    --size-rail-width: 180px;
+    --spacing-page-gap: 28px;
+  }
+}
+html[data-rail="collapsed"] {
+  --size-rail-width: var(--size-rail-width-collapsed);
+}
+/* Typography role tokens: size, line-height, tracking and weight per role.
+   Family and colour come from the font-* and text-* tokens in marginalia.css;
+   src/components/Typography.tsx maps each role to its utilities. */
+@theme static {
+  --text-name: clamp(44px, 6vw, 64px);
+  --text-name--line-height: 1.05;
+  --text-name--letter-spacing: -0.015em;
+  --text-name--font-weight: 600;
+  --text-jobTitle: clamp(21px, 2.6vw, 26px);
+  --text-jobTitle--line-height: 1.3;
+  --text-jobTitle--font-weight: 600;
+  --text-heroLine: 20px;
+  --text-heroLine--line-height: 1.55;
+  --text-heroLine--font-weight: 400;
+  --text-stackName: 14px;
+  --text-stackName--line-height: 1.65;
+  --text-stackName--letter-spacing: 0.04em;
+  --text-stackName--font-weight: 400;
+  --text-inventoryTitle: 20px;
+  --text-inventoryTitle--line-height: 1.3;
+  --text-inventoryTitle--font-weight: 400;
+  --text-inventoryTool: 13px;
+  --text-inventoryTool--line-height: 1.35;
+  --text-inventoryTool--font-weight: 400;
+  --text-bookTitle: 20px;
+  --text-bookTitle--line-height: 1.3;
+  --text-bookTitle--font-weight: 400;
+  --text-bookMeta: 13px;
+  --text-bookMeta--line-height: 1.5;
+  --text-bookMeta--font-weight: 400;
+  --text-railHeading: 13px;
+  --text-railHeading--line-height: 1.5;
+  --text-railHeading--letter-spacing: 0.14em;
+  --text-railHeading--font-weight: 700;
+  --text-clockLabel: 13px;
+  --text-clockLabel--font-weight: 400;
+  --text-clockTime: 13px;
+  --text-clockTime--font-weight: 600;
+  --text-signatureMark: 24px;
+  --text-signatureMark--line-height: 1.1;
+  --text-signatureMark--font-weight: 600;
+  --text-signatureNote: 16px;
+  --text-signatureNote--line-height: 1.3;
+  --text-signatureNote--font-weight: 400;
+  --text-railMark: 28px;
+  --text-railMark--line-height: 1.1;
+  --text-railMark--font-weight: 600;
+  --text-railNote: 16px;
+  --text-railNote--line-height: 1.3;
+  --text-railNote--font-weight: 400;
+  --text-heroLine-phone: 19px;
+  --text-heroLine-phone--letter-spacing: -0.005em;
+  --text-stackName-phone: 13px;
+  --text-stackName-phone--letter-spacing: 0.01em;
+}
+/* Motion tokens and the scroll-reveal state. Keyframes live here; utilities apply
+   them (animate-hero-rise, animate-rule-draw). */
+@theme static {
+  --animate-hero-rise: hero-rise 500ms var(--ease-out) both;
+
+  /* Opacity floor 0.4 (round-4 review): the entrance is a settle,
+     never a fade from invisible. */
+  @keyframes hero-rise {
+    from {
+      opacity: 0.4;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes rule-draw {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: scaleX(1);
+    }
+  }
+}
+/* Hairline scroll reveal, once. Visible by default: JS adds .reveal
+   only to rows strictly below the viewport, with anchor and timeout
+   fallbacks that reveal everything (see App.tsx). */
+.reveal {
+  /* Low-risk floor (review-90): a row below the viewport is barely
+     dimmed, never invisible — if the observer never fires, the
+     page still reads complete. */
+  opacity: 0.6;
+  transform: translateY(4px);
+}
+.reveal.revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 450ms var(--ease-out),
+    transform 450ms var(--ease-out),
+    border-top-color 450ms var(--ease-out);
+}
+@media (prefers-reduced-motion: reduce), print {
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}
+/* Named utilities for what the theme has no namespace for: grid areas, filters,
+   transforms, clip-path, scrollbars, component-local custom properties. They use
+   theme tokens where a value exists there. Named by meaning, never by value.
+   @utility output sits in the utilities layer, so it only ever declares through
+   a class; unlayered token-file CSS still declares variables only. */
+/* Same family as font:inherit; text-inherit is a colour in Tailwind. */
+/* Theme namespaces Tailwind has no utility for: the token name is the class suffix. */
+@utility area-* {
+  grid-area: --value("portrait", "copy", "heading", "line", "mark", "name");
+}
+@utility areas-* {
+  grid-template-areas: --value(--grid-areas-*);
+}
+/* Gap before the external-link arrow: em-relative, so it belongs to type. */
+@utility icon-lead {
+  margin-left: var(--text-gap-icon);
+}
+/* Hover and focus nudges (transform, so the transition stays on `transform`). */
+@utility nudge-entry {
+  transform: translateX(var(--spacing-4));
+}
+@utility nudge-stack {
+  transform: translateX(var(--spacing-2));
+}
+@utility raise-chevron {
+  transform: translateY(calc(var(--spacing-2) * -1));
+}
+@utility raise-dots {
+  transform: translateY(calc(var(--spacing-4) * -1));
+}
+/* Sizing: the --size-* group. Tailwind has no --size namespace, so these root
+   names are distinct from the built-in w-*, h-* and friends (which read
+   --spacing-*): w-size-portrait-fit, min-h-size-44. A spacing class cannot
+   resolve a size token and the reverse; scripts/sync-design-tokens.py checks it. */
+/* Visually hidden until focused (skip link). */
+/* The toggle's phone knob: a small square before the label. Its box and gap are
+   layout of a pseudo-element, which no prop reaches; its colour is look. */
+@utility knob-lead {
+  &::before {
+    display: inline-block;
+    height: var(--size-9);
+    margin-right: var(--spacing-8);
+    width: var(--size-9);
+  }
+}
+@utility knob-lead-tight {
+  &::before {
+    margin-right: var(--spacing-4);
+  }
+}
+/* Rail scrollbar on a short viewport. */
+@utility scrollbar-rail {
+  scrollbar-color: var(--color-scrollbar-thumb) transparent;
+  scrollbar-width: thin;
+}
+/* Rail overflow cue: a page-coloured plate under the label, clear above it. */
+@utility bg-cue-plate {
+  background-image: linear-gradient(
+    to top,
+    var(--color-surface-page) 0,
+    var(--color-surface-page) var(--size-cue-plate),
+    transparent var(--size-cue-plate)
+  );
+}
+/* Photographs and marks: monochrome or toned by filter, per theme. */
+@utility filter-logo-mono {
+  filter: grayscale(1) contrast(1.05);
+}
+@utility filter-cover {
+  filter: saturate(0.55) sepia(0.16) contrast(0.97) brightness(0.995);
+}
+@utility filter-cover-dark {
+  filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
+}
+@utility filter-portrait-dark {
+  filter: brightness(0.94) saturate(1.04) contrast(1.01);
+}
+@utility filter-mark {
+  filter: grayscale(1) contrast(1.08) brightness(var(--mark-bright, 0.85));
+}
+@utility filter-mark-dark {
+  filter: grayscale(1) invert(var(--mark-invert, 0.8))
+    brightness(var(--mark-bright-dark, 0.95));
+}
+/* Stack marks: --mark-h, --mark-w, --mark-scale, --mark-opacity(-dark) are set
+   per mark on the element, so these read them where they are used. */
+@utility mark-size {
+  height: calc(var(--mark-h, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
+  width: calc(var(--mark-w, var(--size-mark)) * var(--mark-scale, var(--scale-mark)));
+}
+@utility mark-scale-compact {
+  --mark-scale: var(--scale-mark-compact);
+}
+@utility mark-glyph {
+  & svg {
+    height: calc(var(--size-mark-glyph) * var(--mark-scale, 1));
+    width: calc(var(--size-mark-glyph) * var(--mark-scale, 1));
+  }
+}
+@utility opacity-mark {
+  opacity: var(--mark-opacity, var(--opacity-mark-rest));
+}
+@utility opacity-mark-lit {
+  opacity: min(
+    1,
+    calc(var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift))
+  );
+}
+@utility opacity-mark-dark {
+  opacity: var(--mark-opacity-dark, var(--opacity-mark-rest));
+}
+@utility opacity-mark-dark-lit {
+  opacity: min(
+    1,
+    calc(
+      var(--mark-opacity-dark, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
+    )
+  );
+}

@@ -315,10 +315,10 @@ scales:
     mark-rest: "0.72"
     mark-lift: "0.18"
   scale:
-    mark: "0.85"
-    mark-compact: "0.72"
     lift: "1.05"
     zoom: "1.04"
+    mark: "0.85"
+    mark-compact: "0.72"
   outline-offset:
     focus: "2px"
   underline-offset:
@@ -336,7 +336,6 @@ scales:
     rail: "280ms"
   transition-property:
     link: "color, background-color, border-color, text-decoration-color"
-    nudge: "transform"
     border-color: "border-color"
     border-top-color: "border-top-color"
     text-color: "color"
@@ -344,6 +343,7 @@ scales:
     fade-move: "opacity, transform"
     move-color: "transform, color"
     knob: "translate, background-color, box-shadow"
+    nudge: "transform"
     rail-box: "width, left"
   animation-delay:
     step-1: "40ms"
@@ -368,13 +368,13 @@ scales:
     about-phone: "\"heading\" \"copy\" \"portrait\""
     stack-phone: "\"mark name\" \"line line\""
   mixed-colours:
-    border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
-    border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
     border-hover: "color-mix(in oklch, var(--color-text-secondary) 42%, transparent)"
     border-on-dark-strong: "color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)"
     text-on-dark-muted: "color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)"
     text-on-dark-soft: "color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)"
     text-footer-note: "color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))"
+    border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
+    border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
     scrollbar-thumb: "color-mix(in oklch, var(--color-text-secondary) 45%, transparent)"
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
@@ -809,10 +809,10 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | opacity | `mark-muted` | `0.82` |
 | opacity | `mark-rest` | `0.72` |
 | opacity | `mark-lift` | `0.18` |
-| scale | `mark` | `0.85` |
-| scale | `mark-compact` | `0.72` |
 | scale | `lift` | `1.05` |
 | scale | `zoom` | `1.04` |
+| scale | `mark` | `0.85` |
+| scale | `mark-compact` | `0.72` |
 | outline-offset | `focus` | `2px` |
 | underline-offset | `link` | `var(--spacing-4)` |
 | underline-offset | `current` | `var(--spacing-4)` |
@@ -824,7 +824,6 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | duration | `ledger` | `180ms` |
 | duration | `rail` | `280ms` |
 | transition-property | `link` | `color, background-color, border-color, text-decoration-color` |
-| transition-property | `nudge` | `transform` |
 | transition-property | `border-color` | `border-color` |
 | transition-property | `border-top-color` | `border-top-color` |
 | transition-property | `text-color` | `color` |
@@ -832,6 +831,7 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | transition-property | `fade-move` | `opacity, transform` |
 | transition-property | `move-color` | `transform, color` |
 | transition-property | `knob` | `translate, background-color, box-shadow` |
+| transition-property | `nudge` | `transform` |
 | transition-property | `rail-box` | `width, left` |
 | animation-delay | `step-1` | `40ms` |
 | animation-delay | `step-2` | `80ms` |
@@ -852,13 +852,13 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | grid-areas | `about` | `"portrait copy"` |
 | grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
 | grid-areas | `stack-phone` | `"mark name" "line line"` |
-| mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
-| mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
 | mixed-colours | `border-hover` | `color-mix(in oklch, var(--color-text-secondary) 42%, transparent)` |
 | mixed-colours | `border-on-dark-strong` | `color-mix(in oklch, var(--color-text-on-dark) 36%, transparent)` |
 | mixed-colours | `text-on-dark-muted` | `color-mix(in oklch, var(--color-text-on-dark) 78%, transparent)` |
 | mixed-colours | `text-on-dark-soft` | `color-mix(in oklch, var(--color-text-on-dark) 82%, transparent)` |
 | mixed-colours | `text-footer-note` | `color-mix(in oklch, var(--color-text-primary) 90%, var(--color-text-secondary))` |
+| mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
+| mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
 | mixed-colours | `scrollbar-thumb` | `color-mix(in oklch, var(--color-text-secondary) 45%, transparent)` |
 <!-- /design:scales -->
 

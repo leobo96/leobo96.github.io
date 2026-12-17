@@ -4,7 +4,7 @@
 Fails on any Tailwind arbitrary value or variant (`text-[13px]`, `[grid-area:x]`,
 `[&>span]:underline`, `max-w-[34em]`, `bg-black/[0.04]`) inside a string or
 template literal in src/**/*.ts(x). Add a token to `@theme static` in
-src/styles/marginalia.css or a named `@utility` in src/styles/utilities.css
+src/styles/site.css (or the shared design-system theme) or a named `@utility` in src/styles/site.css
 instead. Array syntax, generics and selectors such as `meta[name="x"]` sit
 outside class strings or are not preceded by `-`, `:`, `/` or a space, so they pass.
 

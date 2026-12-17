@@ -1,6 +1,6 @@
 /* ------------------------------------------------------------------ */
 /*  Typography roles. Each role maps to utilities built on the         */
-/*  `--text-<role>` tokens in src/styles/type.css.                     */
+/*  `--text-<role>` tokens in src/styles/site.css.                     */
 /*  Call sites pass a role and (optionally) the tag; they never pass   */
 /*  size, weight or colour. A new look is a new role, not an override. */
 /* ------------------------------------------------------------------ */

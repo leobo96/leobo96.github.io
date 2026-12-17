@@ -1,17 +1,46 @@
 import type { ReactNode } from "react";
-import { Typography } from "../components/Typography";
+import { tv, type VariantProps } from "tailwind-variants/lite";
+import { Typography } from "./Typography";
 
-/* Hairline above every section but the first. `className` replaces the default
-   spacing and anchor offsets whole, so two utilities never compete for one property. */
-const SECTION =
-  "border-0 border-t border-solid border-border-subtle first:border-t-0";
-const SECTION_SPACING =
-  "scroll-mt-8 py-[var(--space-section-y)] max-rail:scroll-mt-16 max-phone:scroll-mt-[36px] print:py-32";
+/* One section: the anchor (`section`, carrying the id, the scroll margin and the
+   aria label), the hairline rule above it, and the padded body. Each is its own
+   element so no class string mixes layout and look. `rhythm` is the section's
+   vertical spacing and anchor offset: the default, or the one About, Notes and
+   Letture each keep. Lite entry: no conflict merging. */
+const section = tv({
+  slots: {
+    anchor: "",
+    rule: "border-0 border-t border-solid border-border-subtle",
+    body: "",
+  },
+  variants: {
+    rhythm: {
+      default: {
+        anchor: "scroll-mt-8 max-phone:scroll-mt-40 max-rail:scroll-mt-16",
+        body: "py-section-y print:py-32",
+      },
+      about: {
+        anchor: "scroll-mt-16 max-phone:scroll-mt-40 max-rail:scroll-mt-24",
+        body: "py-64 max-phone:py-48",
+      },
+      notes: {
+        anchor: "scroll-mt-24 max-phone:scroll-mt-40 max-rail:scroll-mt-32",
+        body: "py-56 max-phone:py-44",
+      },
+      letture: {
+        anchor: "scroll-mt-24 max-phone:scroll-mt-40 max-rail:scroll-mt-32",
+        body: "pt-56 pb-28 max-phone:pt-44",
+      },
+    },
+  },
+  defaultVariants: { rhythm: "default" },
+});
 
-type SectionProps = {
+export type SectionRhythm = VariantProps<typeof section>["rhythm"];
+
+type SectionProps = VariantProps<typeof section> & {
   id: string;
   heading: string;
-  className?: string;
   children: ReactNode | ((heading: ReactNode) => ReactNode);
 };
 
@@ -22,32 +51,32 @@ type SectionProps = {
  * numbering was decoration. Group/category labels inside stay mono
  * and secondary; entry titles sit below the heading at 24px.
  */
-export function Section({ id, heading, className, children }: SectionProps) {
+export function Section({ id, heading, rhythm, children }: SectionProps) {
+  const { anchor, rule, body } = section({ rhythm });
   const headingNode = (
-    <h2
-      id={`${id}-heading`}
-      className="section-heading mb-28 font-serif text-sectionHeading text-text-primary"
-    >
-      <Typography preset="sectionHeading" as="span">
-        {heading}
+    <div className="mb-28 section-heading">
+      <Typography as="h2" preset="sectionHeadingBlock" id={`${id}-heading`}>
+        <Typography preset="sectionHeading" as="span">
+          {heading}
+        </Typography>
       </Typography>
-    </h2>
+    </div>
   );
 
   return (
-    <section
-      id={id}
-      className={`${SECTION} ${className ?? SECTION_SPACING}`}
-      aria-labelledby={`${id}-heading`}
-    >
-      {typeof children === "function" ? (
-        children(headingNode)
-      ) : (
-        <>
-          {headingNode}
-          {children}
-        </>
-      )}
+    <section id={id} className={anchor()} aria-labelledby={`${id}-heading`}>
+      <div className={rule()}>
+        <div className={body()}>
+          {typeof children === "function" ? (
+            children(headingNode)
+          ) : (
+            <>
+              {headingNode}
+              {children}
+            </>
+          )}
+        </div>
+      </div>
     </section>
   );
 }

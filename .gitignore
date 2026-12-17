@@ -3,3 +3,18 @@ node_modules
 /build
 /dist
 .vite
+
+# Prerender output copied to the repo root for GitHub Pages (see vite.config.ts)
+/index.html
+/assets
+/stack
+/leonardo.jpg
+/cinema-milano.webp
+/plannix-logo.webp
+/cinema-milano-logo.webp
+/96-toolkit-logo.svg
+/plannix-tile.webp
+/cinema-tile.webp
+/favicon.svg
+/apple-touch-icon.png
+/og.png

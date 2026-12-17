@@ -10,24 +10,33 @@
     "generate-routes": "vite build",
     "build": "vite build",
     "typecheck": "tsc --noEmit",
-    "lint": "npm run design:check && biome check src",
+    "lint": "npm run design:check && npm run check:arbitrary && npm run check:layout && npm run check:classname && npm run check:variants && oxlint --report-unused-disable-directives && npm run format:check",
     "preview": "vite preview",
     "design:sync": "python3 scripts/sync-design-tokens.py",
-    "design:check": "python3 scripts/sync-design-tokens.py --check"
+    "design:check": "python3 scripts/sync-design-tokens.py --check",
+    "check:arbitrary": "python3 scripts/check-no-arbitrary-values.py",
+    "check:layout": "python3 scripts/check-layout-look-split.py",
+    "check:classname": "python3 scripts/check-no-component-classname.py",
+    "check:variants": "python3 scripts/check-variant-names.py",
+    "format": "oxfmt src",
+    "format:check": "oxfmt --check src"
   },
   "dependencies": {
+    "@leobo96/design-system": "github:leobo96/design-system#v0.2.0",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "react": "^19.2.0",
-    "react-dom": "^19.2.0"
+    "react-dom": "^19.2.0",
+    "tailwind-variants": "4.1.0"
   },
   "devDependencies": {
-    "@biomejs/biome": "^2.0.0",
     "@tailwindcss/vite": "^4.3.5",
     "@types/node": "^22.10.2",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^6.0.1",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
     "tailwindcss": "^4.3.5",
     "typescript": "^6.0.2",
     "vite": "^8.0.0"

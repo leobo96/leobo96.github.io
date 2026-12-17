@@ -1,8 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { EXT_ICON } from "./components/extIcon";
+import { cx } from "tailwind-variants/lite";
+import { EXTERNAL_LINK } from "./components/ExternalLink";
+import { ExtIcon } from "./components/ExtIcon";
 import { MilanTime } from "./components/MilanTime";
+import { SignatureRule } from "./components/SignatureRule";
 import { SiteHeader } from "./components/SiteHeader";
-import { SIGNATURE_RULE } from "./components/signatureRule";
+import { Typography, typeRole } from "./components/Typography";
 import type { NavId } from "./hooks/useContent";
 import { useContent } from "./hooks/useContent";
 import { useRail } from "./rail";
@@ -19,11 +22,17 @@ export default Home;
  * Page container: owns the theme, the scroll-spy active section and the
  * section order. Presentational sections receive no props (static content).
  */
-/* Visually hidden until focus; then an in-flow strip whose box is the reading column
-   itself (same left edge and measure as main, in both rail states), so the focus
-   ring frames the column it skips to. Under the top bar it centres at the column width. */
-const SKIP_LINK =
-  "absolute h-[1px] w-[1px] overflow-hidden whitespace-nowrap [clip-path:inset(50%)] focus:relative focus:mt-8 focus:flex focus:h-auto focus:min-h-44 focus:w-[var(--content-max)] focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:ml-[calc((100vw-var(--rail-width)-var(--page-gap)-var(--content-max))/2)] focus:font-mono focus:text-[13px] focus:leading-[1.2] focus:tracking-[0.08em] focus:text-text-primary focus:uppercase focus:underline focus:decoration-accent-primary focus:decoration-1 focus:underline-offset-[3px] focus:outline-offset-2 focus:[clip-path:none] focus:max-rail:mx-auto focus:max-rail:w-[min(var(--content-max),calc(100%-56px))] focus:max-phone:w-[calc(100%-40px)] print:hidden!";
+/* The page and the footer's inner row share one grid: reading column plus rail.
+   The page's own grid also transitions its columns when the rail collapses. */
+const PAGE_GRID =
+  "mx-auto grid max-w-size-page-max grid-cols-page justify-center gap-page-gap px-28 max-rail:block max-rail:max-w-size-page-bar-max max-phone:max-w-size-page-phone-max max-phone:px-20 rail-compact:px-24 print:block";
+const PAGE_GRID_TRANSITION = "transition-grid-columns duration-rail ease-out";
+/* The footer: the sticky stack position, the plate and hairline, then the padded
+   body that carries the footer text role. */
+const FOOTER_PLACE = "relative z-footer";
+const FOOTER_LOOK =
+  "border-t border-border-subtle bg-surface-page max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-border-on-dark-strong rail:dark:bg-surface-dark print:bg-transparent";
+const FOOTER_BODY = "py-16 max-rail:pt-28 max-rail:pb-32";
 
 function Home() {
   const {
@@ -114,7 +123,7 @@ function Home() {
       if (heading && heading.getBoundingClientRect().top <= band) current = id;
     }
     setActiveId(current);
-  }, []);
+  }, [NAV_ITEMS]);
 
   // Release + recompute from the real position: after a manual
   // takeover, a jump, or the anchor scroll settling, the marked
@@ -241,7 +250,7 @@ function Home() {
       window.removeEventListener("pointerdown", onGesture);
       window.removeEventListener("keydown", onGesture);
     };
-  }, [computeActive, releaseLock, armLockSettle]);
+  }, [computeActive, releaseLock, armLockSettle, NAV_ITEMS]);
 
   // Hairline scroll reveal, once only — visible by default
   // (adversarial review 12 Dec 2026: at rest in dark, below-fold rows
@@ -261,9 +270,9 @@ function Home() {
       (el) => el.getBoundingClientRect().top > window.innerHeight,
     );
     if (below.length === 0) return;
-    below.forEach((el) => el.classList.add("reveal"));
+    for (const el of below) el.classList.add("reveal");
     const revealAll = () => {
-      below.forEach((el) => el.classList.add("revealed"));
+      for (const el of below) el.classList.add("revealed");
       observer.disconnect();
     };
     const observer = new IntersectionObserver(
@@ -279,7 +288,7 @@ function Home() {
       // the dimmed state is a settle, never a wait (review-90).
       { threshold: 0, rootMargin: "0px 0px 12% 0px" },
     );
-    below.forEach((el) => observer.observe(el));
+    for (const el of below) observer.observe(el);
     const fallback = window.setTimeout(revealAll, 2000);
     window.addEventListener("hashchange", revealAll);
     return () => {
@@ -325,10 +334,23 @@ function Home() {
 
   return (
     <>
-      <a className={SKIP_LINK} href="#main">
+      {/* Visually hidden until focus; then an in-flow strip whose box is the reading column
+          itself (same left edge and measure as main, in both rail states), so the focus
+          ring frames the column it skips to. Under the top bar it centres at the column
+          width. The focus state drives its layout and its look together, so one element
+          carries both: the `skip-link` exception of R-layout-look-split. */}
+      <a
+        // layout-look-exception: skip-link
+        className={cx(
+          "absolute h-size-1 w-size-1 overflow-hidden clip-hidden print:hidden! focus:relative focus:mt-8 focus:ml-page-margin focus:flex focus:h-auto focus:min-h-size-44 focus:w-size-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-size-content-inset focus:max-phone:w-size-content-inset-phone",
+          typeRole("skipLink"),
+        )}
+        href="#main"
+      >
         Skip to main content
       </a>
-      <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 transition-[grid-template-columns] duration-[var(--duration-rail)] ease-out rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
+      {/* layout-look-exception: page-grid-transition */}
+      <div className={cx(PAGE_GRID, PAGE_GRID_TRANSITION)}>
         <SiteHeader
           activeId={activeId}
           topbar={topbar}
@@ -346,7 +368,7 @@ function Home() {
         <main
           id="main"
           tabIndex={-1}
-          className="col-start-1 min-w-0 pb-16 max-rail:mx-auto max-rail:max-w-[var(--content-max)]"
+          className="col-start-1 min-w-size-0 pb-16 max-rail:mx-auto max-rail:max-w-size-content-max"
         >
           <Hero />
           <About />
@@ -361,57 +383,65 @@ function Home() {
             intro={NOTES_INTRO}
             entries={NOTES}
             compact
-            className="scroll-mt-24 py-56 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:py-44"
+            rhythm="notes"
           />
           <Stack />
           <Letture />
         </main>
       </div>
-      <footer className="relative z-[60] border-t border-border-subtle bg-surface-page py-16 text-left text-text-secondary max-rail:border-border-on-dark max-rail:bg-surface-dark max-rail:pt-28 max-rail:pb-32 max-rail:text-text-on-dark max-rail:**:focus-visible:outline-focus-ring-on-dark rail:dark:border-[color-mix(in_oklch,var(--color-text-on-dark)_36%,transparent)] rail:dark:bg-surface-dark print:bg-transparent print:text-text-secondary">
-        {/* Aligned to the reading column, not centred. Desktop
-            (review-90): hairline + colophon on the page surface —
-            no slab, no signature fragment, contacts stay in the
-            rail's Elsewhere. At <=1024px the slab returns with the
-            full LB signature (same stacked form as everywhere)
-            above the contacts. Sits above the fixed rail, whose
-            height reserves this footer (z-60). */}
-        <div className="mx-auto grid max-w-[1100px] grid-cols-[minmax(0,var(--content-max))_var(--rail-width)] justify-center gap-[var(--page-gap)] px-28 rail:[@media(max-width:1100px)]:px-24 max-rail:block max-rail:max-w-[calc(var(--content-max)+56px)] max-phone:max-w-[calc(var(--content-max)+40px)] max-phone:px-20 print:block">
-          <div className="col-start-1 min-w-0">
-            <p
-              className="mb-12 flex flex-col items-start rail:hidden print:flex"
-              aria-hidden="true"
-            >
-              <span className="font-serif text-[24px] leading-[1.1] font-semibold text-text-on-dark print:text-text-primary">
-                {SIGNATURE.mark}
-              </span>
-              <span className={`${SIGNATURE_RULE} mt-8`} />
-              <span className="mt-4 font-serif text-[16px] leading-[1.3] text-[color-mix(in_oklch,var(--color-text-on-dark)_78%,transparent)] italic print:text-text-secondary">
-                {SIGNATURE.note}
-              </span>
-            </p>
-            <nav
-              className="hidden flex-wrap gap-x-28 gap-y-4 font-mono text-[14px] max-rail:flex max-phone:gap-x-16 max-phone:text-[13px] print:flex"
-              aria-label="Elsewhere"
-            >
-              {ABOUT.links.map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-44 items-center text-accent-on-dark decoration-accent-on-dark hover:text-text-on-dark max-phone:whitespace-nowrap"
+      <footer className={FOOTER_PLACE}>
+        <div className={FOOTER_LOOK}>
+          <div className={cx(FOOTER_BODY, typeRole("footerText"))}>
+            {/* Aligned to the reading column, not centred. Desktop
+                (review-90): hairline + colophon on the page surface —
+                no slab, no signature fragment, contacts stay in the
+                rail's Elsewhere. At <=1024px the slab returns with the
+                full LB signature (same stacked form as everywhere)
+                above the contacts. Sits above the fixed rail, whose
+                height reserves this footer (z-60). */}
+            <div className={PAGE_GRID}>
+              <div className="col-start-1 min-w-size-0">
+                <p
+                  className="mb-12 flex flex-col items-start rail:hidden print:flex"
+                  aria-hidden="true"
                 >
-                  {link.label}
-                  <span className={EXT_ICON} aria-hidden="true">
-                    ↗
+                  <Typography as="span" preset="footerSignatureMark">
+                    {SIGNATURE.mark}
+                  </Typography>
+                  <span className="mt-8">
+                    <SignatureRule />
                   </span>
-                </a>
-              ))}
-            </nav>
-            <p className="text-[17px] text-left text-text-secondary italic max-rail:mt-8 max-rail:text-text-on-dark rail:dark:text-[color-mix(in_oklch,var(--color-text-primary)_90%,var(--color-text-secondary))] print:text-text-secondary">
-              {FOOTER.colophon}{" "}
-              <MilanTime onDark className="font-mono text-[13px] text-text-on-dark not-italic rail:hidden" />
-            </p>
+                  <span className={cx("mt-4", typeRole("footerSignatureNote"))}>
+                    {SIGNATURE.note}
+                  </span>
+                </p>
+                <nav
+                  className={cx(
+                    "hidden max-rail:flex flex-wrap gap-x-28 gap-y-4 max-phone:gap-x-16 print:flex",
+                    typeRole("footerNav"),
+                  )}
+                  aria-label="Elsewhere"
+                >
+                  {ABOUT.links.map((link) => (
+                    <a
+                      key={link.href}
+                      className={cx(
+                        "inline-flex min-h-size-44 items-center",
+                        typeRole("footerLink"),
+                      )}
+                      {...EXTERNAL_LINK}
+                      href={link.href}
+                    >
+                      {link.label}
+                      <ExtIcon />
+                    </a>
+                  ))}
+                </nav>
+                <p className={cx("max-rail:mt-8", typeRole("footerColophon"))}>
+                  {FOOTER.colophon} <MilanTime place="footer" />
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </footer>

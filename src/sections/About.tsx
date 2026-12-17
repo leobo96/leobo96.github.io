@@ -2,6 +2,10 @@ import { Section } from "../components/Section";
 import { Typography } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 
+const PORTRAIT_FRAME =
+  "overflow-hidden rounded-4 border border-border-portrait";
+const PORTRAIT_GRADE = "dark:filter-portrait-dark";
+
 /**
  * About: short identity card, portrait as marginal plate. Contact
  * routes are not repeated here — rail (Elsewhere) and footer carry
@@ -10,19 +14,15 @@ import { useContent } from "../hooks/useContent";
 export function About() {
   const { ABOUT } = useContent();
   return (
-    <Section
-      id="about"
-      heading="About"
-      className="scroll-mt-16 py-64 max-rail:scroll-mt-24 max-phone:scroll-mt-[36px] max-phone:py-48"
-    >
+    <Section id="about" heading="About" rhythm="about">
       {(heading) => (
-        <div className="grid grid-cols-[216px_minmax(0,1fr)] items-center gap-x-44 [grid-template-areas:'portrait_copy'] rail:[@media(max-width:1100px)]:grid-cols-[184px_minmax(0,1fr)] rail:[@media(max-width:1100px)]:gap-x-32 max-phone:grid-cols-[minmax(0,1fr)] max-phone:items-start max-phone:gap-y-20 max-phone:pb-0 max-phone:[grid-template-areas:'heading'_'copy'_'portrait']">
-          <div className="[grid-area:copy] max-phone:contents max-phone:[&_.section-heading]:mb-0 max-phone:[&_.section-heading]:[grid-area:heading]">
+        <div className="grid grid-cols-about areas-about items-center gap-x-44 rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:areas-about-phone max-phone:items-start max-phone:gap-y-20 max-phone:pb-0">
+          <div className="area-copy max-phone:contents max-phone:heading-inside:area-heading max-phone:heading-inside:mb-0">
             {heading}
-            <div className="max-phone:pt-0 max-phone:[grid-area:copy]">
+            <div className="max-phone:area-copy max-phone:pt-0">
               {ABOUT.paragraphs.map((paragraph) => (
                 <p
-                  className="mb-16 max-w-[36em] last:mb-0"
+                  className="mb-16 max-w-measure last:mb-0"
                   key={paragraph.slice(0, 24)}
                 >
                   <Typography preset="body" as="span">
@@ -32,17 +32,24 @@ export function About() {
               ))}
             </div>
           </div>
-          <figure className="relative m-0 w-[min(216px,100%)] justify-self-start [grid-area:portrait] max-phone:w-[min(240px,66vw)]">
-            <span className="relative block aspect-[3/4] overflow-hidden rounded-[4px] border border-[color-mix(in_oklch,var(--color-text-secondary)_24%,transparent)] dark:border-[color-mix(in_oklch,var(--color-text-secondary)_36%,transparent)]">
-              <img
-                src="/leonardo.jpg"
-                className="block aspect-[3/4] h-auto w-full object-contain dark:[filter:brightness(0.94)_saturate(1.04)_contrast(1.01)]"
-                alt="Leonardo Bonaventura"
-                width={480}
-                height={640}
-                fetchPriority="high"
-              />
-            </span>
+          {/* The portrait: the figure places it, the aspect box holds its ratio,
+              the frame is its border and corners, the plate its dark-theme
+              grade, the image only its size. */}
+          <figure className="relative m-0 area-portrait w-size-portrait-fit justify-self-start max-phone:w-size-portrait-fit-phone">
+            <div className="relative grid aspect-portrait">
+              <div className={PORTRAIT_FRAME}>
+                <div className={PORTRAIT_GRADE}>
+                  <img
+                    className="block aspect-portrait h-auto w-full object-contain"
+                    src="/leonardo.jpg"
+                    alt="Leonardo Bonaventura"
+                    width={480}
+                    height={640}
+                    fetchPriority="high"
+                  />
+                </div>
+              </div>
+            </div>
           </figure>
         </div>
       )}

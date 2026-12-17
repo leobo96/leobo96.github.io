@@ -1,6 +1,16 @@
+import { cx } from "tailwind-variants/lite";
 import { Section } from "../components/Section";
-import { Typography } from "../components/Typography";
+import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
+
+/* A row is the look (hairline, hook class) and the grid inside it the layout; the
+   first row drops its top padding through the row's `group` marker. */
+const ROW_LOOK =
+  "group/row book-row border-0 border-t border-dotted border-border-subtle first:border-t-0";
+const ROW_GRID =
+  "grid grid-cols-book-row items-baseline gap-x-16 py-12 group-first/row:pt-4 max-phone:grid-cols-fill max-phone:gap-y-2 max-phone:py-16 max-phone:group-first/row:pt-4";
+const LEADER_LOOK =
+  "border-0 border-b border-dotted border-border-dots raise-dots";
 
 /**
  * Letture: full-column primary/secondary rows of books Leonardo
@@ -13,45 +23,39 @@ import { useContent } from "../hooks/useContent";
 export function Letture() {
   const { LETTURE } = useContent();
   return (
-    <Section
-      id="letture"
-      heading="Letture"
-      className="scroll-mt-24 pt-56 pb-28 max-rail:scroll-mt-32 max-phone:scroll-mt-40 max-phone:pt-44"
-    >
-      <p className="mb-16 max-w-[36em] text-text-secondary">
+    <Section id="letture" heading="Letture" rhythm="letture">
+      <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
       </p>
       <ol>
         {LETTURE.books.map((book) => (
-          <li
-            key={book.primary}
-            className="book-row grid grid-cols-[auto_minmax(var(--spacing-24),1fr)_auto] items-baseline gap-x-16 border-0 border-t border-dotted border-border-subtle py-12 first:border-t-0 first:pt-4 max-phone:grid-cols-[minmax(0,1fr)] max-phone:gap-y-2 max-phone:py-16 max-phone:first:pt-4"
-          >
-            <h3 className="leading-[1.3]">
-              <Typography preset="bookTitle" as="span">
-                {book.primary}
-              </Typography>
-            </h3>
-            {/* Dotted leader joins title to its secondary (review86):
-                the margin note no longer floats across a void. */}
-            <span
-              className="border-0 border-b border-dotted border-[color-mix(in_oklch,var(--color-text-secondary)_30%,transparent)] [transform:translateY(-5px)] max-phone:hidden"
-              aria-hidden="true"
-            />
-            <p className="text-right whitespace-nowrap text-text-secondary max-phone:text-left max-phone:whitespace-normal">
-              <Typography preset="bookMeta" as="span">
-                {book.secondary}
-              </Typography>
-            </p>
-            {book.line ? (
-              <p className="mt-2 text-text-secondary">
-                <Typography preset="caption" as="span">
-                  {book.line}
+          <li key={book.primary} className={ROW_LOOK}>
+            <div className={ROW_GRID}>
+              <Typography as="h3" preset="bookTitleBlock">
+                <Typography preset="bookTitle" as="span">
+                  {book.primary}
                 </Typography>
-              </p>
-            ) : null}
+              </Typography>
+              {/* Dotted leader joins title to its secondary (review86):
+                  the margin note no longer floats across a void. */}
+              <div className="max-phone:hidden" aria-hidden="true">
+                <div className={LEADER_LOOK} />
+              </div>
+              <Typography as="p" preset="bookMetaBlock">
+                <Typography preset="bookMeta" as="span">
+                  {book.secondary}
+                </Typography>
+              </Typography>
+              {book.line ? (
+                <p className={cx("mt-2", typeRole("secondaryFlow"))}>
+                  <Typography preset="caption" as="span">
+                    {book.line}
+                  </Typography>
+                </p>
+              ) : null}
+            </div>
           </li>
         ))}
       </ol>

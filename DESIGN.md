@@ -20,6 +20,8 @@ colors:
     vivid-once: "oklch(0.536 0.165 351.7)"         # Magenta scuro #B03A78
     accent-fill: "oklch(0.507 0.106 245.7)"        # Blu scuro #276A9E
     accent-text-small: "oklch(0.507 0.106 245.7)"  # Blu scuro, Carta only
+    mark-tile: "oklch(0 0 0 / 0.045)"
+    mark-ring: "oklch(0 0 0 / 0.06)"
     border-subtle: "oklch(0.174 0.013 300.3 / 0.16)"   # hairlines read
     border-on-dark: "oklch(0.854 0.017 79.3 / 0.24)"
     toggle-track: "oklch(0.554 0.018 67.4)"        # #7A7168, neutral
@@ -37,6 +39,8 @@ colors:
     accent-text-small: "oklch(0.675 0.102 208.5)"  # blue text remaps to turquoise
     vivid-once: "oklch(0.68 0.131 351)"            # magenta, desaturated ~20%
     accent-fill: "oklch(0.507 0.106 245.7)"        # unchanged from light
+    mark-tile: "oklch(1 0 0 / 0.06)"
+    mark-ring: "oklch(1 0 0 / 0.1)"
     border-subtle: "oklch(0.854 0.017 79.3 / 0.24)"
     toggle-track: "oklch(0.52 0.012 72)"           # neutral, edge survives on Carbone
     toggle-track-on: "oklch(0.52 0.012 72)"        # track stays neutral when on
@@ -181,33 +185,91 @@ rounded:
   focus-outline: 4px
   proof-figure: 0
 spacing:
-  section-y: 72px
   section-y-about: 64px
   section-y-compact: 56px
+  page-gap: 64px
+  rail-stack: "clamp(32px, 5vh, 56px)"
+  container-padding: 28px
+  hero-padding: "72px top, 56px bottom"
+  about-gap: 44px
+  page-margin: "(100vw - rail-width - page-gap - content-max) / 2"
+  rail-left: "page-margin + content-max + page-gap"
+size:
   content-max: 760px
   rail-width: 180px
   rail-width-collapsed: 64px
-  page-gap: 64px
   page-max: 1100px
-  container-padding: 28px
-  hero-padding: "72px top, 56px bottom"
-  about-portrait: 216px
-  about-gap: 44px
-  space-2: 2px
-  space-4: 4px
-  space-8: 8px
-  space-12: 12px
-  space-16: 16px
-  space-20: 20px
-  space-24: 24px
-  space-28: 28px
-  space-32: 32px
-  space-40: 40px
-  space-44: 44px
-  space-48: 48px
-  space-56: 56px
-  space-64: 64px
-  space-72: 72px
+  portrait: 216px
+  portrait-compact: 184px
+  portrait-phone: 240px
+  entry-figure: 104px
+  entry-figure-phone: 92px
+  inventory-label: 212px
+  toggle-label: 5ch
+  cue-plate: 26px
+  mark: 26px                            # stack mark default size
+  mark-glyph: 29px
+  portrait-fit: "min(216px, 100%)"
+  portrait-fit-phone: "min(240px, 66vw)"
+  entry-figure-fit: "min(104px, 100%)"
+  entry-figure-fit-phone: "min(92px, 100%)"
+  rail-height: "calc(100dvh - 63px)"
+  page-bar-max: "content-max + 56px"
+  page-phone-max: "content-max + 40px"
+  content-inset: "min(content-max, 100% - 56px)"
+  content-inset-phone: "calc(100% - 40px)"
+scales:
+  text:
+  leading:
+  tracking:
+  font-weight:
+  radius:
+  container:
+  aspect:
+    portrait: "3 / 4"
+    entry-figure: "184 / 276"
+  shadow:
+  z-index:
+    rail-foot: "2"
+    rail-cue: "3"
+    rail: "40"
+    bar: "50"
+    footer: "60"
+  opacity:
+    mark-muted: "0.82"
+    mark-rest: "0.72"
+    mark-lift: "0.18"
+  scale:
+    mark: "0.85"
+    mark-compact: "0.72"
+  outline-offset:
+  underline-offset:
+  underline-thickness:
+  vertical-align:
+  duration:
+    rail: "280ms"
+  transition-property:
+    nudge: "transform"
+    rail-box: "width, left"
+  animation-delay:
+  grid-columns:
+    page: "minmax(0, var(--size-content-max)) var(--size-rail-width)"
+    about: "var(--size-portrait) minmax(0, 1fr)"
+    about-compact: "var(--size-portrait-compact) minmax(0, 1fr)"
+    entry-figure: "var(--size-entry-figure) minmax(0, 1fr)"
+    entry-figure-phone: "var(--size-entry-figure-phone) minmax(0, 1fr)"
+    stack-link: "var(--size-36) minmax(0, 1fr)"
+    stack-link-phone: "var(--size-30) minmax(0, 1fr)"
+    inventory: "var(--size-inventory-label) minmax(0, 1fr)"
+    book-row: "auto minmax(var(--size-24), 1fr) auto"
+  grid-areas:
+    about: "\"portrait copy\""
+    about-phone: "\"heading\" \"copy\" \"portrait\""
+    stack-phone: "\"mark name\" \"line line\""
+  mixed-colours:
+    border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
+    border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
+    scrollbar-thumb: "color-mix(in oklch, var(--color-text-secondary) 45%, transparent)"
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
   height: [850, 760, 640]
@@ -231,8 +293,8 @@ iconography:
   stack-mark-size: "22-29px"
 components:
   rail:
-    width: "{spacing.rail-width}"
-    width-collapsed: "{spacing.rail-width-collapsed}"
+    width: "{size.rail-width}"
+    width-collapsed: "{size.rail-width-collapsed}"
     position: fixed
     collapsible: true
     nav-items: 5
@@ -272,7 +334,7 @@ components:
     note: "notes, late"
   portrait:
     source: public/leonardo.jpg
-    width: "{spacing.about-portrait}"
+    width: "{size.portrait}"
     radius: "{rounded.portrait}"
     border: "{borders.portrait}"
   proof-figure:
@@ -310,12 +372,18 @@ rules:
   - {"id": "R-touch-targets", "rule": "Touch targets are at least 44px in both dimensions.", "applies": "All controls"}
   - {"id": "R-mono-floor", "rule": "No mono text below 13px on desktop.", "applies": "Labels, rail"}
   - {"id": "R-no-buttons", "rule": "No buttons or calls to action without a `PRODUCT.md` decision.", "applies": "Page"}
-  - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
-  - {"id": "R-spacing-scale", "rule": "Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
-  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
+  - {"id": "R-no-tailwind", "rule": "Tailwind v4 reads its theme from `@leobo96/design-system` and `src/styles/site.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family.", "applies": "Build, type"}
+  - {"id": "R-spacing-scale", "rule": "Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first.", "applies": "All markup and CSS"}
+  - {"id": "R-size-tokens", "rule": "Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either.", "applies": "All markup and CSS"}
+  - {"id": "R-no-arbitrary-values", "rule": "Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `src/styles/site.css` (or the shared package) or an `@utility` there first. `scripts/check-no-arbitrary-values.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-layout-look-split", "rule": "`className` lives only on native HTML elements, and layout and look sit on different elements. Layout is display, flex, grid, gap, padding, margin, width and height, min and max sizes, aspect ratio, object fit, position and inset with its z-index, scroll-margin, columns, areas, placement and alignment, with their responsive variants: it goes on the wrapper or structural element, written as token classes in `className` (`<ul className=\"flex flex-col gap-12\">`). Look is colour, border, background, shadow, radius, opacity, transition, filter, hover, focus and dark states, animation, `before:` styling, and the scroll container's own overflow, overscroll, scroll-padding and scrollbar: it goes on the element inside. No `className` string, constant or `tv()` slot holds both; markers (`group`, hook classes) and `duration-*`/`ease-*` declare nothing. Text is the Typography role: an element that needs a box of its own and a role (a link's 44px hit area, a flex row of text) takes `className={cx(layout, typeRole(\"role\"))}`, so the role's classes join the layout and never the look. There are no layout components: layout is the HTML element and its token classes. Documented exceptions, each named in a `layout-look-exception: <name>` comment at the element: `skip-link`: the skip link is hidden by layout and clip until `:focus` gives it a size, border and plate in one state, so one element carries both; `rail-box-transition`: the fixed rail box transitions its own width and left, so the transition sits with them; `page-grid-transition`: the page grid transitions its own column template, so the transition sits with the columns. `scripts/check-layout-look-split.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-no-component-classname", "rule": "Components take no `className`, no `look` or `layout` prop carrying class strings and no prop that masks one utility (`mb`, `gap`, `w`, `display`). To space, align or restyle a component, wrap it in an HTML element that carries the classes; a component exposes only real variants (`role`, `linked`, `compact`, `glyph`, `rhythm`, `place`). `scripts/check-no-component-classname.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-variants-tailwind-variants", "rule": "Component variants are defined with the `tailwind-variants` library (`tv()` from `tailwind-variants/lite`: no conflict merging, the theme resets Tailwind's defaults and components take no `className`), never hand-written lookup tables or string joins. A recipe lives in the file that owns the HTML it styles (the Typography `role` recipe in `Typography.tsx`, a section's slots in its own file), keyed by meaning with `variants`, boolean variants and `slots`; prop types come from `VariantProps`. A variant key names a state or style, never a utility (`mb`, `gap`, `w`, `p`, `className`). Class strings stay literal inside the `tv({...})` object so Tailwind sees them; `check:layout` scans them and `check:variants` checks the keys.", "applies": "All component variants"}
+  - {"id": "R-text-via-typography", "rule": "Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role (an element that also needs its own box, such as a link's hit area, takes the role's classes with `typeRole` next to its layout) and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `type.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it.", "applies": "All TSX"}
+  - {"id": "R-type-roles", "rule": "Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `site.css` and a line in `Typography.tsx`.", "applies": "All TSX"}
   - {"id": "R-reduced-motion", "rule": "All motion stops under `prefers-reduced-motion` and in print.", "applies": "Motion"}
   - {"id": "R-declared-voids", "rule": "Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side.", "applies": "Layout"}
-  - {"id": "R-source-of-truth", "rule": "`src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there.", "applies": "Tokens"}
+  - {"id": "R-source-of-truth", "rule": "`src/styles/site.css` wins over this file for the site's own tokens; the shared package wins for core tokens. Run `npm run design:sync` after changing a site token.", "applies": "Tokens"}
 responsive:
   - {"at": ">1100px", "change": "Full layout: 180px rail, 64px gap, 28px container padding."}
   - {"at": "1025-1100px", "change": "Page gap 28px, container padding 24px, portrait 184px, about gap 32px."}
@@ -324,7 +392,7 @@ responsive:
   - {"at": "≤640px", "change": "Section spacing 48/48/44px, container padding 20px, body 18px, one-column Notes, portrait min(240px, 66vw) flush left."}
   - {"at": "≤522px", "change": "Job-title segments stack and the middot drops."}
   - {"at": "≤480px", "change": "Hero title stacks."}
-  - {"at": "≤430px and ≤340px", "change": "Further narrow-phone adjustments in `marginalia.css`. At 320px the bar uses 14px edges and 13px type."}
+  - {"at": "≤430px and ≤340px", "change": "Further narrow-phone adjustments in `site.css`. At 320px the bar uses 14px edges and 13px type."}
   - {"at": "Height <850px", "change": "Rail air compresses so toggle and time stay whole at 720-800px."}
   - {"at": "Height <760px", "change": "Rail foot becomes one sticky row."}
   - {"at": "Height <640px", "change": "Nav and Elsewhere pair into two columns."}
@@ -337,8 +405,12 @@ a measured reading column, a sticky marginalia rail, entries as plain
 rows. Warm paper, near-black text, one blue accent. Light is the base;
 dark is an optional remap.
 
-`src/styles/marginalia.css` is the source of truth for values. This file
-records them and the rules around them. Audience and anti-goals are in
+This site extends the shared Marginalia theme, `@leobo96/design-system`
+(its `DESIGN.md` documents the core palette, type, spacing and size
+scales, motion and base rules). The core tokens are not repeated here:
+`src/styles/site.css` holds this site's own tokens and is the source of
+truth for them. This file records those extensions, the colour roles and
+the rules around them. Audience and anti-goals are in
 `PRODUCT.md`. History is in `DESIGN-CHANGELOG.md`; the earlier full prose
 is in `DESIGN-ARCHIVE.md`.
 
@@ -370,12 +442,18 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `R-touch-targets` | Touch targets are at least 44px in both dimensions. | All controls |
 | `R-mono-floor` | No mono text below 13px on desktop. | Labels, rail |
 | `R-no-buttons` | No buttons or calls to action without a `PRODUCT.md` decision. | Page |
-| `R-no-tailwind` | Tailwind v4 reads its theme from `marginalia.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
-| `R-spacing-scale` | Padding, margin and gap use the spacing scale: `p-8`, `gap-12`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
-| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `type.css` and a line in `Typography.tsx`. | All TSX |
+| `R-no-tailwind` | Tailwind v4 reads its theme from `@leobo96/design-system` and `src/styles/site.css` only: no default palette, spacing or radii, no `tailwind.config`. No webfont CDNs, sans or third type family. | Build, type |
+| `R-spacing-scale` | Spacing tokens (`--spacing-*`) are for padding, margin, gap and offsets only: `p-8`, `gap-12`, `scroll-mt-40`, or `var(--spacing-N)` in CSS. No other px values. A new step is added to the scale first. | All markup and CSS |
+| `R-size-tokens` | Width, height, min, max and track sizes use the `--size-*` group (`w-size-portrait-fit`, `min-h-size-44`, `var(--size-N)` in CSS). A spacing class never reads a size token and a size class never reads a spacing token; `npm run design:check` fails on either. | All markup and CSS |
+| `R-no-arbitrary-values` | Markup uses theme tokens or named utilities. No `[..]` arbitrary values or variants and no Tailwind default tokens (`--*: initial` in the theme). A new value is a token in `src/styles/site.css` (or the shared package) or an `@utility` there first. `scripts/check-no-arbitrary-values.py` enforces it. | All TSX |
+| `R-layout-look-split` | `className` lives only on native HTML elements, and layout and look sit on different elements. Layout is display, flex, grid, gap, padding, margin, width and height, min and max sizes, aspect ratio, object fit, position and inset with its z-index, scroll-margin, columns, areas, placement and alignment, with their responsive variants: it goes on the wrapper or structural element, written as token classes in `className` (`<ul className="flex flex-col gap-12">`). Look is colour, border, background, shadow, radius, opacity, transition, filter, hover, focus and dark states, animation, `before:` styling, and the scroll container's own overflow, overscroll, scroll-padding and scrollbar: it goes on the element inside. No `className` string, constant or `tv()` slot holds both; markers (`group`, hook classes) and `duration-*`/`ease-*` declare nothing. Text is the Typography role: an element that needs a box of its own and a role (a link's 44px hit area, a flex row of text) takes `className={cx(layout, typeRole("role"))}`, so the role's classes join the layout and never the look. There are no layout components: layout is the HTML element and its token classes. Documented exceptions, each named in a `layout-look-exception: <name>` comment at the element: `skip-link`: the skip link is hidden by layout and clip until `:focus` gives it a size, border and plate in one state, so one element carries both; `rail-box-transition`: the fixed rail box transitions its own width and left, so the transition sits with them; `page-grid-transition`: the page grid transitions its own column template, so the transition sits with the columns. `scripts/check-layout-look-split.py` enforces it. | All TSX |
+| `R-no-component-classname` | Components take no `className`, no `look` or `layout` prop carrying class strings and no prop that masks one utility (`mb`, `gap`, `w`, `display`). To space, align or restyle a component, wrap it in an HTML element that carries the classes; a component exposes only real variants (`role`, `linked`, `compact`, `glyph`, `rhythm`, `place`). `scripts/check-no-component-classname.py` enforces it. | All TSX |
+| `R-variants-tailwind-variants` | Component variants are defined with the `tailwind-variants` library (`tv()` from `tailwind-variants/lite`: no conflict merging, the theme resets Tailwind's defaults and components take no `className`), never hand-written lookup tables or string joins. A recipe lives in the file that owns the HTML it styles (the Typography `role` recipe in `Typography.tsx`, a section's slots in its own file), keyed by meaning with `variants`, boolean variants and `slots`; prop types come from `VariantProps`. A variant key names a state or style, never a utility (`mb`, `gap`, `w`, `p`, `className`). Class strings stay literal inside the `tv({...})` object so Tailwind sees them; `check:layout` scans them and `check:variants` checks the keys. | All component variants |
+| `R-text-via-typography` | Every textual element (p, h1-h6, span with text, li, a, button label, summary, figcaption) renders through `Typography` with a role (an element that also needs its own box, such as a link's hit area, takes the role's classes with `typeRole` next to its layout) and carries no `text-*`, `font-*`, `leading-*`, `tracking-*`, `uppercase`, `italic`, decoration or text-colour class. A new look is a new role in `type.css` and `Typography.tsx`, never an override. `scripts/check-layout-look-split.py` enforces it. | All TSX |
+| `R-type-roles` | Text takes a Typography role (`preset`) and a tag. No size, weight or colour props at call sites; a new look is a new `--text-<role>` token in `site.css` and a line in `Typography.tsx`. | All TSX |
 | `R-reduced-motion` | All motion stops under `prefers-reduced-motion` and in print. | Motion |
 | `R-declared-voids` | Empty space is allowed only where it is named: tall-rail spare height, the collapsed rail's middle margin, the desktop footer's right side. | Layout |
-| `R-source-of-truth` | `src/styles/marginalia.css` wins over this file. Run `npm run design:sync` after changing a token there. | Tokens |
+| `R-source-of-truth` | `src/styles/site.css` wins over this file for the site's own tokens; the shared package wins for core tokens. Run `npm run design:sync` after changing a site token. | Tokens |
 <!-- /design:rules -->
 
 *Generated.*
@@ -398,6 +476,8 @@ Tables marked *generated* are rebuilt from the frontmatter by
 | `vivid-once` | `oklch(0.536 0.165 351.7)`<br>Magenta scuro #B03A78 | `oklch(0.68 0.131 351)`<br>magenta, desaturated ~20% |
 | `accent-fill` | `oklch(0.507 0.106 245.7)`<br>Blu scuro #276A9E | `oklch(0.507 0.106 245.7)`<br>unchanged from light |
 | `accent-text-small` | `oklch(0.507 0.106 245.7)`<br>Blu scuro, Carta only | `oklch(0.675 0.102 208.5)`<br>blue text remaps to turquoise |
+| `mark-tile` | `oklch(0 0 0 / 0.045)` | `oklch(1 0 0 / 0.06)` |
+| `mark-ring` | `oklch(0 0 0 / 0.06)` | `oklch(1 0 0 / 0.1)` |
 | `border-subtle` | `oklch(0.174 0.013 300.3 / 0.16)`<br>hairlines read | `oklch(0.854 0.017 79.3 / 0.24)` |
 | `border-on-dark` | `oklch(0.854 0.017 79.3 / 0.24)` | same as light |
 | `toggle-track` | `oklch(0.554 0.018 67.4)`<br>#7A7168, neutral | `oklch(0.52 0.012 72)`<br>neutral, edge survives on Carbone |
@@ -467,7 +547,7 @@ The system mono stack carries the marginalia.
 ### Typography roles
 
 Every piece of text takes one role: `<Typography preset="entryTitle" as="h3">`.
-A role is a set of utilities over a `--text-<role>` token in `type.css`, and it
+A role is a set of utilities over a `--text-<role>` token in `site.css`, and it
 owns family, size, weight, style, line height, tracking, case and colour. Call sites pass
 `preset` and the tag, never size, weight or colour. A new look is a new role.
 
@@ -487,43 +567,94 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 
 ## Layout
 
-### Spacing
+### Spacing and size
 
 <!-- design:spacing -->
 | Token | Value |
 |---|---|
-| `section-y` | 72px |
 | `section-y-about` | 64px |
 | `section-y-compact` | 56px |
+| `page-gap` | 64px |
+| `rail-stack` | clamp(32px, 5vh, 56px) |
+| `container-padding` | 28px |
+| `hero-padding` | 72px top, 56px bottom |
+| `about-gap` | 44px |
+| `page-margin` | (100vw - rail-width - page-gap - content-max) / 2 |
+| `rail-left` | page-margin + content-max + page-gap |
+<!-- /design:spacing -->
+
+Size (width, height, min, max, tracks), generated:
+
+<!-- design:size -->
+| Token | Value |
+|---|---|
 | `content-max` | 760px |
 | `rail-width` | 180px |
 | `rail-width-collapsed` | 64px |
-| `page-gap` | 64px |
 | `page-max` | 1100px |
-| `container-padding` | 28px |
-| `hero-padding` | 72px top, 56px bottom |
-| `about-portrait` | 216px |
-| `about-gap` | 44px |
-| `space-2` | 2px |
-| `space-4` | 4px |
-| `space-8` | 8px |
-| `space-12` | 12px |
-| `space-16` | 16px |
-| `space-20` | 20px |
-| `space-24` | 24px |
-| `space-28` | 28px |
-| `space-32` | 32px |
-| `space-40` | 40px |
-| `space-44` | 44px |
-| `space-48` | 48px |
-| `space-56` | 56px |
-| `space-64` | 64px |
-| `space-72` | 72px |
-<!-- /design:spacing -->
+| `portrait` | 216px |
+| `portrait-compact` | 184px |
+| `portrait-phone` | 240px |
+| `entry-figure` | 104px |
+| `entry-figure-phone` | 92px |
+| `inventory-label` | 212px |
+| `toggle-label` | 5ch |
+| `cue-plate` | 26px |
+| `mark` | 26px |
+| `mark-glyph` | 29px |
+| `portrait-fit` | min(216px, 100%) |
+| `portrait-fit-phone` | min(240px, 66vw) |
+| `entry-figure-fit` | min(104px, 100%) |
+| `entry-figure-fit-phone` | min(92px, 100%) |
+| `rail-height` | calc(100dvh - 63px) |
+| `page-bar-max` | content-max + 56px |
+| `page-phone-max` | content-max + 40px |
+| `content-inset` | min(content-max, 100% - 56px) |
+| `content-inset-phone` | calc(100% - 40px) |
+<!-- /design:size -->
 
 *Generated.* Breakpoint lists are in the frontmatter.
 
-The `space-N` steps are the scale (2-72px). Off-scale values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. Hairlines (0, 1px) stay literal.
+The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. Offsets snap to the scale too (underline offsets 4px, phone scroll margin 40px, chevron lift 2px); the em-relative gap before the external-link arrow is a type token (`--text-gap-icon`, class `icon-lead`). Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
+
+### Token scales and named utilities
+
+Every other class resolves to a theme token below or to a named `@utility` in `src/styles/site.css` or the shared package (grid areas, filters, transforms, clip-path, scrollbar, stack-mark custom properties). Tailwind's default theme is reset (`--*: initial`), so a class with no token produces nothing. Type sizes are `text-<px>`, line height `leading-<hundredths>`, tracking `tracking-<thousandths of an em>` (`neg-` for negative).
+
+<!-- design:scales -->
+| Group | Token | Value |
+|---|---|---|
+| aspect | `portrait` | `3 / 4` |
+| aspect | `entry-figure` | `184 / 276` |
+| z-index | `rail-foot` | `2` |
+| z-index | `rail-cue` | `3` |
+| z-index | `rail` | `40` |
+| z-index | `bar` | `50` |
+| z-index | `footer` | `60` |
+| opacity | `mark-muted` | `0.82` |
+| opacity | `mark-rest` | `0.72` |
+| opacity | `mark-lift` | `0.18` |
+| scale | `mark` | `0.85` |
+| scale | `mark-compact` | `0.72` |
+| duration | `rail` | `280ms` |
+| transition-property | `nudge` | `transform` |
+| transition-property | `rail-box` | `width, left` |
+| grid-columns | `page` | `minmax(0, var(--size-content-max)) var(--size-rail-width)` |
+| grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
+| grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |
+| grid-columns | `entry-figure` | `var(--size-entry-figure) minmax(0, 1fr)` |
+| grid-columns | `entry-figure-phone` | `var(--size-entry-figure-phone) minmax(0, 1fr)` |
+| grid-columns | `stack-link` | `var(--size-36) minmax(0, 1fr)` |
+| grid-columns | `stack-link-phone` | `var(--size-30) minmax(0, 1fr)` |
+| grid-columns | `inventory` | `var(--size-inventory-label) minmax(0, 1fr)` |
+| grid-columns | `book-row` | `auto minmax(var(--size-24), 1fr) auto` |
+| grid-areas | `about` | `"portrait copy"` |
+| grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
+| grid-areas | `stack-phone` | `"mark name" "line line"` |
+| mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
+| mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
+| mixed-colours | `scrollbar-thumb` | `color-mix(in oklch, var(--color-text-secondary) 45%, transparent)` |
+<!-- /design:scales -->
 
 ### Responsive behaviour
 
@@ -537,7 +668,7 @@ The `space-N` steps are the scale (2-72px). Off-scale values snap to the nearest
 | ≤640px | Section spacing 48/48/44px, container padding 20px, body 18px, one-column Notes, portrait min(240px, 66vw) flush left. |
 | ≤522px | Job-title segments stack and the middot drops. |
 | ≤480px | Hero title stacks. |
-| ≤430px and ≤340px | Further narrow-phone adjustments in `marginalia.css`. At 320px the bar uses 14px edges and 13px type. |
+| ≤430px and ≤340px | Further narrow-phone adjustments in `site.css`. At 320px the bar uses 14px edges and 13px type. |
 | Height <850px | Rail air compresses so toggle and time stay whole at 720-800px. |
 | Height <760px | Rail foot becomes one sticky row. |
 | Height <640px | Nav and Elsewhere pair into two columns. |
@@ -601,7 +732,7 @@ Mobile scales marks by 22/26. Tone is normalised per brand with `data-mark`.
 | Entrance | Hero lines | Rise from opacity 0.4, 40ms stagger | `duration-entrance` |
 | Rule draw | Signature rule | Drawn after a 120ms delay | `duration-rule` |
 | Scroll reveal | Rows below the viewport | Dim to 0.6, reveal before entering | `duration-reveal` |
-| Rail collapse | Grid and rail | Column recentres | `duration-rail` |
+| Rail collapse | Page and rail | Column recentres | `duration-rail` |
 
 Reveal is visible by default. An anchor in the URL reveals everything, and
 a 2s timeout reveals the rest.

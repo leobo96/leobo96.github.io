@@ -2,6 +2,9 @@
    rail, hero, stack marks, page frame, type roles, grid tracks. Everything the
    core defines is not repeated here; a later value here wins. */
 @custom-variant rail-collapsed (&:where([data-rail="collapsed"] *));
+/* Desktop (rail present): the single signature lives in the rail head, so the
+   hero frontispiece and the footer slab hide their signature fragments here. */
+@custom-variant rail (@media (width>=1025px));
 /* Rail height steps on desktop, registered tall to short so a shorter step wins.
    rail-short is the 760px step; tablet is the top bar between phone and rail. */
 @custom-variant rail-850 (@media (min-width: 1025px) and (max-height: 850px));

@@ -126,7 +126,7 @@ const RAIL_FOOT_ROW =
 const RAIL_CUE_PLACE =
   "absolute right-0 bottom-full z-rail-cue mb-2 min-h-size-44 min-w-size-44";
 const RAIL_CUE_LOOK =
-  "cursor-pointer rounded-none border-0 bg-transparent bg-cue-plate transition-text-color duration-ledger ease-out";
+  "cursor-pointer border-0 bg-transparent bg-cue-plate transition-text-color duration-ledger ease-out";
 const RAIL_CUE_INNER = "flex h-full items-end pt-0 pr-0 pb-4 pl-12";
 const RAIL_CUE_LABEL_LOOK =
   "rail-438:border-0 rail-438:border-t rail-438:border-dotted rail-438:border-border-subtle";

@@ -25,7 +25,7 @@ const FIGURE_ROW =
 const TEXT_COLUMN = "col-2 row-1 flex min-w-size-0 flex-col justify-between";
 const TITLE_NUDGE =
   "transition-nudge duration-ledger ease-out group-hover/entry:nudge-entry group-focus-within/entry:nudge-entry motion-reduce:group-hover/entry:transform-none motion-reduce:group-focus-within/entry:transform-none";
-const POSTER_FRAME = "overflow-hidden rounded-none border border-border-subtle";
+const POSTER_FRAME = "overflow-hidden border border-border-subtle";
 const POSTER_GRADE = "transform-scale-zoom filter-cover dark:filter-cover-dark";
 
 export function EntryItem({

@@ -291,8 +291,16 @@ export function Tools() {
                   )}
                 aria-hidden="true"
               >
-                <span className="group-open/details:hidden">Show all</span>
-                <span className="hidden group-open/details:inline">Hide</span>
+                <span className="group-open/details:hidden">
+                  <Typography preset="controlLabel" as="span">
+                    Show all
+                  </Typography>
+                </span>
+                <span className="hidden group-open/details:inline">
+                  <Typography preset="controlLabel" as="span">
+                    Hide
+                  </Typography>
+                </span>
                 {/* One signal (review86 V06): the word alone, no chevron. */}
               </span>
             </span>

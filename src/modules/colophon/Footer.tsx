@@ -69,7 +69,9 @@ export function Colophon() {
                       )}
                     href={link.href}
                   >
-                    {link.label}
+                    <Typography preset="elsewhereLink" as="span">
+                      {link.label}
+                    </Typography>
                     <Icon id="external" />
                   </ExternalLink>
                 ))}

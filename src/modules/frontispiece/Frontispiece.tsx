@@ -1,7 +1,10 @@
 import { cx } from "tailwind-variants/lite";
 import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
-import { Typography, typeRole } from "../components/Typography";
-import { useContent } from "../hooks/useContent";
+import {
+  Typography,
+  typeRole,
+} from "#/modules/_shared/ui/typography/Typography";
+import { useContent } from "#/modules/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the
    look: the hero's entrance animates each of its direct children, one beat apart. */
@@ -17,7 +20,7 @@ const HERO_ENTRANCE =
  * joined by a middot span that drops when they stack on a phone
  * (review87), and one line.
  */
-export function Hero() {
+export function Frontispiece() {
   const { HOME, SIGNATURE } = useContent();
   return (
     <section

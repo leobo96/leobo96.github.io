@@ -1,6 +1,6 @@
-import { Section } from "../components/Section";
-import { Typography } from "../components/Typography";
-import { useContent } from "../hooks/useContent";
+import { Section } from "#/modules/_shared/ui/section/Section";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { useContent } from "#/modules/content/useContent";
 
 const PORTRAIT_FRAME =
   "overflow-hidden rounded-4 border border-border-portrait";
@@ -11,7 +11,7 @@ const PORTRAIT_GRADE = "dark:filter-portrait-dark";
  * routes are not repeated here — rail (Elsewhere) and footer carry
  * them (adversarial review 12 Dec 2026).
  */
-export function About() {
+export function Identity() {
   const { ABOUT } = useContent();
   return (
     <Section id="about" heading="About" rhythm="about">

@@ -1,7 +1,7 @@
 /* Per-brand tone for the monochrome marks (DESIGN.md, The Monochrome Marks Rule):
    optical size in px, opacity and brightness in light, invert/opacity/brightness in
    dark. Normalised per brand and screenshot-checked in both themes (review-90).
-   Keyed by the logo file name; passed to the <img> as CSS custom properties. */
+   Keyed by the logo file name; passed to the  as CSS custom properties. */
 export type MarkTone = {
   w: number;
   h: number;

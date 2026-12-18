@@ -1,7 +1,10 @@
 import { cx } from "tailwind-variants/lite";
-import { Section } from "../components/Section";
-import { Typography, typeRole } from "../components/Typography";
-import { useContent } from "../hooks/useContent";
+import { Section } from "#/modules/_shared/ui/section/Section";
+import {
+  Typography,
+  typeRole,
+} from "#/modules/_shared/ui/typography/Typography";
+import { useContent } from "#/modules/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
    first row drops its top padding through the row's `group` marker. */
@@ -20,7 +23,7 @@ const LEADER_LOOK =
  * the known fact in the margin (round-3 review), never invented
  * and never shown as placeholder text.
  */
-export function Letture() {
+export function Reading() {
   const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Letture" rhythm="letture">

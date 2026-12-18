@@ -17,10 +17,18 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+# Tags that are primitive wrappers around native HTML elements (only add safety
+# attributes or similar, no layout logic). `className` on these is treated like
+# `className` on a native element.
+PRIMITIVE_TAGS = {"ExternalLink"}
+
 SKIP = {"routeTree.gen.ts"}
 # Typography renders the element held in `Tag` and is the one place that writes a
 # native element's className from a role.
-NATIVE_TAG = {ROOT / "src/components/Typography.tsx"}
+NATIVE_TAG = {
+    ROOT / "src" / "modules" / "_shared" / "ui" / "typography" / "Typography.tsx": "Tag",
+    ROOT / "src" / "modules" / "_shared" / "ui" / "external-link" / "ExternalLink.tsx": "ExternalLink",
+}
 
 # A prop named after a class, or after one utility (a masked class).
 CLASS_PROPS = {"className", "class", "classes", "look", "layout"}
@@ -137,7 +145,14 @@ def findings(path: Path) -> list[str]:
             if key in MASKING:
                 out.append(f"{rel}:{line(b + off)} props type declares `{key}`: a class or a masked utility")
     for m in CAP_TAG.finditer(text):
-        if path in NATIVE_TAG and m[1] == "Tag":
+        if m[1] in PRIMITIVE_TAGS:
+            continue
+        exempt_tag = None
+        for native_path, tag_name in NATIVE_TAG.items():
+            if path == native_path or path.name == native_path.name:
+                exempt_tag = tag_name
+                break
+        if exempt_tag and m[1] == exempt_tag:
             continue
         for name, off in tag_attr_names(text, m.end()):
             if name == "className":

@@ -1,7 +1,8 @@
-import { createRootRoute, HeadContent, Scripts } from "@tanstack/react-router";
+import { createRootRoute } from "@tanstack/react-router";
 
-import appCss from "../styles/tokens.css?url";
-import { THEME_BOOT_SCRIPT } from "../theme";
+import appCss from "#/app/styles/tokens.css?url";
+import { getRouter } from "#/app/router";
+import { RootDocument } from "#/modules/document/RootDocument";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -33,10 +34,7 @@ export const Route = createRootRoute({
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://leobo96.github.io/" },
-      {
-        property: "og:image",
-        content: "https://leobo96.github.io/og.png",
-      },
+      { property: "og:image", content: "https://leobo96.github.io/og.png" },
       { property: "og:image:width", content: "1200" },
       { property: "og:image:height", content: "630" },
       {
@@ -54,10 +52,7 @@ export const Route = createRootRoute({
         name: "twitter:description",
         content: "Product work in fintech at Plannix.",
       },
-      {
-        name: "twitter:image",
-        content: "https://leobo96.github.io/og.png",
-      },
+      { name: "twitter:image", content: "https://leobo96.github.io/og.png" },
     ],
     links: [
       // Canonical (review91 V05): one URL for the one page, matching
@@ -87,28 +82,8 @@ export const Route = createRootRoute({
   shellComponent: RootDocument,
 });
 
-function RootDocument({ children }: { children: React.ReactNode }) {
-  return (
-    <html lang="en" data-theme="light">
-      <head>
-        {/* color-scheme is declared explicitly so the light base is never
-            auto-inverted by force-dark; the boot script (below, first in
-            head) updates it before first paint when a theme is stored. */}
-        <meta name="color-scheme" content="light" />
-        {/* theme-color sits before the boot script (not in HeadContent)
-            so a stored dark theme recolours the browser chrome before
-            first paint; the toggle keeps it in sync after that. */}
-        <meta name="theme-color" content="#EDE6DA" />
-        {/* THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
-        {/* oxlint-disable-next-line react/no-danger */}
-        <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-        <HeadContent />
-      </head>
-      <body>
-        {children}
-
-        <Scripts />
-      </body>
-    </html>
-  );
+declare module "@tanstack/react-router" {
+  interface Register {
+    router: ReturnType<typeof getRouter>;
+  }
 }

@@ -1,11 +1,14 @@
 import { type ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
-import { ExternalLink } from "../components/ExternalLink";
+import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
 import { Icon } from "@leobo96/design-system/src/components/Icon";
-import { Section } from "../components/Section";
-import { Typography, typeRole } from "../components/Typography";
-import { useContent } from "../hooks/useContent";
-import { markVars } from "../stackMarks";
+import { Section } from "#/modules/_shared/ui/section/Section";
+import {
+  Typography,
+  typeRole,
+} from "#/modules/_shared/ui/typography/Typography";
+import { useContent } from "#/modules/content/useContent";
+import { markVars } from "#/modules/_shared/lib/stack-marks";
 
 /* Tool columns by count: one wide, three thirds (halves on a phone), else halves. */
 const toolList = tv({
@@ -72,7 +75,7 @@ function NameSlot({ link, children }: { link?: boolean; children: ReactNode }) {
  * both themes (review-90). Favourites keep one dry line, the
  * inventory stays compact and text-only.
  */
-export function Stack() {
+export function Tools() {
   const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">

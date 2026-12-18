@@ -11,9 +11,7 @@ import {
   STACK,
   STACK_INTRO,
   STACK_INVENTORY,
-} from "../content";
-
-export type { Entry, EntryGroup, NavId, Segment, StackTool } from "../content";
+} from "#/modules/content/model";
 
 /**
  * useContent — query-style hook returning all site copy/content.

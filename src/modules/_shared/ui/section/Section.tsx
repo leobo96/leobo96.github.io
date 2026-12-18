@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { tv, type VariantProps } from "tailwind-variants/lite";
-import { Typography } from "./Typography";
+import { Typography } from "#/modules/_shared/ui/typography/Typography";
 
 /* One section: the anchor (`section`, carrying the id, the scroll margin and the
    aria label), the hairline rule above it, and the padded body. Each is its own

@@ -6,8 +6,10 @@ const STORAGE_KEY = "leo-theme";
 
 /** Browser chrome follows the page surface (Carta / Carbone). */
 const THEME_COLOR: Record<Theme, string> = {
+  /* oxlint-disable site/leo-no-hex-color-literal */
   light: "#EDE6DA",
   dark: "#2D292E",
+  /* oxlint-enable site/leo-no-hex-color-literal */
 };
 
 /**

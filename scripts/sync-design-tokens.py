@@ -26,8 +26,8 @@ ROOT = Path(__file__).resolve().parent.parent
 # shared theme is documented in @leobo96/design-system. THEME_NAMES is the whole
 # theme (package plus site), used only to tell which group a class reads.
 CORE_CSS = (ROOT / "node_modules/@leobo96/design-system/theme.css").read_text()
-CSS = (ROOT / "src/styles/site.css").read_text()
-LEGACY = (ROOT / "src/styles/base.css").read_text()
+CSS = (ROOT / "src" / "app" / "styles" / "site.css").read_text()
+LEGACY = (ROOT / "src" / "app" / "styles" / "base.css").read_text()
 MD_PATH = ROOT / "DESIGN.md"
 MD = MD_PATH.read_text()
 
@@ -393,7 +393,7 @@ def size_token_mixups() -> list[str]:
                     if value.startswith("size-") or (value in SIZE_NAMES and value not in SPACING_NAMES):
                         bad.append(f"{f}:{line} {word}: spacing class on a size token")
     for name in ("site.css", "base.css"):
-        css = re.sub(r"/\*.*?\*/", "", (ROOT / "src/styles" / name).read_text(), flags=re.S)
+        css = re.sub(r"/\*.*?\*/", "", (ROOT / "src/app/styles" / name).read_text(), flags=re.S)
         for m in SIZING_PROP.finditer(css):
             if "var(--spacing-" in m[1]:
                 bad.append(f"{name}: width or height reads a spacing token: {m[0].strip()}")

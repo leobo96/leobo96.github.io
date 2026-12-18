@@ -42,7 +42,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-TYPOGRAPHY = ROOT / "src" / "components" / "Typography.tsx"
+TYPOGRAPHY = ROOT / "src" / "modules" / "_shared" / "ui" / "typography" / "Typography.tsx"
 DESIGN = ROOT / "DESIGN.md"
 
 LITERAL = re.compile(r'"([^"\n]*)"|`([^`]*)`')

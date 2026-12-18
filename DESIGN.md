@@ -334,12 +334,12 @@ components:
     rule-size: 28x3px
     note: "notes, late"
   portrait:
-    source: public/leonardo.jpg
+    source: src/assets/leonardo.jpg
     width: "{size.portrait}"
     radius: "{rounded.portrait}"
     border: "{borders.portrait}"
   proof-figure:
-    source: public/cinema-milano.webp
+    source: src/assets/cinema-milano.webp
     width: 104px
     width-mobile: 92px
   footer:
@@ -355,9 +355,9 @@ components:
     height: 18px
     radius: "{rounded.toggle-plate}"
   favicon:
-    source: public/favicon.svg
+    source: src/assets/favicon.svg
   og-image:
-    source: public/og.png
+    source: src/assets/og.png
     size: 1200x630
 rules:
   - {"id": "R-light-first", "rule": "Light is the base. Dark is a full token remap behind a persisted toggle, never taken from `prefers-color-scheme`, and absent without JS.", "applies": "Theme"}

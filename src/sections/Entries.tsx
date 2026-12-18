@@ -1,5 +1,5 @@
 import { cx, tv } from "tailwind-variants/lite";
-import { EXTERNAL_LINK } from "../components/ExternalLink";
+import { ExternalLink } from "../components/ExternalLink";
 import { ExtIcon } from "../components/ExtIcon";
 import { Section, type SectionRhythm } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
@@ -48,21 +48,20 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
     <>
       {segments.map((segment) =>
         segment.href ? (
-          <a
+          <ExternalLink
             key={`${segment.href}`}
             className={cx(
               "inline-block -mx-4 px-4",
               tall ? "-my-12 py-12" : "-my-8 py-8",
               typeRole("segmentLink"),
             )}
-            {...EXTERNAL_LINK}
             href={segment.href}
           >
             <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
             <ExtIcon entry />
-          </a>
+          </ExternalLink>
         ) : (
           <Typography key={segment.text} preset="inlineLink" as="span">
             {segment.text}
@@ -146,9 +145,8 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
          at its declared 104px, text top-aligned with it
          (review87). */
       <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
-        <a
+        <ExternalLink
           className={cx("block entry-figure-link", typeRole("linkPlain"))}
-          {...EXTERNAL_LINK}
           href={entry.href}
           tabIndex={-1}
           aria-hidden="true"
@@ -169,7 +167,7 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
               </span>
             </span>
           </span>
-        </a>
+        </ExternalLink>
         <figcaption className={cx("mt-8", typeRole("figureCaption"))}>
           {entry.image.caption}
         </figcaption>
@@ -191,17 +189,16 @@ function EntryItem({ entry, compact }: { entry: Entry; compact?: boolean }) {
           <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
             <h3 className={cx(typeRole(titleRole), entry.href && TITLE_NUDGE)}>
               {entry.href ? (
-                <a
+                <ExternalLink
                   className={cx(
                     "inline-block",
                     compact ? "-my-12 py-12" : "-my-8 py-8",
                     typeRole("entryLink"),
                   )}
-                  {...EXTERNAL_LINK}
                   href={entry.href}
                 >
                   <EntryTitle entry={entry} compact={compact} linked />
-                </a>
+                </ExternalLink>
               ) : (
                 <EntryTitle entry={entry} compact={compact} />
               )}

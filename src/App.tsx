@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "tailwind-variants/lite";
-import { EXTERNAL_LINK } from "./components/ExternalLink";
+import { ExternalLink } from "./components/ExternalLink";
 import { ExtIcon } from "./components/ExtIcon";
 import { MilanTime } from "./components/MilanTime";
 import { SignatureRule } from "./components/SignatureRule";
@@ -423,18 +423,17 @@ function Home() {
                   aria-label="Elsewhere"
                 >
                   {ABOUT.links.map((link) => (
-                    <a
+                    <ExternalLink
                       key={link.href}
                       className={cx(
                         "inline-flex min-h-size-44 items-center",
                         typeRole("footerLink"),
                       )}
-                      {...EXTERNAL_LINK}
                       href={link.href}
                     >
                       {link.label}
                       <ExtIcon />
-                    </a>
+                    </ExternalLink>
                   ))}
                 </nav>
                 <p className={cx("max-rail:mt-8", typeRole("footerColophon"))}>

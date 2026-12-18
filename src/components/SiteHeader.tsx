@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import type { NavId } from "../content";
 import type { Theme } from "../theme";
 import { cx, tv } from "tailwind-variants/lite";
-import { EXTERNAL_LINK } from "./ExternalLink";
+import { ExternalLink } from "./ExternalLink";
 import { ExtIcon } from "./ExtIcon";
 import { MilanTime } from "./MilanTime";
 import { SignatureRule } from "./SignatureRule";
@@ -377,20 +377,19 @@ export function SiteHeader({
                   </div>
                 </div>
                 {aboutLinks.map((link) => (
-                  <a
+                  <ExternalLink
                     key={link.href}
                     className={cx(
                       RAIL_ELSEWHERE_LINK,
                       typeRole("railElsewhereLink"),
                     )}
-                    {...EXTERNAL_LINK}
                     href={link.href}
                   >
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
                     <ExtIcon />
-                  </a>
+                  </ExternalLink>
                 ))}
               </div>
             </div>

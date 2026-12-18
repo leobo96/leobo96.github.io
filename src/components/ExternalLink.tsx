@@ -1,7 +1,16 @@
-/** External links open in a new tab (Leonardo, 15 Dec 2026). Spread these on the
- *  native `<a>`: the link's hit box is its own layout, its text a Typography
- *  role inside it, so there is no link component to take a class. */
-export const EXTERNAL_LINK = {
-  target: "_blank",
-  rel: "noopener noreferrer",
-} as const;
+import type { AnchorHTMLAttributes, ReactNode } from "react";
+
+export type ExternalLinkProps = Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "target" | "rel"> & {
+  children: ReactNode;
+};
+
+/**
+ * External link: opens in a new tab with safety attributes applied.
+ */
+export function ExternalLink({ children, ...props }: ExternalLinkProps) {
+  return (
+    <a {...props} target="_blank" rel="noopener noreferrer">
+      {children}
+    </a>
+  );
+}

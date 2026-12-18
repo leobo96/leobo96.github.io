@@ -1,6 +1,6 @@
 import { type ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
-import { EXTERNAL_LINK } from "../components/ExternalLink";
+import { ExternalLink } from "../components/ExternalLink";
 import { ExtIcon } from "../components/ExtIcon";
 import { Section } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
@@ -133,19 +133,18 @@ export function Stack() {
                     <span className={NAME_COLUMN}>
                       {tool.href ? (
                         <NameSlot link>
-                          <a
+                          <ExternalLink
                             className={cx(
                               "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
                               typeRole("stackNameLinkBlock"),
                             )}
-                            {...EXTERNAL_LINK}
                             href={tool.href}
                           >
                             <Typography preset="stackName" as="span">
                               {tool.name}
                             </Typography>
                             <ExtIcon />
-                          </a>
+                          </ExternalLink>
                         </NameSlot>
                       ) : (
                         <NameSlot>

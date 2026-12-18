@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import type { NavId } from "../content";
 import type { Theme } from "../theme";
-import { cx, tv } from "tailwind-variants/lite";
+import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "./ExternalLink";
-import { ExtIcon } from "./ExtIcon";
-import { MilanTime } from "./MilanTime";
-import { SignatureRule } from "./SignatureRule";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
+import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
+import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
+import { ThemeToggle } from "@leobo96/design-system/src/components/ThemeToggle";
 import { Typography, typeRole } from "./Typography";
 
 type SiteHeaderProps = {
@@ -29,45 +30,6 @@ type SiteHeaderProps = {
 /* Layout, look and text sit on different elements: a wrapper carries the layout, the
    element inside it the look. Where an element needs its own box and a role (a link's
    hit area), the role's classes join its layout through `typeRole`. */
-
-/* Theme toggle. Rail: stacks in the 64px collapsed strip, tightens on a short viewport.
-   Top bar: a dotted divider from tablet down, the plate becomes a small square on phones.
-   `wrap` is the 44px hit box, `button` the look (divider, cursor), `inner` the padded row. */
-const toggle = tv({
-  slots: {
-    wrap: "hidden js:inline-grid grid-cols-fill print:hidden! min-h-size-44 min-w-size-44",
-    button: "group cursor-pointer border-0 bg-transparent",
-    inner: "flex h-full items-center gap-8 px-4 py-0",
-    trackBox: "relative grid h-size-18 w-size-36 flex-none",
-    track:
-      "rounded-2 border border-toggle-track bg-transparent transition-border-color duration-hover ease-out group-aria-checked:border-toggle-track-on",
-    trackInner: "relative block h-full w-full",
-    knobBox: "absolute top-2 left-2 grid h-size-12 w-size-14",
-    knob: "rounded-1 bg-toggle-knob shadow-knob-edge transition-knob duration-hover ease-out group-aria-checked:translate-x-16 group-aria-checked:bg-toggle-knob-on group-aria-checked:shadow-none",
-    label: "min-w-size-toggle-label",
-    labelLook: "",
-  },
-  variants: {
-    bar: {
-      true: {
-        wrap: "narrow:flex-none tablet:ml-auto",
-        button:
-          "tablet:border-l tablet:border-dotted tablet:border-border-subtle max-phone:border-l max-phone:border-dotted max-phone:border-border-subtle",
-        inner:
-          "tiny:gap-4 max-rail:p-0 max-phone:pl-16 narrow:justify-end narrow:pl-8 tablet:pl-20 tiny:pl-8",
-        trackBox: "max-phone:hidden",
-        label: "narrow:min-w-size-0",
-        labelLook:
-          "max-phone:knob-lead tiny:knob-lead-tight max-phone:before:rounded-1 max-phone:before:bg-toggle-knob max-phone:before:align-knob max-phone:before:shadow-knob-edge max-phone:before:content-empty max-phone:group-aria-checked:before:bg-toggle-knob-on max-phone:group-aria-checked:before:shadow-none",
-      },
-      false: {
-        inner:
-          "rail-collapsed:flex-col rail-collapsed:items-start rail-collapsed:p-0 rail-short:p-0",
-        label: "rail-collapsed:min-w-size-0",
-      },
-    },
-  },
-});
 
 /* Rail, collapse toggle and Milan time: the same wrapper, look, inner row layering. */
 const RAIL_TOGGLE_WRAP =
@@ -147,59 +109,6 @@ const BAR_NAV =
 const BAR_LINK =
   "-mr-12 inline-flex min-h-size-44 min-w-size-44 items-center gap-4 py-8 pr-12 tiny:gap-2";
 
-function ThemeToggle({
-  theme,
-  onToggleTheme,
-  placement,
-}: {
-  theme: Theme;
-  onToggleTheme: () => void;
-  placement: "rail" | "bar";
-}) {
-  const bar = placement === "bar";
-  const dark = theme === "dark";
-  const t = toggle({ bar });
-  return (
-    <span className={t.wrap()}>
-      <button
-        type="button"
-        className={cx(t.button(), typeRole("toggle"))}
-        role="switch"
-        aria-checked={dark}
-        aria-label="Dark mode"
-        title={
-          dark ? "Dark theme — switch to light" : "Light theme — switch to dark"
-        }
-        onClick={onToggleTheme}
-      >
-        <span className={t.inner()}>
-          <span className={t.trackBox()} aria-hidden="true">
-            <span className={t.track()}>
-              <span className={t.trackInner()}>
-                <span className={t.knobBox()}>
-                  <span className={t.knob()} />
-                </span>
-              </span>
-            </span>
-          </span>
-          <span
-            className={cx(
-              t.label(),
-              typeRole(bar ? "toggleLabelBar" : "toggleLabelRail"),
-            )}
-            aria-hidden="true"
-          >
-            <span className={t.labelLook()}>
-              <Typography preset="controlLabel" as="span">
-                {dark ? "Dark" : "Light"}
-              </Typography>
-            </span>
-          </span>
-        </span>
-      </button>
-    </span>
-  );
-}
 
 /**
  * Marginalia rail (direction A, decided 12 Dec 2026): sticky sidebar with
@@ -388,7 +297,7 @@ export function SiteHeader({
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
-                    <ExtIcon />
+                    <Icon id="external" />
                   </ExternalLink>
                 ))}
               </div>

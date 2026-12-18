@@ -1,6 +1,7 @@
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "../components/ExternalLink";
-import { ExtIcon } from "../components/ExtIcon";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
+import { SectionGroup } from "@leobo96/design-system/src/components/SectionGroup";
 import { Section, type SectionRhythm } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
@@ -60,7 +61,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
             <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
-            <ExtIcon entry />
+            <Icon id="external" />
           </ExternalLink>
         ) : (
           <Typography key={segment.text} preset="inlineLink" as="span">
@@ -93,7 +94,7 @@ function EntryTitle({
           *
         </Typography>
       ) : null}
-      {linked ? <ExtIcon entry /> : null}
+      {linked ? <Icon id="external" /> : null}
     </Typography>
   );
   if (!entry.logo || entry.logo === "asterisk") return title;
@@ -288,19 +289,9 @@ export function EntrySection({
             lead: groupLead,
             entries: groupEntries,
           }) => (
-            <div key={group} className="mt-28 first-of-type:mt-8">
-              <h3 className={cx("mb-2", typeRole("secondaryFlow"))}>
-                <Typography preset="groupLabel" as="span">
-                  {group}
-                </Typography>
-              </h3>
+            <SectionGroup key={group} label={group}>
               {groupIntro ? (
-                <p
-                  className={cx(
-                    "mb-8 max-w-measure",
-                    typeRole("secondaryFlow"),
-                  )}
-                >
+                <p className={cx("mb-8 max-w-measure", typeRole("secondaryFlow"))}>
                   <Segments segments={groupIntro} />
                 </p>
               ) : null}
@@ -318,7 +309,7 @@ export function EntrySection({
                   />
                 ))}
               </ol>
-            </div>
+            </SectionGroup>
           ),
         )
       ) : (

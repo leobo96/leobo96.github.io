@@ -26,7 +26,7 @@ const LEADER_LOOK =
 export function Reading() {
   const { LETTURE } = useContent();
   return (
-    <Section id="letture" heading="Letture" rhythm="letture">
+    <Section id="letture" heading="Reading" rhythm="letture">
       <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
         <Typography preset="intro" as="span">
           {LETTURE.intro}

@@ -46,6 +46,49 @@ function copyStaticAssets(): Plugin {
   }
 }
 
+// Dev only: publicDir is false (binaries are copied at build, never emitted
+// through Vite), so root image paths (/leonardo.jpg, /stack/*, /favicon.svg,
+// …) 404 under `pnpm dev`. Serve them straight from src/assets/.
+const MIME: Record<string, string> = {
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg',
+  png: 'image/png',
+  svg: 'image/svg+xml',
+  webp: 'image/webp',
+  ico: 'image/x-icon',
+}
+function serveFile(res: any, filePath: string) {
+  if (!fs.existsSync(filePath)) {
+    res.statusCode = 404
+    res.end('not found')
+    return
+  }
+  const ext = filePath.slice(filePath.lastIndexOf('.') + 1)
+  res.setHeader('Content-Type', MIME[ext] ?? 'application/octet-stream')
+  fs.createReadStream(filePath).pipe(res)
+}
+function serveStaticAssetsInDev(): Plugin {
+  return {
+    name: 'serve-static-assets',
+    configureServer(server) {
+      server.middlewares.use((req: any, res: any, next: any) => {
+        const url = req.url ?? ''
+        const rootFile = ROOT_ASSETS.find((a) => url === '/' + a)
+        if (rootFile) {
+          serveFile(res, path.join(repoRoot, 'src', 'assets', rootFile))
+          return
+        }
+        const m = url.match(/^\/stack\/([^?]+)$/)
+        if (m) {
+          serveFile(res, path.join(repoRoot, 'src', 'assets', 'stack', m[1]))
+          return
+        }
+        next()
+      })
+    },
+  }
+}
+
 const config = defineConfig({
   resolve: { tsconfigPaths: true },
   publicDir: false,
@@ -65,6 +108,7 @@ const config = defineConfig({
     tailwindcss(),
     viteReact(),
     copyStaticAssets(),
+    serveStaticAssetsInDev(),
   ],
 })
 

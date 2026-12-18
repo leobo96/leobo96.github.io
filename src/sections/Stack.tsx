@@ -2,7 +2,6 @@ import { type ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "../components/ExternalLink";
 import { Icon } from "@leobo96/design-system/src/components/Icon";
-import { SectionGroup } from "@leobo96/design-system/src/components/SectionGroup";
 import { Section } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -83,7 +82,21 @@ export function Stack() {
         </Typography>
       </p>
       {STACK.map((group) => (
-        <SectionGroup key={group.category} label={group.category}>
+        <div key={group.category} className="mt-28 max-phone:mt-16">
+          <div className="mb-2">
+            <h3
+              className={cx(
+                "border-0 border-b border-dotted border-border-subtle",
+                typeRole("stackGroupBlock"),
+              )}
+            >
+              <span className="block pb-8">
+                <Typography preset="groupLabel" as="span">
+                  {group.category}
+                </Typography>
+              </span>
+            </h3>
+          </div>
           <ul className={toolList({ count: toolCount(group.tools.length) })}>
             {group.tools.map((tool) => (
               <li
@@ -261,7 +274,7 @@ export function Stack() {
               </li>
             ))}
           </ul>
-        </SectionGroup>
+        </div>
       ))}
 
       <div className="mt-40">

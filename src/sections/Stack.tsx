@@ -1,7 +1,7 @@
 import { type ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "../components/ExternalLink";
-import { ExtIcon } from "../components/ExtIcon";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
@@ -143,7 +143,7 @@ export function Stack() {
                             <Typography preset="stackName" as="span">
                               {tool.name}
                             </Typography>
-                            <ExtIcon />
+                            <Icon id="external" />
                           </ExternalLink>
                         </NameSlot>
                       ) : (

@@ -1,9 +1,9 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "./components/ExternalLink";
-import { ExtIcon } from "./components/ExtIcon";
-import { MilanTime } from "./components/MilanTime";
-import { SignatureRule } from "./components/SignatureRule";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
+import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
+import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
 import { SiteHeader } from "./components/SiteHeader";
 import { Typography, typeRole } from "./components/Typography";
 import type { NavId } from "./hooks/useContent";
@@ -432,7 +432,7 @@ function Home() {
                       href={link.href}
                     >
                       {link.label}
-                      <ExtIcon />
+                      <Icon id="external" />
                     </ExternalLink>
                   ))}
                 </nav>

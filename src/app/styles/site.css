@@ -19,6 +19,7 @@
 /* Structural variants: label spans, and direct children by position. */
 @custom-variant heading-inside (& .section-heading);
 @custom-variant child-span (& > span);
+@custom-variant section-child (& > section);
 @custom-variant first-span (& > span:first-child);
 @custom-variant last-span (& > span:last-child);
 @custom-variant child-2 (& > :nth-child(2));

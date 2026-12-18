@@ -9,7 +9,7 @@ import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRu
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 
 type SiteHeaderProps = {
   activeId: NavId;

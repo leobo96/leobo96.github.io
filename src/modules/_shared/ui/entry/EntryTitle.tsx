@@ -1,5 +1,5 @@
 import { Icon } from "@leobo96/design-system/src/components/Icon";
-import { Typography } from "#/modules/_shared/ui/typography/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/content/model";
 
 /* Product logo lockup in the entry head (Leonardo, 16 Dec 2026):

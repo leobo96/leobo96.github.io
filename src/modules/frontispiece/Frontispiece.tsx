@@ -3,7 +3,7 @@ import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRu
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the

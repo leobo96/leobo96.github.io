@@ -4,7 +4,7 @@ import { Icon } from "@leobo96/design-system/src/components/Icon";
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import type { Segment } from "#/modules/content/model";
 
 export function Segments({

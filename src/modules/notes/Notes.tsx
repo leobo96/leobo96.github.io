@@ -3,8 +3,7 @@ import {
   Section,
   type SectionRhythm,
 } from "#/modules/_shared/ui/section/Section";
-import { typeRole } from "#/modules/_shared/ui/typography/Typography";
-import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { Typography, typeRole } from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/content/model";
 import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
 

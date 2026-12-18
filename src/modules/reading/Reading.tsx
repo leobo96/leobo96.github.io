@@ -3,7 +3,7 @@ import { Section } from "#/modules/_shared/ui/section/Section";
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the

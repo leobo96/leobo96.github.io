@@ -3,7 +3,7 @@ import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/content/model";
 import { EntryTitle } from "./EntryTitle";
 import { Segments } from "./Segments";

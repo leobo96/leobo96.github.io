@@ -6,7 +6,7 @@ import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRu
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/content/useContent";
 
 /* The footer: the sticky stack position, the plate and hairline, then the padded

@@ -6,7 +6,7 @@ import { Section } from "#/modules/_shared/ui/section/Section";
 import {
   Typography,
   typeRole,
-} from "#/modules/_shared/ui/typography/Typography";
+} from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/content/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
 

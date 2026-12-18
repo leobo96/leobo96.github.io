@@ -8,7 +8,7 @@ import { Reading } from "#/modules/reading/Reading";
 import { Navigation } from "#/modules/navigation/Navigation";
 import { Projects } from "#/modules/projects/Projects";
 import { Tools } from "#/modules/tools/Tools";
-import { typeRole } from "#/modules/_shared/ui/typography/Typography";
+import { typeRole } from "@leobo96/design-system/src/components/Typography";
 import type { NavId } from "#/modules/content/model";
 import { useContent } from "#/modules/content/useContent";
 import { useRail } from "#/modules/rail/useRail";

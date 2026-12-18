@@ -1,18 +1,9 @@
-import { cx } from "tailwind-variants/lite";
 import { Section } from "#/modules/_shared/ui/section/Section";
-import { Typography, typeRole } from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { EntryGroup } from "#/modules/_shared/lib/content/model";
 import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
 import { Segments } from "#/modules/_shared/ui/entry/Segments";
 
-/**
- * Projects: grouped entry list (product / AI groups). Each group carries a
- * mono heading, optional intro, optional lead entry, and its entries. No
- * entry numbers — the section heading and group heading already say what
- * each entry is. Linked entries carry the ↗ signal to their artifact.
- * The AI group is the single 96 Toolkit entry, title linking to the wiki,
- * GitHub linked in the body.
- */
 export function Projects({
   id,
   heading,
@@ -33,15 +24,13 @@ export function Projects({
           entries: groupEntries,
         }) => (
           <div key={group} className="mt-28 first-of-type:mt-8">
-            <h3 className={cx("mb-2", typeRole("secondaryFlow"))}>
+            <h3 className="mb-2">
               <Typography preset="groupLabel" as="span">
                 {group}
               </Typography>
             </h3>
             {groupIntro ? (
-              <p
-                className={cx("mb-8 max-w-measure", typeRole("secondaryFlow"))}
-              >
+              <p className="mb-8 max-w-measure">
                 <Segments segments={groupIntro} />
               </p>
             ) : null}

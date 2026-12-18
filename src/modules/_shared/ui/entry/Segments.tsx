@@ -1,10 +1,7 @@
 import { cx } from "tailwind-variants/lite";
 import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
 import { Icon } from "@leobo96/design-system/src/components/Icon";
-import {
-  Typography,
-  typeRole,
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { Segment } from "#/modules/_shared/lib/content/model";
 
 export function Segments({
@@ -23,7 +20,6 @@ export function Segments({
             className={cx(
               "inline-block -mx-4 px-4",
               tall ? "-my-12 py-12" : "-my-8 py-8",
-              typeRole("segmentLink"),
             )}
             href={segment.href}
           >

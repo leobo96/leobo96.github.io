@@ -1,9 +1,5 @@
-import { cx } from "tailwind-variants/lite";
 import { Section } from "#/modules/_shared/ui/section/Section";
-import {
-  Typography,
-  typeRole,
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
@@ -15,19 +11,11 @@ const ROW_GRID =
 const LEADER_LOOK =
   "border-0 border-b border-dotted border-border-dots raise-dots";
 
-/**
- * Letture: full-column primary/secondary rows of books Leonardo
- * likes or recommends, inside the site — not a list of external
- * links, and outside the sidebar. Each row shows only known
- * metadata; the one missing title is carried by its author plus
- * the known fact in the margin (round-3 review), never invented
- * and never shown as placeholder text.
- */
 export function Reading() {
   const { LETTURE } = useContent();
   return (
     <Section id="letture" heading="Reading" rhythm="letture">
-      <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
+      <p className="mb-16 max-w-measure">
         <Typography preset="intro" as="span">
           {LETTURE.intro}
         </Typography>
@@ -52,7 +40,7 @@ export function Reading() {
                 </Typography>
               </Typography>
               {book.line ? (
-                <p className={cx("mt-2", typeRole("secondaryFlow"))}>
+                <p className="mt-2">
                   <Typography preset="caption" as="span">
                     {book.line}
                   </Typography>

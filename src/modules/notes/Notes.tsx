@@ -1,17 +1,11 @@
-import { cx } from "tailwind-variants/lite";
 import {
   Section,
   type SectionRhythm,
 } from "#/modules/_shared/ui/section/Section";
-import { Typography, typeRole } from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
 
-/**
- * Notes: compact entry list (two-column grid, smaller titles, no link
- * affordance). No intro line over the section; the italic secondary titles
- * still never read like linked titles.
- */
 export function Notes({
   id,
   heading,
@@ -30,7 +24,7 @@ export function Notes({
   return (
     <Section id={id} heading={heading} rhythm={rhythm}>
       {intro ? (
-        <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
+        <p className="mb-16 max-w-measure">
           <Typography preset="intro" as="span">
             {intro}
           </Typography>

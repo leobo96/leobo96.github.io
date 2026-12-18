@@ -4,8 +4,7 @@ import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section } from "#/modules/_shared/ui/section/Section";
 import {
-  Typography,
-  typeRole,
+  Typography
 } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
@@ -79,7 +78,7 @@ export function Tools() {
   const { STACK, STACK_INTRO, STACK_INVENTORY } = useContent();
   return (
     <Section id="stack" heading="Stack">
-      <p className={cx("mb-16 max-w-measure", typeRole("secondaryFlow"))}>
+      <p className={cx("mb-16 max-w-measure")}>
         <Typography preset="intro" as="span">
           {STACK_INTRO}
         </Typography>
@@ -90,8 +89,7 @@ export function Tools() {
             <h3
               className={cx(
                 "border-0 border-b border-dotted border-border-subtle",
-                typeRole("stackGroupBlock"),
-              )}
+                )}
             >
               <span className="block pb-8">
                 <Typography preset="groupLabel" as="span">
@@ -106,14 +104,13 @@ export function Tools() {
                 key={tool.name}
                 className={cx(
                   "stack-item group/stack py-12 max-phone:py-8",
-                  group.tools.length === 3 && "max-phone:last:col-span-full",
-                )}
+                  group.tools.length === 3 && "max-phone:last:col-span-full")}
               >
                 {tool.logo ? (
                   /* Only the name is the link (underlined, with ↗);
                      the mark is not a silent second target. The name
                      link keeps a >=44px hit box via padding. */
-                  <div className={cx(STACK_LINK, typeRole("linkBlock"))}>
+                  <div className={cx(STACK_LINK)}>
                     <span className={MARK_BOX} aria-hidden="true">
                       <span className={markTile()}>
                         <span className={markRow()}>
@@ -139,8 +136,7 @@ export function Tools() {
                           <ExternalLink
                             className={cx(
                               "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
-                              typeRole("stackNameLinkBlock"),
-                            )}
+                              )}
                             href={tool.href}
                           >
                             <Typography preset="stackName" as="span">
@@ -154,8 +150,7 @@ export function Tools() {
                           <span
                             className={cx(
                               "block mb-2 pt-2",
-                              typeRole("stackNameStaticBlock"),
-                            )}
+                              )}
                           >
                             <Typography preset="stackName" as="span">
                               {tool.name}
@@ -166,8 +161,7 @@ export function Tools() {
                       <span
                         className={cx(
                           "max-phone:area-line",
-                          typeRole("stackLineBlock"),
-                        )}
+                          )}
                       >
                         <Typography preset="caption" as="span">
                           {tool.line}
@@ -176,14 +170,13 @@ export function Tools() {
                     </span>
                   </div>
                 ) : (
-                  <div className={cx(STACK_LINK, typeRole("linkBlock"))}>
+                  <div className={cx(STACK_LINK)}>
                     <span className={MARK_BOX} aria-hidden="true">
                       <span className={markTile({ glyph: true })}>
                         <span
                           className={cx(
                             markRow({ glyph: true }),
-                            typeRole("secondaryFlow"),
-                          )}
+                            )}
                         >
                           {/* Modules + events (review86): two bounded
                               modules, a dotted event path with event
@@ -234,8 +227,7 @@ export function Tools() {
                         <span
                           className={cx(
                             "block mb-2 pt-2",
-                            typeRole("stackNameStaticBlock"),
-                          )}
+                            )}
                         >
                           {tool.name
                             .split(" · ")
@@ -264,8 +256,7 @@ export function Tools() {
                       <span
                         className={cx(
                           "max-phone:area-line",
-                          typeRole("stackLineBlock"),
-                        )}
+                          )}
                       >
                         <Typography preset="caption" as="span">
                           {tool.line}
@@ -297,8 +288,7 @@ export function Tools() {
               <span
                 className={cx(
                   "inline-flex items-center gap-8 print:hidden",
-                  typeRole("inventoryToggleBlock"),
-                )}
+                  )}
                 aria-hidden="true"
               >
                 <span className="group-open/details:hidden">Show all</span>
@@ -314,8 +304,7 @@ export function Tools() {
                   <h4
                     className={cx(
                       "mx-0 mt-4 mb-0",
-                      typeRole("inventoryLabelBlock"),
-                    )}
+                      )}
                   >
                     <Typography preset="groupLabel" as="span">
                       {group.category}
@@ -327,8 +316,7 @@ export function Tools() {
                         key={tool.name}
                         className={cx(
                           "inline-flex items-center gap-8",
-                          typeRole("inventoryItemBlock"),
-                        )}
+                          )}
                       >
                         {/* Middot separator (review91 V04): the plain
                             list reads as one ledger line, not floating
@@ -339,8 +327,7 @@ export function Tools() {
                           <span
                             className={cx(
                               "inventory-compact:hidden",
-                              typeRole("secondaryFlow"),
-                            )}
+                              )}
                             aria-hidden="true"
                           >
                             ·

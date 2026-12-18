@@ -7,8 +7,7 @@ import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
 import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
 import {
-  Typography,
-  typeRole,
+  Typography
 } from "@leobo96/design-system/src/components/Typography";
 
 type SiteHeaderProps = {
@@ -166,7 +165,7 @@ function ThemeToggle({
     <span className={t.wrap()}>
       <button
         type="button"
-        className={cx(t.button(), typeRole("toggle"))}
+        className={cx(t.button())}
         role="switch"
         aria-checked={dark}
         aria-label="Dark mode"
@@ -188,8 +187,7 @@ function ThemeToggle({
           <span
             className={cx(
               t.label(),
-              typeRole(bar ? "toggleLabelBar" : "toggleLabelRail"),
-            )}
+              )}
             aria-hidden="true"
           >
             <span className={t.labelLook()}>
@@ -253,8 +251,7 @@ export function Navigation({
     const rail = railRef.current;
     if (!rail) return;
     const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)",
-    ).matches;
+      "(prefers-reduced-motion: reduce)").matches;
     rail.scrollTo({
       top: rail.scrollHeight,
       behavior: reduced ? "auto" : "smooth",
@@ -272,7 +269,7 @@ export function Navigation({
       {/* layout-look-exception: rail-box-transition */}
       <div className={cx(RAIL_BOX, RAIL_BOX_TRANSITION)}>
         <aside
-          className={cx(RAIL_SCROLLER, typeRole("railText"))}
+          className={cx(RAIL_SCROLLER)}
           aria-label="Sidebar"
           ref={railRef}
           onScroll={syncRailEnd}
@@ -280,7 +277,7 @@ export function Navigation({
           <div className={RAIL_ROW}>
             <div className={RAIL_HEAD}>
               <a
-                className={cx(RAIL_MARK, typeRole("railMarkLink"))}
+                className={cx(RAIL_MARK)}
                 href="#home"
                 onClick={() => onNavigate("home")}
               >
@@ -297,7 +294,7 @@ export function Navigation({
               <span className={RAIL_TOGGLE_WRAP}>
                 <button
                   type="button"
-                  className={cx(RAIL_TOGGLE_LOOK, typeRole("railToggle"))}
+                  className={cx(RAIL_TOGGLE_LOOK)}
                   aria-expanded={railExpanded}
                   aria-controls="rail-body"
                   // One wording everywhere: visible label, accessible
@@ -319,7 +316,7 @@ export function Navigation({
                       </Typography>
                     </span>
                     <span
-                      className={cx("raise-chevron", typeRole("railChevron"))}
+                      className={cx("raise-chevron")}
                       aria-hidden="true"
                     >
                       {railExpanded ? "›" : "‹"}
@@ -343,12 +340,7 @@ export function Navigation({
                       key={item.id}
                       className={cx(
                         RAIL_NAV_LINK,
-                        typeRole(
-                          !topbar && activeId === item.id
-                            ? "railNavLinkCurrent"
-                            : "railNavLink",
-                        ),
-                      )}
+                        )}
                       href={`#${item.id}`}
                       aria-current={
                         !topbar && activeId === item.id ? "true" : undefined
@@ -384,8 +376,7 @@ export function Navigation({
                     key={link.href}
                     className={cx(
                       RAIL_ELSEWHERE_LINK,
-                      typeRole("railElsewhereLink"),
-                    )}
+                      )}
                     href={link.href}
                   >
                     <Typography preset="elsewhereLink" as="span">
@@ -408,12 +399,11 @@ export function Navigation({
                       RAIL_CUE_PLACE,
                       railAtEnd
                         ? "hidden rail-collapsed:hidden!"
-                        : "hidden rail-438:js:inline-grid rail-collapsed:hidden!",
-                    )}
+                        : "hidden rail-438:js:inline-grid rail-collapsed:hidden!")}
                   >
                     <button
                       type="button"
-                      className={cx(RAIL_CUE_LOOK, typeRole("railCue"))}
+                      className={cx(RAIL_CUE_LOOK)}
                       aria-label="Show more in sidebar"
                       onClick={showRailEnd}
                     >
@@ -450,7 +440,7 @@ export function Navigation({
         <div className={BAR_LOOK}>
           <div className={BAR_ROW}>
             <nav
-              className={cx(BAR_NAV, typeRole("barNavText"))}
+              className={cx(BAR_NAV)}
               aria-label="Sections"
             >
               {/* No Home in the top bar (round-3 review): the hero is the
@@ -463,12 +453,7 @@ export function Navigation({
                     key={item.id}
                     className={cx(
                       BAR_LINK,
-                      typeRole(
-                        topbar && activeId === item.id
-                          ? "barLinkCurrent"
-                          : "barLink",
-                      ),
-                    )}
+                      )}
                     href={`#${item.id}`}
                     aria-current={
                       topbar && activeId === item.id ? "true" : undefined

@@ -4,8 +4,7 @@ import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
 import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
 import {
-  Typography,
-  typeRole,
+  Typography
 } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
@@ -32,7 +31,7 @@ export function Colophon() {
   return (
     <footer className={FOOTER_PLACE}>
       <div className={FOOTER_LOOK}>
-        <div className={cx(FOOTER_BODY, typeRole("footerText"))}>
+        <div className={cx(FOOTER_BODY)}>
           {/* Aligned to the reading column, not centred. Desktop
               (review-90): hairline + colophon on the page surface —
               no slab, no signature fragment, contacts stay in the
@@ -52,15 +51,14 @@ export function Colophon() {
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
-                <span className={cx("mt-4", typeRole("footerSignatureNote"))}>
+                <span className={cx("mt-4")}>
                   {SIGNATURE.note}
                 </span>
               </p>
               <nav
                 className={cx(
                   "hidden max-rail:flex flex-wrap gap-x-28 gap-y-4 max-phone:gap-x-16 print:flex",
-                  typeRole("footerNav"),
-                )}
+                  )}
                 aria-label="Elsewhere"
               >
                 {ABOUT.links.map((link) => (
@@ -68,8 +66,7 @@ export function Colophon() {
                     key={link.href}
                     className={cx(
                       "inline-flex min-h-size-44 items-center",
-                      typeRole("footerLink"),
-                    )}
+                      )}
                     href={link.href}
                   >
                     {link.label}
@@ -77,7 +74,7 @@ export function Colophon() {
                   </ExternalLink>
                 ))}
               </nav>
-              <p className={cx("max-rail:mt-8", typeRole("footerColophon"))}>
+              <p className={cx("max-rail:mt-8")}>
                 {FOOTER.colophon} <MilanTime place="footer" />
               </p>
             </div>

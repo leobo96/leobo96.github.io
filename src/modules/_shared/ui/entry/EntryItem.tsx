@@ -1,9 +1,6 @@
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
-import {
-  Typography,
-  typeRole,
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryTitle } from "./EntryTitle";
 import { Segments } from "./Segments";
@@ -51,7 +48,7 @@ export function EntryItem({
     entry.image && entry.href ? (
       <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
         <ExternalLink
-          className={cx("block entry-figure-link", typeRole("linkPlain"))}
+          className="block entry-figure-link"
           href={entry.href}
           tabIndex={-1}
           aria-hidden="true"
@@ -73,32 +70,25 @@ export function EntryItem({
             </span>
           </span>
         </ExternalLink>
-        <figcaption className={cx("mt-8", typeRole("figureCaption"))}>
-          {entry.image.caption}
+        <figcaption className="mt-8">
+          <Typography preset="figureCaption" as="figcaption">
+            {entry.image.caption}
+          </Typography>
         </figcaption>
       </figure>
     ) : null;
-
-  const titleRole = compact
-    ? entry.href
-      ? "entryTitleCompactLinkedBlock"
-      : "entryTitleCompactBlock"
-    : entry.href
-      ? "entryTitleLinkedBlock"
-      : "entryTitleBlock";
 
   return (
     <li className={entryRow({ linked: Boolean(entry.href), compact })}>
       <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
         <div className={figure ? TEXT_COLUMN : undefined}>
           <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
-            <h3 className={cx(typeRole(titleRole), entry.href && TITLE_NUDGE)}>
+            <h3 className={cx(entry.href && TITLE_NUDGE)}>
               {entry.href ? (
                 <ExternalLink
                   className={cx(
                     "inline-block",
                     compact ? "-my-12 py-12" : "-my-8 py-8",
-                    typeRole("entryLink"),
                   )}
                   href={entry.href}
                 >
@@ -110,7 +100,7 @@ export function EntryItem({
             </h3>
           </div>
           {entry.meta ? (
-            <p className={cx("mb-8", typeRole("metaBlock"))}>
+            <p className="mb-8">
               {entry.meta.split(" · ").map((segment, i) => (
                 <span key={segment}>
                   {i > 0 ? " · " : null}
@@ -121,18 +111,13 @@ export function EntryItem({
               ))}
             </p>
           ) : null}
-          <p
-            className={cx(
-              "max-w-measure",
-              typeRole(compact ? "teaserBlock" : "secondaryFlow"),
-            )}
-          >
+          <p className="max-w-measure">
             <Typography preset={compact ? "teaser" : "intro"} as="span">
               <Segments segments={teaserSegments} />
             </Typography>
           </p>
           {figureLinkSegments.length > 0 ? (
-            <p className={cx("pt-8", typeRole("figureLinkBlock"))}>
+            <p className="pt-8">
               <Segments segments={figureLinkSegments} tall />
             </p>
           ) : null}

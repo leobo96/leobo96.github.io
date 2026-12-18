@@ -1,6 +1,6 @@
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "../components/ExternalLink";
-import { ExtIcon } from "../components/ExtIcon";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section, type SectionRhythm } from "../components/Section";
 import { Typography, typeRole } from "../components/Typography";
 import type { Entry, EntryGroup, Segment } from "../content";
@@ -60,7 +60,7 @@ function Segments({ segments, tall }: { segments: Segment[]; tall?: boolean }) {
             <Typography preset="inlineLink" as="span">
               {segment.text}
             </Typography>
-            <ExtIcon entry />
+            <Icon id="external" />
           </ExternalLink>
         ) : (
           <Typography key={segment.text} preset="inlineLink" as="span">
@@ -93,7 +93,7 @@ function EntryTitle({
           *
         </Typography>
       ) : null}
-      {linked ? <ExtIcon entry /> : null}
+      {linked ? <Icon id="external" /> : null}
     </Typography>
   );
   if (!entry.logo || entry.logo === "asterisk") return title;

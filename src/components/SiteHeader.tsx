@@ -3,9 +3,9 @@ import type { NavId } from "../content";
 import type { Theme } from "../theme";
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "./ExternalLink";
-import { ExtIcon } from "./ExtIcon";
-import { MilanTime } from "./MilanTime";
-import { SignatureRule } from "./SignatureRule";
+import { Icon } from "@leobo96/design-system/src/components/Icon";
+import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
+import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
 import { Typography, typeRole } from "./Typography";
 
 type SiteHeaderProps = {
@@ -388,7 +388,7 @@ export function SiteHeader({
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
                     </Typography>
-                    <ExtIcon />
+                    <Icon id="external" />
                   </ExternalLink>
                 ))}
               </div>

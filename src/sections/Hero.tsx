@@ -1,5 +1,5 @@
 import { cx } from "tailwind-variants/lite";
-import { SignatureRule } from "../components/SignatureRule";
+import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
 import { Typography, typeRole } from "../components/Typography";
 import { useContent } from "../hooks/useContent";
 

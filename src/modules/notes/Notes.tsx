@@ -1,10 +1,6 @@
-import {
-  Section,
-  type SectionRhythm,
-} from "#/modules/_shared/ui/section/Section";
-import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { EntryList } from "#/modules/_shared/ui/entry/EntryList";
 import type { Entry } from "#/modules/_shared/lib/content/model";
-import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
+import type { SectionRhythm } from "#/modules/_shared/ui/section/Section";
 
 export function Notes({
   id,
@@ -22,22 +18,13 @@ export function Notes({
   rhythm?: SectionRhythm;
 }) {
   return (
-    <Section id={id} heading={heading} rhythm={rhythm}>
-      {intro ? (
-        <p className="mb-16 max-w-measure">
-          <Typography preset="intro" as="span">
-            {intro}
-          </Typography>
-        </p>
-      ) : null}
-      <ol className={compact ? HALVES : undefined}>
-        {entries.map((entry) => (
-          <EntryItem key={entry.title} entry={entry} compact={compact} />
-        ))}
-      </ol>
-    </Section>
+    <EntryList
+      id={id}
+      heading={heading}
+      intro={intro}
+      entries={entries}
+      compact={compact}
+      rhythm={rhythm}
+    />
   );
 }
-
-const HALVES =
-  "grid grid-cols-halves gap-x-44 max-phone:grid-cols-fill rail-compact:gap-x-32";

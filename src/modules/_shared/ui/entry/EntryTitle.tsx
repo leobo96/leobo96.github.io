@@ -1,6 +1,6 @@
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
-import type { Entry } from "#/modules/content/model";
+import type { Entry } from "#/modules/_shared/lib/content/model";
 
 /* Product logo lockup in the entry head (Leonardo, 16 Dec 2026):
    every product mark is the same squircle tile before the serif

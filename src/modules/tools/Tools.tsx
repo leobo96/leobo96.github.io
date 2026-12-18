@@ -7,7 +7,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/content/useContent";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
 
 /* Tool columns by count: one wide, three thirds (halves on a phone), else halves. */

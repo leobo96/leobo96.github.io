@@ -1,18 +1,3 @@
-import {
-  ABOUT,
-  FOOTER,
-  HOME,
-  LETTURE,
-  NAV_ITEMS,
-  NOTES,
-  NOTES_INTRO,
-  PROJECT_GROUPS,
-  SIGNATURE,
-  STACK,
-  STACK_INTRO,
-  STACK_INVENTORY,
-} from "#/modules/content/model";
-
 /**
  * useContent — query-style hook returning all site copy/content.
  *

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import type { NavId } from "#/modules/content/model";
-import type { Theme } from "#/modules/theme/theme";
+import type { NavId } from "#/modules/_shared/lib/content/model";
+import type { Theme } from "#/modules/_shared/lib/theme/theme";
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
 import { Icon } from "@leobo96/design-system/src/components/Icon";

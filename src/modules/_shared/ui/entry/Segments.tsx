@@ -5,7 +5,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import type { Segment } from "#/modules/content/model";
+import type { Segment } from "#/modules/_shared/lib/content/model";
 
 export function Segments({
   segments,

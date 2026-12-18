@@ -4,7 +4,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/content/useContent";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
    first row drops its top padding through the row's `group` marker. */

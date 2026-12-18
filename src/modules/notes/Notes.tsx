@@ -4,7 +4,7 @@ import {
   type SectionRhythm,
 } from "#/modules/_shared/ui/section/Section";
 import { Typography, typeRole } from "@leobo96/design-system/src/components/Typography";
-import type { Entry } from "#/modules/content/model";
+import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
 
 /**

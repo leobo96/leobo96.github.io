@@ -9,10 +9,10 @@ import { Navigation } from "#/modules/navigation/Navigation";
 import { Projects } from "#/modules/projects/Projects";
 import { Tools } from "#/modules/tools/Tools";
 import { typeRole } from "@leobo96/design-system/src/components/Typography";
-import type { NavId } from "#/modules/content/model";
-import { useContent } from "#/modules/content/useContent";
+import type { NavId } from "#/modules/_shared/lib/content/model";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 import { useRail } from "#/modules/rail/useRail";
-import { useTheme } from "#/modules/theme/theme";
+import { useTheme } from "#/modules/_shared/lib/theme/theme";
 
 export default Home;
 

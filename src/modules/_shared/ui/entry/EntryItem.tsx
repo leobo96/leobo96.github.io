@@ -4,7 +4,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import type { Entry } from "#/modules/content/model";
+import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryTitle } from "./EntryTitle";
 import { Segments } from "./Segments";
 

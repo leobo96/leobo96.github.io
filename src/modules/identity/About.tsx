@@ -1,6 +1,6 @@
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/content/useContent";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 const PORTRAIT_FRAME =
   "overflow-hidden rounded-4 border border-border-portrait";

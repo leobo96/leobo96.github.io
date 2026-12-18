@@ -1,7 +1,7 @@
 import { cx } from "tailwind-variants/lite";
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography, typeRole } from "@leobo96/design-system/src/components/Typography";
-import type { EntryGroup } from "#/modules/content/model";
+import type { EntryGroup } from "#/modules/_shared/lib/content/model";
 import { EntryItem } from "#/modules/_shared/ui/entry/EntryItem";
 import { Segments } from "#/modules/_shared/ui/entry/Segments";
 

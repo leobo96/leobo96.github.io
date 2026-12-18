@@ -4,7 +4,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/content/useContent";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the
    look: the hero's entrance animates each of its direct children, one beat apart. */

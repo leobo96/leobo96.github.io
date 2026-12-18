@@ -7,7 +7,7 @@ import {
   Typography,
   typeRole,
 } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/content/useContent";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The footer: the sticky stack position, the plate and hairline, then the padded
    body that carries the footer text role. */

@@ -5,8 +5,6 @@ import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
    first row drops its top padding through the row's `group` marker. */
-const ROW_LOOK =
-  "group/row book-row border-0 border-t border-dotted border-border-subtle first:border-t-0";
 const ROW_GRID =
   "grid grid-cols-book-row items-baseline gap-x-16 py-12 group-first/row:pt-4 max-phone:grid-cols-fill max-phone:gap-y-2 max-phone:py-16 max-phone:group-first/row:pt-4";
 const LEADER_LOOK =
@@ -23,7 +21,7 @@ export function Reading() {
       </p>
       <RevealList as="ol">
         {LETTURE.books.map((book) => (
-          <RevealList.Item key={book.primary} className={ROW_LOOK}>
+          <RevealList.Item key={book.primary} variant="book">
             <div className={ROW_GRID}>
               <Typography as="h3" preset="bookTitleBlock">
                 <Typography preset="bookTitle" as="span">

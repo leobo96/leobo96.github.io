@@ -6,17 +6,6 @@ import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryTitle } from "./EntryTitle";
 import { Segments } from "./Segments";
 
-const entryRow = tv({
-  base: "entry border-0 border-t border-dotted border-border-subtle transition-border-top-color duration-ledger ease-out first:border-t-0",
-  variants: {
-    linked: {
-      true: "group/entry hover:border-t-border-hover focus-within:border-t-border-hover",
-    },
-    compact: {
-      true: "nth-2:border-t-0 max-phone:nth-2:border-t",
-    },
-  },
-});
 const entryBody = tv({
   base: "py-16",
   variants: { compact: { true: "max-phone:py-8" } },
@@ -82,7 +71,9 @@ export function EntryItem({
   return (
     <RevealList>
       <RevealList.Item
-        className={entryRow({ linked: Boolean(entry.href), compact })}
+        variant="entry"
+        linked={Boolean(entry.href)}
+        compact={compact}
       >
         <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
           <div className={figure ? TEXT_COLUMN : undefined}>

@@ -4,6 +4,7 @@ import { Typography } from "@leobo96/design-system/src/components/Typography";
 import type { Entry } from "#/modules/_shared/lib/content/model";
 import { EntryTitle } from "./EntryTitle";
 import { Segments } from "./Segments";
+import { RevealRow } from "#/modules/_shared/ui/reveal/RevealRow";
 
 const entryRow = tv({
   base: "entry border-0 border-t border-dotted border-border-subtle transition-border-top-color duration-ledger ease-out first:border-t-0",
@@ -79,7 +80,7 @@ export function EntryItem({
     ) : null;
 
   return (
-    <li className={entryRow({ linked: Boolean(entry.href), compact })}>
+    <RevealRow className={entryRow({ linked: Boolean(entry.href), compact })}>
       <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
         <div className={figure ? TEXT_COLUMN : undefined}>
           <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
@@ -124,6 +125,6 @@ export function EntryItem({
         </div>
         {figure}
       </div>
-    </li>
+    </RevealRow>
   );
 }

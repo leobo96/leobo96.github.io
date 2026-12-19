@@ -91,7 +91,15 @@ function serveStaticAssetsInDev(): Plugin {
 }
 
 const config = defineConfig({
-  resolve: { tsconfigPaths: true },
+  resolve: {
+  tsconfigPaths: true,
+  alias: {
+    // `motion`'s react entry imports `framer-motion`; resolve it from the
+    // real package (hoisted via the design-system's node_modules) so
+    // Rolldown doesn't fail on the bare specifier.
+    "framer-motion": path.resolve(repoRoot, "node_modules/framer-motion/dist/es/index.mjs"),
+  },
+},
   publicDir: false,
   // Deploy goes through the GitHub connector, which only accepts UTF-8
   // text files — no binary. Inline small assets (fonts are already base64

@@ -22,9 +22,10 @@
     "format:check": "oxfmt --check src"
   },
   "dependencies": {
-    "@leobo96/design-system": "github:leobo96/design-system#v0.3.16",
+    "@leobo96/design-system": "file:../design-system-leobo96",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
+    "framer-motion": "15.0.3",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-variants": "4.1.0"

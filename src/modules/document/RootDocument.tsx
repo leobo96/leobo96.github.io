@@ -1,6 +1,6 @@
 import { HeadContent, Scripts } from "@tanstack/react-router";
 
-import { THEME_BOOT_SCRIPT } from "#/modules/_shared/lib/theme/theme";
+import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme";
 
 /**
  * RootDocument — the document shell rendered by the root route's

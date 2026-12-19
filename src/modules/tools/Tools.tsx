@@ -4,7 +4,7 @@ import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
-import { useContent } from "#/modules/_shared/lib/content/useContent";
+import { useContent } from "#/modules/_shared/ui/layout/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
 import { RevealList } from "@leobo96/design-system";
 

@@ -1,7 +1,7 @@
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { RevealList } from "@leobo96/design-system";
-import { useContent } from "#/modules/_shared/lib/content/useContent";
+import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
    first row drops its top padding through the row's `group` marker. */

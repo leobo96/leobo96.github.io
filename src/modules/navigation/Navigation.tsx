@@ -6,9 +6,7 @@ import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
 import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
-import {
-  Typography
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 
 type SiteHeaderProps = {
   activeId: NavId;
@@ -85,8 +83,9 @@ const RAIL_TOGGLE_INNER =
    scroller; the row inside that spreads the spare height between head, body and
    foot. Steps tighten it as the viewport gets shorter (850, 760, 640, 479px), and
    the collapsed strip stacks from the top. */
-const RAIL_BOX =
+const RAIL_BOX_LAYOUT =
   "fixed top-0 left-rail-left z-rail grid h-size-rail-height w-size-rail-width max-rail:hidden print:hidden!";
+const RAIL_BOX_LOOK = "translate-x-0 rail-collapsed:-translate-x-full";
 const RAIL_BOX_TRANSITION = "transition-rail-box duration-rail ease-out";
 const RAIL_SCROLLER =
   "overflow-x-hidden overflow-y-auto overscroll-contain rail-short:scroll-pb-64 rail-short:scrollbar-rail";
@@ -184,12 +183,7 @@ function ThemeToggle({
               </span>
             </span>
           </span>
-          <span
-            className={cx(
-              t.label(),
-              )}
-            aria-hidden="true"
-          >
+          <span className={cx(t.label())} aria-hidden="true">
             <span className={t.labelLook()}>
               <Typography preset="controlLabel" as="span">
                 {dark ? "Dark" : "Light"}
@@ -251,7 +245,8 @@ export function Navigation({
     const rail = railRef.current;
     if (!rail) return;
     const reduced = window.matchMedia(
-      "(prefers-reduced-motion: reduce)").matches;
+      "(prefers-reduced-motion: reduce)",
+    ).matches;
     rail.scrollTo({
       top: rail.scrollHeight,
       behavior: reduced ? "auto" : "smooth",
@@ -267,7 +262,7 @@ export function Navigation({
           below is inert + aria-hidden while folded — display:none
           alone left the state implicit for AT. */}
       {/* layout-look-exception: rail-box-transition */}
-      <div className={cx(RAIL_BOX, RAIL_BOX_TRANSITION)}>
+      <div className={cx(RAIL_BOX_LAYOUT, RAIL_BOX_LOOK, RAIL_BOX_TRANSITION)}>
         <aside
           className={cx(RAIL_SCROLLER)}
           aria-label="Sidebar"
@@ -315,10 +310,7 @@ export function Navigation({
                         {railExpanded ? "Collapse" : "Expand"}
                       </Typography>
                     </span>
-                    <span
-                      className={cx("raise-chevron")}
-                      aria-hidden="true"
-                    >
+                    <span className={cx("raise-chevron")} aria-hidden="true">
                       {railExpanded ? "›" : "‹"}
                     </span>
                   </span>
@@ -338,9 +330,7 @@ export function Navigation({
                   .map((item) => (
                     <a
                       key={item.id}
-                      className={cx(
-                        RAIL_NAV_LINK,
-                        )}
+                      className={cx(RAIL_NAV_LINK)}
                       href={`#${item.id}`}
                       aria-current={
                         !topbar && activeId === item.id ? "true" : undefined
@@ -357,7 +347,10 @@ export function Navigation({
                   ))}
               </nav>
 
-              <div className={RAIL_BLOCK} id="rail-elsewhere">
+              <div
+                className={cx(RAIL_BLOCK, "rail-438:pb-12")}
+                id="rail-elsewhere"
+              >
                 <div className={RAIL_LABEL_PLACE}>
                   <div className={RAIL_LABEL_LOOK}>
                     <div className={RAIL_LABEL_PAD}>
@@ -374,10 +367,13 @@ export function Navigation({
                 {aboutLinks.map((link) => (
                   <ExternalLink
                     key={link.href}
-                    className={cx(
-                      RAIL_ELSEWHERE_LINK,
-                      )}
+                    className={cx(RAIL_ELSEWHERE_LINK)}
                     href={link.href}
+                    aria-current={
+                      activeId === "about" && link.href === window.location.href
+                        ? "true"
+                        : undefined
+                    }
                   >
                     <Typography preset="elsewhereLink" as="span">
                       {link.label}
@@ -399,7 +395,8 @@ export function Navigation({
                       RAIL_CUE_PLACE,
                       railAtEnd
                         ? "hidden rail-collapsed:hidden!"
-                        : "hidden rail-438:js:inline-grid rail-collapsed:hidden!")}
+                        : "hidden rail-438:js:inline-grid rail-collapsed:hidden!",
+                    )}
                   >
                     <button
                       type="button"
@@ -439,10 +436,7 @@ export function Navigation({
       <header className={BAR_PLACE}>
         <div className={BAR_LOOK}>
           <div className={BAR_ROW}>
-            <nav
-              className={cx(BAR_NAV)}
-              aria-label="Sections"
-            >
+            <nav className={cx(BAR_NAV)} aria-label="Sections">
               {/* No Home in the top bar (round-3 review): the hero is the
                   top of the page and the bar's five labels stay >=13px
                   even at 320px. */}
@@ -451,9 +445,7 @@ export function Navigation({
                 .map((item) => (
                   <a
                     key={item.id}
-                    className={cx(
-                      BAR_LINK,
-                      )}
+                    className={cx(BAR_LINK)}
                     href={`#${item.id}`}
                     aria-current={
                       topbar && activeId === item.id ? "true" : undefined

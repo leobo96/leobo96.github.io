@@ -1,7 +1,7 @@
 import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
-import { getRouter } from "#/app/router";
+import { getRouter } from "#/router";
 import { RootDocument } from "#/modules/document/RootDocument";
 
 export const Route = createRootRoute({

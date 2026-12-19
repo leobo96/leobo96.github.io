@@ -1,5 +1,6 @@
+import type { ReactNode } from "react";
 import { Section } from "#/modules/_shared/ui/section/Section";
-import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 const PORTRAIT_FRAME =
@@ -15,7 +16,7 @@ export function Identity() {
   const { ABOUT } = useContent();
   return (
     <Section id="about" heading="About" rhythm="about">
-      {(heading) => (
+      {(heading: ReactNode) => (
         <div className="grid grid-cols-about areas-about items-center gap-x-44 rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:grid-cols-fill max-phone:areas-about-phone max-phone:items-start max-phone:gap-y-20 max-phone:pb-0">
           <div className="area-copy max-phone:contents max-phone:heading-inside:area-heading max-phone:heading-inside:mb-0">
             {heading}

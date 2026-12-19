@@ -2,6 +2,8 @@ import { EntryList } from "#/modules/_shared/ui/entry/EntryList";
 import type { Entry } from "#/modules/_shared/lib/content/model";
 import type { SectionRhythm } from "#/modules/_shared/ui/section/Section";
 
+type SiteRhythm = "about" | "notes" | "letture";
+
 export function Notes({
   id,
   heading,
@@ -15,7 +17,7 @@ export function Notes({
   intro?: string;
   entries: Entry[];
   compact?: boolean;
-  rhythm?: SectionRhythm;
+  rhythm?: SiteRhythm | SectionRhythm | undefined;
 }) {
   return (
     <EntryList

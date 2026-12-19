@@ -3,9 +3,7 @@ import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section } from "#/modules/_shared/ui/section/Section";
-import {
-  Typography
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
 
@@ -89,7 +87,7 @@ export function Tools() {
             <h3
               className={cx(
                 "border-0 border-b border-dotted border-border-subtle",
-                )}
+              )}
             >
               <span className="block pb-8">
                 <Typography preset="groupLabel" as="span">
@@ -104,7 +102,8 @@ export function Tools() {
                 key={tool.name}
                 className={cx(
                   "stack-item group/stack py-12 max-phone:py-8",
-                  group.tools.length === 3 && "max-phone:last:col-span-full")}
+                  group.tools.length === 3 && "max-phone:last:col-span-full",
+                )}
               >
                 {tool.logo ? (
                   /* Only the name is the link (underlined, with ↗);
@@ -136,7 +135,7 @@ export function Tools() {
                           <ExternalLink
                             className={cx(
                               "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
-                              )}
+                            )}
                             href={tool.href}
                           >
                             <Typography preset="stackName" as="span">
@@ -147,22 +146,14 @@ export function Tools() {
                         </NameSlot>
                       ) : (
                         <NameSlot>
-                          <span
-                            className={cx(
-                              "block mb-2 pt-2",
-                              )}
-                          >
+                          <span className={cx("block mb-2 pt-2")}>
                             <Typography preset="stackName" as="span">
                               {tool.name}
                             </Typography>
                           </span>
                         </NameSlot>
                       )}
-                      <span
-                        className={cx(
-                          "max-phone:area-line",
-                          )}
-                      >
+                      <span className={cx("max-phone:area-line")}>
                         <Typography preset="caption" as="span">
                           {tool.line}
                         </Typography>
@@ -173,11 +164,7 @@ export function Tools() {
                   <div className={cx(STACK_LINK)}>
                     <span className={MARK_BOX} aria-hidden="true">
                       <span className={markTile({ glyph: true })}>
-                        <span
-                          className={cx(
-                            markRow({ glyph: true }),
-                            )}
-                        >
+                        <span className={cx(markRow({ glyph: true }))}>
                           {/* Modules + events (review86): two bounded
                               modules, a dotted event path with event
                               dots travelling between them. */}
@@ -224,11 +211,7 @@ export function Tools() {
                           can drop it when pairs stack — no middot
                           dangling at a line end (review86). */}
                       <NameSlot>
-                        <span
-                          className={cx(
-                            "block mb-2 pt-2",
-                            )}
-                        >
+                        <span className={cx("block mb-2 pt-2")}>
                           {tool.name
                             .split(" · ")
                             .reduce<string[][]>((pairs, segment, i) => {
@@ -253,11 +236,7 @@ export function Tools() {
                             ))}
                         </span>
                       </NameSlot>
-                      <span
-                        className={cx(
-                          "max-phone:area-line",
-                          )}
-                      >
+                      <span className={cx("max-phone:area-line")}>
                         <Typography preset="caption" as="span">
                           {tool.line}
                         </Typography>
@@ -286,9 +265,7 @@ export function Tools() {
                 </Typography>
               </Typography>
               <span
-                className={cx(
-                  "inline-flex items-center gap-8 print:hidden",
-                  )}
+                className={cx("inline-flex items-center gap-8 print:hidden")}
                 aria-hidden="true"
               >
                 <span className="group-open/details:hidden">
@@ -309,11 +286,7 @@ export function Tools() {
             {STACK_INVENTORY.map((group) => (
               <div key={group.category} className={INVENTORY_ROW}>
                 <div className={INVENTORY_GRID}>
-                  <h4
-                    className={cx(
-                      "mx-0 mt-4 mb-0",
-                      )}
-                  >
+                  <h4 className={cx("mx-0 mt-4 mb-0")}>
                     <Typography preset="groupLabel" as="span">
                       {group.category}
                     </Typography>
@@ -322,9 +295,7 @@ export function Tools() {
                     {group.tools.map((tool, i) => (
                       <li
                         key={tool.name}
-                        className={cx(
-                          "inline-flex items-center gap-8",
-                          )}
+                        className={cx("inline-flex items-center gap-8")}
                       >
                         {/* Middot separator (review91 V04): the plain
                             list reads as one ledger line, not floating
@@ -333,9 +304,7 @@ export function Tools() {
                             wrap, so it never dangles at a line start. */}
                         {i > 0 ? (
                           <span
-                            className={cx(
-                              "inventory-compact:hidden",
-                              )}
+                            className={cx("inventory-compact:hidden")}
                             aria-hidden="true"
                           >
                             ·

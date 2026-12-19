@@ -6,6 +6,21 @@
  * instead of importing the POJO directly. Returns a plain object; no
  * state, no effects, no async — pure data access.
  */
+import {
+  NAV_ITEMS,
+  SIGNATURE,
+  HOME,
+  ABOUT,
+  PROJECT_GROUPS,
+  NOTES_INTRO,
+  NOTES,
+  STACK_INTRO,
+  STACK,
+  STACK_INVENTORY,
+  LETTURE,
+  FOOTER,
+} from "./model";
+
 export function useContent() {
   return {
     NAV_ITEMS,

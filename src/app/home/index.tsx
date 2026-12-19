@@ -68,7 +68,8 @@ function Home() {
     let current: NavId = "home";
     for (const { id } of NAV_ITEMS) {
       const heading = document.getElementById(
-        id === "home" ? "home-heading" : `${id}-heading`);
+        id === "home" ? "home-heading" : `${id}-heading`,
+      );
       if (heading && heading.getBoundingClientRect().top <= band) current = id;
     }
     setActiveId(current);
@@ -86,7 +87,8 @@ function Home() {
       window.clearTimeout(lockTimerRef.current);
       lockTimerRef.current = window.setTimeout(releaseLock, delay);
     },
-    [releaseLock]);
+    [releaseLock],
+  );
 
   useEffect(() => {
     const ids = NAV_ITEMS.map((item) => item.id);
@@ -151,7 +153,8 @@ function Home() {
     document.fonts?.ready.then(settle).catch(() => {});
     const restoreSmooth = window.setTimeout(
       () => document.documentElement.classList.remove("anchor-load"),
-      1200);
+      1200,
+    );
 
     const observer = new IntersectionObserver(() => computeActive(), {
       rootMargin: "-96px 0px -85% 0px",
@@ -183,7 +186,8 @@ function Home() {
       ...document.querySelectorAll(".entry, .stack-item, .book-row"),
     ];
     const below = rows.filter(
-      (el) => el.getBoundingClientRect().top > window.innerHeight);
+      (el) => el.getBoundingClientRect().top > window.innerHeight,
+    );
     if (below.length === 0) return;
     for (const el of below) el.classList.add("reveal");
     const revealAll = () => {
@@ -199,7 +203,8 @@ function Home() {
           }
         }
       },
-      { threshold: 0, rootMargin: "0px 0px 12% 0px" });
+      { threshold: 0, rootMargin: "0px 0px 12% 0px" },
+    );
     for (const el of below) observer.observe(el);
     const fallback = window.setTimeout(revealAll, 2000);
     window.addEventListener("hashchange", revealAll);
@@ -222,8 +227,10 @@ function Home() {
         ? Math.min(
             Math.max(
               window.scrollY + section.getBoundingClientRect().top - margin,
-              0),
-            Math.max(maxY, 0))
+              0,
+            ),
+            Math.max(maxY, 0),
+          )
         : window.scrollY;
       lockRef.current = {
         id,
@@ -234,7 +241,8 @@ function Home() {
       armLockSettle(1200);
       setActiveId(id);
     },
-    [armLockSettle]);
+    [armLockSettle],
+  );
 
   return (
     <>
@@ -242,7 +250,7 @@ function Home() {
         /* layout-look-exception: skip-link */
         className={cx(
           "absolute h-size-1 w-size-1 overflow-hidden clip-hidden print:hidden! focus:relative focus:mt-8 focus:ml-page-margin focus:flex focus:h-auto focus:min-h-size-44 focus:w-size-content-max focus:items-center focus:overflow-visible focus:rounded-none focus:border-0 focus:border-b focus:border-dotted focus:border-border-subtle focus:bg-surface-page focus:px-8 focus:outline-offset-focus focus:clip-none focus:max-rail:mx-auto focus:max-rail:w-size-content-inset focus:max-phone:w-size-content-inset-phone",
-          )}
+        )}
         href="#main"
       >
         Skip to main content

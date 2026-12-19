@@ -1,6 +1,6 @@
 import { cx } from "tailwind-variants/lite";
-import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
-import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { SignatureRule } from "@leobo96/design-system";
+import { Typography } from "@leobo96/design-system";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the
@@ -34,8 +34,10 @@ export function Frontispiece() {
             {SIGNATURE.mark}
           </Typography>
         </span>
-        <SignatureRule intro />
-        <span className="mt-4" aria-hidden="true">
+        <span className={cx("rail:hidden")}>
+          <SignatureRule intro />
+        </span>
+        <span className="mt-4 rail:hidden" aria-hidden="true">
           <Typography preset="signatureNote" as="span">
             {SIGNATURE.note}
           </Typography>
@@ -50,11 +52,7 @@ export function Frontispiece() {
                 {i > 0 ? (
                   <span className="hero-stacked:hidden">{" · "}</span>
                 ) : null}
-                <span
-                  className={cx(
-                    "hero-stacked:block",
-                  )}
-                >
+                <span className={cx("hero-stacked:block")}>
                   <Typography preset="jobTitle" as="span">
                     {segment}
                   </Typography>
@@ -64,10 +62,7 @@ export function Frontispiece() {
           </span>
         </p>
         {HOME.lines.map((line) => (
-          <p
-            key={line}
-            className="mt-16 max-w-measure-narrow"
-          >
+          <p key={line} className="mt-16 max-w-measure-narrow">
             <Typography preset="heroLine" as="span">
               {line}
             </Typography>

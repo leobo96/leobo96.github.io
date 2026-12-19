@@ -3,9 +3,7 @@ import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink
 import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { MilanTime } from "@leobo96/design-system/src/components/MilanTime";
 import { SignatureRule } from "@leobo96/design-system/src/components/SignatureRule";
-import {
-  Typography
-} from "@leobo96/design-system/src/components/Typography";
+import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The footer: the sticky stack position, the plate and hairline, then the padded
@@ -51,22 +49,18 @@ export function Colophon() {
                 <span className="mt-8">
                   <SignatureRule />
                 </span>
-                <span className={cx("mt-4")}>
-                  {SIGNATURE.note}
-                </span>
+                <span className={cx("mt-4")}>{SIGNATURE.note}</span>
               </p>
               <nav
                 className={cx(
                   "hidden max-rail:flex flex-wrap gap-x-28 gap-y-4 max-phone:gap-x-16 print:flex",
-                  )}
+                )}
                 aria-label="Elsewhere"
               >
                 {ABOUT.links.map((link) => (
                   <ExternalLink
                     key={link.href}
-                    className={cx(
-                      "inline-flex min-h-size-44 items-center",
-                      )}
+                    className={cx("inline-flex min-h-size-44 items-center")}
                     href={link.href}
                   >
                     <Typography preset="elsewhereLink" as="span">

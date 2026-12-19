@@ -1,5 +1,6 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import { IncomingMessage, ServerResponse } from 'node:http'
 
 import { tanstackStart } from '@tanstack/react-start/plugin/vite'
 import tailwindcss from '@tailwindcss/vite'
@@ -57,7 +58,7 @@ const MIME: Record<string, string> = {
   webp: 'image/webp',
   ico: 'image/x-icon',
 }
-function serveFile(res: any, filePath: string) {
+function serveFile(res: ServerResponse, filePath: string) {
   if (!fs.existsSync(filePath)) {
     res.statusCode = 404
     res.end('not found')
@@ -71,7 +72,7 @@ function serveStaticAssetsInDev(): Plugin {
   return {
     name: 'serve-static-assets',
     configureServer(server) {
-      server.middlewares.use((req: any, res: any, next: any) => {
+      server.middlewares.use((req: IncomingMessage, res: ServerResponse, next) => {
         const url = req.url ?? ''
         const rootFile = ROOT_ASSETS.find((a) => url === '/' + a)
         if (rootFile) {

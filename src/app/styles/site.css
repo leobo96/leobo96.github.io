@@ -159,7 +159,7 @@
   /* Motion */
   --transition-duration-rail: 280ms;
   --transition-property-nudge: transform;
-  --transition-property-rail-box: width, left;
+  --transition-property-rail-box: transform;
 }
 /* --- Tokens: dark (full remap, accents desaturated ~20%) ------------------ */
 [data-theme="dark"] {

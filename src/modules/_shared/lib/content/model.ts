@@ -278,7 +278,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
     category: "Architecture",
     tools: [
       {
-        name: "Modular monolith · DDD · CQRS · Event\\u2011driven",
+        name: "Modular monolith · DDD · CQRS · Event\u2011driven",
         line: "Domain boundaries first, events between modules, one deployable until splitting earns its keep.",
       },
     ],
@@ -302,7 +302,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
         name: "AWS",
         logo: "/stack/aws.png",
         href: "https://aws.amazon.com",
-        line: "Lambda, EventBridge, SQS, DynamoDB — event\\u2011driven in production.",
+        line: "Lambda, EventBridge, SQS, DynamoDB — event\u2011driven in production.",
       },
       {
         name: "Upstash Redis",

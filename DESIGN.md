@@ -251,7 +251,7 @@ scales:
     rail: "280ms"
   transition-property:
     nudge: "transform"
-    rail-box: "width, left"
+    rail-box: "transform"
   animation-delay:
   grid-columns:
     page: "minmax(0, var(--size-content-max)) var(--size-rail-width)"
@@ -640,7 +640,7 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | scale | `mark-compact` | `0.72` |
 | duration | `rail` | `280ms` |
 | transition-property | `nudge` | `transform` |
-| transition-property | `rail-box` | `width, left` |
+| transition-property | `rail-box` | `transform` |
 | grid-columns | `page` | `minmax(0, var(--size-content-max)) var(--size-rail-width)` |
 | grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
 | grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |

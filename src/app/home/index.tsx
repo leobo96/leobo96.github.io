@@ -179,42 +179,6 @@ function Home() {
     };
   }, [computeActive, releaseLock, armLockSettle, NAV_ITEMS]);
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    if (window.location.hash) return;
-    const rows = [
-      ...document.querySelectorAll(".entry, .stack-item, .book-row"),
-    ];
-    const below = rows.filter(
-      (el) => el.getBoundingClientRect().top > window.innerHeight,
-    );
-    if (below.length === 0) return;
-    for (const el of below) el.classList.add("reveal");
-    const revealAll = () => {
-      for (const el of below) el.classList.add("revealed");
-      observer.disconnect();
-    };
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("revealed");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { threshold: 0, rootMargin: "0px 0px 12% 0px" },
-    );
-    for (const el of below) observer.observe(el);
-    const fallback = window.setTimeout(revealAll, 2000);
-    window.addEventListener("hashchange", revealAll);
-    return () => {
-      observer.disconnect();
-      window.clearTimeout(fallback);
-      window.removeEventListener("hashchange", revealAll);
-    };
-  }, []);
-
   const handleNavigate = useCallback(
     (id: NavId) => {
       document.documentElement.classList.remove("anchor-load");

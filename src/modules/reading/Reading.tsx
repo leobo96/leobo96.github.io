@@ -1,5 +1,6 @@
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
+import { RevealList } from "@leobo96/design-system";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* A row is the look (hairline, hook class) and the grid inside it the layout; the
@@ -22,7 +23,7 @@ export function Reading() {
       </p>
       <ol>
         {LETTURE.books.map((book) => (
-          <li key={book.primary} className={ROW_LOOK}>
+          <RevealList.Item key={book.primary} className={ROW_LOOK}>
             <div className={ROW_GRID}>
               <Typography as="h3" preset="bookTitleBlock">
                 <Typography preset="bookTitle" as="span">
@@ -47,7 +48,7 @@ export function Reading() {
                 </p>
               ) : null}
             </div>
-          </li>
+          </RevealList.Item>
         ))}
       </ol>
       {/* Page end (review86 V05): no end-mark — the trimmed

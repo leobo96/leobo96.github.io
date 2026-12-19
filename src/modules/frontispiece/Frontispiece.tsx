@@ -1,12 +1,18 @@
 import { cx } from "tailwind-variants/lite";
-import { SignatureRule } from "@leobo96/design-system";
-import { Typography } from "@leobo96/design-system";
+import {
+  SignatureRule,
+  Typography,
+  heroChild,
+  heroContainer,
+  motionReduced,
+  Reveal,
+} from "@leobo96/design-system";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the
-   look: the hero's entrance animates each of its direct children, one beat apart. */
-const HERO_ENTRANCE =
-  "border-0 *:not-data-draw:animate-hero-rise child-2:animation-delay-step-1 child-3:animation-delay-step-2 child-4:animation-delay-step-3 child-5:animation-delay-step-4 motion-reduce:*:animate-none print:*:animate-none";
+   look: the hero's entrance animates each of its direct children, one beat apart,
+   through `motion` (src/modules/_shared/lib/motion.ts) instead of CSS keyframes. */
+const HERO_ENTRANCE = "border-0";
 
 /**
  * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
@@ -19,6 +25,8 @@ const HERO_ENTRANCE =
  */
 export function Frontispiece() {
   const { HOME, SIGNATURE } = useContent();
+  const reduced = motionReduced();
+  const childInitial = reduced ? "visible" : "hidden";
   return (
     <section
       id="home"
@@ -26,48 +34,93 @@ export function Frontispiece() {
       aria-labelledby="home-heading"
     >
       <div className={HERO_ENTRANCE}>
-        <span
-          className="mb-24 flex flex-col items-start rail:hidden max-phone:mb-16 print:flex"
-          aria-hidden="true"
+        <Reveal
+          as="div"
+          variants={heroContainer}
+          initial="hidden"
+          animate="visible"
         >
-          <Typography preset="signatureMark" as="span">
-            {SIGNATURE.mark}
-          </Typography>
-        </span>
-        <span className={cx("rail:hidden")}>
-          <SignatureRule intro />
-        </span>
-        <span className="mt-4 rail:hidden" aria-hidden="true">
-          <Typography preset="signatureNote" as="span">
-            {SIGNATURE.note}
-          </Typography>
-        </span>
-        <Typography preset="name" as="h1" id="home-heading">
-          {HOME.name}
-        </Typography>
-        <p className="mt-16">
-          <span>
-            {HOME.titleSegments.map((segment, i) => (
-              <span key={segment}>
-                {i > 0 ? (
-                  <span className="hero-stacked:hidden">{" · "}</span>
-                ) : null}
-                <span className={cx("hero-stacked:block")}>
-                  <Typography preset="jobTitle" as="span">
-                    {segment}
-                  </Typography>
-                </span>
-              </span>
-            ))}
-          </span>
-        </p>
-        {HOME.lines.map((line) => (
-          <p key={line} className="mt-16 max-w-measure-narrow">
-            <Typography preset="heroLine" as="span">
-              {line}
+          <Reveal
+            as="span"
+            className="mb-24 flex flex-col items-start rail:hidden max-phone:mb-16 print:flex"
+            aria-hidden="true"
+            variants={heroChild}
+            initial={childInitial}
+            animate="visible"
+          >
+            <Typography preset="signatureMark" as="span">
+              {SIGNATURE.mark}
             </Typography>
-          </p>
-        ))}
+          </Reveal>
+          <Reveal
+            as="span"
+            className={cx("rail:hidden")}
+            variants={heroChild}
+            initial={childInitial}
+            animate="visible"
+          >
+            <SignatureRule intro />
+          </Reveal>
+          <Reveal
+            as="span"
+            className="mt-4 rail:hidden"
+            aria-hidden="true"
+            variants={heroChild}
+            initial={childInitial}
+            animate="visible"
+          >
+            <Typography preset="signatureNote" as="span">
+              {SIGNATURE.note}
+            </Typography>
+          </Reveal>
+          <Reveal
+            as="h1"
+            id="home-heading"
+            variants={heroChild}
+            initial={childInitial}
+            animate="visible"
+          >
+            <Typography preset="name" as="span">
+              {HOME.name}
+            </Typography>
+          </Reveal>
+          <Reveal
+            as="p"
+            className="mt-16"
+            variants={heroChild}
+            initial={childInitial}
+            animate="visible"
+          >
+            <span>
+              {HOME.titleSegments.map((segment, i) => (
+                <span key={segment}>
+                  {i > 0 ? (
+                    <span className="hero-stacked:hidden">{" · "}</span>
+                  ) : null}
+                  <span className={cx("hero-stacked:block")}>
+                    <Typography preset="jobTitle" as="span">
+                      {segment}
+                    </Typography>
+                  </span>
+                </span>
+              ))}
+            </span>
+          </Reveal>
+          {HOME.lines.map((line) => (
+            <Reveal
+              as="p"
+              key={line}
+              className="mt-16 max-w-measure-narrow"
+              variants={heroChild}
+              initial={childInitial}
+              animate="visible"
+            >
+              <Typography preset="heroLine" as="span">
+                {line}
+              </Typography>
+            </Reveal>
+          ))}
+        </Reveal>
       </div>
     </section>
   );

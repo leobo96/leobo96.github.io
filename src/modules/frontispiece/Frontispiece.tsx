@@ -1,13 +1,13 @@
 import { cx } from "tailwind-variants/lite";
-import { motion } from "motion/react";
-import { SignatureRule } from "@leobo96/design-system";
-import { Typography } from "@leobo96/design-system";
-import { useContent } from "#/modules/_shared/lib/content/useContent";
 import {
+  SignatureRule,
+  Typography,
   heroChild,
   heroContainer,
   motionReduced,
-} from "#/modules/_shared/lib/motion";
+  Reveal,
+} from "@leobo96/design-system";
+import { useContent } from "#/modules/_shared/lib/content/useContent";
 
 /* The section is the anchor (scroll margin and padding); the div inside it is the
    look: the hero's entrance animates each of its direct children, one beat apart,
@@ -34,8 +34,14 @@ export function Frontispiece() {
       aria-labelledby="home-heading"
     >
       <div className={HERO_ENTRANCE}>
-        <motion.div variants={heroContainer} initial="hidden" animate="visible">
-          <motion.span
+        <Reveal
+          as="div"
+          variants={heroContainer}
+          initial="hidden"
+          animate="visible"
+        >
+          <Reveal
+            as="span"
             className="mb-24 flex flex-col items-start rail:hidden max-phone:mb-16 print:flex"
             aria-hidden="true"
             variants={heroChild}
@@ -45,16 +51,18 @@ export function Frontispiece() {
             <Typography preset="signatureMark" as="span">
               {SIGNATURE.mark}
             </Typography>
-          </motion.span>
-          <motion.span
+          </Reveal>
+          <Reveal
+            as="span"
             className={cx("rail:hidden")}
             variants={heroChild}
             initial={childInitial}
             animate="visible"
           >
             <SignatureRule intro />
-          </motion.span>
-          <motion.span
+          </Reveal>
+          <Reveal
+            as="span"
             className="mt-4 rail:hidden"
             aria-hidden="true"
             variants={heroChild}
@@ -64,8 +72,9 @@ export function Frontispiece() {
             <Typography preset="signatureNote" as="span">
               {SIGNATURE.note}
             </Typography>
-          </motion.span>
-          <motion.h1
+          </Reveal>
+          <Reveal
+            as="h1"
             id="home-heading"
             variants={heroChild}
             initial={childInitial}
@@ -74,8 +83,9 @@ export function Frontispiece() {
             <Typography preset="name" as="span">
               {HOME.name}
             </Typography>
-          </motion.h1>
-          <motion.p
+          </Reveal>
+          <Reveal
+            as="p"
             className="mt-16"
             variants={heroChild}
             initial={childInitial}
@@ -95,9 +105,10 @@ export function Frontispiece() {
                 </span>
               ))}
             </span>
-          </motion.p>
+          </Reveal>
           {HOME.lines.map((line) => (
-            <motion.p
+            <Reveal
+              as="p"
               key={line}
               className="mt-16 max-w-measure-narrow"
               variants={heroChild}
@@ -107,9 +118,9 @@ export function Frontispiece() {
               <Typography preset="heroLine" as="span">
                 {line}
               </Typography>
-            </motion.p>
+            </Reveal>
           ))}
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

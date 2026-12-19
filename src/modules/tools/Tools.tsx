@@ -6,7 +6,7 @@ import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/lib/content/useContent";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
-import { RevealRow } from "#/modules/_shared/ui/reveal/RevealRow";
+import { RevealList } from "@leobo96/design-system";
 
 /* Tool columns by count: one wide, three thirds (halves on a phone), else halves. */
 const toolList = tv({
@@ -99,7 +99,7 @@ export function Tools() {
           </div>
           <ul className={toolList({ count: toolCount(group.tools.length) })}>
             {group.tools.map((tool) => (
-              <RevealRow
+              <RevealList.Item
                 key={tool.name}
                 className={cx(
                   "stack-item group/stack py-12 max-phone:py-8",
@@ -245,9 +245,8 @@ export function Tools() {
                     </span>
                   </div>
                 )}
-              </RevealRow>
+              </RevealList.Item>
             ))}
-            )
           </ul>
         </div>
       ))}

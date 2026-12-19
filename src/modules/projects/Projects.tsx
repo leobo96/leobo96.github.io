@@ -1,5 +1,6 @@
-import type { EntryGroup } from "#/modules/_shared/lib/content/model";
-import { EntryList } from "#/modules/_shared/ui/entry/EntryList";
+import type { EntryGroup } from "#/modules/_shared/ui/layout/model";
+import { EntryList } from "@leobo96/design-system/src/components/EntryList";
+import { railAnchor } from "#/modules/_shared/ui/section/Section";
 
 export function Projects({
   id,
@@ -10,5 +11,9 @@ export function Projects({
   heading: string;
   groups: EntryGroup[];
 }) {
-  return <EntryList id={id} heading={heading} groups={groups} />;
+  return (
+    <div className={railAnchor()}>
+      <EntryList id={id} heading={heading} groups={groups} />
+    </div>
+  );
 }

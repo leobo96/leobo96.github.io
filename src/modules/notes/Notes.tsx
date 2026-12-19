@@ -1,8 +1,7 @@
-import { EntryList } from "#/modules/_shared/ui/entry/EntryList";
-import type { Entry } from "#/modules/_shared/lib/content/model";
-import type { SectionRhythm } from "#/modules/_shared/ui/section/Section";
-
-type SiteRhythm = "about" | "notes" | "letture";
+import { EntryList } from "@leobo96/design-system/src/components/EntryList";
+import { railAnchor } from "#/modules/_shared/ui/section/Section";
+import type { Entry } from "#/modules/_shared/ui/layout/model";
+import type { SectionRhythm } from "@leobo96/design-system";
 
 export function Notes({
   id,
@@ -17,16 +16,18 @@ export function Notes({
   intro?: string;
   entries: Entry[];
   compact?: boolean;
-  rhythm?: SiteRhythm | SectionRhythm | undefined;
+  rhythm?: SectionRhythm | undefined;
 }) {
   return (
-    <EntryList
-      id={id}
-      heading={heading}
-      intro={intro}
-      entries={entries}
-      compact={compact}
-      rhythm={rhythm}
-    />
+    <div className={railAnchor(rhythm)}>
+      <EntryList
+        id={id}
+        heading={heading}
+        intro={intro}
+        entries={entries}
+        compact={compact}
+        rhythm={rhythm}
+      />
+    </div>
   );
 }

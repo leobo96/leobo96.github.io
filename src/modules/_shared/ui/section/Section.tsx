@@ -8,7 +8,7 @@ import { Section as LibrarySection } from "@leobo96/design-system";
    reach LibrarySection's rhythm prop. */
 type SiteRhythm = "about" | "notes" | "letture";
 
-const railAnchor = (rhythm: string | undefined) => {
+export const railAnchor = (rhythm?: string | undefined) => {
   if (rhythm === "about") return "max-rail:section-child:scroll-mt-24";
   if (rhythm === "notes" || rhythm === "letture")
     return "max-rail:section-child:scroll-mt-32";

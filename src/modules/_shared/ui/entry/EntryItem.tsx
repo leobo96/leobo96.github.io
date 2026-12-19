@@ -37,12 +37,12 @@ export function EntryItem({
   const figure =
     entry.image && entry.href ? (
       <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
-        <ExternalLink
-          className="block entry-figure-link"
-          href={entry.href}
-          tabIndex={-1}
-          aria-hidden="true"
-        >
+        <div className="block entry-figure-link">
+          <ExternalLink
+            href={entry.href}
+            tabIndex={-1}
+            aria-hidden="true"
+          >
           <span className="grid aspect-entry-figure">
             <span className={POSTER_FRAME}>
               <span className="grid h-full w-full">
@@ -60,6 +60,7 @@ export function EntryItem({
             </span>
           </span>
         </ExternalLink>
+        </div>
         <figcaption className="mt-8">
           <Typography preset="figureCaption" as="figcaption">
             {entry.image.caption}

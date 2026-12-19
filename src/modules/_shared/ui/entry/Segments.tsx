@@ -15,19 +15,19 @@ export function Segments({
     <>
       {segments.map((segment) =>
         segment.href ? (
-          <div className={cx(
-            "inline-block -mx-4 px-4",
-            tall ? "-my-12 py-12" : "-my-8 py-8",
-          )}>
-            <ExternalLink
-              key={`${segment.href}`}
-              href={segment.href}
-            >
-            <Typography preset="inlineLink" as="span">
-              {segment.text}
-            </Typography>
-            <Icon id="external" />
-          </ExternalLink>
+          <div
+            key={`${segment.href}`}
+            className={cx(
+              "inline-block -mx-4 px-4",
+              tall ? "-my-12 py-12" : "-my-8 py-8",
+            )}
+          >
+            <ExternalLink href={segment.href}>
+              <Typography preset="inlineLink" as="span">
+                {segment.text}
+              </Typography>
+              <Icon id="external" />
+            </ExternalLink>
           </div>
         ) : (
           <Typography key={segment.text} preset="inlineLink" as="span">

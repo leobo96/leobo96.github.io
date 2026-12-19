@@ -58,18 +58,18 @@ export function Colophon() {
                 aria-label="Elsewhere"
               >
                 {ABOUT.links.map((link) => (
-                  <div className={cx("inline-flex min-h-size-44 items-center")}>
-                    <ExternalLink
-                      key={link.href}
-                      href={link.href}
-                    >
-                    <Typography preset="elsewhereLink" as="span">
-                      {link.label}
-                    </Typography>
-                    <Icon id="external" />
-                  </ExternalLink>
+                  <div
+                    key={link.href}
+                    className={cx("inline-flex min-h-size-44 items-center")}
+                  >
+                    <ExternalLink href={link.href}>
+                      <Typography preset="elsewhereLink" as="span">
+                        {link.label}
+                      </Typography>
+                      <Icon id="external" />
+                    </ExternalLink>
                   </div>
-                  ))}
+                ))}
               </nav>
               <p className={cx("max-rail:mt-8")}>
                 {FOOTER.colophon} <MilanTime place="footer" />

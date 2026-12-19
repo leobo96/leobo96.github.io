@@ -38,28 +38,24 @@ export function EntryItem({
     entry.image && entry.href ? (
       <figure className="col-1 row-1 m-0 w-size-entry-figure-fit max-phone:w-size-entry-figure-fit-phone">
         <div className="block entry-figure-link">
-          <ExternalLink
-            href={entry.href}
-            tabIndex={-1}
-            aria-hidden="true"
-          >
-          <span className="grid aspect-entry-figure">
-            <span className={POSTER_FRAME}>
-              <span className="grid h-full w-full">
-                <span className={POSTER_GRADE}>
-                  <img
-                    className="block h-full w-full object-cover"
-                    src={entry.image.src}
-                    alt=""
-                    width={entry.image.width}
-                    height={entry.image.height}
-                    loading="lazy"
-                  />
+          <ExternalLink href={entry.href} tabIndex={-1} aria-hidden="true">
+            <span className="grid aspect-entry-figure">
+              <span className={POSTER_FRAME}>
+                <span className="grid h-full w-full">
+                  <span className={POSTER_GRADE}>
+                    <img
+                      className="block h-full w-full object-cover"
+                      src={entry.image.src}
+                      alt=""
+                      width={entry.image.width}
+                      height={entry.image.height}
+                      loading="lazy"
+                    />
+                  </span>
                 </span>
               </span>
             </span>
-          </span>
-        </ExternalLink>
+          </ExternalLink>
         </div>
         <figcaption className="mt-8">
           <Typography preset="figureCaption" as="figcaption">

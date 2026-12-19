@@ -131,17 +131,17 @@ export function Tools() {
                       <span className={NAME_COLUMN}>
                         {tool.href ? (
                           <NameSlot link>
-                            <div className={cx(
-                              "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
-                            )}>
-                              <ExternalLink
-                                href={tool.href}
-                              >
-                              <Typography preset="stackName" as="span">
-                                {tool.name}
-                              </Typography>
-                              <Icon id="external" />
-                            </ExternalLink>
+                            <div
+                              className={cx(
+                                "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
+                              )}
+                            >
+                              <ExternalLink href={tool.href}>
+                                <Typography preset="stackName" as="span">
+                                  {tool.name}
+                                </Typography>
+                                <Icon id="external" />
+                              </ExternalLink>
                             </div>
                           </NameSlot>
                         ) : (

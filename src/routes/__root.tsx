@@ -2,7 +2,35 @@ import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
-import { RootDocument } from "#/modules/document/RootDocument";
+import { THEME_BOOT_SCRIPT } from "#/modules/_shared/lib/theme/theme";
+import { HeadContent, Scripts } from "@tanstack/react-router";
+import { Layout } from "@leobo96/design-system";
+
+/**
+ * Site shell: the document wrapper rendered by the root route's shellComponent.
+ * Delegates the <html><head><body> skeleton to Layout from the design system;
+ * the site supplies only its site-specific head/body content.
+ */
+function SiteShell({ children }: { children: React.ReactNode }) {
+  return (
+    <Layout
+      lang="en"
+      headExtra={
+        <>
+          <meta name="color-scheme" content="light" />
+          <meta name="theme-color" content="#EDE6DA" />
+          {/* THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
+          {/* oxlint-disable-next-line react/no-danger */}
+          <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
+          <HeadContent />
+        </>
+      }
+      bodyScripts={<Scripts />}
+    >
+      {children}
+    </Layout>
+  );
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -15,7 +43,8 @@ export const Route = createRootRoute({
         content: "width=device-width, initial-scale=1",
       },
       {
-        title:
+        name: "title",
+        content:
           "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
@@ -79,7 +108,7 @@ export const Route = createRootRoute({
       // to preload — the deploy path only accepts UTF-8 text files.
     ],
   }),
-  shellComponent: RootDocument,
+  shellComponent: SiteShell,
 });
 
 declare module "@tanstack/react-router" {

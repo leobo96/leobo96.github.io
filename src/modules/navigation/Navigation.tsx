@@ -365,23 +365,23 @@ export function Navigation({
                   </div>
                 </div>
                 {aboutLinks.map((link) => (
-                  <div className={cx(RAIL_ELSEWHERE_LINK)}>
+                  <div key={link.href} className={cx(RAIL_ELSEWHERE_LINK)}>
                     <ExternalLink
-                      key={link.href}
                       href={link.href}
                       aria-current={
-                      activeId === "about" && link.href === window.location.href
-                        ? "true"
-                        : undefined
-                    }
-                  >
-                    <Typography preset="elsewhereLink" as="span">
-                      {link.label}
-                    </Typography>
-                    <Icon id="external" />
-                  </ExternalLink>
-                    </div>
-                  ))}
+                        activeId === "about" &&
+                        link.href === window.location.href
+                          ? "true"
+                          : undefined
+                      }
+                    >
+                      <Typography preset="elsewhereLink" as="span">
+                        {link.label}
+                      </Typography>
+                      <Icon id="external" />
+                    </ExternalLink>
+                  </div>
+                ))}
               </div>
             </div>
 

@@ -97,7 +97,9 @@ export function Tools() {
               </span>
             </h3>
           </div>
-          <ul className={toolList({ count: toolCount(group.tools.length) })}>
+          <RevealList
+            className={toolList({ count: toolCount(group.tools.length) })}
+          >
             {group.tools.map((tool) => (
               <RevealList.Item
                 key={tool.name}
@@ -247,7 +249,7 @@ export function Tools() {
                 )}
               </RevealList.Item>
             ))}
-          </ul>
+          </RevealList>
         </div>
       ))}
 

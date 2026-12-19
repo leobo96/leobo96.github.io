@@ -21,7 +21,7 @@ export function Reading() {
           {LETTURE.intro}
         </Typography>
       </p>
-      <ol>
+      <RevealList as="ol">
         {LETTURE.books.map((book) => (
           <RevealList.Item key={book.primary} className={ROW_LOOK}>
             <div className={ROW_GRID}>
@@ -50,7 +50,7 @@ export function Reading() {
             </div>
           </RevealList.Item>
         ))}
-      </ol>
+      </RevealList>
       {/* Page end (review86 V05): no end-mark — the trimmed
           trailing space and the footer hairline close the page.
           No signature repeat, no contacts; those decisions stand. */}

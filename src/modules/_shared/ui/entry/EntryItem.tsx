@@ -80,53 +80,55 @@ export function EntryItem({
     ) : null;
 
   return (
-    <RevealList.Item
-      className={entryRow({ linked: Boolean(entry.href), compact })}
-    >
-      <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
-        <div className={figure ? TEXT_COLUMN : undefined}>
-          <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
-            <h3 className={cx(entry.href && TITLE_NUDGE)}>
-              {entry.href ? (
-                <ExternalLink
-                  className={cx(
-                    "inline-block",
-                    compact ? "-my-12 py-12" : "-my-8 py-8",
-                  )}
-                  href={entry.href}
-                >
-                  <EntryTitle entry={entry} compact={compact} linked />
-                </ExternalLink>
-              ) : (
-                <EntryTitle entry={entry} compact={compact} />
-              )}
-            </h3>
+    <RevealList>
+      <RevealList.Item
+        className={entryRow({ linked: Boolean(entry.href), compact })}
+      >
+        <div className={cx(entryBody({ compact }), figure && FIGURE_ROW)}>
+          <div className={figure ? TEXT_COLUMN : undefined}>
+            <div className={compact ? "mb-8 max-phone:mb-4" : "mb-8"}>
+              <h3 className={cx(entry.href && TITLE_NUDGE)}>
+                {entry.href ? (
+                  <ExternalLink
+                    className={cx(
+                      "inline-block",
+                      compact ? "-my-12 py-12" : "-my-8 py-8",
+                    )}
+                    href={entry.href}
+                  >
+                    <EntryTitle entry={entry} compact={compact} linked />
+                  </ExternalLink>
+                ) : (
+                  <EntryTitle entry={entry} compact={compact} />
+                )}
+              </h3>
+            </div>
+            {entry.meta ? (
+              <p className="mb-8">
+                {entry.meta.split(" · ").map((segment, i) => (
+                  <span key={segment}>
+                    {i > 0 ? " · " : null}
+                    <Typography preset="metaLabel" as="span">
+                      {segment}
+                    </Typography>
+                  </span>
+                ))}
+              </p>
+            ) : null}
+            <p className="max-w-measure">
+              <Typography preset={compact ? "teaser" : "intro"} as="span">
+                <Segments segments={teaserSegments} />
+              </Typography>
+            </p>
+            {figureLinkSegments.length > 0 ? (
+              <p className="pt-8">
+                <Segments segments={figureLinkSegments} tall />
+              </p>
+            ) : null}
           </div>
-          {entry.meta ? (
-            <p className="mb-8">
-              {entry.meta.split(" · ").map((segment, i) => (
-                <span key={segment}>
-                  {i > 0 ? " · " : null}
-                  <Typography preset="metaLabel" as="span">
-                    {segment}
-                  </Typography>
-                </span>
-              ))}
-            </p>
-          ) : null}
-          <p className="max-w-measure">
-            <Typography preset={compact ? "teaser" : "intro"} as="span">
-              <Segments segments={teaserSegments} />
-            </Typography>
-          </p>
-          {figureLinkSegments.length > 0 ? (
-            <p className="pt-8">
-              <Segments segments={figureLinkSegments} tall />
-            </p>
-          ) : null}
+          {figure}
         </div>
-        {figure}
-      </div>
-    </RevealList.Item>
+      </RevealList.Item>
+    </RevealList>
   );
 }

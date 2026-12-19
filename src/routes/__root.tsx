@@ -1,8 +1,47 @@
+import type { ReactNode } from "react";
 import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
-import { SiteLayout } from "#/modules/_shared/ui/layout/SiteLayout";
+import { SiteLayout, useScrollSpy } from "@leobo96/design-system";
+import { HeadContent, Scripts } from "@tanstack/react-router";
+import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme";
+import { useContent } from "#/modules/_shared/ui/layout/useContent";
+import { useTheme } from "#/modules/_shared/ui/layout/theme";
+import { useRail } from "#/modules/_shared/ui/layout/useRail";
+
+/**
+ * Site shell: the TanStack Start shell component. It owns all site-specific
+ * data (content, theme, rail, scroll-spy) and injects it into the abstract
+ * design-system `SiteLayout` via props. No layout logic or site content is
+ * imported by the design system.
+ */
+function SiteShell({ children }: { children: ReactNode }): ReactNode {
+  const { NAV_ITEMS, ABOUT, SIGNATURE, FOOTER } = useContent();
+  const { theme, toggleTheme } = useTheme();
+  const { railExpanded, toggleRail } = useRail();
+  const { activeId, handleNavigate } = useScrollSpy(NAV_ITEMS);
+
+  return (
+    <SiteLayout
+      headExtra={<HeadContent />}
+      bodyScripts={<Scripts />}
+      themeScript={THEME_BOOT_SCRIPT}
+      navItems={NAV_ITEMS}
+      aboutLinks={ABOUT.links}
+      signature={SIGNATURE}
+      footerColophon={FOOTER.colophon}
+      theme={theme}
+      toggleTheme={toggleTheme}
+      railExpanded={railExpanded}
+      toggleRail={toggleRail}
+      activeId={activeId}
+      handleNavigate={handleNavigate}
+    >
+      {children}
+    </SiteLayout>
+  );
+}
 
 export const Route = createRootRoute({
   head: () => ({
@@ -31,8 +70,7 @@ export const Route = createRootRoute({
       },
       {
         property: "og:description",
-        content:
-          "Product work in fintech at Plannix.",
+        content: "Product work in fintech at Plannix.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://leobo96.github.io/" },
@@ -52,8 +90,7 @@ export const Route = createRootRoute({
       },
       {
         name: "twitter:description",
-        content:
-          "Product work in fintech at Plannix.",
+        content: "Product work in fintech at Plannix.",
       },
       { name: "twitter:image", content: "https://leobo96.github.io/og.png" },
     ],
@@ -82,7 +119,7 @@ export const Route = createRootRoute({
       // to preload — the deploy path only accepts UTF-8 text files.
     ],
   }),
-  shellComponent: SiteLayout,
+  shellComponent: SiteShell,
 });
 
 declare module "@tanstack/react-router" {

@@ -2,35 +2,7 @@ import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
-import { THEME_BOOT_SCRIPT } from "#/modules/_shared/lib/theme/theme";
-import { HeadContent, Scripts } from "@tanstack/react-router";
-import { Layout } from "@leobo96/design-system";
-
-/**
- * Site shell: the document wrapper rendered by the root route's shellComponent.
- * Delegates the <html><head><body> skeleton to Layout from the design system;
- * the site supplies only its site-specific head/body content.
- */
-function SiteShell({ children }: { children: React.ReactNode }) {
-  return (
-    <Layout
-      lang="en"
-      headExtra={
-        <>
-          <meta name="color-scheme" content="light" />
-          <meta name="theme-color" content="#EDE6DA" />
-          {/* THEME_BOOT_SCRIPT is a build-time constant, never user input; it must run inline before first paint. */}
-          {/* oxlint-disable-next-line react/no-danger */}
-          <script dangerouslySetInnerHTML={{ __html: THEME_BOOT_SCRIPT }} />
-          <HeadContent />
-        </>
-      }
-      bodyScripts={<Scripts />}
-    >
-      {children}
-    </Layout>
-  );
-}
+import { SiteLayout } from "#/modules/_shared/ui/layout/SiteLayout";
 
 export const Route = createRootRoute({
   head: () => ({
@@ -59,7 +31,8 @@ export const Route = createRootRoute({
       },
       {
         property: "og:description",
-        content: "Product work in fintech at Plannix.",
+        content:
+          "Product work in fintech at Plannix.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: "https://leobo96.github.io/" },
@@ -79,7 +52,8 @@ export const Route = createRootRoute({
       },
       {
         name: "twitter:description",
-        content: "Product work in fintech at Plannix.",
+        content:
+          "Product work in fintech at Plannix.",
       },
       { name: "twitter:image", content: "https://leobo96.github.io/og.png" },
     ],
@@ -108,7 +82,7 @@ export const Route = createRootRoute({
       // to preload — the deploy path only accepts UTF-8 text files.
     ],
   }),
-  shellComponent: SiteShell,
+  shellComponent: SiteLayout,
 });
 
 declare module "@tanstack/react-router" {

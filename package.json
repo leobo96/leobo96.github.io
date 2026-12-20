@@ -2,7 +2,6 @@
   "name": "leobo96-github-io",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.9.0",
   "imports": {
     "#/*": "./src/*"
   },
@@ -48,9 +47,5 @@
       "esbuild",
       "lightningcss"
     ]
-  },
-  "engines": {
-    "node": "22.x",
-    "pnpm": "10.9.0"
   }
 }

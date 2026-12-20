@@ -2,6 +2,7 @@ node_modules
 .DS_Store
 /build
 /dist
+design-system/
 .vite
 
 # Prerender output copied to the repo root for GitHub Pages (see vite.config.ts)

@@ -2,6 +2,7 @@
   "name": "leobo96-github-io",
   "private": true,
   "type": "module",
+  "packageManager": "pnpm@10.x",
   "imports": {
     "#/*": "./src/*"
   },
@@ -49,6 +50,7 @@
     ]
   },
   "engines": {
-    "node": "26.x"
+    "node": "26.x",
+    "pnpm": "10.x"
   }
 }

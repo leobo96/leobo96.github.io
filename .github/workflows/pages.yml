@@ -20,13 +20,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check out design-system (sibling)
+        uses: actions/checkout@v4
+        with:
+          repository: leobo96/design-system-leobo96
+          path: ../design-system-leobo96
+
       - name: Set up pnpm
         uses: pnpm/action/setup@v4
         with:
           version: 12.30.1
 
-      - name: Install dependencies
+      - name: Install website dependencies
         run: pnpm install --frozen-lockfile
+
+      - name: Install design-system dependencies
+        working-directory: ../design-system-leobo96
+        run: pnpm install --frozen-lockfile
+
+      - name: Build design-system
+        working-directory: ../design-system-leobo96
+        run: pnpm build
 
       - name: Build site
         run: pnpm build

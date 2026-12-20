@@ -7,7 +7,8 @@ PROJECT_DIR="$PWD"
 
 # 1. Clone design-system (contains the ESM extension fix)
 DS_DIR="$PROJECT_DIR/design-system"
-if [ ! -d "$DS_DIR" ]; then
+if [ ! -d "$DS_DIR" ] || [ -z "$(ls -A "$DS_DIR" 2>/dev/null)" ]; then
+  rm -rf "$DS_DIR"
   git clone --depth 1 https://github.com/leobo96/design-system.git "$DS_DIR"
 fi
 

@@ -1,6 +1,5 @@
 {
   "framework": "vite",
   "buildCommand": "bash vercel-build.sh",
-  "outputDirectory": "dist/client",
-  "installCommand": "pnpm install --frozen-lockfile"
+  "outputDirectory": "dist/client"
 }

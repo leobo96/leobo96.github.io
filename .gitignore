@@ -18,3 +18,4 @@ node_modules
 /favicon.svg
 /apple-touch-icon.png
 /og.png
+.vercel

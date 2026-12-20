@@ -21,6 +21,8 @@
 );
 @custom-variant hero-stacked (@media (max-width: 522px));
 @custom-variant inventory-compact (@media (max-width: 819px));
+@custom-variant grid-cols-stack-link-phone (@media (max-width: 767px));
+@custom-variant areas-stack-phone (@media (max-width: 767px));
 /* Structural variants: label spans, and direct children by position. */
 @custom-variant heading-inside (& .section-heading);
 @custom-variant child-span (& > span);
@@ -44,11 +46,18 @@
 html[data-rail="collapsed"] {
   --size-rail-width: var(--size-rail-width-collapsed);
 }
-/* Named utilities for what the theme has no namespace for: grid areas, filters,
-   transforms, clip-path, scrollbars, component-local custom properties. They use
-   theme tokens where a value exists there. Named by meaning, never by value.
-   @utility output sits in the utilities layer, so it only ever declares through
-   a class; unlayered token-file CSS still declares variables only. */
+@utility z-footer {
+  z-index: 60;
+}
+
+@utility icon-lead {
+  vertical-align: var(--vertical-align-icon);
+}
+
+@utility grid-cols-stack-link {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+}
+
 /* Same family as font:inherit; text-inherit is a colour in Tailwind. */
 /* Theme namespaces Tailwind has no utility for: the token name is the class suffix. */
 @utility area-* {

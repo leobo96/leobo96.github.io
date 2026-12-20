@@ -1,6 +1,5 @@
 {
   "framework": "vite",
-  "buildCommand": "bash vercel-build.sh",
-  "outputDirectory": "dist/client",
-  "installCommand": "bash vercel-install.sh"
+  "buildCommand": "pnpm build",
+  "outputDirectory": "dist/client"
 }

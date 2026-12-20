@@ -76,7 +76,7 @@ TEXT = re.compile(
     r"text-.+|font-.+|leading-.+|tracking-.+"
     r"|uppercase|lowercase|capitalize|italic|not-italic"
     r"|underline|no-underline|decoration-.+|underline-thickness-.+|underline-offset-.+"
-    r"|whitespace-.+|align-(?:icon|knob)|icon-lead"
+    r"|whitespace-.+|align-(?:icon|knob)"
     r"|transition-link"
     r")$"
 )

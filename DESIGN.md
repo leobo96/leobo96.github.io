@@ -227,50 +227,20 @@ scales:
   radius:
   container:
   aspect:
-    portrait: "3 / 4"
-    entry-figure: "184 / 276"
   shadow:
   z-index:
-    rail-foot: "2"
-    rail-cue: "3"
-    rail: "40"
-    bar: "50"
-    footer: "60"
   opacity:
-    mark-muted: "0.82"
-    mark-rest: "0.72"
-    mark-lift: "0.18"
   scale:
-    mark: "0.85"
-    mark-compact: "0.72"
   outline-offset:
   underline-offset:
   underline-thickness:
   vertical-align:
   duration:
-    rail: "280ms"
   transition-property:
-    nudge: "transform"
-    rail-box: "transform"
   animation-delay:
   grid-columns:
-    page: "minmax(0, var(--size-content-max)) var(--size-rail-width)"
-    about: "var(--size-portrait) minmax(0, 1fr)"
-    about-compact: "var(--size-portrait-compact) minmax(0, 1fr)"
-    entry-figure: "var(--size-entry-figure) minmax(0, 1fr)"
-    entry-figure-phone: "var(--size-entry-figure-phone) minmax(0, 1fr)"
-    stack-link: "var(--size-36) minmax(0, 1fr)"
-    stack-link-phone: "var(--size-30) minmax(0, 1fr)"
-    inventory: "var(--size-inventory-label) minmax(0, 1fr)"
-    book-row: "auto minmax(var(--size-24), 1fr) auto"
   grid-areas:
-    about: "\"portrait copy\""
-    about-phone: "\"heading\" \"copy\" \"portrait\""
-    stack-phone: "\"mark name\" \"line line\""
   mixed-colours:
-    border-portrait: "color-mix(in oklch, var(--color-text-secondary) 24%, transparent)"
-    border-dots: "color-mix(in oklch, var(--color-text-secondary) 30%, transparent)"
-    scrollbar-thumb: "color-mix(in oklch, var(--color-text-secondary) 45%, transparent)"
 breakpoints:
   width: [1100, 1024, 819, 640, 522, 480, 430, 340]
   height: [850, 760, 640]
@@ -617,7 +587,7 @@ Size (width, height, min, max, tracks), generated:
 
 *Generated.* Breakpoint lists are in the frontmatter.
 
-The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. Offsets snap to the scale too (underline offsets 4px, phone scroll margin 40px, chevron lift 2px); the em-relative gap before the external-link arrow is a type token (`--text-gap-icon`, class `icon-lead`). Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
+The `space-N` steps are the scale (0-72px, 16 steps) and the only thing `p-`, `m-`, `gap-`, `inset-`, `scroll-m-` and the offsets read. Offsets snap to the scale too (underline offsets 4px, phone scroll margin 40px, chevron lift 2px); the em-relative gap before the external-link arrow is a type token (`--text-gap-icon`). Sizes live in `size-*`: classes are `w-size-<name>`, `h-size-<name>`, `min-w-size-`, `min-h-size-` and `max-w-size-`, so a spacing class cannot resolve a size token. The numeric `size-N` steps are fixed geometry (hairlines, the toggle plate, the stack mark tile, touch targets). Off-scale layout values snap to the nearest step; the ties 6, 10, 14 and 18px go to 8, 8, 16 and 16px so total page height stays level. The named sizes (`portrait`, `rail-left`, `content-inset` ...) are the one place a `calc()` or `min()` lives, so markup never writes one.
 
 ### Token scales and named utilities
 
@@ -626,36 +596,6 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 <!-- design:scales -->
 | Group | Token | Value |
 |---|---|---|
-| aspect | `portrait` | `3 / 4` |
-| aspect | `entry-figure` | `184 / 276` |
-| z-index | `rail-foot` | `2` |
-| z-index | `rail-cue` | `3` |
-| z-index | `rail` | `40` |
-| z-index | `bar` | `50` |
-| z-index | `footer` | `60` |
-| opacity | `mark-muted` | `0.82` |
-| opacity | `mark-rest` | `0.72` |
-| opacity | `mark-lift` | `0.18` |
-| scale | `mark` | `0.85` |
-| scale | `mark-compact` | `0.72` |
-| duration | `rail` | `280ms` |
-| transition-property | `nudge` | `transform` |
-| transition-property | `rail-box` | `transform` |
-| grid-columns | `page` | `minmax(0, var(--size-content-max)) var(--size-rail-width)` |
-| grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
-| grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |
-| grid-columns | `entry-figure` | `var(--size-entry-figure) minmax(0, 1fr)` |
-| grid-columns | `entry-figure-phone` | `var(--size-entry-figure-phone) minmax(0, 1fr)` |
-| grid-columns | `stack-link` | `var(--size-36) minmax(0, 1fr)` |
-| grid-columns | `stack-link-phone` | `var(--size-30) minmax(0, 1fr)` |
-| grid-columns | `inventory` | `var(--size-inventory-label) minmax(0, 1fr)` |
-| grid-columns | `book-row` | `auto minmax(var(--size-24), 1fr) auto` |
-| grid-areas | `about` | `"portrait copy"` |
-| grid-areas | `about-phone` | `"heading" "copy" "portrait"` |
-| grid-areas | `stack-phone` | `"mark name" "line line"` |
-| mixed-colours | `border-portrait` | `color-mix(in oklch, var(--color-text-secondary) 24%, transparent)` |
-| mixed-colours | `border-dots` | `color-mix(in oklch, var(--color-text-secondary) 30%, transparent)` |
-| mixed-colours | `scrollbar-thumb` | `color-mix(in oklch, var(--color-text-secondary) 45%, transparent)` |
 <!-- /design:scales -->
 
 ### Responsive behaviour

@@ -1,7 +1,6 @@
 import { type ReactNode } from "react";
 import { cx, tv } from "tailwind-variants/lite";
 import { ExternalLink } from "@leobo96/design-system/src/components/ExternalLink";
-import { Icon } from "@leobo96/design-system/src/components/Icon";
 import { Section } from "#/modules/_shared/ui/section/Section";
 import { Typography } from "@leobo96/design-system/src/components/Typography";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
@@ -131,18 +130,20 @@ export function Tools() {
                       <span className={NAME_COLUMN}>
                         {tool.href ? (
                           <NameSlot link>
-                            <div
-                              className={cx(
-                                "block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0",
-                              )}
+                            <ExternalLink
+                              href={tool.href}
+                              className="block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0 font-mono underline-offset-link text-14 tracking-40 text-text-primary max-phone:text-13 max-phone:tracking-10 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:whitespace-normal"
                             >
-                              <ExternalLink href={tool.href}>
-                                <Typography preset="stackName" as="span">
-                                  {tool.name}
-                                </Typography>
-                                <Icon id="external" />
-                              </ExternalLink>
-                            </div>
+                              <Typography preset="stackName" as="span">
+                                {tool.name}
+                              </Typography>
+                              <span
+                                className="inline-block align-icon font-mono text-15 leading-none tracking-0 icon-lead no-underline"
+                                aria-hidden="true"
+                              >
+                                ↗
+                              </span>
+                            </ExternalLink>
                           </NameSlot>
                         ) : (
                           <NameSlot>

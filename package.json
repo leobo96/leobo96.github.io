@@ -2,7 +2,7 @@
   "name": "leobo96-github-io",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.x",
+  "packageManager": "pnpm@10.9.0",
   "imports": {
     "#/*": "./src/*"
   },
@@ -23,7 +23,7 @@
     "format:check": "oxfmt --check src"
   },
   "dependencies": {
-    "@leobo96/design-system": "file:../design-system-leobo96",
+    "@leobo96/design-system": "file:../design-system",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "framer-motion": "15.0.3",
@@ -50,7 +50,7 @@
     ]
   },
   "engines": {
-    "node": "26.x",
-    "pnpm": "10.x"
+    "node": "22.x",
+    "pnpm": "10.9.0"
   }
 }

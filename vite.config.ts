@@ -96,7 +96,9 @@ const config = defineConfig({
   alias: {
     // `motion`'s react entry imports `framer-motion`; resolve it from the
     // real package (hoisted via the design-system's node_modules) so
-    // Rolldown doesn't fail on the bare specifier.
+    // Rolldown doesn't fail on the bare specifier. Also alias the `/async`
+    // subpath, otherwise Rolldown treats `dist/es/index.mjs` as a directory.
+    "framer-motion/async": path.resolve(repoRoot, "node_modules/framer-motion/async"),
     "framer-motion": path.resolve(repoRoot, "node_modules/framer-motion/dist/es/index.mjs"),
   },
 },

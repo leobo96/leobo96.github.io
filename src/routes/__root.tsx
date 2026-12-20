@@ -4,9 +4,12 @@ import { createRootRoute } from "@tanstack/react-router";
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
 import { SiteLayout, useScrollSpy } from "@leobo96/design-system";
-import { HeadContent, Scripts } from "@tanstack/react-router";
-import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme";
-import { useContent } from "#/modules/_shared/ui/layout/useContent";
+import { HeadContent, Scripts } from "@tanstack/react-router"
+import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme"
+import { UmamiScript } from "#/modules/_shared/lib/tracking"
+import { useCookieConsent } from "#/modules/_shared/lib/cookie-consent"
+import { CookieBanner } from "#/modules/_shared/ui/layout/CookieBanner"
+import { useContent } from "#/modules/_shared/ui/layout/useContent"
 import { useTheme } from "#/modules/_shared/ui/layout/theme";
 import { useRail } from "#/modules/_shared/ui/layout/useRail";
 
@@ -17,6 +20,7 @@ import { useRail } from "#/modules/_shared/ui/layout/useRail";
  * imported by the design system.
  */
 function SiteShell({ children }: { children: ReactNode }): ReactNode {
+  const { consent } = useCookieConsent()
   const { NAV_ITEMS, ABOUT, SIGNATURE, FOOTER } = useContent();
   const { theme, toggleTheme } = useTheme();
   const { railExpanded, toggleRail } = useRail();
@@ -24,7 +28,12 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
 
   return (
     <SiteLayout
-      headExtra={<HeadContent />}
+      headExtra={
+        <>
+          {consent === true && <UmamiScript />}
+          <HeadContent />
+        </>
+      }
       bodyScripts={<Scripts />}
       themeScript={THEME_BOOT_SCRIPT}
       navItems={NAV_ITEMS}
@@ -38,6 +47,7 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
       activeId={activeId}
       handleNavigate={handleNavigate}
     >
+      <CookieBanner />
       {children}
     </SiteLayout>
   );

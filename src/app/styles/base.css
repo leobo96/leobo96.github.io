@@ -1,5 +1,6 @@
-/* Site-only global defaults, on top of the shared base in @leobo96/design-system
-   (reset, page, links, selection, focus ring, reduced motion, print). */
+/* Site-only global defaults on top of the shared base in @leobo96/design-system
+   (reset, page, links, selection, focus ring, reduced motion, print live in
+   the design-system base layer; this file holds what is site-specific). */
 
 /* Fragment load (review87): the native anchor jump must be
    instant — smooth-scrolling it while fonts/layout settle
@@ -9,12 +10,6 @@
    remove it first, so they keep their smooth scroll). */
 html.anchor-load {
   scroll-behavior: auto;
-}
-
-/* Buttons carry no padding of their own: the row inside a button holds it, so the
-   user-agent padding is reset here once instead of by a layout class on the button. */
-button {
-  padding: 0;
 }
 
 @media print {

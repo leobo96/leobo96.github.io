@@ -398,6 +398,21 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
       },
     ],
   },
+  {
+    category: "Product & delivery",
+    tools: [
+      {
+        name: "Linear",
+        logo: "/stack/linear.svg",
+        href: "https://linear.app",
+        line: "Project management — backlog, cycles, shipping.",
+      },
+      {
+        name: "OKR",
+        line: "Objectives and key results — strategy into execution.",
+      },
+    ],
+  },
 ];
 
 /** The rest of the inventory under the favourites: what is still in

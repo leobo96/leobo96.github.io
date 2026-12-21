@@ -463,6 +463,7 @@ export const STACK_INVENTORY = [
     tools: [
       { name: "React Testing Library" },
       { name: "GitHub Actions" },
+      { name: "knip" },
       { name: "pnpm" },
     ],
   },

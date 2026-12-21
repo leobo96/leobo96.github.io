@@ -77,7 +77,7 @@ export function Tools() {
   return (
     <Section id="stack" heading="Stack">
       <p className={cx("mb-16 max-w-measure")}>
-        <Typography preset="intro" as="span">
+        <Typography preset="body" as="span">
           {STACK_INTRO}
         </Typography>
       </p>
@@ -90,7 +90,7 @@ export function Tools() {
               )}
             >
               <span className="block pb-8">
-                <Typography preset="groupLabel" as="span">
+                <Typography preset="regular" as="span">
                   {group.category}
                 </Typography>
               </span>
@@ -132,13 +132,13 @@ export function Tools() {
                           <NameSlot link>
                             <ExternalLink
                               href={tool.href}
-                              className="block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0 font-mono underline-offset-link text-14 tracking-40 text-text-primary max-phone:text-13 max-phone:tracking-10 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:whitespace-normal"
+                              className="block -my-12 min-w-size-44 py-12 pr-8 pl-0 tiny:min-w-size-0 font-mono underline-offset-link text-regular tracking-40 text-text-primary max-phone:text-small max-phone:tracking-10 underline decoration-accent-primary underline-thickness-hairline hover:text-accent-text-small group-hover/stack:text-accent-text-small max-phone:whitespace-nowrap tiny:whitespace-normal"
                             >
-                              <Typography preset="stackName" as="span">
+                              <Typography preset="regular" as="span">
                                 {tool.name}
                               </Typography>
                               <span
-                                className="inline-block align-icon font-mono text-15 leading-none tracking-0 icon-lead no-underline"
+                                className="inline-block align-icon font-mono text-regular leading-none tracking-0 icon-lead no-underline"
                                 aria-hidden="true"
                               >
                                 ↗
@@ -148,14 +148,14 @@ export function Tools() {
                         ) : (
                           <NameSlot>
                             <span className={cx("block mb-2 pt-2")}>
-                              <Typography preset="stackName" as="span">
+                              <Typography preset="regular" as="span">
                                 {tool.name}
                               </Typography>
                             </span>
                           </NameSlot>
                         )}
                         <span className={cx("max-phone:area-line")}>
-                          <Typography preset="caption" as="span">
+                          <Typography preset="regular" as="span">
                             {tool.line}
                           </Typography>
                         </span>
@@ -230,7 +230,7 @@ export function Tools() {
                                       {" · "}
                                     </span>
                                   ) : null}
-                                  <Typography preset="stackName" as="span">
+                                  <Typography preset="regular" as="span">
                                     {pair.join(" · ")}
                                   </Typography>
                                 </span>
@@ -238,7 +238,7 @@ export function Tools() {
                           </span>
                         </NameSlot>
                         <span className={cx("max-phone:area-line")}>
-                          <Typography preset="caption" as="span">
+                          <Typography preset="regular" as="span">
                             {tool.line}
                           </Typography>
                         </span>
@@ -261,8 +261,8 @@ export function Tools() {
           {/* oxlint-disable-next-line jsx-a11y/control-has-associated-label */}
           <summary className="group/sum cursor-pointer list-none details-marker-hidden">
             <span className="flex min-h-size-44 items-center justify-between gap-16 py-8">
-              <Typography preset="inventoryTitleBlock" as="span">
-                <Typography preset="inventoryTitle" as="span">
+              <Typography preset="jobTitle" as="span">
+                <Typography preset="jobTitle" as="span">
                   The rest of the inventory
                 </Typography>
               </Typography>
@@ -271,12 +271,12 @@ export function Tools() {
                 aria-hidden="true"
               >
                 <span className="group-open/details:hidden">
-                  <Typography preset="controlLabel" as="span">
+                  <Typography preset="small" as="span">
                     Show all
                   </Typography>
                 </span>
                 <span className="hidden group-open/details:inline">
-                  <Typography preset="controlLabel" as="span">
+                  <Typography preset="small" as="span">
                     Hide
                   </Typography>
                 </span>
@@ -289,7 +289,7 @@ export function Tools() {
               <div key={group.category} className={INVENTORY_ROW}>
                 <div className={INVENTORY_GRID}>
                   <h4 className={cx("mx-0 mt-4 mb-0")}>
-                    <Typography preset="groupLabel" as="span">
+                    <Typography preset="regular" as="span">
                       {group.category}
                     </Typography>
                   </h4>
@@ -313,7 +313,7 @@ export function Tools() {
                           </span>
                         ) : null}
                         <span>
-                          <Typography preset="inventoryTool" as="span">
+                          <Typography preset="small" as="span">
                             {tool.name}
                           </Typography>
                         </span>

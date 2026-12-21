@@ -1,10 +1,16 @@
 <!doctype html>
-<!-- Inert: TanStack Start renders the document from src/routes/__root.tsx.
-     Kept only because the snapshot deploy cannot delete remote files. -->
+<!-- Vite dev entry for the SSG site. Production HTML is prerendered by the
+     @tanstack/react-start Vite plugin into dist/client/ (see vite.config.ts).
+     This file only wires up src/main.tsx for local development. -->
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Leonardo Bonaventura</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
-  <body></body>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

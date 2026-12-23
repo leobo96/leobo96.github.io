@@ -1,31 +1,14 @@
 /* Site-only extensions to the shared Marginalia theme (@leobo96/design-system):
-   rail variants, grid areas, filters, transforms, component utilities. All tokens
+   grid areas, filters, transforms, component utilities. All tokens
    (colors, spacing, sizes, typography, z-index, opacity, scale, motion) are
    defined in @leobo96/design-system/theme.css and must not be redefined here.
    Only @custom-variant variants and dynamic layout overrides live in this file. */
-@custom-variant rail-collapsed (&:where([data-rail="collapsed"] *));
-/* Desktop (rail present): the single signature lives in the rail head, so the
-   hero frontispiece and the footer slab hide their signature fragments here. */
-@custom-variant rail (@media (width>=1025px));
-/* Rail height steps on desktop, registered tall to short so a shorter step wins.
-   rail-short is the 760px step; tablet is the top bar between phone and rail. */
-@custom-variant rail-850 (@media (min-width: 1025px) and (max-height: 850px));
-@custom-variant rail-short (@media (min-width: 1025px) and (max-height: 760px));
-@custom-variant rail-640 (@media (min-width: 1025px) and (max-height: 640px));
-@custom-variant rail-479 (@media (min-width: 1025px) and (max-height: 479px));
-@custom-variant rail-438 (@media (min-width: 1025px) and (max-height: 438px));
-/* Named width steps that the breakpoint variants cannot say. rail-compact is the
-   1025-1100px range where the rail keeps its width and the page gap shrinks. */
-@custom-variant rail-compact (
-  @media (min-width: 1025px) and (max-width: 1100px)
-);
 @custom-variant hero-stacked (@media (max-width: 522px));
 @custom-variant inventory-compact (@media (max-width: 819px));
 @custom-variant grid-cols-stack-link-phone (@media (max-width: 767px));
 @custom-variant areas-stack-phone (@media (max-width: 767px));
 /* Structural variants: label spans, and direct children by position. */
 @custom-variant heading-inside (& .section-heading);
-@custom-variant child-span (& > span);
 @custom-variant section-child (& > section);
 @custom-variant first-span (& > span:first-child);
 @custom-variant last-span (& > span:last-child);
@@ -33,22 +16,6 @@
 @custom-variant child-3 (& > :nth-child(3));
 @custom-variant child-4 (& > :nth-child(4));
 @custom-variant child-5 (& > :nth-child(5));
-
-/* Layout variables that follow the viewport and rail state. These override
-   shared tokens dynamically: rail width/gap on compact widths, rail width
-   when collapsed. */ 
-@media (min-width: 1025px) and (max-width: 1100px) {
-  :root {
-    --size-rail-width: 180px;
-    --spacing-page-gap: 28px;
-  }
-}
-html[data-rail="collapsed"] {
-  --size-rail-width: var(--size-rail-width-collapsed);
-}
-@utility z-footer {
-  z-index: 60;
-}
 
 @utility icon-lead {
   vertical-align: var(--vertical-align-icon);
@@ -80,4 +47,330 @@ html[data-rail="collapsed"] {
 }
 @utility opacity-mark {
   opacity: var(--mark-opacity, var(--opacity-mark-rest));
+}
+
+/* --- Restored after the theme refactor: what this site still uses. ---------
+   Dropped from the site in e6f2826 and from the core theme on 21 Dec. */
+@theme static {
+  --color-accent-fill: oklch(0.507 0.106 245.7);
+  --color-state-error: oklch(0.5 0.2 30);
+  --color-state-success: oklch(0.5 0.15 140);
+  --color-focus-ring-on-dark: var(--color-accent-on-dark);
+  --color-border-hover: color-mix(
+    in oklch,
+    var(--color-text-secondary) 42%,
+    transparent
+  );
+  --color-text-on-dark-muted: color-mix(
+    in oklch,
+    var(--color-text-on-dark) 78%,
+    transparent
+  );
+  --color-text-on-dark-soft: color-mix(
+    in oklch,
+    var(--color-text-on-dark) 82%,
+    transparent
+  );
+  --color-text-footer-note: color-mix(
+    in oklch,
+    var(--color-text-primary) 90%,
+    var(--color-text-secondary)
+  );
+  --color-toggle-track: oklch(0.554 0.018 67.4);
+  --color-toggle-track-on: oklch(0.43 0.014 67);
+  --color-toggle-knob: var(--color-surface-page);
+  --color-toggle-knob-edge: var(--color-text-primary);
+  --color-toggle-knob-on: var(--color-accent-on-dark);
+  --size-1: 1px;
+  --size-3: 3px;
+  --size-9: 9px;
+  --size-12: 12px;
+  --size-14: 14px;
+  --size-18: 18px;
+  --size-24: 24px;
+  --size-28: 28px;
+  --size-30: 30px;
+  --size-36: 36px;
+  --size-40: 40px;
+  --size-48: 48px;
+  --size-56: 56px;
+  --container-measure: 36em;
+  --container-measure-narrow: 34em;
+  --radius-7: 7px;
+  --radius-9: 9px;
+  --radius-button: 8px;
+  --radius-pill: 999px;
+  --outline-offset-focus: 2px;
+  --text-underline-offset-link: var(--spacing-4);
+  --text-underline-offset-current: var(--spacing-4);
+  --underline-thickness-hairline: 1px;
+  --underline-thickness-current: 2px;
+  --vertical-align-icon: 0.12em;
+  --vertical-align-knob: -1px;
+  --scale-lift: 1.05;
+  --scale-zoom: 1.04;
+  --grid-template-columns-fill: minmax(0, 1fr);
+  --grid-template-columns-halves: 1fr 1fr;
+  --grid-template-columns-thirds: repeat(3, minmax(0, 1fr));
+  --transition-duration-ledger: 180ms;
+  --default-transition-duration: var(--transition-duration-hover);
+  --default-transition-timing-function: var(--ease-out);
+  --transition-property-link: color, background-color, border-color,
+    text-decoration-color;
+  --transition-property-border-color: border-color;
+  --transition-property-border-top-color: border-top-color;
+  --transition-property-text-color: color;
+  --transition-property-fade-move: opacity, transform;
+  --transition-property-move-color: transform, color;
+  --transition-property-knob: translate, background-color, box-shadow;
+  --animation-delay-step-1: 40ms;
+  --animation-delay-step-2: 80ms;
+  --animation-delay-step-3: 120ms;
+  --animation-delay-step-4: 160ms;
+  --text-sectionHeading--line-height: 1.2;
+  --text-sectionHeading--letter-spacing: -0.01em;
+  --text-sectionHeading--font-weight: 600;
+  --text-body--line-height: 1.65;
+  --text-body--font-weight: 400;
+  --text-intro: 19px;
+  --text-intro--line-height: 1.65;
+  --text-intro--font-weight: 400;
+  --text-teaser: 17px;
+  --text-teaser--line-height: 1.55;
+  --text-teaser--font-weight: 400;
+  --text-entryTitle: 24px;
+  --text-entryTitle--line-height: 1.25;
+  --text-entryTitle--font-weight: 600;
+  --text-entryTitleCompact: 20px;
+  --text-entryTitleCompact--line-height: 1.25;
+  --text-entryTitleCompact--font-weight: 600;
+  --text-noteTitle: 20px;
+  --text-noteTitle--line-height: 1.25;
+  --text-noteTitle--font-weight: 400;
+  --text-groupLabel: 13px;
+  --text-groupLabel--line-height: 1.65;
+  --text-groupLabel--letter-spacing: 0.12em;
+  --text-groupLabel--font-weight: 400;
+  --text-metaLabel: 13px;
+  --text-metaLabel--line-height: 1.65;
+  --text-metaLabel--letter-spacing: 0.03em;
+  --text-metaLabel--font-weight: 400;
+  --text-caption: 16px;
+  --text-caption--line-height: 1.4;
+  --text-caption--font-weight: 400;
+  --text-controlLabel: 13px;
+  --text-controlLabel--line-height: 1;
+  --text-controlLabel--letter-spacing: 0.04em;
+  --text-controlLabel--font-weight: 400;
+  --text-colophon: 17px;
+  --text-colophon--line-height: 1.5;
+  --text-colophon--font-weight: 400;
+  --text-sectionHeading-phone: 27px;
+  --text-caption-phone: 15px;
+  --color-mark-tile: oklch(0 0 0 / 0.045);
+  --color-mark-ring: oklch(0 0 0 / 0.06);
+  --color-border-portrait: color-mix(
+    in oklch,
+    var(--color-text-secondary) 24%,
+    transparent
+  );
+  --color-border-dots: color-mix(
+    in oklch,
+    var(--color-text-secondary) 30%,
+    transparent
+  );
+  --size-portrait: 216px;
+  --size-portrait-compact: 184px;
+  --size-portrait-phone: 240px;
+  --size-entry-figure: 104px;
+  --size-entry-figure-phone: 92px;
+  --size-inventory-label: 212px;
+  --size-toggle-label: 5ch;
+  --size-mark: 26px;
+  --size-mark-glyph: 29px;
+  --size-portrait-fit: min(var(--size-portrait), 100%);
+  --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
+  --size-entry-figure-fit: min(var(--size-entry-figure), 100%);
+  --size-entry-figure-fit-phone: min(var(--size-entry-figure-phone), 100%);
+  --aspect-portrait: 3 / 4;
+  --aspect-entry-figure: 184 / 276;
+  --z-index-bar: 50;
+  --z-index-footer: 60;
+  --opacity-mark-muted: 0.82;
+  --opacity-mark-rest: 0.72;
+  --opacity-mark-lift: 0.18;
+  --text-gap-icon: 0.32em;
+  --scale-mark: 0.85;
+  --scale-mark-compact: 0.72;
+  --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);
+  --grid-template-columns-about-compact: var(--size-portrait-compact)
+    minmax(0, 1fr);
+  --grid-template-columns-entry-figure: var(--size-entry-figure) minmax(0, 1fr);
+  --grid-template-columns-entry-figure-phone: var(--size-entry-figure-phone)
+    minmax(0, 1fr);
+  --grid-template-columns-stack-link: var(--size-36) minmax(0, 1fr);
+  --grid-template-columns-stack-link-phone: var(--size-30) minmax(0, 1fr);
+  --grid-template-columns-inventory: var(--size-inventory-label) minmax(0, 1fr);
+  --grid-template-columns-book-row: auto minmax(var(--size-24), 1fr) auto;
+  --grid-areas-about: "portrait copy";
+  --grid-areas-about-phone: "heading" "copy" "portrait";
+  --grid-areas-stack-phone: "mark name" "line line";
+  --transition-property-nudge: transform;
+  --text-name--line-height: 1.05;
+  --text-name--letter-spacing: -0.015em;
+  --text-name--font-weight: 600;
+  --text-jobTitle--line-height: 1.3;
+  --text-jobTitle--font-weight: 600;
+  --text-heroLine: 20px;
+  --text-heroLine--line-height: 1.55;
+  --text-heroLine--font-weight: 400;
+  --text-stackName: 14px;
+  --text-stackName--line-height: 1.65;
+  --text-stackName--letter-spacing: 0.04em;
+  --text-stackName--font-weight: 400;
+  --text-inventoryTitle: 20px;
+  --text-inventoryTitle--line-height: 1.3;
+  --text-inventoryTitle--font-weight: 400;
+  --text-inventoryTool: 13px;
+  --text-inventoryTool--line-height: 1.35;
+  --text-inventoryTool--font-weight: 400;
+  --text-bookTitle: 20px;
+  --text-bookTitle--line-height: 1.3;
+  --text-bookTitle--font-weight: 400;
+  --text-bookMeta: 13px;
+  --text-bookMeta--line-height: 1.5;
+  --text-bookMeta--font-weight: 400;
+  --text-clockLabel: 13px;
+  --text-clockLabel--font-weight: 400;
+  --text-clockTime: 13px;
+  --text-clockTime--font-weight: 600;
+  --text-signatureMark: 24px;
+  --text-signatureMark--line-height: 1.1;
+  --text-signatureMark--font-weight: 600;
+  --text-signatureNote: 16px;
+  --text-signatureNote--line-height: 1.3;
+  --text-signatureNote--font-weight: 400;
+  --text-heroLine-phone: 19px;
+  --text-heroLine-phone--letter-spacing: -0.005em;
+  --text-stackName-phone: 13px;
+  --text-stackName-phone--letter-spacing: 0.01em;
+  --tracking-neg-5: -0.005em;
+  --tracking-10: 0.01em;
+  --tracking-neg-50: -0.05em;
+  --tracking-neg-110: -0.11em;
+}
+[data-theme="dark"] {
+  --color-accent-fill: oklch(
+    0.507 0.106 245.7
+  );
+  --color-state-error: oklch(0.6 0.2 30);
+  --color-state-success: oklch(0.6 0.15 140);
+  --color-toggle-track: oklch(0.52 0.012 72);
+  --color-toggle-track-on: oklch(0.52 0.012 72);
+  --color-border-portrait: color-mix(
+    in oklch,
+    var(--color-text-secondary) 36%,
+    transparent
+  );
+  --color-mark-tile: oklch(1 0 0 / 0.06);
+  --color-mark-ring: oklch(1 0 0 / 0.1);
+}
+@utility align-* {
+  vertical-align: --value(--vertical-align-*);
+}
+@utility underline-thickness-* {
+  text-decoration-thickness: --value(--underline-thickness-*);
+}
+@utility transform-scale-* {
+  transform: scale(--value(--scale-*));
+}
+@utility w-size-* {
+  width: --value(--size-*);
+}
+@utility h-size-* {
+  height: --value(--size-*);
+}
+@utility min-w-size-* {
+  min-width: --value(--size-*);
+}
+@utility min-h-size-* {
+  min-height: --value(--size-*);
+}
+@utility max-w-size-* {
+  max-width: --value(--size-*);
+}
+@utility clip-hidden {
+  clip-path: inset(50%);
+}
+@utility clip-none {
+  clip-path: none;
+}
+@utility content-empty {
+  --tw-content: "";
+  content: var(--tw-content);
+}
+@utility details-marker-hidden {
+  &::-webkit-details-marker {
+    display: none;
+  }
+}
+@utility area-* {
+  grid-area: --value("portrait", "copy", "heading", "line", "mark", "name");
+}
+@utility areas-* {
+  grid-template-areas: --value(--grid-areas-*);
+}
+@utility gap-page-gap {
+  gap: var(--spacing-page-gap);
+}
+@utility py-section-y {
+  padding-block: var(--spacing-section-y);
+}
+@utility nudge-entry {
+  transform: translateX(var(--spacing-4));
+}
+@utility nudge-stack {
+  transform: translateX(var(--spacing-2));
+}
+@utility raise-dots {
+  transform: translateY(calc(var(--spacing-4) * -1));
+}
+@utility filter-logo-mono {
+  filter: grayscale(1) contrast(1.05);
+}
+@utility filter-cover {
+  filter: saturate(0.55) sepia(0.16) contrast(0.97) brightness(0.995);
+}
+@utility filter-cover-dark {
+  filter: saturate(0.28) sepia(0.02) contrast(0.98) brightness(0.78);
+}
+@utility filter-portrait-dark {
+  filter: brightness(0.94) saturate(1.04) contrast(1.01);
+}
+@utility filter-mark-dark {
+  filter: grayscale(1) invert(var(--mark-invert, 0.8))
+    brightness(var(--mark-bright-dark, 0.95));
+}
+@utility mark-scale-compact {
+  --mark-scale: var(--scale-mark-compact);
+}
+@utility opacity-mark-lit {
+  opacity: min(
+    1,
+    calc(
+      var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
+    )
+  );
+}
+@utility opacity-mark-dark {
+  opacity: var(--mark-opacity-dark, var(--opacity-mark-rest));
+}
+@utility opacity-mark-dark-lit {
+  opacity: min(
+    1,
+    calc(
+      var(--mark-opacity-dark, var(--opacity-mark-rest)) +
+        var(--opacity-mark-lift)
+    )
+  );
 }

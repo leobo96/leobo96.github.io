@@ -2,5 +2,6 @@
    in site.css and its global defaults in base.css. base.css sits in a layer
    below the utilities, so a utility always wins over a default. */
 @import "@leobo96/design-system/theme.css";
+@import "@leobo96/design-system/rail.css";
 @import "./site.css";
 @import "./base.css" layer(base);

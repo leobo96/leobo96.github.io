@@ -3,7 +3,7 @@ import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
-import { SiteLayout, useScrollSpy } from "@leobo96/design-system";
+import { SiteLayout, useRail, useScrollSpy } from "@leobo96/design-system";
 import { HeadContent, Scripts } from "@tanstack/react-router";
 import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme";
 import { UmamiScript } from "#/modules/_shared/lib/tracking";
@@ -11,7 +11,6 @@ import { useCookieConsent } from "#/modules/_shared/lib/cookie-consent";
 import { CookieBanner } from "#/modules/_shared/ui/layout/CookieBanner";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 import { useTheme } from "#/modules/_shared/ui/layout/theme";
-import { useRail } from "#/modules/_shared/ui/layout/useRail";
 
 /** 
  * Site shell: the TanStack Start shell component. It owns all site-specific 

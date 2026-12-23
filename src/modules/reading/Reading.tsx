@@ -15,7 +15,7 @@ export function Reading() {
   return (
     <Section id="letture" heading="Reading" rhythm="letture">
       <p className="mb-16 max-w-measure">
-        <Typography preset="intro" as="span">
+        <Typography preset="body" as="span">
           {LETTURE.intro}
         </Typography>
       </p>
@@ -23,8 +23,8 @@ export function Reading() {
         {LETTURE.books.map((book) => (
           <RevealList.Item key={book.primary} variant="book">
             <div className={ROW_GRID}>
-              <Typography as="h3" preset="bookTitleBlock">
-                <Typography preset="bookTitle" as="span">
+              <Typography as="h3" preset="small">
+                <Typography preset="jobTitle" as="span">
                   {book.primary}
                 </Typography>
               </Typography>
@@ -33,14 +33,14 @@ export function Reading() {
               <div className="max-phone:hidden" aria-hidden="true">
                 <div className={LEADER_LOOK} />
               </div>
-              <Typography as="p" preset="bookMetaBlock">
-                <Typography preset="bookMeta" as="span">
+              <Typography as="p" preset="small">
+                <Typography preset="small" as="span">
                   {book.secondary}
                 </Typography>
               </Typography>
               {book.line ? (
                 <p className="mt-2">
-                  <Typography preset="caption" as="span">
+                  <Typography preset="regular" as="span">
                     {book.line}
                   </Typography>
                 </p>

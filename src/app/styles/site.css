@@ -31,24 +31,8 @@
 }
 
 /* Same family as font:inherit; text-inherit is a colour in Tailwind. */
-/* Theme namespaces Tailwind has no utility for: the token name is the class suffix. */
-@utility area-* {
-  grid-area: --value("portrait", "copy", "heading", "line", "mark", "name");
-}
-@utility areas-* {
-  grid-template-areas: --value(--grid-areas-*);
-}
-/* Gap before the external-link arrow: em-relative, so it belongs to type. */
-/* Gap and padding classes driven by spacing tokens (see --spacing-* tokens above). */
-@utility filter-portrait-dark {
-  filter: brightness(0.94) saturate(1.04) contrast(1.01);
-}
 @utility filter-mark {
   filter: grayscale(1) contrast(1.08) brightness(var(--mark-bright, 0.85));
-}
-@utility filter-mark-dark {
-  filter: grayscale(1) invert(var(--mark-invert, 0.8))
-    brightness(var(--mark-bright-dark, 0.95));
 }
 /* Stack marks: --mark-h, --mark-w, --mark-scale, --mark-opacity(-dark) are set
    per mark on the element, so these read them where they are used. */
@@ -60,9 +44,6 @@
     var(--mark-w, var(--size-mark)) * var(--mark-scale, var(--scale-mark))
   );
 }
-@utility mark-scale-compact {
-  --mark-scale: var(--scale-mark-compact);
-}
 @utility mark-glyph {
   & svg {
     height: calc(var(--size-mark-glyph) * var(--mark-scale, 1));
@@ -71,24 +52,4 @@
 }
 @utility opacity-mark {
   opacity: var(--mark-opacity, var(--opacity-mark-rest));
-}
-@utility opacity-mark-lit {
-  opacity: min(
-    1,
-    calc(
-      var(--mark-opacity, var(--opacity-mark-rest)) + var(--opacity-mark-lift)
-    )
-  );
-}
-@utility opacity-mark-dark {
-  opacity: var(--mark-opacity-dark, var(--opacity-mark-rest));
-}
-@utility opacity-mark-dark-lit {
-  opacity: min(
-    1,
-    calc(
-      var(--mark-opacity-dark, var(--opacity-mark-rest)) +
-        var(--opacity-mark-lift)
-    )
-  );
 }

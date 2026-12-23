@@ -48,7 +48,7 @@ export function Frontispiece() {
             initial={childInitial}
             animate="visible"
           >
-            <Typography preset="signatureMark" as="span">
+            <Typography preset="sectionHeading" as="span">
               {SIGNATURE.mark}
             </Typography>
           </Reveal>
@@ -69,7 +69,7 @@ export function Frontispiece() {
             initial={childInitial}
             animate="visible"
           >
-            <Typography preset="signatureNote" as="span">
+            <Typography preset="regular" as="span">
               {SIGNATURE.note}
             </Typography>
           </Reveal>
@@ -115,7 +115,7 @@ export function Frontispiece() {
               initial={childInitial}
               animate="visible"
             >
-              <Typography preset="heroLine" as="span">
+              <Typography preset="jobTitle" as="span">
                 {line}
               </Typography>
             </Reveal>

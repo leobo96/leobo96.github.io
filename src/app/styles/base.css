@@ -1,6 +1,113 @@
-/* Site-only global defaults on top of the shared base in @leobo96/design-system
-   (reset, page, links, selection, focus ring, reduced motion, print live in
-   the design-system base layer; this file holds what is site-specific). */
+/* Global element defaults. The core theme no longer ships a base layer, so the
+   site holds its own (tokens.css imports this file into `base`). */
+:root {
+  color-scheme: light;
+}
+
+/* --- Base ------------------------------------------------------------------ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: var(--color-surface-page);
+  color: var(--color-text-primary);
+  font-family: var(--font-serif);
+  font-size: 19px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
+     synthesis off means no faux bold italic can ever be manufactured. */
+  font-synthesis: none;
+}
+
+/* One link dialect (review79): every content/external link shares the
+   same underline geometry — 1px, 3px offset, accent rule. Text colour
+   follows context (ink titles/names, accent inline prose, secondary
+   Elsewhere, turquoise on the dark footer slab); internal nav is the
+   one declared exception (no rule at rest, 2px current-state rule). */
+a {
+  color: var(--color-accent-text-small);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  text-wrap: balance;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+ul,
+ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+::selection {
+  background: var(--color-accent-fill);
+  color: #ffffff;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-focus-ring);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-focus-ring-on-dark);
+}
+
+@media (max-width: 640px) {
+  body {
+    font-size: 18px;
+  }
+}
+
+/* Skip target (review94): main takes focus from the skip link;
+   no outline around the whole column — the visible skip link
+   was the indicator. */
+#main:focus {
+  outline: none;
+}
+
+/* --- Reduced motion -------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* --- Print ----------------------------------------------------------------- */
+@media print {
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 13px;
+  }
+}
 
 /* Fragment load (review87): the native anchor jump must be
    instant — smooth-scrolling it while fonts/layout settle

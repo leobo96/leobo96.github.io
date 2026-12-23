@@ -115,9 +115,9 @@ export function Frontispiece() {
               initial={childInitial}
               animate="visible"
             >
-              <Typography preset="jobTitle" as="span">
+              <span className="font-serif text-heroLine text-text-secondary max-phone:text-heroLine-phone">
                 {line}
-              </Typography>
+              </span>
             </Reveal>
           ))}
         </Reveal>

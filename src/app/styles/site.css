@@ -9,7 +9,6 @@
 @custom-variant areas-stack-phone (@media (max-width: 767px));
 /* Structural variants: label spans, and direct children by position. */
 @custom-variant heading-inside (& .section-heading);
-@custom-variant child-span (& > span);
 @custom-variant section-child (& > section);
 @custom-variant first-span (& > span:first-child);
 @custom-variant last-span (& > span:last-child);
@@ -17,10 +16,6 @@
 @custom-variant child-3 (& > :nth-child(3));
 @custom-variant child-4 (& > :nth-child(4));
 @custom-variant child-5 (& > :nth-child(5));
-
-@utility z-footer {
-  z-index: 60;
-}
 
 @utility icon-lead {
   vertical-align: var(--vertical-align-icon);
@@ -105,7 +100,6 @@
   --radius-9: 9px;
   --radius-button: 8px;
   --radius-pill: 999px;
-  --tracking-10: 0.01em;
   --outline-offset-focus: 2px;
   --text-underline-offset-link: var(--spacing-4);
   --text-underline-offset-current: var(--spacing-4);
@@ -281,26 +275,11 @@
   --color-mark-tile: oklch(1 0 0 / 0.06);
   --color-mark-ring: oklch(1 0 0 / 0.1);
 }
-@utility font-inherit {
-  font: inherit;
-}
-@utility text-size-inherit {
-  font-size: inherit;
-}
-@utility leading-inherit {
-  line-height: inherit;
-}
-@utility tracking-inherit {
-  letter-spacing: inherit;
-}
 @utility align-* {
   vertical-align: --value(--vertical-align-*);
 }
 @utility underline-thickness-* {
   text-decoration-thickness: --value(--underline-thickness-*);
-}
-@utility animation-delay-* {
-  animation-delay: --value(--animation-delay-*);
 }
 @utility transform-scale-* {
   transform: scale(--value(--scale-*));
@@ -347,45 +326,14 @@
 @utility py-section-y {
   padding-block: var(--spacing-section-y);
 }
-@utility gap-rail-stack {
-  gap: var(--spacing-rail-stack);
-}
 @utility nudge-entry {
   transform: translateX(var(--spacing-4));
 }
 @utility nudge-stack {
   transform: translateX(var(--spacing-2));
 }
-@utility raise-chevron {
-  transform: translateY(calc(var(--spacing-2) * -1));
-}
 @utility raise-dots {
   transform: translateY(calc(var(--spacing-4) * -1));
-}
-@utility knob-lead {
-  &::before {
-    display: inline-block;
-    height: var(--size-9);
-    margin-right: var(--spacing-8);
-    width: var(--size-9);
-  }
-}
-@utility knob-lead-tight {
-  &::before {
-    margin-right: var(--spacing-4);
-  }
-}
-@utility scrollbar-rail {
-  scrollbar-color: var(--color-scrollbar-thumb) transparent;
-  scrollbar-width: thin;
-}
-@utility bg-cue-plate {
-  background-image: linear-gradient(
-    to top,
-    var(--color-surface-page) 0,
-    var(--color-surface-page) var(--size-cue-plate),
-    transparent var(--size-cue-plate)
-  );
 }
 @utility filter-logo-mono {
   filter: grayscale(1) contrast(1.05);

@@ -82,7 +82,7 @@ TEXT = re.compile(
 )
 NEUTRAL = re.compile(
     r"^(?:group|group/.+|peer|peer/.+|entry|stack-item|book-row|stack-inventory"
-    r"|entry-figure-link|section-heading|reveal|revealed|duration-.+|ease-.+)$"
+    r"|entry-figure-link|section-heading|reveal|revealed|cookie-bar|duration-.+|ease-.+)$"
 )
 PSEUDO = {"before", "after"}
 

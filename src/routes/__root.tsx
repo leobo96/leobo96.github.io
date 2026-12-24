@@ -3,7 +3,7 @@ import { createRootRoute } from "@tanstack/react-router";
 
 import appCss from "#/app/styles/tokens.css?url";
 import { getRouter } from "#/router";
-import { SiteLayout, useRail, useScrollSpy } from "@leobo96/design-system";
+import { SiteLayout, useScrollSpy } from "@leobo96/design-system";
 import { HeadContent, Scripts } from "@tanstack/react-router";
 import { THEME_BOOT_SCRIPT } from "#/modules/_shared/ui/layout/theme";
 import { UmamiScript } from "#/modules/_shared/lib/tracking";
@@ -12,18 +12,17 @@ import { CookieBanner } from "#/modules/_shared/ui/layout/CookieBanner";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 import { useTheme } from "#/modules/_shared/ui/layout/theme";
 
-/** 
- * Site shell: the TanStack Start shell component. It owns all site-specific 
- * data (content, theme, rail, scroll-spy) and injects it into the abstract 
- * design-system `SiteLayout` via props. No layout logic or site content is 
- * imported by the design system. 
+/**
+ * Site shell: the TanStack Start shell component. It owns all site-specific
+ * data (content, theme, scroll-spy) and injects it into the abstract
+ * design-system `SiteLayout` via props. No layout logic or site content is
+ * imported by the design system.
  */
 function SiteShell({ children }: { children: ReactNode }): ReactNode {
-  const { consent } = useCookieConsent()
-  const { NAV_ITEMS, ABOUT, SIGNATURE, FOOTER } = useContent()
-  const { theme, toggleTheme } = useTheme()
-  const { railExpanded, toggleRail } = useRail()
-  const { activeId, handleNavigate } = useScrollSpy(NAV_ITEMS)
+  const { consent } = useCookieConsent();
+  const { NAV_ITEMS, ABOUT, SIGNATURE, FOOTER } = useContent();
+  const { theme, toggleTheme } = useTheme();
+  const { activeId, handleNavigate } = useScrollSpy(NAV_ITEMS);
 
   return (
     <SiteLayout
@@ -41,8 +40,6 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
       footerColophon={FOOTER.colophon}
       theme={theme}
       toggleTheme={toggleTheme}
-      railExpanded={railExpanded}
-      toggleRail={toggleRail}
       activeId={activeId}
       handleNavigate={handleNavigate}
     >
@@ -58,8 +55,7 @@ export const Route = createRootRoute({
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       {
-        name: "title",
-        content:
+        title:
           "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
@@ -67,11 +63,21 @@ export const Route = createRootRoute({
         content:
           "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.",
       },
-      { property: "og:title", content: "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS" },
-      { property: "og:description", content: "Product work in fintech at Plannix." },
+      {
+        property: "og:title",
+        content:
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
+      },
+      {
+        property: "og:description",
+        content: "Product work in fintech at Plannix.",
+      },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://leobo96.github.io/" },
-      { property: "og:image", content: "https://leobo96.github.io/og.png" },
+      { property: "og:url", content: "https://leobo96-github-io.vercel.app/" },
+      {
+        property: "og:image",
+        content: "https://leobo96-github-io.vercel.app/og.png",
+      },
       { property: "og:image:width", content: "1200" },
       {
         property: "og:image:alt",
@@ -81,18 +87,22 @@ export const Route = createRootRoute({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
+        content:
+          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
       },
       {
         name: "twitter:description",
         content: "Product work in fintech at Plannix.",
       },
-      { name: "twitter:image", content: "https://leobo96.github.io/og.png" },
+      {
+        name: "twitter:image",
+        content: "https://leobo96-github-io.vercel.app/og.png",
+      },
     ],
     links: [
       {
         rel: "canonical",
-        href: "https://leobo96.github.io/",
+        href: "https://leobo96-github-io.vercel.app/",
       },
       {
         rel: "icon",

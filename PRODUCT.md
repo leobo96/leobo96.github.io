@@ -29,8 +29,8 @@ for hiring managers; it does not sell, it must be true and linkable.
 After 30 seconds, three things must remain:
 
 1. The title above.
-2. A Product Engineer with a particular passion for software
-   architecture and developer experience; the site/blog is not only technical (psychology,
+2. A Product Engineer who works mostly on software architecture
+   and developer experience; the site/blog is not only technical (psychology,
    reading, travel beside the work).
 3. Two concrete things: Cinema Milano oggi and the work at Plannix.
 
@@ -38,27 +38,31 @@ After 30 seconds, three things must remain:
 e.g. people met in person, conference contacts — and whether they need a
 different first screen.]
 
+The site's canonical address is https://leobo96-github-io.vercel.app; the
+GitHub Pages copy is left as it is (23 Dec 2026).
+
 ## Surfaces and their jobs
 
-One page, six surfaces in editorial order (restructured by Leonardo,
+One page, seven surfaces in editorial order (restructured by Leonardo,
 12 Dec 2026): projects separated from notes, Letture a section again.
 Mode per surface, not per site.
 
 | Surface | Job | Mode |
 |---|---|---|
 | Home (name, job-title subtitle, one line) | Say who this is, immediately | Experience |
-| About | Original short copy restored, opened by one line: Product Engineer with a particular passion for software architecture and developer experience | Read |
-| Projects | Two declared groups: product projects, AI projects — the main agent plugins one entry each, compact; real artifacts only, no per-entry labels/numbers | Read |
-| Notes | Four unpublished notes, compact, draft state declared once in the intro | Read |
-| Stack | Nineteen favourites highlighted (architecture interest included), rest of the inventory open in a native disclosure | Read |
-| Letture | Books he likes or recommends, compact title—author rows inside the site, outside the sidebar; one true line each still his to write (placeholder in the intro only) | Read |
+| About | Original short copy restored, opened by one line: a Product Engineer who works mostly on software architecture and developer experience | Read |
+| 96 Toolkit | The main story: what it is and how one request runs through it; links to the wiki and the source | Read |
+| Projects | Product projects (Plannix, Cinema Milano oggi); real artifacts only, a short role line per entry, no numbers | Read |
+| Notes | Unpublished notes, compact, draft state declared once in the intro | Read |
+| Stack | Favourites highlighted (architecture interest included), rest of the inventory open in a native disclosure | Read |
+| Reading | Books he likes or recommends, compact title—author rows inside the site; one true line each still his to write (placeholder in the intro only) | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
 there is no task to complete. If either appears later, it is a decision
 to record here first.
 
 Contact is a route, not a call to action: LinkedIn, GitHub and Instagram
-@leobo96, linked from the rail (Elsewhere) and the footer — not repeated
+@leobo96, linked from the masthead and the footer — not repeated
 in About. No public email, no phone, no public CV link.
 
 ## Proof ledger
@@ -72,42 +76,45 @@ Usable facts, qualitative form only:
 
 - Cinema Milano oggi: personal project, today's showtimes for Milan's
   independent cinemas, readable by film or by cinema, no ticketing.
-  Public artifact, linkable, listed first.
+  Public artifact, linkable, listed after Plannix.
 - Plannix (present tense, confirmed): consolidating many Lambda functions
   into a few well-organised Hono apps, domain by domain; deploys faster
   and safer as a consequence, without figures.
 - Customer support at Plannix: direct work with users, what it taught him
   about the product; a help centre built from real questions.
-- leo-agent-plugins: his working method written down as sixteen plugins
-  in one marketplace; the site lists the main ones one entry each
-  (leo-ctpo orchestrator, leo-product, leo-visual, leo-dev-ex, leo-qa,
-  leo-guardians, leo-librarian, leo-copywriter), teasers from their own
-  manifests, each linking its plugin folder. He decides structure and
-  trade-offs; agents implement; tests and checks verify.
+- 96 Toolkit: his working method written down as agent plugins (skills,
+  agents, parallel reviewers, each working to a brief-to-report contract),
+  linked once to the repository. He decides structure and trade-offs;
+  agents implement; tests and checks verify.
+- The Claude Code workflow Leonardo set up for the team at Plannix
+  (confirmed by him, 24 Dec 2026).
 - Path: BSc in Psychological Science, MSc in Communication Theory and
   Technology at Milano-Bicocca, certificate in product management;
   Moneyfarm before Plannix. No grades, no years as claims.
 - Languages: Italian native, English fluent. Public copy is in English.
-- Books (Letture section, restored 12 Dec 2026): DFW, Rampini's
+- Books (Letture section, restored 12 Dec 2026): *Conversations with
+  David Foster Wallace* (ed. Stephen J. Burn; he named the Italian edition,
+  24 Dec 2026), Rampini's
   *Oriente Occidente*, *La rivoluzione della compassione* — listed in
   the site as books he likes or recommends, not as external links. One
   true line per book, never a review or rating, remains Leonardo's
   placeholder; the section intro says so once, rows stay clean
   title—author lines.
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
-  About, beside the path copy in a two-column grid; a Cinema Milano oggi
-  screenshot inside its entry. The hero stays typographic.
+  About, beside the path copy in a two-column grid. The hero stays
+  typographic: the name at display size on a drafting grid, then 96
+  Toolkit as a dark chapter with one real request, quoted from public
+  work (23 Dec 2026).
 - External links open in a new tab (`target="_blank"`,
   `rel="noopener noreferrer"`, ↗ signal); internal anchors stay
   same-tab (Leonardo, 15 Dec 2026).
 - Living marginalia (12 Dec 2026): one live datum only — Milan time,
-  one per screen (rail on desktop, footer where the rail is absent).
-  No bracket counts, no nav icons/numbers, no per-entry labels
-  (adversarial review, 12 Dec 2026). Letture is an internal section
-  outside the sidebar: no rail entry, no footer book list; the mobile
-  bar keeps its label (Leonardo, 12 Dec 2026). No other live data, no
+  one per screen (in the footer).
+  No bracket counts, no nav icons/numbers
+  (adversarial review, 12 Dec 2026). Reading is an internal section:
+  no footer book list; the header bar carries its label (Leonardo, 12 Dec 2026). No other live data, no
   counters as proof.
-- Stack section (restructured 12 Dec 2026): nineteen favourites
+- Stack section (restructured 12 Dec 2026): favourites
   highlighted with official marks shown monochrome and one dry line
   each — Build, Architecture (modular monolith, DDD, CQRS, event-driven:
   a declared strong interest, monochrome glyph instead of a brand mark),
@@ -124,10 +131,11 @@ Usable facts, qualitative form only:
   between favourites and inventory. No levels or years. No hardware or
   apps categories: undocumented, would be invented.
 - About copy (12 Dec 2026) is the original short form restored verbatim,
-  opened by one added line: a Product Engineer with a particular passion
-  for software architecture and developer experience. No CV summary, no
+  opened by one added line: a Product Engineer who works mostly on
+  software architecture and developer experience (the site's wording wins,
+  confirmed 24 Dec 2026). No CV summary, no
   half/half construction. The portrait carries no caption and no
-  treatment (variant A clean: full frame, 4px radius, hairline only).
+  treatment (variant A clean: full frame, 8px radius, hairline only).
   About repeats no contact links. The hero subtitle is the job title
   (nowrap segments, middot never orphaned) with one line under it; the
   former psychology lead is removed.
@@ -152,10 +160,9 @@ the one line per book — only Leonardo can supply these.]
   A sentence earns its place or disappears.
 - Entries link real artifacts (public repos, skills in the repo) so the
   index never promises notes that do not exist. Private repos excluded.
-- Plugin entries sit in the AI projects group, one per main plugin,
-  compact rows; single-skill entries are absorbed by their plugin
-  (test-suite audit in leo-qa, analytics audit in leo-dev-ex), and the
-  whole marketplace is linked once in the group intro.
+- The home's main story is 96 Toolkit: a still section after About (how a request runs, two links), which stands for its
+  Projects entry. No scroll effects (23 Dec 2026). Lambda to Hono stays a
+  note.
 - Interest is the inclusion criterion, not brand fit: dev-ex weight in
   the index is not a defect.
 
@@ -183,3 +190,8 @@ index current as notes get published.]
 - Source of truth: the TanStack Start app on `main` in this repo (`src/`, static prerender).
 - Shipping branch: `main` only. Build output (`index.html`, `assets/`,
   `stack/`, root images) is copied to the repo root, which GitHub Pages serves.
+
+## Buttons
+
+- The one button on the page is "Accept" on the analytics notice (24 Dec 2026):
+  an action, not navigation, so it is not a link.

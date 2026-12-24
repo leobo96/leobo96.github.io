@@ -1,126 +1,85 @@
-import { cx } from "tailwind-variants/lite";
 import {
+  ExternalLink,
   SignatureRule,
   Typography,
-  heroChild,
-  heroContainer,
-  motionReduced,
-  Reveal,
 } from "@leobo96/design-system";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
-/* The section is the anchor (scroll margin and padding); the div inside it is the
-   look: the hero's entrance animates each of its direct children, one beat apart,
-   through `motion` (src/modules/_shared/lib/motion.ts) instead of CSS keyframes. */
-const HERO_ENTRANCE = "border-0";
-
 /**
- * Home frontispiece: LB signature (mark, magenta rule, "notes, late")
- * over the name at ≤1024px, where the rail is absent; on desktop the
- * sticky rail carries the signature as running head and the hero copy
- * steps aside — one signature per screen (review-cento N-01). Then the
- * exact job title as subtitle under the name, in two nowrap segments
- * joined by a middot span that drops when they stack on a phone
- * (review87), and one line.
+ * The masthead: the home's first screen, on the drafting field. The page's one
+ * signature (rule over "notes, late"), the name at display size, the exact job
+ * title as its italic aside, one line, and the three places to find him.
  */
 export function Frontispiece() {
-  const { HOME, SIGNATURE } = useContent();
-  const reduced = motionReduced();
-  const childInitial = reduced ? "visible" : "hidden";
+  const { HOME, SIGNATURE, ABOUT } = useContent();
   return (
-    <section
-      id="home"
-      className="scroll-mt-8 pt-72 pb-56 max-rail:scroll-mt-16 max-rail:pt-48 max-rail:pb-44 max-phone:scroll-mt-40 max-phone:py-40"
-      aria-labelledby="home-heading"
-    >
-      <div className={HERO_ENTRANCE}>
-        <Reveal
-          as="div"
-          variants={heroContainer}
-          initial="hidden"
-          animate="visible"
-        >
-          <Reveal
-            as="span"
-            className="mb-24 flex flex-col items-start rail:hidden max-phone:mb-16 print:flex"
-            aria-hidden="true"
-            variants={heroChild}
-            initial={childInitial}
-            animate="visible"
-          >
-            <Typography preset="sectionHeading" as="span">
-              {SIGNATURE.mark}
-            </Typography>
-          </Reveal>
-          <Reveal
-            as="span"
-            className={cx("rail:hidden")}
-            variants={heroChild}
-            initial={childInitial}
-            animate="visible"
-          >
+    <section id="home" aria-labelledby="home-heading" className="draft-field">
+      <div className="page-width">
+        <div className="px-48 py-section-y max-phone:px-20">
+          <span className="flex flex-col items-start" aria-hidden="true">
             <SignatureRule intro />
-          </Reveal>
-          <Reveal
-            as="span"
-            className="mt-4 rail:hidden"
-            aria-hidden="true"
-            variants={heroChild}
-            initial={childInitial}
-            animate="visible"
-          >
-            <Typography preset="regular" as="span">
-              {SIGNATURE.note}
-            </Typography>
-          </Reveal>
-          <Reveal
-            as="h1"
-            id="home-heading"
-            variants={heroChild}
-            initial={childInitial}
-            animate="visible"
-          >
-            <Typography preset="name" as="span">
+            <span className="mt-4">
+              <span className="type-signature-note">{SIGNATURE.note}</span>
+            </span>
+          </span>
+          <div className="mt-32">
+            <h1 id="home-heading" className="type-display">
               {HOME.name}
-            </Typography>
-          </Reveal>
-          <Reveal
-            as="p"
-            className="mt-16"
-            variants={heroChild}
-            initial={childInitial}
-            animate="visible"
-          >
-            <span>
+            </h1>
+          </div>
+          <div className="mt-16">
+            <p className="m-0 flex flex-wrap gap-x-8">
               {HOME.titleSegments.map((segment, i) => (
-                <span key={segment}>
-                  {i > 0 ? (
-                    <span className="hero-stacked:hidden">{" · "}</span>
-                  ) : null}
-                  <span className={cx("hero-stacked:block")}>
+                <span key={segment} className="max-phone:w-full">
+                  <span className="nowrap-segment">
                     <Typography preset="jobTitle" as="span">
                       {segment}
                     </Typography>
+                    {i < HOME.titleSegments.length - 1 ? (
+                      <span
+                        className="ml-8 max-phone:hidden"
+                        aria-hidden="true"
+                      >
+                        <Typography preset="jobTitle" as="span">
+                          ·
+                        </Typography>
+                      </span>
+                    ) : null}
                   </span>
                 </span>
               ))}
-            </span>
-          </Reveal>
-          {HOME.lines.map((line) => (
-            <Reveal
-              as="p"
-              key={line}
-              className="mt-16 max-w-measure-narrow"
-              variants={heroChild}
-              initial={childInitial}
-              animate="visible"
-            >
-              <span className="font-serif text-heroLine text-text-secondary max-phone:text-heroLine-phone">
-                {line}
-              </span>
-            </Reveal>
-          ))}
-        </Reveal>
+            </p>
+          </div>
+          <div className="mt-32 flex flex-wrap items-baseline justify-between gap-x-48 gap-y-16">
+            <div className="max-w-measure-narrow">
+              {HOME.lines.map((line) => (
+                <p key={line} className="m-0">
+                  <Typography preset="body" tone="secondary" as="span">
+                    {line}
+                  </Typography>
+                </p>
+              ))}
+            </div>
+            <div className="flex flex-wrap gap-x-24">
+              {ABOUT.links.map((link) => (
+                <ExternalLink
+                  key={link.href}
+                  href={link.href}
+                  className="inline-flex min-h-size-44 items-center gap-4"
+                >
+                  <Typography
+                    preset="small"
+                    fontVariant="mono"
+                    tone="inherit"
+                    as="span"
+                  >
+                    {link.label} <span aria-hidden="true">↗</span>
+                  </Typography>
+                </ExternalLink>
+              ))}
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

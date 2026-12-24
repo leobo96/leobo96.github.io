@@ -3,19 +3,99 @@
    (colors, spacing, sizes, typography, z-index, opacity, scale, motion) are
    defined in @leobo96/design-system/theme.css and must not be redefined here.
    Only @custom-variant variants and dynamic layout overrides live in this file. */
-@custom-variant hero-stacked (@media (max-width: 522px));
-@custom-variant inventory-compact (@media (max-width: 819px));
 @custom-variant grid-cols-stack-link-phone (@media (max-width: 767px));
 @custom-variant areas-stack-phone (@media (max-width: 767px));
 /* Structural variants: label spans, and direct children by position. */
 @custom-variant heading-inside (& .section-heading);
-@custom-variant section-child (& > section);
 @custom-variant first-span (& > span:first-child);
 @custom-variant last-span (& > span:last-child);
 @custom-variant child-2 (& > :nth-child(2));
 @custom-variant child-3 (& > :nth-child(3));
 @custom-variant child-4 (& > :nth-child(4));
 @custom-variant child-5 (& > :nth-child(5));
+
+/* One reading width for every band of the home. */
+@utility page-width {
+  max-width: 72rem;
+  margin-inline: auto;
+}
+
+/* The session panel: which step, who did it, then what. */
+@utility grid-cols-session {
+  grid-template-columns: max-content max-content minmax(0, 1fr);
+}
+
+/* Right under the dark chapter its edge is the rule; a second one reads as a double border. */
+@utility flush-sections {
+  & > div > section:first-child > div {
+    border-top: 0;
+  }
+  /* Side by side, both sit right under the chapter. */
+  @media (min-width: 64rem) {
+    & > div > section > div {
+      border-top: 0;
+    }
+  }
+}
+
+/* The group already carries the rule; a second one under its last entry
+   read as a double line. */
+@utility bare-stack-items {
+  & li {
+    border-bottom-width: 0;
+  }
+}
+
+@utility grid-cols-work {
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+}
+
+@utility nowrap-segment {
+  white-space: nowrap;
+}
+
+@utility type-note-title {
+  margin: 0;
+  font-size: var(--text-noteTitle);
+  line-height: var(--text-noteTitle--line-height);
+  font-style: italic;
+  font-weight: 400;
+}
+@utility type-note-line {
+  margin: 0;
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--color-text-secondary);
+}
+/* A plain name sits on the same line box as a linked one. */
+@utility type-stack-name {
+  font-size: var(--text-regular);
+  line-height: var(--text-regular--line-height);
+}
+/* The 96* asterisk keeps the palette's magenta, here as on the wiki. */
+@utility vivid-mark {
+  color: var(--color-vivid-once);
+}
+@utility type-stack-line {
+  font-size: var(--text-caption);
+  line-height: var(--text-caption--line-height);
+  color: var(--color-text-secondary);
+}
+@utility type-signature-note {
+  font-size: var(--text-signatureNote);
+  line-height: var(--text-signatureNote--line-height);
+  font-style: italic;
+}
+
+/* The list inside a column grid takes its columns, so rows share widths. */
+@utility grid-cols-list {
+  & > ul {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    column-gap: inherit;
+  }
+}
 
 @utility icon-lead {
   vertical-align: var(--vertical-align-icon);
@@ -115,8 +195,8 @@
   --transition-duration-ledger: 180ms;
   --default-transition-duration: var(--transition-duration-hover);
   --default-transition-timing-function: var(--ease-out);
-  --transition-property-link: color, background-color, border-color,
-    text-decoration-color;
+  --transition-property-link:
+    color, background-color, border-color, text-decoration-color;
   --transition-property-border-color: border-color;
   --transition-property-border-top-color: border-top-color;
   --transition-property-text-color: color;
@@ -197,7 +277,7 @@
   --z-index-bar: 50;
   --z-index-footer: 60;
   --opacity-mark-muted: 0.82;
-  --opacity-mark-rest: 0.72;
+  --opacity-mark-rest: 0.85;
   --opacity-mark-lift: 0.18;
   --text-gap-icon: 0.32em;
   --scale-mark: 0.85;
@@ -213,7 +293,6 @@
   --grid-template-columns-inventory: var(--size-inventory-label) minmax(0, 1fr);
   --grid-template-columns-book-row: auto minmax(var(--size-24), 1fr) auto;
   --grid-areas-about: "portrait copy";
-  --grid-areas-about-phone: "heading" "copy" "portrait";
   --grid-areas-stack-phone: "mark name" "line line";
   --transition-property-nudge: transform;
   --text-name--line-height: 1.05;
@@ -221,9 +300,6 @@
   --text-name--font-weight: 600;
   --text-jobTitle--line-height: 1.3;
   --text-jobTitle--font-weight: 600;
-  --text-heroLine: 20px;
-  --text-heroLine--line-height: 1.55;
-  --text-heroLine--font-weight: 400;
   --text-stackName: 14px;
   --text-stackName--line-height: 1.65;
   --text-stackName--letter-spacing: 0.04em;
@@ -250,8 +326,6 @@
   --text-signatureNote: 16px;
   --text-signatureNote--line-height: 1.3;
   --text-signatureNote--font-weight: 400;
-  --text-heroLine-phone: 19px;
-  --text-heroLine-phone--letter-spacing: -0.005em;
   --text-stackName-phone: 13px;
   --text-stackName-phone--letter-spacing: 0.01em;
   --tracking-neg-5: -0.005em;
@@ -260,9 +334,7 @@
   --tracking-neg-110: -0.11em;
 }
 [data-theme="dark"] {
-  --color-accent-fill: oklch(
-    0.507 0.106 245.7
-  );
+  --color-accent-fill: oklch(0.507 0.106 245.7);
   --color-state-error: oklch(0.6 0.2 30);
   --color-state-success: oklch(0.6 0.15 140);
   --color-toggle-track: oklch(0.52 0.012 72);

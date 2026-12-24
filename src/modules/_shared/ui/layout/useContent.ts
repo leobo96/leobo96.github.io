@@ -19,6 +19,7 @@ import {
   STACK_INVENTORY,
   LETTURE,
   FOOTER,
+  TOOLKIT,
 } from "./model";
 
 export function useContent() {
@@ -35,5 +36,6 @@ export function useContent() {
     STACK_INVENTORY,
     LETTURE,
     FOOTER,
+    TOOLKIT,
   };
 }

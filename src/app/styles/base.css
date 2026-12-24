@@ -13,6 +13,21 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps clear the sticky header. */
+  scroll-padding-top: var(--spacing-56);
+}
+
+@media (max-width: 640px) {
+  html {
+    scroll-padding-top: calc(var(--spacing-56) * 2);
+  }
+}
+
+/* The narrowest phones give the section links a second row of their own. */
+@media (max-width: 340px) {
+  html {
+    scroll-padding-top: calc(var(--spacing-56) * 2 + var(--spacing-44));
+  }
 }
 
 body {
@@ -85,6 +100,17 @@ ol {
    was the indicator. */
 #main:focus {
   outline: none;
+}
+
+/* The fixed analytics bar takes room: nothing focused or last stays under it. */
+[data-consent] .cookie-bar {
+  display: none;
+}
+html:not([data-consent]):has(.cookie-bar) {
+  scroll-padding-bottom: calc(var(--spacing-72) + var(--spacing-16));
+}
+html:not([data-consent]) body:has(.cookie-bar) {
+  padding-bottom: calc(var(--spacing-72) + var(--spacing-16));
 }
 
 /* --- Reduced motion -------------------------------------------------------- */

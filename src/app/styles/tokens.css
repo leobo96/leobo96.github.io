@@ -5,3 +5,4 @@
 @import "@leobo96/design-system/rail.css";
 @import "./site.css";
 @import "./base.css" layer(base);
+@source "../../../design-system/src";

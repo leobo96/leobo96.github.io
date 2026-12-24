@@ -8,22 +8,19 @@
  */
 
 /* No nav numbers, no nav icons (adversarial review 12 Dec 2026):
-   the label names the section, nothing decorates it. Letture stays in
-   this list for the mobile bar and scroll-spy, but the desktop rail
-   filters it out — Letture is an internal section, outside the sidebar
-   (Leonardo, 12 Dec 2026). */
+   the label names the section, nothing decorates it. */
 export const NAV_ITEMS = [
   { id: "home", label: "Home" },
   { id: "about", label: "About" },
+  { id: "toolkit", label: "Toolkit" },
   { id: "projects", label: "Projects" },
   { id: "notes", label: "Notes" },
   { id: "stack", label: "Stack" },
-  { id: "letture", label: "Letture" },
+  { id: "letture", label: "Reading" },
 ] as const;
 
 /** The LB signature (DESIGN.md, The LB Signature Rule): mark, magenta
- * rule, and the "notes, late" detail. One per screen: rail head on
- * desktop, hero frontispiece at ≤1024px where the rail is absent, footer. */
+ * rule, and the "notes, late" detail. One per screen. */
 export const SIGNATURE = {
   mark: "LB",
   note: "notes, late",
@@ -43,7 +40,7 @@ export const HOME = {
   lines: ["Product work in fintech at Plannix."],
 };
 
-/* Contact routes live in the rail (Elsewhere) and the footer only;
+/* Contact routes live in the masthead and the footer only;
    About no longer repeats them (adversarial review 12 Dec 2026). */
 export const ABOUT = {
   paragraphs: [
@@ -101,29 +98,14 @@ export type EntryGroup = {
   group: string;
   /** One intro line under the group heading (segments, may link). */
   intro?: Segment[];
-  /** Compact two-column rows instead of the full ledger. */
-  compact?: boolean;
-  /** Full-ledger entry above the compact rows: the container the
-      compact entries belong to (96 Toolkit above its plugins). */
-  lead?: Entry;
   entries: Entry[];
 };
 
 /**
- * Projects, separated from notes (Leonardo, 12 Dec 2026): product
- * projects first, then the AI project — 96 Toolkit, the agent
- * plugins, as the lead entry, with the main
- * plugins one compact entry each under their 96 names (restructured
- * 16 Dec 2026, when the leo-* plugins were renamed into the toolkit;
- * the single-skill entries they replaced stay absorbed by their
- * plugins — test-suite audit in 96 QA, analytics audit in 96 DevEx).
- * Compact rows keep eight plugins from outweighing the product side.
- * Each product entry heads with its logo lockup (16 Dec 2026).
- * The product side carries the current job as a real, unlinked entry
- * (role declared in its meta line, teaser from the CV: financial
- * planning, Hono/event-driven, team Claude Code workflow) beside
- * Cinema Milano — Plannix is not only a hero line (round-2 review).
- * Linked entries point at real artifacts only.
+ * Product work, separated from notes (Leonardo, 12 Dec 2026). The current job
+ * is a real, unlinked entry (role in its meta line, teaser from the CV) beside
+ * Cinema Milano. 96 Toolkit has its own chapter (TOOLKIT). Linked entries point
+ * at real artifacts only.
  */
 export const PROJECT_GROUPS: EntryGroup[] = [
   {
@@ -161,38 +143,10 @@ export const PROJECT_GROUPS: EntryGroup[] = [
       },
     ],
   },
-  {
-    group: "AI project",
-    compact: true,
-    lead: {
-      title: "96 Toolkit",
-      logo: {
-        src: "/96-toolkit-logo.svg",
-        alt: "",
-        width: 30,
-        height: 30,
-        colour: true,
-      },
-      meta: "Agent plugins",
-      href: "https://leobo96.github.io/96-toolkit/",
-      teaser: [
-        {
-          text: "My working method, written down as agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract. ",
-        },
-        {
-          text: "96 Toolkit on GitHub",
-          href: "https://github.com/leobo96/96-toolkit",
-        },
-        { text: "." },
-      ],
-    },
-    entries: [],
-  },
 ];
 
-/** No intro line: the teasers say what each note is, without a
-    framing line over the section (Leonardo, 17 Dec 2026). */
-export const NOTES_INTRO = "";
+/** One line over the notes, saying they are drafts. */
+export const NOTES_INTRO = "Notes I'm still writing.";
 
 /** Notes: listed with teasers, unlinked until their bodies exist. */
 export const NOTES: Entry[] = [
@@ -296,7 +250,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
         name: "SST",
         logo: "/stack/sst.svg",
         href: "https://sst.dev",
-        line: "",
+        line: "Cloud infrastructure written as TypeScript.",
       },
       {
         name: "AWS",
@@ -365,7 +319,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
         name: "Sentry",
         logo: "/stack/sentry.png",
         href: "https://sentry.io",
-        line: "",
+        line: "Errors from production, tracked.",
       },
       {
         name: "PostHog",
@@ -495,9 +449,8 @@ export const STACK_INVENTORY = [
  * Letture is a section again (Leonardo, 12 Dec 2026): books he likes
  * or recommends, listed here — not a list of external links. Each row
  * shows only what is known, in one primary/secondary shape: the
- * Wallace title is not in any existing content, so the author is the
- * primary and the margin carries the known fact (the pinned book
- * post) instead of a placeholder; the compassione author is likewise unnamed in the
+ * Wallace row is the English edition of the book he named (in Italian,
+ * "Un antidoto contro la solitudine", 24 Dec 2026); the compassione author is likewise unnamed in the
  * sources, so its margin carries the known fact (the Prague e-reader
  * book). No reviews, no ratings, no invented opinions.
  */
@@ -509,22 +462,90 @@ export const LETTURE = {
     "Books I like, or would hand to someone. No reviews, no ratings, nothing to click.",
   books: [
     {
-      primary: "David Foster Wallace",
-      secondary: "pinned on Instagram",
+      primary: "Conversations with David Foster Wallace",
+      secondary: "ed. Stephen J. Burn",
       line: null,
     },
     { primary: "Oriente Occidente", secondary: "Federico Rampini", line: null },
     {
       primary: "La rivoluzione della compassione",
-      secondary: "on the e-reader, Prague",
+      secondary: null,
       line: null,
     },
   ],
 } as const;
 
+/** The home's main story: how one request runs through 96 Toolkit, in the
+ * wiki's own wording. */
+export const TOOLKIT = {
+  lede: "My working method, written down as agent plugins: skills, agents and parallel reviewers, each working to a brief-to-report contract.",
+  title: "96 Toolkit",
+  steps: [
+    {
+      title: "You ask in your own words",
+      body: "The request is sized and sent to the right role.",
+    },
+    {
+      title: "A skill says how",
+      body: "The method is written down once and reused in every repo.",
+    },
+    {
+      title: "A second agent checks",
+      body: "Builders never grade their own work.",
+    },
+    {
+      title: "You get a report",
+      body: "What changed, what was verified, what was not.",
+    },
+  ],
+  /* A real run, taken from the work behind PR #239. */
+  session: {
+    title: "One real request",
+    source: {
+      label: "96 Toolkit, pull request 239",
+      href: "https://github.com/leobo96/96-toolkit/pull/239",
+    },
+    lines: [
+      {
+        step: "01",
+        who: "you",
+        text: "“we do not design if first we haven't checked design references with mobbin and refero”",
+      },
+      {
+        step: "01",
+        who: "route",
+        text: "manager-entry takes it as a toolkit change",
+      },
+      {
+        step: "02",
+        who: "skill",
+        text: "the rule is written once, in design-repository-port",
+      },
+      {
+        step: "03",
+        who: "check",
+        text: "eng-reviewer reads the diff and finds the gaps",
+      },
+      { step: "03", who: "fix", text: "gaps closed, repository tests pass" },
+      {
+        step: "04",
+        who: "report",
+        text: "merged, every design skill now passes the gate",
+      },
+    ],
+  },
+  links: [
+    { label: "Read the wiki", href: "https://96-toolkit.vercel.app" },
+    {
+      label: "Source on GitHub",
+      href: "https://github.com/leobo96/96-toolkit",
+    },
+  ],
+};
+
 export const FOOTER = {
   // Colophon only: the hero already said the name and the title, and
-  // "notes, late" travels with the LB signature itself (rail, hero,
+  // "notes, late" travels with the LB signature itself (hero and
   // footer slab) — never as a colophon fragment (review-90).
   colophon: "Set in Newsreader and system mono.",
 };

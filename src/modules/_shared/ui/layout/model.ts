@@ -498,39 +498,37 @@ export const TOOLKIT = {
       body: "What changed, what was verified, what was not.",
     },
   ],
-  /* A real run, taken from the work behind PR #239. */
+  /* A feature shipped at Plannix. The repo is private: no link, no numbers,
+   * no internal names. */
   session: {
-    title: "One real request",
-    source: {
-      label: "96 Toolkit, pull request 239",
-      href: "https://github.com/leobo96/96-toolkit/pull/239",
-    },
+    title: "Build a feature",
+    source: "At Plannix",
     lines: [
       {
         step: "01",
         who: "you",
-        text: "“we do not design if first we haven't checked design references with mobbin and refero”",
+        text: "Warn customers before their bank connection expires",
       },
-      {
-        step: "01",
-        who: "route",
-        text: "manager-entry takes it as a toolkit change",
-      },
+      { step: "01", who: "route", text: "a new feature: spec and plan first" },
       {
         step: "02",
         who: "skill",
-        text: "the rule is written once, in design-repository-port",
+        text: "backend rules: one alert per threshold, never twice",
       },
       {
         step: "03",
         who: "check",
-        text: "eng-reviewer reads the diff and finds the gaps",
+        text: "an independent reviewer reads the whole branch",
       },
-      { step: "03", who: "fix", text: "gaps closed, repository tests pass" },
+      {
+        step: "03",
+        who: "fix",
+        text: "findings resolved or decided, tests pass",
+      },
       {
         step: "04",
         who: "report",
-        text: "merged, every design skill now passes the gate",
+        text: "merged, with what was not verified listed",
       },
     ],
   },

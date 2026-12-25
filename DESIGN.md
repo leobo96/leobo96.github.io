@@ -822,7 +822,7 @@ radius.
 ## 96 Toolkit section
 
 The main story, a full-width dark chapter after About: heading, one line, four
-numbered steps and one framed session quoted from a public pull request. Each
+numbered steps and one framed session about a feature shipped at Plannix. Each
 session line carries the number of its step; the request is set in serif italic
 and the report in bold. The numbers are an order, not ornament. In the dark
 theme a hairline above and below keeps the chapter's edges. No scroll effects.

@@ -103,8 +103,9 @@ Usable facts, qualitative form only:
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
   About, beside the path copy in a two-column grid. The hero stays
   typographic: the name at display size on a drafting grid, then 96
-  Toolkit as a dark chapter with one real request, quoted from public
-  work (23 Dec 2026).
+  Toolkit as a dark chapter with one feature built this way (23 Dec 2026).
+  The example is a feature shipped at Plannix, with no link, numbers or
+  internal names (Leonardo, 25 Dec 2026).
 - External links open in a new tab (`target="_blank"`,
   `rel="noopener noreferrer"`, ↗ signal); internal anchors stay
   same-tab (Leonardo, 15 Dec 2026).

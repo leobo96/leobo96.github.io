@@ -3,7 +3,7 @@ import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
 /**
  * The home's main story, as its own dark chapter: what 96 Toolkit is, the four
- * moves of a request, and one real request as the evidence.
+ * moves of a request, and one feature built this way.
  */
 export function ToolkitStory() {
   const { TOOLKIT } = useContent();
@@ -55,19 +55,16 @@ export function ToolkitStory() {
                       {session.title}
                     </Typography>
                   </div>
-                  <ExternalLink
-                    href={session.source.href}
-                    className="inline-flex min-h-size-44 items-center gap-4"
-                  >
+                  <div className="py-12">
                     <Typography
                       preset="small"
                       fontVariant="mono"
-                      tone="inherit"
+                      tone="secondary"
                       as="span"
                     >
-                      {session.source.label} <span aria-hidden="true">↗</span>
+                      {session.source}
                     </Typography>
-                  </ExternalLink>
+                  </div>
                 </div>
               </figcaption>
               <dl className="m-0 grid grid-cols-session items-baseline gap-x-16 gap-y-20 px-24 py-32 max-phone:px-16">

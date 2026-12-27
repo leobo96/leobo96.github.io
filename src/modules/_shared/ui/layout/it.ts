@@ -2,7 +2,7 @@
  * Italian copy, keyed by the English string it replaces. `model.ts` types its
  * translator against these keys, so a string without Italian fails typecheck (and reads in English at run time).
  * Approved copy (26 Dec 2026), as the Italian boards draw it; the last block
- * has no board and is new.
+ * has no board and is new. Tagline, About and toolkit lede reworded 27 Dec 2026.
  */
 export const IT = {
   About: "Chi sono",
@@ -17,11 +17,11 @@ export const IT = {
   Theme: "Tema",
   Menu: "Menu",
   Milan: "Milano",
-  "notes, late": "appunti, a tarda ora",
+  "notes, late": "appunti, dopo",
   "Product work in fintech at Plannix; Cinema Milano oggi on the side.":
     "Lavoro sul prodotto nel fintech, in Plannix; a parte c'è Cinema Milano oggi.",
   "I work mostly on software architecture and developer experience, and I travel, read and take notes late.":
-    "Mi occupo soprattutto di architettura software e developer experience; viaggio, leggo e prendo appunti fino a tardi.",
+    "Appassionato di architettura software e developer experience; viaggio, leggo e gli appunti li prendo dopo.",
   "Psychological Science": "Scienze psicologiche",
   BSc: "laurea triennale",
   "Communication Theory and Technology":
@@ -32,7 +32,7 @@ export const IT = {
   "Domain-Driven Design made simple": "Domain-Driven Design made simple",
   "certificate · Avanscoperta": "certificato · Avanscoperta",
   "96 Toolkit is my set of agent plugins, shown here on one real feature.":
-    "96 Toolkit è la mia raccolta di plugin per agenti, qui alla prova su una funzione vera.",
+    "96 Toolkit è la mia raccolta di plugin per agenti, mostrata qui su una funzione vera.",
   "Build a feature": "Costruire una funzione",
   "At Plannix": "In Plannix",
   you: "tu",

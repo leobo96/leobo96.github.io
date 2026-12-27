@@ -21,6 +21,9 @@ ROOT = Path(__file__).resolve().parent.parent
 # attributes or similar, no layout logic). `className` on these is treated like
 # `className` on a native element.
 PRIMITIVE_TAGS = {"ExternalLink"}
+# A design-system variant that shares a utility's name: CardGrid's `columns` is
+# how many cards sit in a row, not a class.
+VARIANT_PROPS = {("CardGrid", "columns")}
 
 SKIP = {"routeTree.gen.ts"}
 # Typography renders the element held in `Tag` and is the one place that writes a
@@ -157,7 +160,7 @@ def findings(path: Path) -> list[str]:
         for name, off in tag_attr_names(text, m.end()):
             if name == "className":
                 out.append(f"{rel}:{line(off)} className= on component <{m[1]}>")
-            elif name in MASKING:
+            elif name in MASKING and (m[1], name) not in VARIANT_PROPS:
                 out.append(f"{rel}:{line(off)} `{name}=` on component <{m[1]}>: a class or a masked utility")
     for m in DESTRUCTURED.finditer(text):
         out.append(f"{rel}:{line(m.start())} className destructured in a component's params")

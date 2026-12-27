@@ -1,103 +1,7 @@
-/* Global element defaults. The core theme no longer ships a base layer, so the
-   site holds its own (tokens.css imports this file into `base`). */
-:root {
-  color-scheme: light;
-}
+/* This site's own global rules. Element defaults (box sizing, body, links,
+   headings, focus, reduced motion) come from the package theme. */
 
-/* --- Base ------------------------------------------------------------------ */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-  /* Anchor jumps clear the sticky header. */
-  scroll-padding-top: var(--spacing-56);
-}
-
-@media (max-width: 640px) {
-  html {
-    scroll-padding-top: calc(var(--spacing-56) * 2);
-  }
-}
-
-/* The narrowest phones give the section links a second row of their own. */
-@media (max-width: 340px) {
-  html {
-    scroll-padding-top: calc(var(--spacing-56) * 2 + var(--spacing-44));
-  }
-}
-
-body {
-  margin: 0;
-  background: var(--color-surface-page);
-  color: var(--color-text-primary);
-  font-family: var(--font-serif);
-  font-size: 19px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
-  /* True faces only (review79): Newsreader ships 400/600 + italic 400;
-     synthesis off means no faux bold italic can ever be manufactured. */
-  font-synthesis: none;
-}
-
-/* One link dialect (review79): every content/external link shares the
-   same underline geometry — 1px, 3px offset, accent rule. Text colour
-   follows context (ink titles/names, accent inline prose, secondary
-   Elsewhere, turquoise on the dark footer slab); internal nav is the
-   one declared exception (no rule at rest, 2px current-state rule). */
-a {
-  color: var(--color-accent-text-small);
-  text-decoration-thickness: 1px;
-  text-underline-offset: 3px;
-}
-
-h1,
-h2,
-h3 {
-  margin: 0;
-  text-wrap: balance;
-}
-
-p {
-  margin: 0;
-  text-wrap: pretty;
-}
-
-ul,
-ol {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-::selection {
-  background: var(--color-accent-fill);
-  color: #ffffff;
-}
-
-:focus-visible {
-  outline: 2px solid var(--color-focus-ring);
-  outline-offset: 2px;
-  border-radius: 4px;
-}
-
-[data-theme="dark"] :focus-visible {
-  outline-color: var(--color-focus-ring-on-dark);
-}
-
-@media (max-width: 640px) {
-  body {
-    font-size: 18px;
-  }
-}
-
-/* Skip target (review94): main takes focus from the skip link;
-   no outline around the whole column — the visible skip link
-   was the indicator. */
+/* Skip target: main takes focus from the skip link, without an outline. */
 #main:focus {
   outline: none;
 }
@@ -108,31 +12,11 @@ ol {
 }
 html:not([data-consent]):has(.cookie-bar) {
   scroll-padding-bottom: calc(var(--spacing-72) + var(--spacing-16));
+  /* The rail ends above the bar, so its foot stays usable. */
+  --size-rail-height: calc(100dvh - var(--spacing-72));
 }
 html:not([data-consent]) body:has(.cookie-bar) {
   padding-bottom: calc(var(--spacing-72) + var(--spacing-16));
-}
-
-/* --- Reduced motion -------------------------------------------------------- */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-
-  *,
-  *::before,
-  *::after {
-    transition-duration: 0.01ms !important;
-    animation-duration: 0.01ms !important;
-  }
-}
-
-/* --- Print ----------------------------------------------------------------- */
-@media print {
-  a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 13px;
-  }
 }
 
 /* Fragment load (review87): the native anchor jump must be
@@ -150,9 +34,5 @@ html.anchor-load {
      closed <details> content visible. */
   details:not([open]) > .stack-inventory {
     display: block;
-  }
-
-  a.entry-figure-link[href^="http"]::after {
-    content: none;
   }
 }

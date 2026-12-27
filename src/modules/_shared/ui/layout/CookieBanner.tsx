@@ -1,9 +1,11 @@
 import { Button, Typography } from "@leobo96/design-system";
 import { useCookieConsent } from "../../lib/cookie-consent";
+import { useContent } from "./useContent";
 
 /** One line across the bottom edge until the visitor accepts. */
 export function CookieBanner() {
   const { consent, accept } = useCookieConsent();
+  const { shell } = useContent();
 
   if (consent !== null) return null;
 
@@ -18,10 +20,10 @@ export function CookieBanner() {
               tone="secondary"
               as="span"
             >
-              We use cookie-free analytics to understand page traffic.
+              {shell.notice}
             </Typography>
           </p>
-          <Button onClick={accept}>Accept</Button>
+          <Button onClick={accept}>{shell.accept}</Button>
         </div>
       </div>
     </div>

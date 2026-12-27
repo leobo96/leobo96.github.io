@@ -358,7 +358,7 @@ components:
     rule: "{colors.roles.vivid-once}"
     rule-size: 28x3px
     place: under LB in the header and the rail
-    note: "notes, late"
+    note: ""
   portrait:
     source: src/assets/leonardo.jpg
     width: "{size.portrait}"
@@ -581,7 +581,6 @@ owns family, size, weight, style, line height, tracking, case and colour. Call s
 | Prose | `body`, `intro`, `teaser`, `caption`, `colophon` |
 | Labels | `groupLabel`, `metaLabel`, `controlLabel`, `bookMeta`, `inventoryTool`, `stackName` |
 | Links | `navItem`, `elsewhereLink`, `inlineLink` |
-| Signature note | `type-signature-note`, italic "notes, late" | In the masthead only |
 | Clock | `clockLabel`, `clockTime` |
 
 - Link roles (`navItem`, `elsewhereLink`, `inlineLink`, `entryTitle*`, `bookTitle`, `stackName`) set no colour, so hover and current states come from the link.
@@ -751,7 +750,7 @@ flowchart LR
 
 | Section | Form |
 |---|---|
-| Masthead | Signature note, name, job title, one line, profile links with icons, on the drafting field; a hairline below |
+| Masthead | Name, job title, one line, profile links with icons, on the drafting field; a hairline below |
 | About | One line beside the portrait, then four flat cards, two by two |
 | 96 Toolkit | Inverse block inside the column: title, one line and one framed session |
 | Projects | Three outlined cards, one column on a phone |
@@ -769,7 +768,7 @@ Only the content icons and the stack marks are this site's own.
 |---|---|---|
 | Masthead | Name, job title in ink, one line, the three profile links | On the drafting field |
 | Theme switch | Design-system `ThemeToggle` | No state word, except on the menu row |
-| Signature | 28×3px magenta line under LB; "notes, late" over the name | One magenta mark per screen |
+| Signature | 28×3px magenta line under LB | One magenta mark per screen |
 | Projects | Outlined `Card`, large title, official logo (grey, the 96* mark in its colours) | The whole card opens the product; wiki and source links sit above it |
 | Stack | Flat `Card`, mark beside, mono name | A tool with a site is a link across its card |
 | Inventory | Native `<details>`, open by default, text only | Summary says Hide or Show all |

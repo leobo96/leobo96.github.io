@@ -31,11 +31,11 @@ jobs:
         run: npm install -g pnpm@10.9.0
 
       # design-system is a local `file:` dependency (gitignored here), so fetch
-      # it at a pinned commit; change the SHA to take a newer one.
+      # the latest main on every deploy.
       - name: Fetch design-system
         run: |
           git init -q design-system
-          git -C design-system fetch -q --depth 1 https://github.com/leobo96/design-system.git 3a6b0f6e9acef98eca240e5ccbb4497da33e4ffc
+          git -C design-system fetch -q --depth 1 https://github.com/leobo96/design-system.git main
           git -C design-system checkout -q FETCH_HEAD
 
       - name: Install dependencies

@@ -3,10 +3,20 @@ import { useSyncExternalStore } from "react";
 /* One store, so accepting in the banner starts tracking on the same page. */
 const KEY = "cookie-consent";
 const listeners = new Set<() => void>();
+// Blocked storage throws: the answer then lasts for this page only.
+const session: { answer: boolean | null } = { answer: null };
 
 function read(): boolean | null {
-  const stored = localStorage.getItem(KEY);
-  return stored === "true" ? true : stored === "false" ? false : null;
+  try {
+    const stored = localStorage.getItem(KEY);
+    return stored === "true"
+      ? true
+      : stored === "false"
+        ? false
+        : session.answer;
+  } catch {
+    return session.answer;
+  }
 }
 
 function subscribe(listener: () => void) {
@@ -19,7 +29,10 @@ function subscribe(listener: () => void) {
 }
 
 function accept() {
-  localStorage.setItem(KEY, "true");
+  session.answer = true;
+  try {
+    localStorage.setItem(KEY, "true");
+  } catch {}
   listeners.forEach((listener) => listener());
 }
 

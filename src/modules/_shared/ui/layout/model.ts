@@ -83,7 +83,6 @@ const shell = (t: T) => ({
  * phone they stack and the middot goes.
  */
 const home = (t: T) => ({
-  note: t("notes, late"),
   name: "Leonardo Bonaventura",
   titleSegments: ["Product Engineer, AI-first", "TypeScript, React, AWS"],
   line: t(

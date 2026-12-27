@@ -3,7 +3,7 @@ import { profileLinks } from "#/modules/_shared/ui/layout/profile-links";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
 /**
- * The masthead, on the drafting field: the signature note, the name, the exact
+ * The masthead, on the drafting field: the name, the exact
  * job title, one line and the three places to find him. The page's magenta mark
  * is the line under LB in the header or rail.
  */
@@ -15,14 +15,9 @@ export function Frontispiece() {
       <div className="-mx-20 phone:-mx-32 rail:mx-0">
         <div className="draft-field">
           <div className="px-20 pt-56 pb-64 phone:px-32 phone:pt-section-y rail:px-0">
-            <p aria-hidden="true">
-              <span className="type-signature-note">{home.note}</span>
-            </p>
-            <div className="mt-24">
-              <h1 id="home-heading" className="type-masthead">
-                {home.name}
-              </h1>
-            </div>
+            <h1 id="home-heading" className="type-masthead">
+              {home.name}
+            </h1>
             <p className="mt-20 flex flex-wrap gap-x-8">
               {home.titleSegments.map((segment, i) => (
                 <span key={segment} className="max-phone:w-full">

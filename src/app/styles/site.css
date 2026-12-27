@@ -30,12 +30,6 @@
 @utility vivid-mark {
   color: var(--color-vivid-once);
 }
-@utility type-signature-note {
-  font-size: var(--text-signatureNote);
-  line-height: var(--text-signatureNote--line-height);
-  font-style: italic;
-}
-
 /* Same family as font:inherit; text-inherit is a colour in Tailwind. */
 @utility filter-mark {
   filter: grayscale(1) contrast(1.08) brightness(var(--mark-bright, 0.85));

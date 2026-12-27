@@ -584,7 +584,7 @@ const reading = (
 });
 
 const content = (t: T) => ({
-  signature: { mark: "LB", note: t("notes, late") },
+  signature: { mark: "LB", note: "" },
   nav: nav(t),
   shell: shell(t),
   home: home(t),

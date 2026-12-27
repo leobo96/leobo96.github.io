@@ -2,7 +2,7 @@
  * Italian copy, keyed by the English string it replaces. `model.ts` types its
  * translator against these keys, so a string without Italian fails typecheck (and reads in English at run time).
  * Approved copy (26 Dec 2026), as the Italian boards draw it; the last block
- * has no board and is new. Tagline, About and toolkit lede reworded 27 Dec 2026.
+ * has no board and is new. About and toolkit lede reworded 27 Dec 2026.
  */
 export const IT = {
   About: "Chi sono",
@@ -17,7 +17,6 @@ export const IT = {
   Theme: "Tema",
   Menu: "Menu",
   Milan: "Milano",
-  "notes, late": "appunti, dopo",
   "Product work in fintech at Plannix; Cinema Milano oggi on the side.":
     "Lavoro sul prodotto nel fintech, in Plannix; a parte c'è Cinema Milano oggi.",
   "I work mostly on software architecture and developer experience, and I travel, read and take notes late.":

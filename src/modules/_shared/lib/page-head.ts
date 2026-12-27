@@ -31,7 +31,7 @@ export function pageHead(locale: Locale) {
       },
       {
         property: "og:image:alt",
-        content: `LB — notes, late. ${TITLE}. ${line}`,
+        content: `LB. ${TITLE}. ${line}`,
       },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: line },

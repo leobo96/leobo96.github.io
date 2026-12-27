@@ -35,7 +35,7 @@ jobs:
       - name: Fetch design-system
         run: |
           git init -q design-system
-          git -C design-system fetch -q --depth 1 https://github.com/leobo96/design-system.git 771b786
+          git -C design-system fetch -q --depth 1 https://github.com/leobo96/design-system.git fix/install-command-a11y
           git -C design-system checkout -q FETCH_HEAD
 
       - name: Install dependencies

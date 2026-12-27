@@ -10,7 +10,7 @@ import { UmamiScript } from "#/modules/_shared/lib/tracking";
 import { useCookieConsent } from "#/modules/_shared/lib/cookie-consent";
 import { CookieBanner } from "#/modules/_shared/ui/layout/CookieBanner";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
-import { shellLinks } from "#/modules/_shared/ui/layout/profile-links";
+import { profileLinks } from "#/modules/_shared/ui/layout/profile-links";
 import { LOCALE_PATHS, useLocale } from "#/modules/_shared/lib/locale";
 import { useTheme } from "#/modules/_shared/ui/layout/theme";
 
@@ -26,6 +26,8 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
   const { nav, shell, signature, colophon } = useContent();
   const { theme, toggleTheme } = useTheme();
   const { activeId, handleNavigate } = useScrollSpy(nav);
+  // The other language opens on the section being read.
+  const at = activeId && activeId !== "home" ? `#${activeId}` : "";
 
   return (
     <SiteLayout
@@ -44,12 +46,12 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
         label: shell.language,
         current: locale,
         options: [
-          { code: "en", label: "English", href: LOCALE_PATHS.en },
-          { code: "it", label: "Italiano", href: LOCALE_PATHS.it },
+          { code: "en", label: "English", href: `${LOCALE_PATHS.en}${at}` },
+          { code: "it", label: "Italiano", href: `${LOCALE_PATHS.it}${at}` },
         ],
       }}
       navItems={nav}
-      aboutLinks={shellLinks}
+      aboutLinks={profileLinks}
       signature={signature}
       footerColophon={colophon}
       theme={theme}

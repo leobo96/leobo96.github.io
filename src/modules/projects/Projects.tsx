@@ -1,7 +1,6 @@
 import type { CSSProperties } from "react";
 import { cx } from "tailwind-variants/lite";
-import { Card, CardGrid } from "@leobo96/design-system";
-import { Block } from "#/modules/_shared/ui/layout/Block";
+import { Card, CardGrid, Section } from "@leobo96/design-system";
 import type { Project } from "#/modules/_shared/ui/layout/model";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
@@ -35,7 +34,7 @@ function Logo({ project }: { project: Project }) {
 export function Projects() {
   const { projects } = useContent();
   return (
-    <Block id="projects" heading={projects.heading}>
+    <Section rhythm="plain" id="projects" heading={projects.heading}>
       <CardGrid phone={1}>
         {projects.entries.map((project: Project) => (
           <Card
@@ -51,6 +50,6 @@ export function Projects() {
           />
         ))}
       </CardGrid>
-    </Block>
+    </Section>
   );
 }

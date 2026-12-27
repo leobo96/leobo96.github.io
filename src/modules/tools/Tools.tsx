@@ -1,6 +1,5 @@
-import { Card, CardGrid, Typography } from "@leobo96/design-system";
+import { Card, CardGrid, Section, Typography } from "@leobo96/design-system";
 import { markVars } from "#/modules/_shared/lib/stack-marks";
-import { Block } from "#/modules/_shared/ui/layout/Block";
 import type { StackTool } from "#/modules/_shared/ui/layout/model";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
@@ -100,7 +99,12 @@ function Tool({ tool }: { tool: StackTool }) {
 export function Tools() {
   const { stack } = useContent();
   return (
-    <Block id="stack" heading={stack.heading} intro={stack.intro}>
+    <Section
+      rhythm="plain"
+      id="stack"
+      heading={stack.heading}
+      intro={stack.intro}
+    >
       {stack.groups.map((group) => (
         <div
           key={group.category}
@@ -199,6 +203,6 @@ export function Tools() {
           </div>
         </details>
       </div>
-    </Block>
+    </Section>
   );
 }

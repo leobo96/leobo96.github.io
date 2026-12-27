@@ -1,7 +1,8 @@
 /* Site-only extensions to the shared Marginalia theme (@leobo96/design-system):
    grid areas, filters, transforms, component utilities. All tokens
    (colors, spacing, sizes, typography, z-index, opacity, scale, motion) are
-   defined in @leobo96/design-system/theme.css and must not be redefined here.
+   defined in @leobo96/design-system/theme.css and are not redefined here; the
+   one project override is --spacing-section-y (96px from 641px, DESIGN.md).
    Only @custom-variant variants and dynamic layout overrides live in this file. */
 /* Only custom utilities and this site's tokens live here; the shared package
    holds the core theme. */
@@ -192,18 +193,13 @@
   --size-portrait: 216px;
   --size-portrait-compact: 184px;
   --size-portrait-phone: 240px;
-  --size-entry-figure: 104px;
-  --size-entry-figure-phone: 92px;
   --size-inventory-label: 212px;
   --size-toggle-label: 5ch;
   --size-mark: 26px;
   --size-mark-glyph: 29px;
   --size-portrait-fit: min(var(--size-portrait), 100%);
   --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
-  --size-entry-figure-fit: min(var(--size-entry-figure), 100%);
-  --size-entry-figure-fit-phone: min(var(--size-entry-figure-phone), 100%);
   --aspect-portrait: 3 / 4;
-  --aspect-entry-figure: 184 / 276;
   --z-index-bar: 50;
   --z-index-footer: 60;
   --opacity-mark-muted: 0.82;
@@ -214,9 +210,6 @@
   --scale-mark-compact: 0.72;
   --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);
   --grid-template-columns-about-compact: var(--size-portrait-compact)
-    minmax(0, 1fr);
-  --grid-template-columns-entry-figure: var(--size-entry-figure) minmax(0, 1fr);
-  --grid-template-columns-entry-figure-phone: var(--size-entry-figure-phone)
     minmax(0, 1fr);
   --grid-template-columns-stack-link: var(--size-36) minmax(0, 1fr);
   --grid-template-columns-stack-link-phone: var(--size-30) minmax(0, 1fr);

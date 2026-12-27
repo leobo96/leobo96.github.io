@@ -1,6 +1,6 @@
 /**
  * Italian copy, keyed by the English string it replaces. `model.ts` types its
- * translator against these keys, so a string without Italian fails typecheck.
+ * translator against these keys, so a string without Italian fails typecheck (and reads in English at run time).
  * Approved copy (26 Dec 2026), as the Italian boards draw it; the last block
  * has no board and is new.
  */
@@ -16,6 +16,7 @@ export const IT = {
   Dark: "Scuro",
   Theme: "Tema",
   Menu: "Menu",
+  Milan: "Milano",
   "notes, late": "appunti, a tarda ora",
   "Product work in fintech at Plannix; Cinema Milano oggi on the side.":
     "Lavoro sul prodotto nel fintech, in Plannix; a parte c'è Cinema Milano oggi.",

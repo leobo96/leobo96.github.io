@@ -7,7 +7,7 @@ PROJECT_DIR="$PWD"
 
 # 1. Fetch design-system at a pinned commit; change DS_REF to take a newer one
 DS_DIR="$PROJECT_DIR/design-system"
-DS_REF=e257b749675a3e94dda464ecdba72d4e77139dca
+DS_REF=32d672e37a911018eb2ff78276acebc9ba5a7b73
 if [ ! -f "$DS_DIR/package.json" ]; then
   rm -rf "$DS_DIR"
   git init -q "$DS_DIR"

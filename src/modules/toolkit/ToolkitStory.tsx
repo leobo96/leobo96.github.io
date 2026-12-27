@@ -24,7 +24,9 @@ export function ToolkitStory() {
           <div className="px-20 py-section-y phone:px-40 phone:py-64">
             <h2 id="toolkit-heading" className="type-statement">
               {toolkit.title}
-              <span className="vivid-mark">*</span>
+              <span className="vivid-mark" aria-hidden="true">
+                *
+              </span>
             </h2>
             <div className="mt-20 max-w-measure">
               <Typography preset="body" tone="secondary">
@@ -49,12 +51,14 @@ export function ToolkitStory() {
                   </div>
                 </figcaption>
                 <dl className="m-0 grid grid-cols-session items-baseline gap-x-16 gap-y-28 px-16 py-32 phone:px-24">
-                  <Who>{session.request.who}</Who>
-                  <dd className="m-0">
-                    <Typography as="p" preset="jobTitle" italic>
-                      {session.request.text}
-                    </Typography>
-                  </dd>
+                  <div className="contents">
+                    <Who>{session.request.who}</Who>
+                    <dd className="m-0">
+                      <Typography as="p" preset="jobTitle" italic>
+                        {session.request.text}
+                      </Typography>
+                    </dd>
+                  </div>
                   {session.steps.map((line) => (
                     <div key={line.who} className="contents">
                       <Who>{line.who}</Who>
@@ -65,12 +69,14 @@ export function ToolkitStory() {
                       </dd>
                     </div>
                   ))}
-                  <Who>{session.report.who}</Who>
-                  <dd className="m-0">
-                    <Typography as="p" preset="lead">
-                      {session.report.text}
-                    </Typography>
-                  </dd>
+                  <div className="contents">
+                    <Who>{session.report.who}</Who>
+                    <dd className="m-0">
+                      <Typography as="p" preset="lead">
+                        {session.report.text}
+                      </Typography>
+                    </dd>
+                  </div>
                 </dl>
               </figure>
             </div>

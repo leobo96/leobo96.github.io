@@ -62,6 +62,7 @@ const shell = (t: T) => ({
     light: t("Light"),
     dark: t("Dark"),
     darkMode: t("Dark mode"),
+    city: t("Milan"),
   },
   railLabels: {
     aside: t("Sidebar"),
@@ -608,5 +609,6 @@ const content = (t: T) => ({
 /* Built once: the scroll spy takes the nav array as an effect dependency. */
 export const CONTENT: Record<Locale, ReturnType<typeof content>> = {
   en: content((copy) => copy),
-  it: content((copy) => IT[copy]),
+  // A string without Italian shows in English, never empty.
+  it: content((copy) => IT[copy] ?? copy),
 };

@@ -81,7 +81,7 @@ typography:
     fontFamily: "{typography.serif.fontFamily}"
     fontSize: "clamp(52px, 16px + 8vw, 96px)"
     fontWeight: 600
-    lineHeight: 0.96
+    lineHeight: 1
     letterSpacing: -0.035em
   title-line:
     fontFamily: "{typography.serif.fontFamily}"
@@ -183,7 +183,6 @@ rounded:
   toggle-knob: 4px
   signature-rule: 2px
   focus-outline: 4px
-  proof-figure: 0
 spacing:
   section-y: 96px
   section-y-phone: 80px
@@ -215,8 +214,6 @@ size:
   portrait: 216px
   portrait-compact: 184px
   portrait-phone: 240px
-  entry-figure: 104px
-  entry-figure-phone: 92px
   inventory-label: 212px
   stack-label: 160px
   toggle-label: 5ch
@@ -225,8 +222,6 @@ size:
   mark-glyph: 29px
   portrait-fit: "min(216px, 100%)"
   portrait-fit-phone: "min(240px, 66vw)"
-  entry-figure-fit: "min(104px, 100%)"
-  entry-figure-fit-phone: "min(92px, 100%)"
   rail-height: "100dvh"
   page-bar-max: "content-max + 56px"
   page-phone-max: "content-max + 40px"
@@ -251,7 +246,6 @@ scales:
     measure-narrow: "34em"
   aspect:
     portrait: "3 / 4"
-    entry-figure: "184 / 276"
   shadow:
   z-index:
     bar: "50"
@@ -298,8 +292,6 @@ scales:
     thirds: "repeat(3, minmax(0, 1fr))"
     about: "var(--size-portrait) minmax(0, 1fr)"
     about-compact: "var(--size-portrait-compact) minmax(0, 1fr)"
-    entry-figure: "var(--size-entry-figure) minmax(0, 1fr)"
-    entry-figure-phone: "var(--size-entry-figure-phone) minmax(0, 1fr)"
     stack-link: "var(--size-36) minmax(0, 1fr)"
     stack-link-phone: "var(--size-30) minmax(0, 1fr)"
     inventory: "var(--size-inventory-label) minmax(0, 1fr)"
@@ -372,10 +364,6 @@ components:
     width: "{size.portrait}"
     radius: "{rounded.portrait}"
     border: "{borders.portrait}"
-  proof-figure:
-    source: src/assets/cinema-milano.webp
-    width: 104px
-    width-mobile: 92px
   footer:
     background: "{colors.roles.surface-page}"
     color: "{colors.roles.text-secondary}"
@@ -643,8 +631,6 @@ Size (width, height, min, max, tracks), generated:
 | `portrait` | 216px |
 | `portrait-compact` | 184px |
 | `portrait-phone` | 240px |
-| `entry-figure` | 104px |
-| `entry-figure-phone` | 92px |
 | `inventory-label` | 212px |
 | `stack-label` | 160px |
 | `toggle-label` | 5ch |
@@ -653,8 +639,6 @@ Size (width, height, min, max, tracks), generated:
 | `mark-glyph` | 29px |
 | `portrait-fit` | min(216px, 100%) |
 | `portrait-fit-phone` | min(240px, 66vw) |
-| `entry-figure-fit` | min(104px, 100%) |
-| `entry-figure-fit-phone` | min(92px, 100%) |
 | `rail-height` | 100dvh |
 | `page-bar-max` | content-max + 56px |
 | `page-phone-max` | content-max + 40px |
@@ -684,7 +668,6 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | container | `measure` | `36em` |
 | container | `measure-narrow` | `34em` |
 | aspect | `portrait` | `3 / 4` |
-| aspect | `entry-figure` | `184 / 276` |
 | z-index | `bar` | `50` |
 | z-index | `footer` | `60` |
 | opacity | `mark-muted` | `0.82` |
@@ -719,8 +702,6 @@ Every other class resolves to a theme token below or to a named `@utility` in `s
 | grid-columns | `thirds` | `repeat(3, minmax(0, 1fr))` |
 | grid-columns | `about` | `var(--size-portrait) minmax(0, 1fr)` |
 | grid-columns | `about-compact` | `var(--size-portrait-compact) minmax(0, 1fr)` |
-| grid-columns | `entry-figure` | `var(--size-entry-figure) minmax(0, 1fr)` |
-| grid-columns | `entry-figure-phone` | `var(--size-entry-figure-phone) minmax(0, 1fr)` |
 | grid-columns | `stack-link` | `var(--size-36) minmax(0, 1fr)` |
 | grid-columns | `stack-link-phone` | `var(--size-30) minmax(0, 1fr)` |
 | grid-columns | `inventory` | `var(--size-inventory-label) minmax(0, 1fr)` |

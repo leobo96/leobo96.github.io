@@ -8,6 +8,8 @@ const ABOUT_WORK: Record<Locale, string> = {
   it: "Lavoro sul prodotto nel fintech, in Plannix.",
 };
 
+const OG_LOCALES: Record<Locale, string> = { en: "en_US", it: "it_IT" };
+
 /** The head tags that differ between the two language pages. */
 export function pageHead(locale: Locale) {
   const line = ABOUT_WORK[locale];
@@ -22,6 +24,11 @@ export function pageHead(locale: Locale) {
       { property: "og:title", content: TITLE },
       { property: "og:description", content: line },
       { property: "og:url", content: url },
+      { property: "og:locale", content: OG_LOCALES[locale] },
+      {
+        property: "og:locale:alternate",
+        content: OG_LOCALES[locale === "en" ? "it" : "en"],
+      },
       {
         property: "og:image:alt",
         content: `LB — notes, late. ${TITLE}. ${line}`,

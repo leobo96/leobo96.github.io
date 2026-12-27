@@ -1,0 +1,1 @@
+import{t as e}from"./home-Befm23-r.js";var t=e;export{t as component};

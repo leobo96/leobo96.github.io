@@ -50,20 +50,20 @@ Mode per surface, not per site.
 | Surface | Job | Mode |
 |---|---|---|
 | Home (name, job-title subtitle, one line) | Say who this is, immediately | Experience |
-| About | Original short copy restored, opened by one line: a Product Engineer who works mostly on software architecture and developer experience | Read |
-| 96 Toolkit | The main story: what it is and how one request runs through it; links to the wiki and the source | Read |
-| Projects | Product projects (Plannix, Cinema Milano oggi); real artifacts only, a short role line per entry, no numbers | Read |
-| Notes | Unpublished notes, compact, draft state declared once in the intro | Read |
+| About | One line (software architecture, developer experience, travel, reading, notes) and four study cards | Read |
+| 96 Toolkit | The main story: one line on what it is and one feature built with it | Read |
+| Projects | Plannix, 96 Toolkit (wiki and source links) and Cinema Milano oggi; real artifacts only, one line each, no numbers | Read |
+| Notes | Unpublished notes, titles only, draft state declared once in the intro | Read |
 | Stack | Favourites highlighted (architecture interest included), rest of the inventory open in a native disclosure | Read |
-| Reading | Books he likes or recommends, compact title—author rows inside the site; one true line each still his to write (placeholder in the intro only) | Read |
+| Reading | Books he likes or recommends, title and author cards inside the site | Read |
 
 No Persuade surface: there is nothing to convert. No Operate surface:
 there is no task to complete. If either appears later, it is a decision
 to record here first.
 
 Contact is a route, not a call to action: LinkedIn, GitHub and Instagram
-@leobo96, linked from the masthead and the footer — not repeated
-in About. No public email, no phone, no public CV link.
+@leobo96, linked from the masthead, the rail or phone menu and
+the footer — not repeated in About. No public email, no phone, no public CV link.
 
 ## Proof ledger
 
@@ -90,12 +90,21 @@ Usable facts, qualitative form only:
   (confirmed by him, 24 Dec 2026).
 - Path: BSc in Psychological Science, MSc in Communication Theory and
   Technology at Milano-Bicocca, certificate in product management;
-  Moneyfarm before Plannix. No grades, no years as claims.
-- Languages: Italian native, English fluent. Public copy is in English.
+  "Domain-Driven Design made simple" certificate (Avanscoperta, Feb 2026).
+  Moneyfarm is not listed on the site (Leonardo, 25 Dec 2026). No grades, no years as claims.
+- Languages: Italian native, English fluent. The site is in English at `/`
+  and in Italian at `/it`, switched from a flag dropdown (26 Dec 2026). Copy is
+  minimal: a heading and at most one line per section.
 - Books (Letture section, restored 12 Dec 2026): *Conversations with
   David Foster Wallace* (ed. Stephen J. Burn; he named the Italian edition,
   24 Dec 2026), Rampini's
-  *Oriente Occidente*, *La rivoluzione della compassione* — listed in
+  *Oriente Occidente*, and, added 25 Dec 2026: *4321* and *Trilogia di New
+  York* (Auster), *Psicotrappole* (Nardone), *Grandi dei* (Norenzayan),
+  *Amici* (Dunbar), *I baffi* and *Io sono vivo, voi siete morti*
+  (Carrère), *L'insostenibile leggerezza dell'essere* (Kundera), *L'arte
+  del refactoring* (Fowler), *Clean Craftsmanship* (Martin), *Foundation*
+  (Asimov) — English titles on the English page, Italian ones when the
+  site is switched to Italian (25 Dec 2026) — listed in
   the site as books he likes or recommends, not as external links. One
   true line per book, never a review or rating, remains Leonardo's
   placeholder; the section intro says so once, rows stay clean
@@ -103,8 +112,9 @@ Usable facts, qualitative form only:
 - Real-material anchors (12 Dec 2026): Leonardo's LinkedIn portrait in
   About, beside the path copy in a two-column grid. The hero stays
   typographic: the name at display size on a drafting grid, then 96
-  Toolkit as a dark chapter with one real request, quoted from public
-  work (23 Dec 2026).
+  Toolkit as a dark chapter with one feature built this way (23 Dec 2026).
+  The example is a feature shipped at Plannix, with no link, numbers or
+  internal names (Leonardo, 25 Dec 2026).
 - External links open in a new tab (`target="_blank"`,
   `rel="noopener noreferrer"`, ↗ signal); internal anchors stay
   same-tab (Leonardo, 15 Dec 2026).
@@ -112,7 +122,7 @@ Usable facts, qualitative form only:
   one per screen (in the footer).
   No bracket counts, no nav icons/numbers
   (adversarial review, 12 Dec 2026). Reading is an internal section:
-  no footer book list; the header bar carries its label (Leonardo, 12 Dec 2026). No other live data, no
+  no footer book list; the rail and the phone menu carry its label (Leonardo, 12 Dec 2026). No other live data, no
   counters as proof.
 - Stack section (restructured 12 Dec 2026): favourites
   highlighted with official marks shown monochrome and one dry line
@@ -130,15 +140,12 @@ Usable facts, qualitative form only:
   responsive/mobile-first removed as retired or obvious. No duplicates
   between favourites and inventory. No levels or years. No hardware or
   apps categories: undocumented, would be invented.
-- About copy (12 Dec 2026) is the original short form restored verbatim,
-  opened by one added line: a Product Engineer who works mostly on
-  software architecture and developer experience (the site's wording wins,
-  confirmed 24 Dec 2026). No CV summary, no
-  half/half construction. The portrait carries no caption and no
-  treatment (variant A clean: full frame, 8px radius, hairline only).
-  About repeats no contact links. The hero subtitle is the job title
-  (nowrap segments, middot never orphaned) with one line under it; the
-  former psychology lead is removed.
+- About copy (26 Dec 2026): one line (software architecture, developer
+  experience, travel, reading and notes) and four study cards. No CV summary.
+  The portrait carries no caption and no treatment (full frame, 8px radius,
+  hairline only). About repeats no contact links. The hero title is the job
+  title (nowrap segments, middot never orphaned) with one line under it:
+  "Product work in fintech at Plannix; Cinema Milano oggi on the side."
 
 Not yet proof: the four in-session notes (Lambda→Hono, customer support,
 AI method, Track decisions) are listed compactly with teasers but
@@ -156,12 +163,12 @@ the one line per book — only Leonardo can supply these.]
   opportunities, no double CTA, no proof strip, no slogan.
 - No beliefs section, no timeline; "AI method" is a
   note, not a section.
-- Voice: English, dry, proof-led, short. No hype, no emoji, no hashtags.
+- Voice: dry, proof-led, short, in English and in Italian. No hype, no emoji, no hashtags.
   A sentence earns its place or disappears.
 - Entries link real artifacts (public repos, skills in the repo) so the
   index never promises notes that do not exist. Private repos excluded.
-- The home's main story is 96 Toolkit: a still section after About (how a request runs, two links), which stands for its
-  Projects entry. No scroll effects (23 Dec 2026). Lambda to Hono stays a
+- The home's main story is 96 Toolkit: a still section after About (how a request runs); its two links sit on its
+  card under Projects. No scroll effects (23 Dec 2026). Lambda to Hono stays a
   note.
 - Interest is the inclusion criterion, not brand fit: dev-ex weight in
   the index is not a defect.
@@ -193,5 +200,6 @@ index current as notes get published.]
 
 ## Buttons
 
-- The one button on the page is "Accept" on the analytics notice (24 Dec 2026):
-  an action, not navigation, so it is not a link.
+- The one call to action on the page is "Accept" on the analytics notice
+  (24 Dec 2026): an action, not navigation, so it is not a link. Theme,
+  language, menu and rail are controls of the page itself.

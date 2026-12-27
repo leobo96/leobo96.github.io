@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { RAIL_STORAGE_KEY } from "@leobo96/design-system";
 
 export type Theme = "light" | "dark";
 
@@ -68,6 +69,6 @@ export function useTheme(): { theme: Theme; toggleTheme: () => void } {
  * Inline <head> script (string form, rendered by the root route). Runs
  * before the body is parsed: marks the document as JS-enabled (the theme
  * toggle and the mobile menu are JS controls and stay hidden without it)
- * and applies the stored theme before first paint.
+ * and applies the stored theme and rail state before first paint.
  */
-export const THEME_BOOT_SCRIPT = `(function(){try{document.documentElement.classList.add('js');if(location.hash)document.documentElement.classList.add('anchor-load');var t=localStorage.getItem('${STORAGE_KEY}');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}');}if(localStorage.getItem('cookie-consent'))document.documentElement.setAttribute('data-consent','set');}catch(e){}})();`;
+export const THEME_BOOT_SCRIPT = `(function(){try{document.documentElement.classList.add('js');if(location.hash)document.documentElement.classList.add('anchor-load');var t=localStorage.getItem('${STORAGE_KEY}');if(t==='dark'||t==='light'){document.documentElement.setAttribute('data-theme',t);var m=document.querySelector('meta[name="color-scheme"]');if(m)m.setAttribute('content',t);var c=document.querySelector('meta[name="theme-color"]');if(c)c.setAttribute('content',t==='dark'?'${THEME_COLOR.dark}':'${THEME_COLOR.light}');}if(localStorage.getItem('${RAIL_STORAGE_KEY}')==='collapsed')document.documentElement.setAttribute('data-rail','collapsed');if(localStorage.getItem('cookie-consent'))document.documentElement.setAttribute('data-consent','set');}catch(e){}})();`;

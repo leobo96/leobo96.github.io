@@ -1,14 +1,55 @@
-import type { Entry } from "#/modules/_shared/ui/layout/model";
-import { EntryList } from "@leobo96/design-system/src/components/EntryList";
+import type { CSSProperties } from "react";
+import { cx } from "tailwind-variants/lite";
+import { Card, CardGrid, Section } from "@leobo96/design-system";
+import type { Project } from "#/modules/_shared/ui/layout/model";
+import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
-export function Projects({
-  id,
-  heading,
-  entries,
-}: {
-  id: string;
-  heading: string;
-  entries: Entry[];
-}) {
-  return <EntryList id={id} heading={heading} entries={entries} />;
+/* On the dark page every tile goes grey and is lifted, or it disappears. */
+function Logo({ project }: { project: Project }) {
+  return (
+    <span
+      className={cx(
+        !project.colour && "filter-logo-mono",
+        "dark:opacity-mark-muted dark:filter-mark-dark",
+      )}
+      style={
+        {
+          "--mark-invert": 0,
+          "--mark-bright-dark": project.darkBrightness,
+        } as CSSProperties
+      }
+    >
+      <img
+        className="block h-size-24 w-size-24 object-contain"
+        src={project.logo}
+        alt=""
+        width={24}
+        height={24}
+      />
+    </span>
+  );
+}
+
+/** Three cards, one per project; each opens its product. */
+export function Projects() {
+  const { projects } = useContent();
+  return (
+    <Section rhythm="plain" id="projects" heading={projects.heading}>
+      <CardGrid phone={1}>
+        {projects.entries.map((project: Project) => (
+          <Card
+            key={project.title}
+            titleAs="h3"
+            titleStyle="large"
+            title={project.title}
+            href={project.href}
+            external
+            icon={<Logo project={project} />}
+            line={project.line}
+            links={project.links}
+          />
+        ))}
+      </CardGrid>
+    </Section>
+  );
 }

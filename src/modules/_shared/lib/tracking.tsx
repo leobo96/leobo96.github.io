@@ -7,18 +7,18 @@
 // dashboard (Settings → Websites → your site).
 
 export const UMAMI = {
-  host: 'https://cloud.umami.is',
-  websiteId: 'fd08458b-de84-4a40-9a7b-7c80f261ed34',
-}
+  host: "https://cloud.umami.is",
+  websiteId: "fd08458b-de84-4a40-9a7b-7c80f261ed34",
+};
 
 export function UmamiScript() {
-  if (!UMAMI.host || !UMAMI.websiteId) return null
+  if (!UMAMI.host || !UMAMI.websiteId) return null;
   return (
     <script
       async
       defer
       data-website-id={UMAMI.websiteId}
-      src={`${UMAMI.host}/umami.js`}
+      src={`${UMAMI.host}/script.js`}
     />
-  )
+  );
 }

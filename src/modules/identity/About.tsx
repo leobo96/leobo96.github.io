@@ -1,5 +1,5 @@
-import { Section } from "@leobo96/design-system";
-import { Typography } from "@leobo96/design-system";
+import { Card, CardGrid, Typography } from "@leobo96/design-system";
+import { Glyph } from "#/modules/_shared/ui/icons/Glyph";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
 const PORTRAIT_FRAME =
@@ -7,49 +7,56 @@ const PORTRAIT_FRAME =
 const PORTRAIT_GRADE = "dark:filter-portrait-dark";
 
 /**
- * About: short identity card, portrait as marginal plate. Contact
- * routes are not repeated here — masthead and footer carry
- * them (adversarial review 12 Dec 2026).
+ * About: one line, the portrait and the studies as flat cards. From 641px the
+ * portrait sits beside the text; on a phone it comes between text and cards.
  */
 export function Identity() {
-  const { ABOUT } = useContent();
+  const { about } = useContent();
   return (
-    <Section id="about" heading="About" rhythm="about">
-      <div className="grid grid-cols-about areas-about items-start gap-x-44 rail-compact:grid-cols-about-compact rail-compact:gap-x-32 max-phone:flex max-phone:flex-col max-phone:gap-y-20">
-        <div className="area-copy">
-          <div>
-            {ABOUT.paragraphs.map((paragraph) => (
-              <p
-                className="mb-16 max-w-measure last:mb-0"
-                key={paragraph.slice(0, 24)}
-              >
-                <Typography preset="body" as="span">
-                  {paragraph}
+    <section id="about" aria-labelledby="about-heading">
+      <div className="-mx-20 phone:-mx-32 rail:mx-0">
+        <div className="border-0 border-t border-solid border-border-subtle">
+          <div className="px-20 py-section-y phone:px-32 rail:px-0">
+            <div className="grid grid-cols-fill areas-identity-phone gap-y-24 phone:grid-cols-about phone:grid-rows-identity phone:areas-identity phone:gap-x-44">
+              <div className="area-copy">
+                <Typography as="h2" preset="sectionHeading" id="about-heading">
+                  {about.heading}
                 </Typography>
-              </p>
-            ))}
-          </div>
-        </div>
-        {/* The portrait: the figure places it, the aspect box holds its ratio,
-              the frame is its border and corners, the plate its dark-theme
-              grade, the image only its size. */}
-        <figure className="relative m-0 area-portrait w-size-portrait-fit justify-self-start max-phone:w-size-portrait-fit-phone">
-          <div className="relative grid aspect-portrait">
-            <div className={PORTRAIT_FRAME}>
-              <div className={PORTRAIT_GRADE}>
-                <img
-                  className="block aspect-portrait h-auto w-full object-contain"
-                  src="/leonardo.jpg"
-                  alt="Leonardo Bonaventura"
-                  width={480}
-                  height={640}
-                  fetchPriority="high"
-                />
+                <div className="mt-16 max-w-measure">
+                  <Typography preset="body">{about.intro}</Typography>
+                </div>
+              </div>
+              <figure className="m-0 area-portrait w-size-portrait-fit-phone justify-self-center phone:w-size-portrait-fit phone:self-start phone:justify-self-start">
+                <div className={PORTRAIT_FRAME}>
+                  <div className={PORTRAIT_GRADE}>
+                    <img
+                      className="block aspect-portrait h-auto w-full object-contain"
+                      src="/leonardo.jpg"
+                      alt="Leonardo Bonaventura"
+                      width={480}
+                      height={640}
+                      fetchPriority="high"
+                    />
+                  </div>
+                </div>
+              </figure>
+              <div className="area-cards">
+                <CardGrid columns={2} variant="flat">
+                  {about.studies.map((study) => (
+                    <Card
+                      key={study.glyph}
+                      variant="flat"
+                      icon={<Glyph name={study.glyph} />}
+                      title={study.title}
+                      meta={study.meta}
+                    />
+                  ))}
+                </CardGrid>
               </div>
             </div>
           </div>
-        </figure>
+        </div>
       </div>
-    </Section>
+    </section>
   );
 }

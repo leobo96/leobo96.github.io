@@ -115,6 +115,8 @@ const config = defineConfig({
         enabled: true,
         crawlLinks: true,
       },
+      // One prerendered page per language; "/" is found by the crawl.
+      pages: [{ path: "/it" }],
     }),
     tailwindcss(),
     viteReact(),

@@ -1,108 +1,39 @@
 /* Site-only extensions to the shared Marginalia theme (@leobo96/design-system):
    grid areas, filters, transforms, component utilities. All tokens
    (colors, spacing, sizes, typography, z-index, opacity, scale, motion) are
-   defined in @leobo96/design-system/theme.css and must not be redefined here.
+   defined in @leobo96/design-system/theme.css and are not redefined here; the
+   one project override is --spacing-section-y (96px from 641px, DESIGN.md).
    Only @custom-variant variants and dynamic layout overrides live in this file. */
-@custom-variant grid-cols-stack-link-phone (@media (max-width: 767px));
-@custom-variant areas-stack-phone (@media (max-width: 767px));
-/* Structural variants: label spans, and direct children by position. */
-@custom-variant heading-inside (& .section-heading);
-@custom-variant first-span (& > span:first-child);
-@custom-variant last-span (& > span:last-child);
-@custom-variant child-2 (& > :nth-child(2));
-@custom-variant child-3 (& > :nth-child(3));
-@custom-variant child-4 (& > :nth-child(4));
-@custom-variant child-5 (& > :nth-child(5));
+/* Only custom utilities and this site's tokens live here; the shared package
+   holds the core theme. */
 
-/* One reading width for every band of the home. */
-@utility page-width {
-  max-width: 72rem;
-  margin-inline: auto;
-}
-
-/* The session panel: which step, who did it, then what. */
+/* The session panel: who speaks, then what. */
 @utility grid-cols-session {
-  grid-template-columns: max-content max-content minmax(0, 1fr);
+  grid-template-columns: max-content minmax(0, 1fr);
 }
 
-/* Right under the dark chapter its edge is the rule; a second one reads as a double border. */
-@utility flush-sections {
-  & > div > section:first-child > div {
-    border-top: 0;
-  }
-  /* Side by side, both sit right under the chapter. */
-  @media (min-width: 64rem) {
-    & > div > section > div {
-      border-top: 0;
-    }
-  }
-}
-
-/* The group already carries the rule; a second one under its last entry
-   read as a double line. */
-@utility bare-stack-items {
-  & li {
-    border-bottom-width: 0;
-  }
-}
-
-@utility grid-cols-work {
-  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+/* The masthead name: 96px from a laptop up, as the boards draw it. */
+@utility type-masthead {
+  margin: 0;
+  font-family: var(--font-serif);
+  font-size: clamp(3.25rem, 1rem + 8vw, 6rem);
+  font-weight: var(--font-weight-semibold);
+  line-height: 1;
+  letter-spacing: -0.035em;
 }
 
 @utility nowrap-segment {
   white-space: nowrap;
 }
 
-@utility type-note-title {
-  margin: 0;
-  font-size: var(--text-noteTitle);
-  line-height: var(--text-noteTitle--line-height);
-  font-style: italic;
-  font-weight: 400;
-}
-@utility type-note-line {
-  margin: 0;
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
-  color: var(--color-text-secondary);
-}
-/* A plain name sits on the same line box as a linked one. */
-@utility type-stack-name {
-  font-size: var(--text-regular);
-  line-height: var(--text-regular--line-height);
-}
 /* The 96* asterisk keeps the palette's magenta, here as on the wiki. */
 @utility vivid-mark {
   color: var(--color-vivid-once);
-}
-@utility type-stack-line {
-  font-size: var(--text-caption);
-  line-height: var(--text-caption--line-height);
-  color: var(--color-text-secondary);
 }
 @utility type-signature-note {
   font-size: var(--text-signatureNote);
   line-height: var(--text-signatureNote--line-height);
   font-style: italic;
-}
-
-/* The list inside a column grid takes its columns, so rows share widths. */
-@utility grid-cols-list {
-  & > ul {
-    display: grid;
-    grid-column: 1 / -1;
-    grid-template-columns: subgrid;
-    column-gap: inherit;
-  }
-}
-
-@utility icon-lead {
-  vertical-align: var(--vertical-align-icon);
-}
-
-@utility grid-cols-stack-link {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
 }
 
 /* Same family as font:inherit; text-inherit is a colour in Tailwind. */
@@ -262,18 +193,13 @@
   --size-portrait: 216px;
   --size-portrait-compact: 184px;
   --size-portrait-phone: 240px;
-  --size-entry-figure: 104px;
-  --size-entry-figure-phone: 92px;
   --size-inventory-label: 212px;
   --size-toggle-label: 5ch;
   --size-mark: 26px;
   --size-mark-glyph: 29px;
   --size-portrait-fit: min(var(--size-portrait), 100%);
   --size-portrait-fit-phone: min(var(--size-portrait-phone), 66vw);
-  --size-entry-figure-fit: min(var(--size-entry-figure), 100%);
-  --size-entry-figure-fit-phone: min(var(--size-entry-figure-phone), 100%);
   --aspect-portrait: 3 / 4;
-  --aspect-entry-figure: 184 / 276;
   --z-index-bar: 50;
   --z-index-footer: 60;
   --opacity-mark-muted: 0.82;
@@ -285,15 +211,15 @@
   --grid-template-columns-about: var(--size-portrait) minmax(0, 1fr);
   --grid-template-columns-about-compact: var(--size-portrait-compact)
     minmax(0, 1fr);
-  --grid-template-columns-entry-figure: var(--size-entry-figure) minmax(0, 1fr);
-  --grid-template-columns-entry-figure-phone: var(--size-entry-figure-phone)
-    minmax(0, 1fr);
   --grid-template-columns-stack-link: var(--size-36) minmax(0, 1fr);
   --grid-template-columns-stack-link-phone: var(--size-30) minmax(0, 1fr);
   --grid-template-columns-inventory: var(--size-inventory-label) minmax(0, 1fr);
   --grid-template-columns-book-row: auto minmax(var(--size-24), 1fr) auto;
-  --grid-areas-about: "portrait copy";
-  --grid-areas-stack-phone: "mark name" "line line";
+  --grid-areas-identity: "portrait copy" "portrait cards";
+  --grid-areas-identity-phone: "copy" "portrait" "cards";
+  --grid-template-rows-identity: auto 1fr;
+  --size-stack-label: 160px;
+  --grid-template-columns-stack-group: var(--size-stack-label) minmax(0, 1fr);
   --transition-property-nudge: transform;
   --text-name--line-height: 1.05;
   --text-name--letter-spacing: -0.015em;
@@ -332,6 +258,18 @@
   --tracking-10: 0.01em;
   --tracking-neg-50: -0.05em;
   --tracking-neg-110: -0.11em;
+}
+/* Sections sit 96px apart from 641px; the package's 80px stands on a phone. */
+@media (min-width: 641px) {
+  :root {
+    --spacing-section-y: 96px;
+  }
+}
+@utility pt-section-y {
+  padding-top: var(--spacing-section-y);
+}
+@utility pb-section-y {
+  padding-bottom: var(--spacing-section-y);
 }
 [data-theme="dark"] {
   --color-accent-fill: oklch(0.507 0.106 245.7);
@@ -387,7 +325,7 @@
   }
 }
 @utility area-* {
-  grid-area: --value("portrait", "copy", "heading", "line", "mark", "name");
+  grid-area: --value("portrait", "copy", "cards");
 }
 @utility areas-* {
   grid-template-areas: --value(--grid-areas-*);

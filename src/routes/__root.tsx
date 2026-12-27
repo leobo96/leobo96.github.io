@@ -10,19 +10,24 @@ import { UmamiScript } from "#/modules/_shared/lib/tracking";
 import { useCookieConsent } from "#/modules/_shared/lib/cookie-consent";
 import { CookieBanner } from "#/modules/_shared/ui/layout/CookieBanner";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
+import { profileLinks } from "#/modules/_shared/ui/layout/profile-links";
+import { LOCALE_PATHS, useLocale } from "#/modules/_shared/lib/locale";
 import { useTheme } from "#/modules/_shared/ui/layout/theme";
 
 /**
  * Site shell: the TanStack Start shell component. It owns all site-specific
- * data (content, theme, scroll-spy) and injects it into the abstract
+ * data (content, language, theme, scroll-spy) and injects it into the abstract
  * design-system `SiteLayout` via props. No layout logic or site content is
  * imported by the design system.
  */
 function SiteShell({ children }: { children: ReactNode }): ReactNode {
+  const locale = useLocale();
   const { consent } = useCookieConsent();
-  const { NAV_ITEMS, ABOUT, SIGNATURE, FOOTER } = useContent();
+  const { nav, shell, signature, colophon } = useContent();
   const { theme, toggleTheme } = useTheme();
-  const { activeId, handleNavigate } = useScrollSpy(NAV_ITEMS);
+  const { activeId, handleNavigate } = useScrollSpy(nav);
+  // The other language opens on the section being read.
+  const at = activeId && activeId !== "home" ? `#${activeId}` : "";
 
   return (
     <SiteLayout
@@ -34,10 +39,21 @@ function SiteShell({ children }: { children: ReactNode }): ReactNode {
       }
       bodyScripts={<Scripts />}
       themeScript={THEME_BOOT_SCRIPT}
-      navItems={NAV_ITEMS}
-      aboutLinks={ABOUT.links}
-      signature={SIGNATURE}
-      footerColophon={FOOTER.colophon}
+      lang={locale}
+      labels={shell.labels}
+      railLabels={shell.railLabels}
+      language={{
+        label: shell.language,
+        current: locale,
+        options: [
+          { code: "en", label: "English", href: `${LOCALE_PATHS.en}${at}` },
+          { code: "it", label: "Italiano", href: `${LOCALE_PATHS.it}${at}` },
+        ],
+      }}
+      navItems={nav}
+      aboutLinks={profileLinks}
+      signature={signature}
+      footerColophon={colophon}
       theme={theme}
       toggleTheme={toggleTheme}
       activeId={activeId}
@@ -54,56 +70,19 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      {
-        title:
-          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
-      },
-      {
-        name: "description",
-        content:
-          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.",
-      },
-      {
-        property: "og:title",
-        content:
-          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
-      },
-      {
-        property: "og:description",
-        content: "Product work in fintech at Plannix.",
-      },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "https://leobo96-github-io.vercel.app/" },
       {
         property: "og:image",
         content: "https://leobo96-github-io.vercel.app/og.png",
       },
       { property: "og:image:width", content: "1200" },
-      {
-        property: "og:image:alt",
-        content:
-          "LB — notes, late. Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS. Product work in fintech at Plannix.",
-      },
       { name: "twitter:card", content: "summary_large_image" },
-      {
-        name: "twitter:title",
-        content:
-          "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS",
-      },
-      {
-        name: "twitter:description",
-        content: "Product work in fintech at Plannix.",
-      },
       {
         name: "twitter:image",
         content: "https://leobo96-github-io.vercel.app/og.png",
       },
     ],
     links: [
-      {
-        rel: "canonical",
-        href: "https://leobo96-github-io.vercel.app/",
-      },
       {
         rel: "icon",
         type: "image/svg+xml",

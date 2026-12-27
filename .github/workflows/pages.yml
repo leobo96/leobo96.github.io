@@ -26,10 +26,9 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: pnpm
 
       - name: Install pnpm
-        run: corepack enable && corepack prepare pnpm@10.9.0 --activate
+        run: npm install -g pnpm@10.9.0
 
       # design-system is a local `file:` dependency (gitignored here), so fetch
       # it at a commit that exports Card, CardGrid, Slab and ProfileLinks.

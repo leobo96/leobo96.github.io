@@ -51,7 +51,7 @@ Mode per surface, not per site.
 |---|---|---|
 | Home (name, job-title subtitle, one line) | Say who this is, immediately | Experience |
 | About | Original short copy restored, opened by one line: a Product Engineer who works mostly on software architecture and developer experience | Read |
-| 96 Toolkit | The main story: what it is and how one request runs through it; links to the wiki and the source | Read |
+| 96 Toolkit | The main story: what it is and how one request runs through it | Read |
 | Projects | Product projects (Plannix, Cinema Milano oggi); real artifacts only, a short role line per entry, no numbers | Read |
 | Notes | Unpublished notes, compact, draft state declared once in the intro | Read |
 | Stack | Favourites highlighted (architecture interest included), rest of the inventory open in a native disclosure | Read |
@@ -62,8 +62,8 @@ there is no task to complete. If either appears later, it is a decision
 to record here first.
 
 Contact is a route, not a call to action: LinkedIn, GitHub and Instagram
-@leobo96, linked from the masthead and the footer — not repeated
-in About. No public email, no phone, no public CV link.
+@leobo96, linked from the masthead, the side rail or phone menu and
+the footer — not repeated in About. No public email, no phone, no public CV link.
 
 ## Proof ledger
 
@@ -90,12 +90,19 @@ Usable facts, qualitative form only:
   (confirmed by him, 24 Dec 2026).
 - Path: BSc in Psychological Science, MSc in Communication Theory and
   Technology at Milano-Bicocca, certificate in product management;
-  Moneyfarm before Plannix. No grades, no years as claims.
+  "Domain-Driven Design made simple" certificate (Avanscoperta, Feb 2026).
+  Moneyfarm is not listed on the site (Leonardo, 25 Dec 2026). No grades, no years as claims.
 - Languages: Italian native, English fluent. Public copy is in English.
 - Books (Letture section, restored 12 Dec 2026): *Conversations with
   David Foster Wallace* (ed. Stephen J. Burn; he named the Italian edition,
   24 Dec 2026), Rampini's
-  *Oriente Occidente*, *La rivoluzione della compassione* — listed in
+  *Oriente Occidente*, and, added 25 Dec 2026: *4321* and *Trilogia di New
+  York* (Auster), *Psicotrappole* (Nardone), *Grandi dei* (Norenzayan),
+  *Amici* (Dunbar), *I baffi* and *Io sono vivo, voi siete morti*
+  (Carrère), *L'insostenibile leggerezza dell'essere* (Kundera), *L'arte
+  del refactoring* (Fowler), *Clean Craftsmanship* (Martin), *Foundation*
+  (Asimov) — English titles on the English page, Italian ones when the
+  site is switched to Italian (25 Dec 2026) — listed in
   the site as books he likes or recommends, not as external links. One
   true line per book, never a review or rating, remains Leonardo's
   placeholder; the section intro says so once, rows stay clean
@@ -161,8 +168,8 @@ the one line per book — only Leonardo can supply these.]
   A sentence earns its place or disappears.
 - Entries link real artifacts (public repos, skills in the repo) so the
   index never promises notes that do not exist. Private repos excluded.
-- The home's main story is 96 Toolkit: a still section after About (how a request runs, two links), which stands for its
-  Projects entry. No scroll effects (23 Dec 2026). Lambda to Hono stays a
+- The home's main story is 96 Toolkit: a still section after About (how a request runs); its two links sit on its
+  card under Projects. No scroll effects (23 Dec 2026). Lambda to Hono stays a
   note.
 - Interest is the inclusion criterion, not brand fit: dev-ex weight in
   the index is not a defect.

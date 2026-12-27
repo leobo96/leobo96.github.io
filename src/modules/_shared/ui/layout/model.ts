@@ -45,7 +45,7 @@ export const HOME = {
 export const ABOUT = {
   paragraphs: [
     "I’m a Product Engineer. I work mostly on software architecture and developer experience.",
-    "A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, and a certificate in product management. Moneyfarm before Plannix, where I now work on a fintech product. The Plannix work itself is below.",
+    "A BSc in Psychological Science, then an MSc in Communication Theory and Technology at Milano-Bicocca, then certificates in product management and Domain-Driven Design (Domain-Driven Design made simple, Avanscoperta). I now work on a fintech product at Plannix. The Plannix work itself is below.",
     "Travel, read, take notes late.",
   ],
   links: [
@@ -244,7 +244,7 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
         name: "Hono",
         logo: "/stack/hono.svg",
         href: "https://hono.dev",
-        line: "One Hono app per domain instead of many Lambdas.",
+        line: "My backend library for API routing and middleware.",
       },
       {
         name: "SST",
@@ -273,13 +273,72 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
     ],
   },
   {
+    category: "Payments & integrations",
+    tools: [
+      {
+        name: "Stripe",
+        logo: "/stack/stripe.svg",
+        href: "https://stripe.com",
+        line: "Payments and subscriptions, through webhooks.",
+      },
+      {
+        name: "Salt Edge",
+        logo: "/stack/saltedge.png",
+        href: "https://www.saltedge.com",
+        line: "Open-banking connections to banks.",
+      },
+      {
+        name: "GoCardless",
+        logo: "/stack/gocardless.svg",
+        href: "https://gocardless.com",
+        line: "Bank account data through open banking.",
+      },
+      {
+        name: "Flanks",
+        logo: "/stack/flanks.png",
+        href: "https://www.flanks.io",
+        line: "Aggregation of investment accounts.",
+      },
+      {
+        name: "ActiveCampaign",
+        logo: "/stack/activecampaign.webp",
+        href: "https://www.activecampaign.com",
+        line: "Lifecycle email and automations.",
+      },
+      {
+        name: "Airtable",
+        logo: "/stack/airtable.svg",
+        href: "https://www.airtable.com",
+        line: "Tables the team edits without a deploy.",
+      },
+      {
+        name: "Cal.com",
+        logo: "/stack/calcom.svg",
+        href: "https://cal.com",
+        line: "Call booking.",
+      },
+      {
+        name: "Zapier",
+        logo: "/stack/zapier.svg",
+        href: "https://zapier.com",
+        line: "Glue between tools, without code.",
+      },
+      {
+        name: "Slack",
+        logo: "/stack/slack.png",
+        href: "https://slack.com",
+        line: "Alerts and team messages.",
+      },
+    ],
+  },
+  {
     category: "Testing & tools",
     tools: [
       {
         name: "Vitest",
         logo: "/stack/vitest.svg",
         href: "https://vitest.dev",
-        line: "Fast tests close to the code — the wide base of the diamond.",
+        line: "Fast tests close to the code.",
       },
       {
         name: "Playwright",
@@ -309,6 +368,12 @@ export const STACK: { category: string; tools: StackTool[] }[] = [
         logo: "/stack/turborepo.png",
         href: "https://turbo.build",
         line: "Monorepo tasks cached; CI reruns only what changed.",
+      },
+      {
+        name: "GitHub Actions",
+        logo: "/stack/githubactions.svg",
+        href: "https://github.com/features/actions",
+        line: "CI runs the checks on every push.",
       },
     ],
   },
@@ -399,24 +464,9 @@ export const STACK_INVENTORY = [
     ],
   },
   {
-    category: "Payments & integrations",
-    tools: [
-      { name: "Stripe webhooks" },
-      { name: "SaltEdge" },
-      { name: "GoCardless" },
-      { name: "Flanks" },
-      { name: "ActiveCampaign" },
-      { name: "Airtable" },
-      { name: "Cal.com" },
-      { name: "Zapier" },
-      { name: "Slack" },
-    ],
-  },
-  {
     category: "Testing & CI/CD",
     tools: [
       { name: "React Testing Library" },
-      { name: "GitHub Actions" },
       { name: "knip" },
       { name: "pnpm" },
     ],
@@ -450,9 +500,7 @@ export const STACK_INVENTORY = [
  * or recommends, listed here — not a list of external links. Each row
  * shows only what is known, in one primary/secondary shape: the
  * Wallace row is the English edition of the book he named (in Italian,
- * "Un antidoto contro la solitudine", 24 Dec 2026); the compassione author is likewise unnamed in the
- * sources, so its margin carries the known fact (the Prague e-reader
- * book). No reviews, no ratings, no invented opinions.
+ * "Un antidoto contro la solitudine", 24 Dec 2026). No reviews, no ratings, no invented opinions.
  */
 export const LETTURE = {
   // "Nothing to click" (review94): the dotted leader reads like a
@@ -467,11 +515,33 @@ export const LETTURE = {
       line: null,
     },
     { primary: "Oriente Occidente", secondary: "Federico Rampini", line: null },
+    { primary: "4 3 2 1", secondary: "Paul Auster", line: null },
+    { primary: "The New York Trilogy", secondary: "Paul Auster", line: null },
+    { primary: "Psicotrappole", secondary: "Giorgio Nardone", line: null },
+    { primary: "Big Gods", secondary: "Ara Norenzayan", line: null },
+    { primary: "Friends", secondary: "Robin Dunbar", line: null },
+    { primary: "The Moustache", secondary: "Emmanuel Carrère", line: null },
     {
-      primary: "La rivoluzione della compassione",
-      secondary: null,
+      primary: "The Unbearable Lightness of Being",
+      secondary: "Milan Kundera",
       line: null,
     },
+    {
+      primary: "I Am Alive and You Are Dead",
+      secondary: "Emmanuel Carrère",
+      line: null,
+    },
+    {
+      primary: "Refactoring",
+      secondary: "Martin Fowler",
+      line: null,
+    },
+    {
+      primary: "Clean Craftsmanship",
+      secondary: "Robert C. Martin",
+      line: null,
+    },
+    { primary: "Foundation", secondary: "Isaac Asimov", line: null },
   ],
 } as const;
 

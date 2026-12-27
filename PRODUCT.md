@@ -38,8 +38,8 @@ After 30 seconds, three things must remain:
 e.g. people met in person, conference contacts — and whether they need a
 different first screen.]
 
-The site's canonical address is https://leobo96-github-io.vercel.app; the
-GitHub Pages copy is left as it is (23 Dec 2026).
+The site's canonical address is https://leobo96.github.io, served by GitHub
+Pages; the Vercel deploy is gone (27 Dec 2026).
 
 ## Surfaces and their jobs
 

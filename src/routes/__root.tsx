@@ -73,13 +73,13 @@ export const Route = createRootRoute({
       { property: "og:type", content: "website" },
       {
         property: "og:image",
-        content: "https://leobo96-github-io.vercel.app/og.png",
+        content: "https://leobo96.github.io/og.png",
       },
       { property: "og:image:width", content: "1200" },
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:image",
-        content: "https://leobo96-github-io.vercel.app/og.png",
+        content: "https://leobo96.github.io/og.png",
       },
     ],
     links: [

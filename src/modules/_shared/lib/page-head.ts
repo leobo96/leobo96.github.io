@@ -1,6 +1,6 @@
 import { LOCALE_PATHS, type Locale } from "./locale";
 
-const SITE = "https://leobo96-github-io.vercel.app";
+const SITE = "https://leobo96.github.io";
 const TITLE =
   "Leonardo Bonaventura — Product Engineer, AI-first · TypeScript, React, AWS";
 const ABOUT_WORK: Record<Locale, string> = {

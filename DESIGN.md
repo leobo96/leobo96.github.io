@@ -227,7 +227,7 @@ size:
   portrait-fit-phone: "min(240px, 66vw)"
   entry-figure-fit: "min(104px, 100%)"
   entry-figure-fit-phone: "min(92px, 100%)"
-  rail-height: "calc(100dvh - 63px)"
+  rail-height: "100dvh"
   page-bar-max: "content-max + 56px"
   page-phone-max: "content-max + 40px"
   content-inset: "min(content-max, 100% - 56px)"
@@ -655,7 +655,7 @@ Size (width, height, min, max, tracks), generated:
 | `portrait-fit-phone` | min(240px, 66vw) |
 | `entry-figure-fit` | min(104px, 100%) |
 | `entry-figure-fit-phone` | min(92px, 100%) |
-| `rail-height` | calc(100dvh - 63px) |
+| `rail-height` | 100dvh |
 | `page-bar-max` | content-max + 56px |
 | `page-phone-max` | content-max + 40px |
 | `content-inset` | min(content-max, 100% - 56px) |

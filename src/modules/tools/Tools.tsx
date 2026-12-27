@@ -107,18 +107,18 @@ export function Tools() {
           className="border-0 border-t border-dotted border-border-subtle"
         >
           <div className={GROUP_GRID}>
-            <h3 className="pt-8">
+            <div className="pt-8">
               <Typography
+                as="h3"
                 preset="small"
                 fontVariant="mono"
                 uppercase
                 spaced
                 tone="secondary"
-                as="span"
               >
                 {group.category}
               </Typography>
-            </h3>
+            </div>
             {/* A lone tool takes the whole row instead of half of it. */}
             {group.tools.length === 1 ? (
               <Tool tool={group.tools[0]} />
@@ -177,23 +177,20 @@ export function Tools() {
             {stack.inventory.map((group) => (
               <div key={group.category} className={INVENTORY_ROW}>
                 <div className={INVENTORY_GRID}>
-                  <h4 className="m-0">
-                    <Typography preset="label" fontVariant="mono" as="span">
-                      {group.category}
-                    </Typography>
-                  </h4>
+                  <Typography as="h4" preset="label" fontVariant="mono">
+                    {group.category}
+                  </Typography>
                   <ul className="flex flex-wrap items-center gap-x-20 gap-y-8">
                     {group.tools.map((tool) => (
-                      <li key={tool.name}>
-                        <Typography
-                          preset="small"
-                          fontVariant="mono"
-                          tone="secondary"
-                          as="span"
-                        >
-                          {tool.name}
-                        </Typography>
-                      </li>
+                      <Typography
+                        key={tool.name}
+                        as="li"
+                        preset="small"
+                        fontVariant="mono"
+                        tone="secondary"
+                      >
+                        {tool.name}
+                      </Typography>
                     ))}
                   </ul>
                 </div>

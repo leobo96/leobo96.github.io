@@ -157,8 +157,11 @@ export type Project = {
   title: string;
   href: string;
   logo: string;
-  /** The 96* family mark keeps its palette colours; other logos go grey. */
+  /** The 96* family mark keeps its palette colours in light; other logos go
+   * grey. */
   colour?: boolean;
+  /** Lift on the dark page, as the dark boards draw each tile. */
+  darkBrightness: number;
   line: string;
   links?: { label: string; href: string; external: boolean }[];
 };
@@ -170,6 +173,7 @@ const projects = (t: T): { heading: string; entries: Project[] } => ({
       title: "Plannix",
       href: "https://plannix.co",
       logo: "/plannix-tile.webp",
+      darkBrightness: 1.7,
       line: t(
         "Product Engineer · fintech. Hono and event-driven AWS backends, and the Claude Code workflow I set up.",
       ),
@@ -179,6 +183,7 @@ const projects = (t: T): { heading: string; entries: Project[] } => ({
       href: "https://96-toolkit.vercel.app",
       logo: "/96-toolkit-logo.svg",
       colour: true,
+      darkBrightness: 1.8,
       line: t("My working method, as agent plugins."),
       links: [
         {
@@ -197,6 +202,7 @@ const projects = (t: T): { heading: string; entries: Project[] } => ({
       title: "Cinema Milano oggi",
       href: "https://cinema-milano-six.vercel.app",
       logo: "/cinema-tile.webp",
+      darkBrightness: 1.05,
       line: t("Milan cinema showtimes · live"),
       links: [
         {

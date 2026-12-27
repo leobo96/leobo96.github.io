@@ -4,11 +4,9 @@ import { useContent } from "#/modules/_shared/ui/layout/useContent";
 /** Who speaks, in the accent mono every session line starts with. */
 function Who({ children }: { children: string }) {
   return (
-    <dt>
-      <Typography preset="small" fontVariant="mono" tone="accent" as="span">
-        {children}
-      </Typography>
-    </dt>
+    <Typography as="dt" preset="small" fontVariant="mono" tone="accent">
+      {children}
+    </Typography>
   );
 }
 
@@ -53,7 +51,7 @@ export function ToolkitStory() {
                 <dl className="m-0 grid grid-cols-session items-baseline gap-x-16 gap-y-28 px-16 py-32 phone:px-24">
                   <Who>{session.request.who}</Who>
                   <dd className="m-0">
-                    <Typography preset="jobTitle" italic as="span">
+                    <Typography as="p" preset="jobTitle" italic>
                       {session.request.text}
                     </Typography>
                   </dd>
@@ -61,7 +59,7 @@ export function ToolkitStory() {
                     <div key={line.who} className="contents">
                       <Who>{line.who}</Who>
                       <dd className="m-0">
-                        <Typography preset="small" fontVariant="mono" as="span">
+                        <Typography as="p" preset="small" fontVariant="mono">
                           {line.text}
                         </Typography>
                       </dd>
@@ -69,7 +67,7 @@ export function ToolkitStory() {
                   ))}
                   <Who>{session.report.who}</Who>
                   <dd className="m-0">
-                    <Typography preset="lead" as="span">
+                    <Typography as="p" preset="lead">
                       {session.report.text}
                     </Typography>
                   </dd>

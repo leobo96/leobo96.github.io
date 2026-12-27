@@ -1,6 +1,13 @@
 /* This site's own global rules. Element defaults (box sizing, body, links,
    headings, focus, reduced motion) come from the package theme. */
 
+/* Only section headings are bold by default: card titles and group labels
+   take their role's weight. */
+h3,
+h4 {
+  font-weight: var(--font-weight-normal);
+}
+
 /* Skip target: main takes focus from the skip link, without an outline. */
 #main:focus {
   outline: none;

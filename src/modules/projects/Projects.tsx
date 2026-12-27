@@ -1,14 +1,28 @@
+import type { CSSProperties } from "react";
+import { cx } from "tailwind-variants/lite";
 import { Card, CardGrid } from "@leobo96/design-system";
 import { Block } from "#/modules/_shared/ui/layout/Block";
 import type { Project } from "#/modules/_shared/ui/layout/model";
 import { useContent } from "#/modules/_shared/ui/layout/useContent";
 
-function Logo({ src, colour }: { src: string; colour?: boolean }) {
+/* On the dark page every tile goes grey and is lifted, or it disappears. */
+function Logo({ project }: { project: Project }) {
   return (
-    <span className={colour ? undefined : "filter-logo-mono"}>
+    <span
+      className={cx(
+        !project.colour && "filter-logo-mono",
+        "dark:opacity-mark-muted dark:filter-mark-dark",
+      )}
+      style={
+        {
+          "--mark-invert": 0,
+          "--mark-bright-dark": project.darkBrightness,
+        } as CSSProperties
+      }
+    >
       <img
         className="block h-size-24 w-size-24 object-contain"
-        src={src}
+        src={project.logo}
         alt=""
         width={24}
         height={24}
@@ -31,7 +45,7 @@ export function Projects() {
             title={project.title}
             href={project.href}
             external
-            icon={<Logo src={project.logo} colour={project.colour} />}
+            icon={<Logo project={project} />}
             line={project.line}
             links={project.links}
           />
